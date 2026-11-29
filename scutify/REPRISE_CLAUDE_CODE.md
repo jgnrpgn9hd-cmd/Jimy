@@ -823,3 +823,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Une ligne = crête de montagne + femme en pont (tête = point doré). Fichiers : scutify/pilates/branding/logo_D/ (empilé, horizontal, symbole, icônes, jingle 16:9 / 9:16).
 - En ligne sur le thème : snippets/vaure-logo.liquid (md5 d75e3706…, en-tête, ancien logo à point fluo remplacé), favicon SVG + police Inter Tight dans vaure-theme-init (68185c3d…).
 - Accueil : couverture refaite (18c37bc7…) — règle « 1 phrase forte + 1 bouton » : ligne animée (allongée → pont → montagne), « Ton studio de Pilates, à la maison. », 4 repères + bouton, photo silhouette.
+- Ouverture minimaliste rejetée par Jairo (« je préférais au début ») : couverture remise à la version grand VAURE + silhouette (md5 e13f3068…). Le logo « vaure. » reste dans l'en-tête et le favicon.
