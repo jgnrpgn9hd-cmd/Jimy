@@ -798,3 +798,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - branding/Calcul_marge_VAURE.xlsx : calculateur de marge (kit 31 € + tapis + emballage + envoi + pub + frais + cotisations) sur 5 prix. Exemple (tapis 8, emballage 3, envoi 6, pub 12) : perte à 39,90 €, équilibre vers 70 €.
 - Médiateur de la consommation : obligatoire même en micro-entreprise ; choisir un médiateur référencé CECMC (ex. CM2C, Médicys), signer, puis l'indiquer dans les CGV.
 - Non supprimés : snippets vaure-popup / vaure-black-friday (non affichés ; suppression risquée sans vérifier tous les templates).
+
+## Direction « montagne » choisie par Jairo (hiver : neige, silence, blanc opaque, cocooning / été : hauteur, air pur) — kit marron/beige
+- Couverture VAURE en ligne (md5 4e2a9665…) : lettres remplies d'un paysage de montagnes dessiné (brume, crêtes beige → bois), fond blanc neige #F6F3EE, phrase « Le calme d'un matin en montagne, dans ton salon. ». À remplacer par la vraie photo (prompt Canva donné) quand Jairo l'envoie.
+- Nouvelle section vaure-pilates-chiffres (md5 6f66913a…), chargée après la barre d'action : crête de montagne en séparateur + 3 chiffres sourcés (91 % / 48 % FFEPGV×Ipsos déc. 2024 ; 20 % des femmes SPF 2021) qui comptent à l'écran + « Pourquoi le Pilates ? muscles profonds, centre, posture ».
+- index.json (md5 0e408008…) : couverture après l'annonce, chiffres en fin (inséré par JS après les 4 bénéfices).
+- Barre flottante conservée (Jairo l'aime).

@@ -1,0 +1,48 @@
+<style>
+  /* ===== Ambiance montagne : blanc neige opaque, brume, bois et beige ===== */
+  html body .vbe{background:#f6f3ee}
+  html body .vauj{background:#f6f3ee;border-color:#e6e0d7}
+  /* Les chiffres (sources vérifiées, citées) */
+  .vch{background:#ece7df;color:#2b1710;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:0 0 88px;position:relative}
+  .vch .ridge{display:block;width:100%;height:70px;margin-bottom:40px}
+  .vch .in{max-width:1200px;margin:0 auto;padding:0 24px}
+  .vch .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#7a5a48;display:flex;align-items:center;gap:10px}
+  .vch .k::before{content:"";width:24px;height:2px;background:#552b1d}
+  .vch h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.025em;margin:16px 0 40px;max-width:20ch}
+  .vch h2 em{font-style:italic;font-weight:300;color:#7a4a35}
+  .vch ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .vch li{background:#f6f3ee;border-radius:6px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+  .vch li b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(52px,6vw,76px);line-height:.95;letter-spacing:-.03em;color:#5a3e2b}
+  .vch li p{margin:0;font-size:16px;line-height:1.45}
+  .vch li small{font-size:12px;color:#7a5a48;line-height:1.4}
+  .vch .pi{margin:28px 0 0;font-size:15px;line-height:1.6;color:#5a4134;max-width:70ch}
+  .vch .pi strong{color:#2b1710}
+  @media (max-width:900px){.vch ul{grid-template-columns:1fr}.vch .in{padding:0 16px}}
+</style>
+<script>
+/* Les chiffres : vrais sondages, sources citées (conseil d'Enora : des statistiques vérifiées) */
+(function(){
+  var be=document.querySelector('.vbe');if(!be||document.querySelector('.vch'))return;
+  var s=document.createElement('section');s.className='vch';s.setAttribute('aria-label','Les chiffres');
+  s.innerHTML='<svg class="ridge" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1600 V38 L1480 22 L1360 44 L1220 14 L1100 40 L960 18 L820 46 L700 24 L560 42 L420 12 L300 36 L170 20 L0 40 Z" fill="#f6f3ee"/></svg>'+
+   '<div class="in"><span class="k">Les chiffres</span><h2>Bouger un peu chaque jour, <em>ça change tout.</em></h2><ul>'+
+   '<li><b data-n="91">91 %</b><p>des Français pensent que l\'activité physique a un effet positif sur leur santé mentale.</p><small>Baromètre Sport-Santé FFEPGV × Ipsos, décembre 2024</small></li>'+
+   '<li><b data-n="48">48 %</b><p>font du sport d\'abord pour se sentir bien.</p><small>Baromètre Sport-Santé FFEPGV × Ipsos, décembre 2024</small></li>'+
+   '<li><b data-n="20">20 %</b><p>des femmes seulement font le renforcement musculaire recommandé, au moins 2 fois par semaine.</p><small>Santé publique France, Baromètre 2021 (BEH)</small></li>'+
+   '</ul><p class="pi"><strong>Pourquoi le Pilates ?</strong> Des mouvements lents et contrôlés qui font travailler les muscles profonds, le centre du corps et la posture. Sans impact, sans saut, à ton rythme.</p></div>';
+  be.parentNode.insertBefore(s,be.nextSibling);
+  if(!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var bs=[].slice.call(s.querySelectorAll('b[data-n]'));bs.forEach(function(b){b.textContent='0 %';});
+  var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+    bs.forEach(function(b,k){var to=+b.dataset.n,t0=null;function st(ts){if(t0===null)t0=ts+k*150;var p=Math.max(0,Math.min(1,(ts-t0)/1100));p=1-Math.pow(1-p,3);b.textContent=Math.round(to*p)+' %';if(p<1)requestAnimationFrame(st);}requestAnimationFrame(st);});},{threshold:.35});
+  io.observe(s.querySelector('ul'));
+})();
+</script>
+
+{% schema %}
+{
+  "name": "VAURE – les chiffres",
+  "settings": [],
+  "presets": [{ "name": "VAURE – les chiffres" }]
+}
+{% endschema %}
