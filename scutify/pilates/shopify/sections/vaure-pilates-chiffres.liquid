@@ -41,6 +41,20 @@
   .vcv .row:has(.vq) .r{display:none}  /* les repères remplacent le petit texte de droite */
   html body .vc .k::before{background:#552b1d}
   html body .vc li::before{background:#7a4a35;box-shadow:none}
+  /* Le journal : du contenu utile, comme une vraie marque */
+  .vjo{background:#f6f3ee;color:#2b1710;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:88px 0}
+  .vjo .in{max-width:1200px;margin:0 auto;padding:0 24px}
+  .vjo .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+  .vjo .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#7a5a48;display:flex;align-items:center;gap:10px}
+  .vjo .k::before{content:"";width:24px;height:2px;background:#552b1d}
+  .vjo h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.025em;margin:14px 0 0}
+  .vjo .all{font-weight:600;font-size:14px;color:#2b1710;text-underline-offset:4px}
+  .vjo ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .vjo li a{display:flex;flex-direction:column;gap:10px;height:100%;padding:24px 22px;border-top:1px solid #2b1710;color:inherit;text-decoration:none}
+  .vjo li small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a48;font-weight:600}
+  .vjo li b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:22px;line-height:1.2}
+  .vjo li span{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-top:auto}
+  @media (max-width:900px){.vjo ul{grid-template-columns:1fr}.vjo .in{padding:0 16px}}
 </style>
 <script>
 /* Ordre de l'accueil : VAURE → le kit → le constat → les bénéfices → les chiffres → l'offre */
@@ -87,6 +101,15 @@
   [].forEach.call(document.querySelectorAll('.vbe li'),function(li,k){var d=IM[k];if(!d||li.querySelector('.ph'))return;
     var f=document.createElement('div');f.className='ph';var im=new Image();im.loading='lazy';im.alt=d[1];im.src=d[0];
     im.onerror=function(){f.remove();};f.appendChild(im);li.insertBefore(f,li.firstChild);});
+})();
+/* Le journal, juste avant les questions */
+(function(){
+  if(document.querySelector('.vjo'))return;var ref=document.querySelector('.vfo');ref=ref&&(ref.closest('.shopify-section')||ref);if(!ref)return;
+  var A=[['N°01 · Débuter','Débuter le Pilates à la maison : le guide simple','debuter-pilates-maison'],['N°02 · Le matériel','Les 8 accessoires du Pilates, et à quoi ils servent','accessoires-pilates'],['N°03 · La régularité','Pourquoi 15 minutes par jour valent mieux qu\'une heure de temps en temps','15-minutes-par-jour']];
+  var s=document.createElement('section');s.className='vjo';s.setAttribute('aria-label','Le journal');
+  s.innerHTML='<div class="in"><div class="hd"><div><span class="k">Le journal</span><h2>Comprendre avant de bouger.</h2></div><a class="all" href="/blogs/journal">Tous les articles</a></div><ul>'+
+    A.map(function(a){return '<li><a href="/blogs/journal/'+a[2]+'"><small>'+a[0]+'</small><b>'+a[1]+'</b><span>Lire</span></a></li>';}).join('')+'</ul></div>';
+  ref.parentNode.insertBefore(s,ref);
 })();
 </script>
 

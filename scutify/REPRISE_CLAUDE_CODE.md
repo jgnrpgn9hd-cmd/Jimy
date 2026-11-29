@@ -813,3 +813,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Photo vaure-apaisement-tapis.webp (retouchée : recadrage mains/jambes, moins orange, grain) ajoutée au bénéfice Apaisement (chiffres md5 f07f6031…). À téléverser par Jairo.
 - Photo vaure-confiance-dos.webp (nuque/épaule de dos, légèrement désaturée + grain) dans le bénéfice Confiance (chiffres md5 358f3afc…). Les 4 bénéfices ont une photo. À téléverser par Jairo.
 - Une seule ouverture : section 3d (Tout le studio) retirée de l'accueil ; couverture VAURE + 4 repères + bouton ; le coffret (photo du kit + contenu) réaffiché juste après ; constat, 4 bénéfices et chiffres replacés juste après le kit (JS dans vaure-pilates-chiffres md5 8425197f…). index.json md5 6752e741…
+
+## « Grande marque », pas mono-produit dropshipping (sans mentir : pas de « suisse », pas de faux produits)
+- Journal : 8 anciens articles bijoux dépubliés (réversible). 3 vrais articles Pilates publiés par « Léo » : debuter-pilates-maison, accessoires-pilates, 15-minutes-par-jour (sources OMS / SPF citées).
+- Menu principal vaure-pilates : Le kit · La méthode · Les exercices · Le journal · La maison VAURE · Aide.
+- Accueil : bloc « Le journal — Comprendre avant de bouger » (3 articles numérotés N°01-03) avant la citation du fondateur (chiffres md5 899d077a…).
