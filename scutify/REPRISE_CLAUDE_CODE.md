@@ -808,3 +808,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Ressenti de marque : phrases sensorielles au-dessus des 4 bénéfices (vaure-pilates-chiffres md5 04f1412a…). Planche de tournage (branding/Planche_de_tournage_VAURE.pdf, 10 photos liées aux émotions) et onglet « Ressenti de marque » dans Livrables_branding_VAURE.xlsx.
 - Refus de prendre des photos Pinterest (même modifiées) : droits d'auteur. Solutions : photos de Jairo avec le vrai kit ou Unsplash/Pexels.
 - « Les gens ne lisent pas » (Enora) : 4 repères + bouton dès l'ouverture (8 pièces · défi 30 jours · 15 min/jour · 39,90 €), paragraphes longs masqués (appli, mosaïque, séance, bénéfices). chiffres md5 81e7ee1b…
+- Fiche produit (local, md5 11cd54ec…) : tons neige/brume, bloc des 4 bénéfices avec ressenti, textes des cartes masqués. PAS encore envoyée sur Shopify (attend le « go »).

@@ -96,6 +96,20 @@
     .vpp .in{padding:0 16px}
   }
   @media (max-width:520px){.vpp-grid,.vpp-steps{grid-template-columns:1fr}}
+  /* Ambiance montagne (neige, brume, beige) + lecture rapide */
+  .vpp{background:#f6f3ee}
+  .vpp-sec.alt{background:#ece7df}
+  .vpp-sec.dark{background:#e9dfd2;color:#2b1710}
+  .vpp-sec.dark .k{color:#7a5a48}.vpp .vpp-sec.dark .k::before{background:#552b1d}
+  .vpp-sec.dark .vpp-steps .d{color:#7a4a35}.vpp-sec.dark .vpp-steps p{color:#6b5446}
+  .vpp-ph,.vpp-how div{background:#ece7df}
+  .vpp-ben{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .vpp-ben div{background:#fff;border:1px solid #eadfd2;border-radius:6px;padding:22px 20px}
+  .vpp-ben i{display:block;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:14px;color:#7a4a35;margin-bottom:10px}
+  .vpp-ben b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:20px;line-height:1.25}
+  @media (max-width:900px){.vpp-ben{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.vpp-ben{grid-template-columns:1fr}}
+  .vpp-how p,.vpp-card p{display:none}
 </style>
 
 {%- assign v = product.selected_or_first_available_variant -%}
@@ -149,6 +163,19 @@
     </div>
   </div>
 
+
+  <section class="vpp-sec">
+    <div class="in">
+      <span class="k">Ce que ça change</span>
+      <h2>Le Pilates, enfin dans ta vie.</h2>
+      <div class="vpp-ben">
+        <div><i>La chaleur qui monte. Le jour 12, coché.</i><b>30 jours, une séance prête chaque jour : cette fois, tu vas au bout.</b></div>
+        <div><i>Ton salon. Ton heure. Ton tapis.</i><b>Le studio de Pilates dans ton salon, à l'heure que tu veux.</b></div>
+        <div><i>Personne ne te regarde. Juste toi et ta respiration.</i><b>Même débutante, tu sais exactement quoi faire.</b></div>
+        <div><i>Le silence d'un matin de neige.</i><b>Chaque jour, 15 minutes rien qu'à toi, pour souffler et relâcher ton dos.</b></div>
+      </div>
+    </div>
+  </section>
 
   <section class="vpp-sec">
     <div class="in">
