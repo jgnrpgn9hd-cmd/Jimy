@@ -20,6 +20,16 @@
   @media (max-width:900px){.vch ul{grid-template-columns:1fr}.vch .in{padding:0 16px}}
   /* Ressenti : une phrase sensorielle au-dessus de chaque bénéfice (on fait ressentir, on ne nomme pas l'émotion) */
   .vbe li i.sens{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:15px;line-height:1.4;color:#7a4a35;display:block}
+  /* Les gens ne lisent pas : on donne tout de suite l'essentiel, on coupe les paragraphes */
+  .vap .lead,.vap li p,.vto .hd p,.vse .sub,.vbe li span{display:none!important}
+  .vq{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+  .vq li{font:600 13px/1 'Inter',system-ui,sans-serif;padding:9px 12px;border-radius:4px;background:rgba(255,255,255,.75);border:1px solid #e3d8ca;color:#2b1710}
+  .vq li.pr{background:#2b1710;color:#fbf7f2;border-color:#2b1710}
+  .vqa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+  .vqa a.p{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:4px;background:#2b1710;color:#fbf7f2;font:600 15px 'Inter',system-ui,sans-serif;text-decoration:none}
+  .vqa a.s{font:600 14px 'Inter',system-ui,sans-serif;color:#2b1710;text-underline-offset:4px}
+  .v3 .v3-b:first-child>p{display:none}  /* la phrase est remplacée par les 4 repères */
+  @media (max-width:760px){.vq{gap:6px;margin-top:12px}.vq li{font-size:12px;padding:7px 9px}.vqa{margin-top:12px}.vqa a.p{padding:12px 16px;font-size:14px}}
 </style>
 <script>
 /* Les chiffres : vrais sondages, sources citées (conseil d'Enora : des statistiques vérifiées) */
@@ -43,6 +53,15 @@
 (function(){
   var S=['La chaleur qui monte. La goutte qui perle. Le jour 12, coché.','Ton salon. Ton heure. Ton tapis.','Personne ne te regarde. Juste toi et ta respiration.','Le silence d\'un matin de neige. Ton dos qui se relâche.'];
   [].forEach.call(document.querySelectorAll('.vbe li'),function(li,k){if(!S[k]||li.querySelector('.sens'))return;var i=document.createElement('i');i.className='sens';i.textContent=S[k];li.insertBefore(i,li.firstChild.nextSibling?li.firstChild:li.firstChild);});
+})();
+/* L'essentiel dès l'arrivée : contenu, défi, durée, prix, bouton */
+(function(){
+  var b=document.querySelector('.v3 .v3-b');if(!b||b.querySelector('.vq'))return;
+  var ul=document.createElement('ul');ul.className='vq';
+  ul.innerHTML='<li>8 pièces</li><li>Défi 30 jours guidé</li><li>15 min / jour</li><li class="pr">39,90 €</li>';
+  var a=document.createElement('div');a.className='vqa';
+  a.innerHTML='<a class="p" href="#vp-attente">Être prévenue du lancement</a><a class="s" href="#vp-offre">Voir le kit</a>';
+  b.appendChild(ul);b.appendChild(a);
 })();
 </script>
 
