@@ -68,7 +68,7 @@
 })();
 /* Une image par bénéfice (conseil d'Enora) */
 (function(){
-  var IM={0:["{{ 'vaure-fierte-epaule.webp' | file_url }}","Gouttes de sueur sur l'épaule d'une femme après sa séance, lumière chaude"],1:["{{ 'vaure-silhouette-rideau.webp' | file_url }}","Ombre d'une femme qui s'étire sur un rideau de lin, soleil du matin"],3:["{{ 'vaure-apaisement-tapis.webp' | file_url }}","Femme assise en tailleur sur un tapis marron, mains posées sur les genoux, soleil sur le parquet"]};
+  var IM={0:["{{ 'vaure-fierte-epaule.webp' | file_url }}","Gouttes de sueur sur l'épaule d'une femme après sa séance, lumière chaude"],1:["{{ 'vaure-silhouette-rideau.webp' | file_url }}","Ombre d'une femme qui s'étire sur un rideau de lin, soleil du matin"],2:["{{ 'vaure-confiance-dos.webp' | file_url }}","Femme de dos, la nuque et l'épaule après l'effort, lumière douce sur un mur beige"],3:["{{ 'vaure-apaisement-tapis.webp' | file_url }}","Femme assise en tailleur sur un tapis marron, mains posées sur les genoux, soleil sur le parquet"]};
   [].forEach.call(document.querySelectorAll('.vbe li'),function(li,k){var d=IM[k];if(!d||li.querySelector('.ph'))return;
     var f=document.createElement('div');f.className='ph';var im=new Image();im.loading='lazy';im.alt=d[1];im.src=d[0];
     im.onerror=function(){f.remove();};f.appendChild(im);li.insertBefore(f,li.firstChild);});
