@@ -10,10 +10,6 @@
       "type": "vaure-pilates-coffret",
       "settings": {}
     },
-    "vaure_sport": {
-      "type": "vaure-pilates-sport",
-      "settings": {}
-    },
     "vaure_pilates": {
       "type": "vaure-pilates-home",
       "settings": {}
@@ -24,10 +20,6 @@
     },
     "vaure_appli": {
       "type": "vaure-pilates-appli",
-      "settings": {}
-    },
-    "vaure_film": {
-      "type": "vaure-pilates-film",
       "settings": {}
     },
     "vaure_liens": {
@@ -61,25 +53,18 @@
     "vaure_niveau": {
       "type": "vaure-pilates-niveau",
       "settings": {}
-    },
-    "vaure_couverture": {
-      "type": "vaure-pilates-couverture",
-      "settings": {}
     }
   },
   "order": [
     "vaure_annonce",
-    "vaure_couverture",
     "vaure_3d",
     "vaure_coffret",
     "vaure_offre",
     "vaure_appli",
-    "vaure_film",
     "vaure_seance",
     "vaure_toutes",
     "vaure_niveau",
     "vaure_fondateur",
-    "vaure_sport",
     "vaure_pilates",
     "vaure_retouches",
     "vaure_liens",

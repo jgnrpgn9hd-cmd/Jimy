@@ -791,3 +791,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - sections/vaure-pilates-couverture.liquid (md5 cbf95ede…) : grand mot VAURE découpé dans une photo (background-clip:text), fond beige à grain, « Le kit Pilates / Respire · Gaine · Aligne / 8 pièces + le défi 30 jours guidé ».
 - templates/index.json : section ajoutée après l'annonce (local seulement).
 - Jairo veut le fond beige + studio avec vue montagnes (référence Instagram, non réutilisable : droits). Prompt Canva donné ; attendre sa capture, recadrer, remplacer vaure-pont-salon.webp dans la couverture, puis envoyer section + index.json.
+
+## Plan d'amélioration exécuté (selon Scutify + Enora)
+- Accueil raccourci : sections film (lourde) et sport (masquée) retirées de index.json (md5 da6a7579…). Couverture « VAURE » envoyée sur le thème mais PAS dans l'ordre (attend la photo montagnes).
+- vaure-pilates-cta.liquid (md5 8192a5c4…) envoyé : ambiance beige clair (annonce, appli, défi, fondateur) + bloc « Ce que ça change » avec les 4 bénéfices émotionnels (méthode Scutify) après le constat.
+- branding/Calcul_marge_VAURE.xlsx : calculateur de marge (kit 31 € + tapis + emballage + envoi + pub + frais + cotisations) sur 5 prix. Exemple (tapis 8, emballage 3, envoi 6, pub 12) : perte à 39,90 €, équilibre vers 70 €.
+- Médiateur de la consommation : obligatoire même en micro-entreprise ; choisir un médiateur référencé CECMC (ex. CM2C, Médicys), signer, puis l'indiquer dans les CGV.
+- Non supprimés : snippets vaure-popup / vaure-black-friday (non affichés ; suppression risquée sans vérifier tous les templates).
