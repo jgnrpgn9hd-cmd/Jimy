@@ -1,0 +1,35 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@500;600&display=swap">
+<style>
+  .vcv{background:#f1e9df;color:#2b1710;padding:clamp(28px,5vw,64px) clamp(16px,4vw,56px) clamp(28px,4vw,48px);-webkit-font-smoothing:antialiased;overflow:hidden;position:relative}
+  /* grain papier */
+  .vcv::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .vcv .w{margin:0;font-family:'Barlow Condensed','Oswald',Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.8;letter-spacing:-.01em;text-align:center;
+    font-size:min(33vw,560px);color:#7a4a35;
+    background-image:url({{ 'vaure-pont-salon.webp' | file_url }});background-size:115% auto;background-position:50% 62%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative}
+  @media (prefers-reduced-motion:no-preference){.vcv .w{animation:vcvpan 18s ease-in-out infinite alternate}}
+  @keyframes vcvpan{from{background-position:40% 58%}to{background-position:60% 66%}}
+  .vcv .row{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:18px 40px;flex-wrap:wrap;margin-top:clamp(18px,3vw,36px)}
+  .vcv .k{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(24px,3vw,40px);letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+  .vcv .s{font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0}
+  .vcv .r{font-family:'Inter',system-ui,sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;line-height:2;text-align:right;color:#5a4134;margin:0}
+  .vcv .r a{color:inherit;text-underline-offset:4px}
+  @media (max-width:640px){.vcv .w{font-size:41vw;letter-spacing:-.02em;background-size:170% auto}.vcv .r{text-align:left}.vcv .s{font-size:11px}}
+</style>
+<section class="vcv" aria-label="VAURE, le kit de Pilates">
+  <div class="w" role="img" aria-label="VAURE">Vaure</div>
+  <div class="row">
+    <div><p class="k">Le kit Pilates</p><p class="s">Respire · Gaine · Aligne</p></div>
+    <p class="r">Le Pilates à la maison<br>8 pièces + le défi 30 jours guidé<br><a href="#vp-offre">Découvrir le kit</a></p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE – couverture",
+  "settings": [],
+  "presets": [{ "name": "VAURE – couverture" }]
+}
+{% endschema %}

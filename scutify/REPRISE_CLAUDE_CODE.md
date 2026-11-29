@@ -786,3 +786,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Photos qui « respirent » (léger dézoom) en entrant à l'écran. Repères de l'ouverture en chocolat (plus de fluo).
 - FAQ accueil : question reformulée en JS (« On trouve des accessoires moins chers ailleurs. Pourquoi VAURE ? »).
 - Photos Pilates TOUJOURS absentes de Shopify Fichiers : envoi bloqué côté Claude (sortie de fichiers), Jairo doit les téléverser (12 fichiers envoyés en pièce jointe).
+
+## Couverture « VAURE » façon magazine (EN ATTENTE, pas encore envoyée sur Shopify)
+- sections/vaure-pilates-couverture.liquid (md5 cbf95ede…) : grand mot VAURE découpé dans une photo (background-clip:text), fond beige à grain, « Le kit Pilates / Respire · Gaine · Aligne / 8 pièces + le défi 30 jours guidé ».
+- templates/index.json : section ajoutée après l'annonce (local seulement).
+- Jairo veut le fond beige + studio avec vue montagnes (référence Instagram, non réutilisable : droits). Prompt Canva donné ; attendre sa capture, recadrer, remplacer vaure-pont-salon.webp dans la couverture, puis envoyer section + index.json.
