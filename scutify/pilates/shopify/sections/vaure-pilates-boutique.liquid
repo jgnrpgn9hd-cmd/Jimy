@@ -15,9 +15,9 @@
   .vbq .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
   .vbq .tabs button{font:500 12px/1 Inter,sans-serif;letter-spacing:.08em;padding:11px 15px;border:1px solid #E4E1DC;background:#fff;color:#161412;border-radius:2px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
   .vbq .tabs button[aria-pressed=true],.vbq .tabs button:hover{background:#161412;color:#FAF9F7;border-color:#161412}
-  .vbq .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px);list-style:none;margin:0;padding:0}
-  .vbq .grid li{display:flex;flex-direction:column;transition:opacity .35s ease,transform .35s ease}
-  .vbq .grid li[hidden]{display:none}
+  .vbq .vgr{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px);list-style:none;margin:0;padding:0}
+  .vbq .vgr li{display:flex;flex-direction:column;transition:opacity .35s ease,transform .35s ease}
+  .vbq .vgr li[hidden]{display:none}
   .vbq .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#EDEAE5;border-radius:2px}
   .vbq .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
   .vbq li:hover .ph img{transform:scale(1.05)}
@@ -37,7 +37,7 @@
   .vbq .soon span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#B08657;margin-right:10px;vertical-align:middle}
   .vbq .rv{opacity:0;transform:translateY(18px)}
   .vbq.on .rv{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-  @media (max-width:1000px){.vbq .grid{grid-template-columns:1fr 1fr}.vbq li.big{grid-column:span 2}.vbq li.big .ph{aspect-ratio:16/10;height:auto}}
+  @media (max-width:1000px){.vbq .vgr{grid-template-columns:1fr 1fr}.vbq li.big{grid-column:span 2}.vbq li.big .ph{aspect-ratio:16/10;height:auto}}
   @media (max-width:640px){.vbq .tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.vbq .tabs button{white-space:nowrap}.vbq .nm{font-size:15px}.vbq .ac{font-size:13px}}
 </style>
 <section class="vbq" id="vp-boutique" aria-label="La collection VAURE">
@@ -52,7 +52,7 @@
         <li><button type="button" data-f="kit" aria-pressed="false">Le kit</button></li>
       </ul>
     </div>
-    <ul class="grid">
+    <ul class="vgr">
       <li class="big rv" data-c="kit base force recup"><a class="ph" href="#vp-offre"><img src="{{ 'vaure-kit-vue-dessus.webp' | asset_url }}" alt="Le kit VAURE vu du dessus : tapis, cercle, petit ballon, 3 bandes, brique, 2 sliders, rouleau" loading="lazy" width="1200" height="1200"><span class="tag d">Le plus complet</span></a>
         <p class="nm">Le kit complet <span>39,90 €</span></p><p class="ac">Les 8 pièces + le défi 30 jours guidé. Tout le studio, chez toi.</p><a class="go" href="#vp-offre">Voir le kit</a></li>
       <li class="rv" data-c="base"><div class="ph"><img src="{{ 'vaure-tapis.webp' | asset_url }}" alt="Le tapis VAURE à moitié roulé au sol" loading="lazy" width="800" height="1000"><span class="tag">Au lancement</span></div>
@@ -77,7 +77,7 @@
 (function(){var s=document.getElementById('vp-boutique');if(!s)return;
   var io='IntersectionObserver' in window?new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){s.classList.add('on');io.disconnect()}})},{threshold:.12}):null;
   if(io)io.observe(s);else s.classList.add('on');
-  var items=[].slice.call(s.querySelectorAll('.grid li'));items.forEach(function(li,i){li.style.transitionDelay=(i*70)+'ms'});
+  var items=[].slice.call(s.querySelectorAll('.vgr li'));items.forEach(function(li,i){li.style.transitionDelay=(i*70)+'ms'});
   [].forEach.call(s.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){
     var f=b.getAttribute('data-f');[].forEach.call(s.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-pressed',x===b)});
     items.forEach(function(li){li.hidden=!(f==='all'||(' '+li.getAttribute('data-c')+' ').indexOf(' '+f+' ')>-1)});
