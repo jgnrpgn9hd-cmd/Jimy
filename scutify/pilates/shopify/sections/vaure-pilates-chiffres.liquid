@@ -33,8 +33,23 @@
   /* Photos des bénéfices (nos images ; si le fichier n'est pas encore dans Shopify, l'image se retire toute seule) */
   .vbe li .ph{order:-1;margin:-26px -22px 8px;aspect-ratio:4/5;overflow:hidden;border-radius:6px 6px 0 0;background:#ece7df}
   .vbe li .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  /* Une seule ouverture : la couverture VAURE ; le kit se voit tout de suite après */
+  html body .vc>.in{display:grid!important}
+  html body .vc .vc-pc{margin-top:88px}
+  @media (max-width:900px){html body .vc .vc-pc{margin-top:56px}}
+  .vcv .vq li:not(.pr){background:#fff}
+  .vcv .row:has(.vq) .r{display:none}  /* les repères remplacent le petit texte de droite */
+  html body .vc .k::before{background:#552b1d}
+  html body .vc li::before{background:#7a4a35;box-shadow:none}
 </style>
 <script>
+/* Ordre de l'accueil : VAURE → le kit → le constat → les bénéfices → les chiffres → l'offre */
+(function(){
+  var co=document.querySelector('.vc'),anchor=co&&(co.closest('.shopify-section')||co);if(!anchor)return;
+  var pain=document.querySelector('.pain');
+  if(pain&&!pain.dataset.vmv){pain.dataset.vmv=1;var w=document.createElement('div');w.className='vp vp-moved';w.appendChild(pain);anchor.parentNode.insertBefore(w,anchor.nextSibling);anchor=w;}
+  var be=document.querySelector('.vbe');if(be&&anchor)anchor.parentNode.insertBefore(be,anchor.nextSibling);
+})();
 /* Les chiffres : vrais sondages, sources citées (conseil d'Enora : des statistiques vérifiées) */
 (function(){
   var be=document.querySelector('.vbe');if(!be||document.querySelector('.vch'))return;
@@ -59,7 +74,7 @@
 })();
 /* L'essentiel dès l'arrivée : contenu, défi, durée, prix, bouton */
 (function(){
-  var b=document.querySelector('.v3 .v3-b');if(!b||b.querySelector('.vq'))return;
+  var b=document.querySelector('.vcv .row>div')||document.querySelector('.v3 .v3-b');if(!b||b.querySelector('.vq'))return;
   var ul=document.createElement('ul');ul.className='vq';
   ul.innerHTML='<li>8 pièces</li><li>Défi 30 jours guidé</li><li>15 min / jour</li><li class="pr">39,90 €</li>';
   var a=document.createElement('div');a.className='vqa';
