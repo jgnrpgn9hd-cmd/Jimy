@@ -73,4 +73,12 @@ html:root:root body .vp .timeline .bar,html:root:root body .vp .step::before{bac
 html:root:root body .vp .step .d,html:root:root body .vp .prog .kicker{color:var(--vb)!important}
 /* logo d'en-tête : mot net */
 
+/* boutique multi-produits : le kit n'est montré qu'une fois (coffret) ; la rangée « pièce par pièce » fait doublon avec la collection */
+html:root:root body .vc .vc-pc,html:root:root body .vof{display:none!important}
+/* le thème Horizon impose sa propre grille aux classes .grid : on remet nos colonnes */
+html:root:root body .vp .pain .grid,html:root:root body .vp .faq .grid{display:grid!important;column-gap:72px!important;row-gap:40px!important}
+html:root:root body .vp .pain .grid{grid-template-columns:1.2fr .8fr!important}
+html:root:root body .vp .faq .grid{grid-template-columns:.8fr 1.2fr!important}
+html:root:root body .vp .pain .grid>*,html:root:root body .vp .faq .grid>*{grid-column:auto!important;min-width:0;width:auto!important;max-width:none!important}
+@media (max-width:900px){html:root:root body .vp .pain .grid,html:root:root body .vp .faq .grid{grid-template-columns:1fr!important}}
 </style>
