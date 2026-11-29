@@ -1,29 +1,41 @@
+{%- comment -%}
+  Ouverture de l'accueil : une seule phrase forte + un bouton (le reste vient après le défilement).
+  La ligne du logo s'anime : une femme allongée qui monte en pont, et qui devient la montagne.
+{%- endcomment -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@500;600&display=swap">
 <style>
-  .vcv{background:#f6f3ee;color:#2b1710;padding:clamp(28px,5vw,64px) clamp(16px,4vw,56px) clamp(28px,4vw,48px);-webkit-font-smoothing:antialiased;overflow:hidden;position:relative}
-  /* grain papier */
-  .vcv::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .vcv .w{margin:0;font-family:'Barlow Condensed','Oswald',Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.8;letter-spacing:-.01em;text-align:center;
-    font-size:min(33vw,560px);color:#7a4a35;
-    background-color:#7a4a35;background-image:url({{ 'vaure-silhouette-rideau.webp' | file_url }});background-size:100% auto;background-position:50% 22%;
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative}
-  @media (prefers-reduced-motion:no-preference){.vcv .w{animation:vcvpan 18s ease-in-out infinite alternate}}
-  @keyframes vcvpan{from{background-position:50% 18%}to{background-position:50% 30%}}
-  .vcv .row{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:18px 40px;flex-wrap:wrap;margin-top:clamp(18px,3vw,36px)}
-  .vcv .k{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(24px,3vw,40px);letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
-  .vcv .s{font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0}
-  .vcv .r{font-family:'Inter',system-ui,sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;line-height:2;text-align:right;color:#5a4134;margin:0}
-  .vcv .m{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(17px,1.6vw,22px);color:#6b5446;margin:12px 0 0}
-  .vcv .r a{color:inherit;text-underline-offset:4px}
-  @media (max-width:640px){.vcv .w{font-size:41vw;letter-spacing:-.02em;background-size:cover}.vcv .r{text-align:left}.vcv .s{font-size:11px}}
+  .vcv{background:#f7f6f3;color:#1c1c1c;-webkit-font-smoothing:antialiased;font-family:'Inter',system-ui,sans-serif}
+  .vcv .in{max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,96px) 24px clamp(48px,7vw,96px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+  .vcv .row>div{display:flex;flex-direction:column;align-items:flex-start}
+  .vcv .mk{width:min(240px,46vw);height:auto;overflow:visible;margin-bottom:clamp(24px,4vw,40px)}
+  .vcv .mk .dot{fill:#b98a5e}
+  .vcv .mk .ln{fill:none;stroke:#1c1c1c;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+  .vcv h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:1;letter-spacing:-.03em;margin:0;max-width:11ch;font-variation-settings:'opsz' 96}
+  .vcv h1 em{font-style:italic;font-weight:300;color:#7a4a35}
+  .vcv .ph{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:#e9e3da}
+  .vcv .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .vcv .ph::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @media (prefers-reduced-motion:no-preference){
+    .vcv .mk .dot{animation:vcvdot 1.2s ease both}
+    .vcv .mk .ln{stroke-dasharray:240;animation:vcvdraw 1.4s .3s cubic-bezier(.65,0,.35,1) both,vcvlift 1.3s 1.6s cubic-bezier(.45,0,.2,1) both}
+    .vcv h1{animation:vcvup .9s .5s cubic-bezier(.2,.8,.2,1) both}
+    .vcv .ph{animation:vcvfade 1.2s .2s ease both}
+  }
+  @keyframes vcvdot{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes vcvdraw{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+  @keyframes vcvlift{from{d:path("M30 78 L60 78 Q92 78 100 78 L126 58 L150 80 L186 80")}to{d:path("M30 78 L60 70 Q92 60 100 44 L140 20 L164 80 L186 80")}}
+  @keyframes vcvup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes vcvfade{from{opacity:0}to{opacity:1}}
+  @media (max-width:860px){.vcv .in{grid-template-columns:1fr;padding:32px 16px 48px}.vcv .ph{aspect-ratio:4/3;order:-1}}
 </style>
-<section class="vcv" aria-label="VAURE, le kit de Pilates">
-  <div class="w" role="img" aria-label="VAURE">Vaure</div>
-  <div class="row">
-    <div><p class="k">Le kit Pilates</p><p class="s">Respire · Gaine · Aligne</p><p class="m">Ton salon. Ton heure. Ton tapis.</p></div>
-    <p class="r">Le Pilates à la maison<br>8 pièces + le défi 30 jours guidé<br><a href="#vp-offre">Découvrir le kit</a></p>
+<section class="vcv" aria-label="vaure., le Pilates à la maison">
+  <div class="in row">
+    <div>
+      <svg class="mk" viewBox="0 8 200 82" aria-hidden="true"><circle class="dot" cx="15" cy="73" r="7.5"/><path class="ln" d="M30 78 L60 70 Q92 60 100 44 L140 20 L164 80 L186 80"/></svg>
+      <h1>Ton studio de Pilates, <em>à la maison.</em></h1>
+    </div>
+    <div class="ph"><img src="{{ 'vaure-silhouette-rideau.webp' | file_url }}" width="1536" height="1024" alt="Ombre d'une femme qui s'étire sur un rideau de lin, soleil du matin" fetchpriority="high"></div>
   </div>
 </section>
 

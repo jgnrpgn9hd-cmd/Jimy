@@ -818,3 +818,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Journal : 8 anciens articles bijoux dépubliés (réversible). 3 vrais articles Pilates publiés par « Léo » : debuter-pilates-maison, accessoires-pilates, 15-minutes-par-jour (sources OMS / SPF citées).
 - Menu principal vaure-pilates : Le kit · La méthode · Les exercices · Le journal · La maison VAURE · Aide.
 - Accueil : bloc « Le journal — Comprendre avant de bouger » (3 articles numérotés N°01-03) avant la citation du fondateur (chiffres md5 899d077a…).
+
+## Logo final : piste D « vaure. » (validée par Jairo)
+- Une ligne = crête de montagne + femme en pont (tête = point doré). Fichiers : scutify/pilates/branding/logo_D/ (empilé, horizontal, symbole, icônes, jingle 16:9 / 9:16).
+- En ligne sur le thème : snippets/vaure-logo.liquid (md5 d75e3706…, en-tête, ancien logo à point fluo remplacé), favicon SVG + police Inter Tight dans vaure-theme-init (68185c3d…).
+- Accueil : couverture refaite (18c37bc7…) — règle « 1 phrase forte + 1 bouton » : ligne animée (allongée → pont → montagne), « Ton studio de Pilates, à la maison. », 4 repères + bouton, photo silhouette.
