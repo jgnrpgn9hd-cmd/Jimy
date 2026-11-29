@@ -830,3 +830,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - 8 pièces du kit + 11 nouveaux produits (serviette reformer, tubes 11 pièces, haltères néoprène, anneau lesté, chaussettes antidérapantes, barre portable, ballon 65 cm, planche 6-en-1, sac tapis, bracelets lestés, bande longue).
 - Non envoyé : nom et email à remplir par Jairo ; liens issus de la recherche Alibaba, non ouverts un par un.
 - Restyle « pro » façon CAVATTI : maquette locale en cours, rien d'envoyé au thème.
+- Fiches mises à jour : nom « Jairo d'Avico », coloris demandés beige ou marron. Les 19 formulaires ont été remplis dans le navigateur sans les envoyer ; aperçu dans `sourcing/Apercu_19_formulaires_Scutify.pdf`. L'envoi attend l'adresse email exacte.
