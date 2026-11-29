@@ -1,31 +1,82 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@500;600&display=swap">
+{%- comment -%}
+  Ouverture VAURE (version « pro ») : le grand mot VAURE rempli de la photo (gardé : Jairo l'aime),
+  sur fond noir profond. Vie : la ligne du logo se dessine, la photo glisse lentement dans les lettres, les textes montent un par un,
+  un bandeau de mots défile. Confiance : 4 garanties VRAIES juste dessous (rien d'inventé).
+  Les repères (8 pièces, défi, 15 min, prix) et le bouton sont ajoutés par vaure-pilates-chiffres dans .vcv .row>div.
+{%- endcomment -%}
 <style>
-  .vcv{background:#f6f3ee;color:#2b1710;padding:clamp(28px,5vw,64px) clamp(16px,4vw,56px) clamp(28px,4vw,48px);-webkit-font-smoothing:antialiased;overflow:hidden;position:relative}
-  /* grain papier */
-  .vcv::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .vcv .w{margin:0;font-family:'Barlow Condensed','Oswald',Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.8;letter-spacing:-.01em;text-align:center;
-    font-size:min(33vw,560px);color:#7a4a35;
-    background-color:#7a4a35;background-image:url({{ 'vaure-silhouette-rideau.webp' | file_url }});background-size:100% auto;background-position:50% 22%;
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative}
-  @media (prefers-reduced-motion:no-preference){.vcv .w{animation:vcvpan 18s ease-in-out infinite alternate}}
-  @keyframes vcvpan{from{background-position:50% 18%}to{background-position:50% 30%}}
-  .vcv .row{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:18px 40px;flex-wrap:wrap;margin-top:clamp(18px,3vw,36px)}
-  .vcv .k{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(24px,3vw,40px);letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
-  .vcv .s{font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0}
-  .vcv .r{font-family:'Inter',system-ui,sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;line-height:2;text-align:right;color:#5a4134;margin:0}
-  .vcv .m{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(17px,1.6vw,22px);color:#6b5446;margin:12px 0 0}
-  .vcv .r a{color:inherit;text-underline-offset:4px}
-  @media (max-width:640px){.vcv .w{font-size:41vw;letter-spacing:-.02em;background-size:cover}.vcv .r{text-align:left}.vcv .s{font-size:11px}}
+  .vcv{--ink:#161412;--paper:#F3F1EC;--mute:#a59e96;--bronze:#B08657;background:var(--ink);color:var(--paper);position:relative;overflow:hidden;
+    padding:clamp(30px,5vw,70px) clamp(16px,4vw,56px) clamp(30px,4vw,52px);-webkit-font-smoothing:antialiased}
+  .vcv::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .vcv .top{display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);margin:0 0 clamp(18px,3vw,34px)}
+  .vcv .top svg{width:86px;height:auto;color:var(--paper);overflow:visible}
+  .vcv .top svg path{stroke-dasharray:260;stroke-dashoffset:260}
+  .vcv .top svg circle{opacity:0}
+  .vcv.on .top svg path{animation:vcvdraw 2.4s cubic-bezier(.6,0,.2,1) .2s forwards}
+  .vcv.on .top svg circle{animation:vcvsun .6s ease 2.4s forwards}
+  @keyframes vcvdraw{to{stroke-dashoffset:0}}
+  @keyframes vcvsun{to{opacity:1}}
+  .vcv .w{margin:0;font-family:'Inter Tight',Inter,system-ui,sans-serif;font-weight:700;text-transform:uppercase;line-height:.8;letter-spacing:-.05em;text-align:center;
+    font-size:min(30vw,520px);color:#5a3a2a;background-color:#5a3a2a;background-image:url({{ 'vaure-silhouette-rideau.webp' | asset_url }});
+    background-size:100% auto;background-position:50% 22%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative}
+  @media (prefers-reduced-motion:no-preference){.vcv .w{animation:vcvpan 16s ease-in-out infinite alternate}}
+  @keyframes vcvpan{from{background-position:50% 14%}to{background-position:50% 34%}}
+  .vcv .row{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:22px 40px;flex-wrap:wrap;margin-top:clamp(20px,3vw,40px)}
+  .vcv .k{font:600 clamp(20px,2.2vw,30px)/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:0 0 12px;color:var(--paper)}
+  .vcv .s{font:500 12px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:0;color:var(--bronze)}
+  .vcv .m{font:400 clamp(17px,1.5vw,21px)/1.4 Inter,sans-serif;color:#d9d4cd;margin:14px 0 0}
+  .vcv .r{font:500 11px/2.1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;text-align:right;color:var(--mute);margin:0}
+  .vcv .r a{color:var(--paper);text-underline-offset:5px}
+  .vcv .up{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .vcv.on .up{opacity:1;transform:none}
+  .vcv.on .up:nth-of-type(2){transition-delay:.15s}.vcv.on .r.up{transition-delay:.35s}
+  /* repères et bouton injectés : version sombre */
+  html:root body .vcv .vq li{background:transparent!important;border:1px solid #3a3531!important;color:#e9e5df!important;border-radius:2px!important}
+  html:root body .vcv .vq li.pr{background:var(--paper)!important;border-color:var(--paper)!important;color:var(--ink)!important}
+  html:root body .vcv .vqa a.p{background:var(--paper)!important;color:var(--ink)!important;border-radius:2px!important;letter-spacing:.06em}
+  html:root body .vcv .vqa a:not(.p){color:var(--paper)!important}
+  /* bande de mots qui défile */
+  .vmq{background:var(--ink,#161412);border-top:1px solid #2c2825;border-bottom:1px solid #2c2825;overflow:hidden;white-space:nowrap;color:#a59e96}
+  .vmq div{display:inline-block;padding:14px 0;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;animation:vmq 38s linear infinite}
+  .vmq span{margin:0 26px}.vmq i{font-style:normal;color:#B08657}
+  @keyframes vmq{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.vmq div{animation:none}}
+  /* garanties : vraies, simples */
+  .vgt{background:#FAF9F7;border-bottom:1px solid #E4E1DC}
+  .vgt ul{list-style:none;margin:0 auto;padding:clamp(18px,2.4vw,26px) clamp(16px,4vw,56px);max-width:1320px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .vgt li{display:flex;gap:12px;align-items:center;font:400 13px/1.35 Inter,sans-serif;color:#6E6862}
+  .vgt li b{display:block;font:600 14px/1.3 'Inter Tight',Inter,sans-serif;color:#161412;letter-spacing:-.01em}
+  .vgt svg{flex:none;width:28px;height:28px;color:#161412}
+  @media (max-width:900px){.vgt ul{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.vcv .w{font-size:36vw;background-size:cover}.vcv .r{text-align:left}.vcv .top span:last-child{display:none}.vgt li{font-size:12px}}
 </style>
 <section class="vcv" aria-label="VAURE, le kit de Pilates">
+  <div class="top">
+    <svg viewBox="0 8 200 82" aria-hidden="true"><circle cx="15" cy="73" r="7" fill="#B08657"/><path d="M30 78 L60 70 Q92 60 100 44 L140 20 L164 80 L186 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Pilates · À la maison</span>
+  </div>
   <div class="w" role="img" aria-label="VAURE">Vaure</div>
   <div class="row">
-    <div><p class="k">Le kit Pilates</p><p class="s">Respire · Gaine · Aligne</p><p class="m">Ton salon. Ton heure. Ton tapis.</p></div>
-    <p class="r">Le Pilates à la maison<br>8 pièces + le défi 30 jours guidé<br><a href="#vp-offre">Découvrir le kit</a></p>
+    <div><p class="k up">Le kit Pilates</p><p class="s up">Respire · Gaine · Aligne</p><p class="m up">Ton salon. Ton heure. Ton tapis.</p></div>
+    <p class="r up">8 pièces + le défi 30 jours guidé<br>15 minutes par jour<br><a href="#vp-offre">Découvrir le kit</a></p>
   </div>
 </section>
+<div class="vmq" aria-hidden="true"><div>
+  {%- for i in (1..2) -%}<span>Respire</span><i>·</i><span>Gaine</span><i>·</i><span>Aligne</span><i>·</i><span>15 minutes par jour</span><i>·</i><span>8 pièces</span><i>·</i><span>Le défi 30 jours</span><i>·</i><span>Chez toi, à ton heure</span><i>·</i>{%- endfor -%}
+</div></div>
+<div class="vgt">
+  <ul>
+    <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5" y="12" width="18" height="12" rx="2"/><path d="M9 12V9a5 5 0 0 1 10 0v3"/></svg><span><b>Paiement sécurisé</b>Page de paiement chiffrée</span></li>
+    <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 14a8 8 0 1 0 2.4-5.7"/><path d="M6 5v4h4"/></svg><span><b>14 jours pour changer d'avis</b>Ton droit de rétractation</span></li>
+    <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5" y="6" width="18" height="17" rx="2"/><path d="M5 11h18M10 4v4M18 4v4M10 16l2.5 2.5L18 14"/></svg><span><b>Le défi 30 jours inclus</b>Une séance guidée par jour</span></li>
+    <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 21V12M13 21V7M19 21v-6"/><path d="M4 23h20"/></svg><span><b>Des chiffres sourcés</b>Ipsos, Santé publique France</span></li>
+  </ul>
+</div>
+<script>
+  (function(){var s=document.currentScript.parentNode.querySelector('.vcv')||document.querySelector('.vcv');if(!s)return;
+    requestAnimationFrame(function(){setTimeout(function(){s.classList.add('on')},80)});})();
+</script>
 
 {% schema %}
 {

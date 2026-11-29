@@ -1,19 +1,20 @@
 {%- comment -%}
-  Logo VAURE « vaure. » : une seule ligne qui est à la fois une crête de montagne et une femme en pont
-  (tête = point doré, épaules, bassin levé, genoux, pieds), puis le mot « vaure. » dont le point est le même soleil doré.
-  Les traits et le mot prennent la couleur du texte (currentColor). Paramètres : height, height_mobile, symbol (false = mot seul).
+  Logo VAURE (direction « pro », inspirée du système CAVATTI) :
+  - le symbole : une seule ligne fine et continue = crête de montagne + femme en pont, la tête est le point bronze ;
+  - le nom : VAURE en capitales espacées (Inter Tight), net et lisible de loin (pub, TV).
+  Paramètres : height, height_mobile, symbol (false = nom seul). Couleur = couleur du texte (currentColor).
 {%- endcomment -%}
 {%- liquid
-  assign h = height | default: 26
-  assign hm = height_mobile | default: 22
+  assign h = height | default: 22
+  assign hm = height_mobile | default: 18
 -%}
-<svg class="vaure-logo" viewBox="{% if symbol == false %}262 0 322 100{% else %}0 0 584 100{% endif %}" role="img" aria-label="vaure." style="--vl-h:{{ h }}px;--vl-hm:{{ hm }}px">
+<svg class="vaure-logo" viewBox="{% if symbol == false %}250 0 500 100{% else %}0 0 750 100{% endif %}" role="img" aria-label="VAURE" style="--vl-h:{{ h }}px;--vl-hm:{{ hm }}px">
   {%- unless symbol == false -%}
   <svg x="0" y="0" width="244" height="100" viewBox="0 8 200 82" overflow="visible">
-    <circle cx="15" cy="73" r="7.5" fill="#b98a5e"/>
-    <path d="M30 78 L60 70 Q92 60 100 44 L140 20 L164 80 L186 80" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="15" cy="73" r="7" fill="#B08657"/>
+    <path d="M30 78 L60 70 Q92 60 100 44 L140 20 L164 80 L186 80" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
   </svg>
   {%- endunless -%}
-  <text x="266" y="84" font-family="'Inter Tight','Inter',system-ui,sans-serif" font-weight="500" font-size="112" letter-spacing="-3.5" fill="currentColor">vaure<tspan fill="#b98a5e">.</tspan></text>
+  <text x="272" y="86" textLength="470" lengthAdjust="spacing" font-family="'Inter Tight','Inter',system-ui,sans-serif" font-weight="500" font-size="96" fill="currentColor">VAURE</text>
 </svg>
 <style>.vaure-logo{display:block;height:var(--vl-hm);width:auto;overflow:visible}@media (min-width:750px){.vaure-logo{height:var(--vl-h)}}</style>
