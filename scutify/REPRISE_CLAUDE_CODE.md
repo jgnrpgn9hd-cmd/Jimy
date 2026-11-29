@@ -804,3 +804,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Nouvelle section vaure-pilates-chiffres (md5 6f66913a…), chargée après la barre d'action : crête de montagne en séparateur + 3 chiffres sourcés (91 % / 48 % FFEPGV×Ipsos déc. 2024 ; 20 % des femmes SPF 2021) qui comptent à l'écran + « Pourquoi le Pilates ? muscles profonds, centre, posture ».
 - index.json (md5 0e408008…) : couverture après l'annonce, chiffres en fin (inséré par JS après les 4 bénéfices).
 - Barre flottante conservée (Jairo l'aime).
+- Couverture retirée de l'accueil (index.json md5 2174e0c5…) : sans vraie photo elle faisait vide. À remettre avec une photo libre de droits (Unsplash/Pexels) : Pilates au premier plan, montagnes derrière.

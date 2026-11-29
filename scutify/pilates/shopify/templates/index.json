@@ -54,10 +54,6 @@
       "type": "vaure-pilates-niveau",
       "settings": {}
     },
-    "vaure_couverture": {
-      "type": "vaure-pilates-couverture",
-      "settings": {}
-    },
     "vaure_chiffres": {
       "type": "vaure-pilates-chiffres",
       "settings": {}
@@ -65,7 +61,6 @@
   },
   "order": [
     "vaure_annonce",
-    "vaure_couverture",
     "vaure_3d",
     "vaure_coffret",
     "vaure_offre",
