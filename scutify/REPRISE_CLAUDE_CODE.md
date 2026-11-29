@@ -805,3 +805,5 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - index.json (md5 0e408008…) : couverture après l'annonce, chiffres en fin (inséré par JS après les 4 bénéfices).
 - Barre flottante conservée (Jairo l'aime).
 - Couverture retirée de l'accueil (index.json md5 2174e0c5…) : sans vraie photo elle faisait vide. À remettre avec une photo libre de droits (Unsplash/Pexels) : Pilates au premier plan, montagnes derrière.
+- Ressenti de marque : phrases sensorielles au-dessus des 4 bénéfices (vaure-pilates-chiffres md5 04f1412a…). Planche de tournage (branding/Planche_de_tournage_VAURE.pdf, 10 photos liées aux émotions) et onglet « Ressenti de marque » dans Livrables_branding_VAURE.xlsx.
+- Refus de prendre des photos Pinterest (même modifiées) : droits d'auteur. Solutions : photos de Jairo avec le vrai kit ou Unsplash/Pexels.

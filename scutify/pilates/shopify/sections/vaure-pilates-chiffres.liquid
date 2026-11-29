@@ -18,6 +18,8 @@
   .vch .pi{margin:28px 0 0;font-size:15px;line-height:1.6;color:#5a4134;max-width:70ch}
   .vch .pi strong{color:#2b1710}
   @media (max-width:900px){.vch ul{grid-template-columns:1fr}.vch .in{padding:0 16px}}
+  /* Ressenti : une phrase sensorielle au-dessus de chaque bénéfice (on fait ressentir, on ne nomme pas l'émotion) */
+  .vbe li i.sens{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:15px;line-height:1.4;color:#7a4a35;display:block}
 </style>
 <script>
 /* Les chiffres : vrais sondages, sources citées (conseil d'Enora : des statistiques vérifiées) */
@@ -36,6 +38,11 @@
   var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
     bs.forEach(function(b,k){var to=+b.dataset.n,t0=null;function st(ts){if(t0===null)t0=ts+k*150;var p=Math.max(0,Math.min(1,(ts-t0)/1100));p=1-Math.pow(1-p,3);b.textContent=Math.round(to*p)+' %';if(p<1)requestAnimationFrame(st);}requestAnimationFrame(st);});},{threshold:.35});
   io.observe(s.querySelector('ul'));
+})();
+/* Ressenti de marque : montagne l'hiver (silence, cocon) / l'été (air, respiration) + l'effort réel */
+(function(){
+  var S=['La chaleur qui monte. La goutte qui perle. Le jour 12, coché.','Ton salon. Ton heure. Ton tapis.','Personne ne te regarde. Juste toi et ta respiration.','Le silence d\'un matin de neige. Ton dos qui se relâche.'];
+  [].forEach.call(document.querySelectorAll('.vbe li'),function(li,k){if(!S[k]||li.querySelector('.sens'))return;var i=document.createElement('i');i.className='sens';i.textContent=S[k];li.insertBefore(i,li.firstChild.nextSibling?li.firstChild:li.firstChild);});
 })();
 </script>
 
