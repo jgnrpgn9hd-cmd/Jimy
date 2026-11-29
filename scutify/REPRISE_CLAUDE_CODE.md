@@ -832,3 +832,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Restyle « pro » façon CAVATTI : maquette locale en cours, rien d'envoyé au thème.
 - Fiches mises à jour : nom « Jairo d'Avico », coloris demandés beige ou marron. Les 19 formulaires ont été remplis dans le navigateur sans les envoyer ; aperçu dans `sourcing/Apercu_19_formulaires_Scutify.pdf`. L'envoi attend l'adresse email exacte.
 - Dropshipping (pas de minimum) : commentaires réécrits (prix à l'unité, frais et délai d'envoi en France ; beige ou marron, sinon le plus clair). Toujours pas envoyé : email manquant.
+- 29/11 : demandes 1 à 5 envoyées à Scutify (kit 14 pièces, cercle, bandes tissu, tapis TPE, rouleau EVA). Scutify bloque après 5 demandes par email : « Trop de demandes récentes avec cet email — réessaie demain ». Reste 6 à 19, à envoyer 5 par jour (email de Jairo : ne pas l'écrire dans le dépôt).
