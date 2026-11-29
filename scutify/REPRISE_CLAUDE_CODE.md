@@ -824,3 +824,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - En ligne sur le thème : snippets/vaure-logo.liquid (md5 d75e3706…, en-tête, ancien logo à point fluo remplacé), favicon SVG + police Inter Tight dans vaure-theme-init (68185c3d…).
 - Accueil : couverture refaite (18c37bc7…) — règle « 1 phrase forte + 1 bouton » : ligne animée (allongée → pont → montagne), « Ton studio de Pilates, à la maison. », 4 repères + bouton, photo silhouette.
 - Ouverture minimaliste rejetée par Jairo (« je préférais au début ») : couverture remise à la version grand VAURE + silhouette (md5 e13f3068…). Le logo « vaure. » reste dans l'en-tête et le favicon.
+
+## Sourcing Scutify (fiches produits)
+- `scutify/pilates/sourcing/Fiches_sourcing_Scutify_VAURE.xlsx` : 19 fiches (1 produit = 1 onglet) prêtes à copier dans le formulaire https://www.scutify.app/demande-sourcing?origine=accompagnement (champs : nom, email, nom du produit, lien, pays FR, image, commentaire ≤ 300 caractères).
+- 8 pièces du kit + 11 nouveaux produits (serviette reformer, tubes 11 pièces, haltères néoprène, anneau lesté, chaussettes antidérapantes, barre portable, ballon 65 cm, planche 6-en-1, sac tapis, bracelets lestés, bande longue).
+- Non envoyé : nom et email à remplir par Jairo ; liens issus de la recherche Alibaba, non ouverts un par un.
+- Restyle « pro » façon CAVATTI : maquette locale en cours, rien d'envoyé au thème.
