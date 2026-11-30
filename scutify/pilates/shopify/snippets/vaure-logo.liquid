@@ -1,0 +1,13 @@
+{%- comment -%}
+  Logo VAURE (moderne, épuré) : le nom seul, en capitales espacées (Inter Tight 500). Pas de symbole.
+  L'icône d'onglet (favicon, dans vaure-theme-init) = un cercle fin (le cercle de Pilates) avec un V.
+  Paramètres : height, height_mobile. Couleur = couleur du texte (currentColor).
+{%- endcomment -%}
+{%- liquid
+  assign h = height | default: 18
+  assign hm = height_mobile | default: 15
+-%}
+<svg class="vaure-logo" viewBox="0 0 480 100" role="img" aria-label="VAURE" style="--vl-h:{{ h }}px;--vl-hm:{{ hm }}px">
+  <text x="0" y="86" textLength="476" lengthAdjust="spacing" font-family="'Inter Tight','Inter',system-ui,sans-serif" font-weight="500" font-size="100" fill="currentColor">VAURE</text>
+</svg>
+<style>.vaure-logo{display:block;height:var(--vl-hm);width:auto;overflow:visible}@media (min-width:750px){.vaure-logo{height:var(--vl-h)}}</style>

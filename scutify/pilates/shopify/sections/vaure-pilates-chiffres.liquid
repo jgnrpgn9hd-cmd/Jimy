@@ -1,0 +1,122 @@
+<style>
+  /* ===== Ambiance montagne : blanc neige opaque, brume, bois et beige ===== */
+  html body .vbe{background:#f6f3ee}
+  html body .vauj{background:#f6f3ee;border-color:#e6e0d7}
+  /* Les chiffres (sources vérifiées, citées) */
+  .vch{background:#ece7df;color:#2b1710;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:0 0 88px;position:relative}
+  .vch .ridge{display:block;width:100%;height:70px;margin-bottom:40px}
+  .vch .in{max-width:1200px;margin:0 auto;padding:0 24px}
+  .vch .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#7a5a48;display:flex;align-items:center;gap:10px}
+  .vch .k::before{content:"";width:24px;height:2px;background:#552b1d}
+  .vch h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.025em;margin:16px 0 40px;max-width:20ch}
+  .vch h2 em{font-style:italic;font-weight:300;color:#7a4a35}
+  .vch ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .vch li{background:#f6f3ee;border-radius:6px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+  .vch li b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(52px,6vw,76px);line-height:.95;letter-spacing:-.03em;color:#5a3e2b}
+  .vch li p{margin:0;font-size:16px;line-height:1.45}
+  .vch li small{font-size:12px;color:#7a5a48;line-height:1.4}
+  .vch .pi{margin:28px 0 0;font-size:15px;line-height:1.6;color:#5a4134;max-width:70ch}
+  .vch .pi strong{color:#2b1710}
+  @media (max-width:900px){.vch ul{grid-template-columns:1fr}.vch .in{padding:0 16px}}
+  /* Ressenti : une phrase sensorielle au-dessus de chaque bénéfice (on fait ressentir, on ne nomme pas l'émotion) */
+  .vbe li i.sens{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:15px;line-height:1.4;color:#7a4a35;display:block}
+  /* Les gens ne lisent pas : on donne tout de suite l'essentiel, on coupe les paragraphes */
+  .vap .lead,.vap li p,.vto .hd p,.vse .sub,.vbe li span{display:none!important}
+  .vq{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+  .vq li{font:600 13px/1 'Inter',system-ui,sans-serif;padding:9px 12px;border-radius:4px;background:rgba(255,255,255,.75);border:1px solid #e3d8ca;color:#2b1710}
+  .vq li.pr{background:#2b1710;color:#fbf7f2;border-color:#2b1710}
+  .vqa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+  .vqa a.p{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:4px;background:#2b1710;color:#fbf7f2;font:600 15px 'Inter',system-ui,sans-serif;text-decoration:none}
+  .vqa a.s{font:600 14px 'Inter',system-ui,sans-serif;color:#2b1710;text-underline-offset:4px}
+  .v3 .v3-b:first-child>p{display:none}  /* la phrase est remplacée par les 4 repères */
+  @media (max-width:760px){.vq{gap:6px;margin-top:12px}.vq li{font-size:12px;padding:7px 9px}.vqa{margin-top:12px}.vqa a.p{padding:12px 16px;font-size:14px}}
+  /* Photos des bénéfices (nos images ; si le fichier n'est pas encore dans Shopify, l'image se retire toute seule) */
+  .vbe li .ph{order:-1;margin:-26px -22px 8px;aspect-ratio:4/5;overflow:hidden;border-radius:6px 6px 0 0;background:#ece7df}
+  .vbe li .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  /* Une seule ouverture : la couverture VAURE ; le kit se voit tout de suite après */
+  html body .vc>.in{display:grid!important}
+  html body .vc .vc-pc{margin-top:88px}
+  @media (max-width:900px){html body .vc .vc-pc{margin-top:56px}}
+  .vcv .vq li:not(.pr){background:#fff}
+  .vcv .row:has(.vq) .r{display:none}  /* les repères remplacent le petit texte de droite */
+  html body .vc .k::before{background:#552b1d}
+  html body .vc li::before{background:#7a4a35;box-shadow:none}
+  /* Le journal : du contenu utile, comme une vraie marque */
+  .vjo{background:#f6f3ee;color:#2b1710;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:88px 0}
+  .vjo .in{max-width:1200px;margin:0 auto;padding:0 24px}
+  .vjo .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+  .vjo .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#7a5a48;display:flex;align-items:center;gap:10px}
+  .vjo .k::before{content:"";width:24px;height:2px;background:#552b1d}
+  .vjo h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.025em;margin:14px 0 0}
+  .vjo .all{font-weight:600;font-size:14px;color:#2b1710;text-underline-offset:4px}
+  .vjo ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .vjo li a{display:flex;flex-direction:column;gap:10px;height:100%;padding:24px 22px;border-top:1px solid #2b1710;color:inherit;text-decoration:none}
+  .vjo li small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a48;font-weight:600}
+  .vjo li b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:22px;line-height:1.2}
+  .vjo li span{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-top:auto}
+  @media (max-width:900px){.vjo ul{grid-template-columns:1fr}.vjo .in{padding:0 16px}}
+</style>
+<script>
+/* Ordre de l'accueil : VAURE → le kit → le constat → les bénéfices → les chiffres → l'offre */
+(function(){
+  var co=document.querySelector('.vcn')||document.querySelector('#vp-boutique')||document.querySelector('.vc'),anchor=co&&(co.closest('.shopify-section')||co);if(!anchor)return;
+  var pain=document.querySelector('.pain');
+  if(pain&&!pain.dataset.vmv){pain.dataset.vmv=1;var w=document.createElement('div');w.className='vp vp-moved';w.appendChild(pain);anchor.parentNode.insertBefore(w,anchor.nextSibling);anchor=w;}
+  var be=document.querySelector('.vbe');if(be&&anchor)anchor.parentNode.insertBefore(be,anchor.nextSibling);
+})();
+/* Les chiffres : vrais sondages, sources citées (conseil d'Enora : des statistiques vérifiées) */
+(function(){
+  var be=document.querySelector('.vbe');if(!be||document.querySelector('.vch'))return;
+  var s=document.createElement('section');s.className='vch';s.setAttribute('aria-label','Les chiffres');
+  s.innerHTML='<svg class="ridge" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1600 V38 L1480 22 L1360 44 L1220 14 L1100 40 L960 18 L820 46 L700 24 L560 42 L420 12 L300 36 L170 20 L0 40 Z" fill="#f6f3ee"/></svg>'+
+   '<div class="in"><span class="k">Les chiffres</span><h2>Bouger un peu chaque jour, <em>ça change tout.</em></h2><ul>'+
+   '<li><b data-n="91">91 %</b><p>des Français pensent que l\'activité physique a un effet positif sur leur santé mentale.</p><small>Baromètre Sport-Santé FFEPGV × Ipsos, décembre 2024</small></li>'+
+   '<li><b data-n="48">48 %</b><p>font du sport d\'abord pour se sentir bien.</p><small>Baromètre Sport-Santé FFEPGV × Ipsos, décembre 2024</small></li>'+
+   '<li><b data-n="20">20 %</b><p>des femmes seulement font le renforcement musculaire recommandé, au moins 2 fois par semaine.</p><small>Santé publique France, Baromètre 2021 (BEH)</small></li>'+
+   '</ul><p class="pi"><strong>Pourquoi le Pilates ?</strong> Des mouvements lents et contrôlés qui font travailler les muscles profonds, le centre du corps et la posture. Sans impact, sans saut, à ton rythme.</p></div>';
+  be.parentNode.insertBefore(s,be.nextSibling);
+  if(!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var bs=[].slice.call(s.querySelectorAll('b[data-n]'));bs.forEach(function(b){b.textContent='0 %';});
+  var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+    bs.forEach(function(b,k){var to=+b.dataset.n,t0=null;function st(ts){if(t0===null)t0=ts+k*150;var p=Math.max(0,Math.min(1,(ts-t0)/1100));p=1-Math.pow(1-p,3);b.textContent=Math.round(to*p)+' %';if(p<1)requestAnimationFrame(st);}requestAnimationFrame(st);});},{threshold:.35});
+  io.observe(s.querySelector('ul'));
+})();
+/* Ressenti de marque : montagne l'hiver (silence, cocon) / l'été (air, respiration) + l'effort réel */
+(function(){
+  var S=['La chaleur qui monte. La goutte qui perle. Le jour 12, coché.','Ton salon. Ton heure. Ton tapis.','Personne ne te regarde. Juste toi et ta respiration.','Le silence d\'un matin de neige. Ton dos qui se relâche.'];
+  [].forEach.call(document.querySelectorAll('.vbe li'),function(li,k){if(!S[k]||li.querySelector('.sens'))return;var i=document.createElement('i');i.className='sens';i.textContent=S[k];li.insertBefore(i,li.firstChild.nextSibling?li.firstChild:li.firstChild);});
+})();
+/* L'essentiel dès l'arrivée : contenu, défi, durée, prix, bouton */
+(function(){
+  var b=document.querySelector('.vcv .row>div')||document.querySelector('.v3 .v3-b');if(!b||b.querySelector('.vq'))return;
+  var ul=document.createElement('ul');ul.className='vq';
+  ul.innerHTML='<li>Tapis</li><li>Cercle</li><li>Ballon</li><li>Bandes</li><li>Brique</li><li>Sliders</li><li class="pr">Rouleau</li>';
+  var a=document.createElement('div');a.className='vqa';
+  a.innerHTML='<a class="p" href="#vp-boutique">Voir la collection</a><a class="s" href="#vp-attente">Être prévenue du lancement</a>';
+  b.appendChild(ul);b.appendChild(a);
+})();
+/* Une image par bénéfice (conseil d'Enora) */
+(function(){
+  var IM={0:["{{ 'vaure-fierte-epaule.webp' | asset_url }}","Gouttes de sueur sur l'épaule d'une femme après sa séance, lumière chaude"],1:["{{ 'vaure-silhouette-rideau.webp' | asset_url }}","Ombre d'une femme qui s'étire sur un rideau de lin, soleil du matin"],2:["{{ 'vaure-confiance-dos.webp' | asset_url }}","Femme de dos, la nuque et l'épaule après l'effort, lumière douce sur un mur beige"],3:["{{ 'vaure-apaisement-tapis.webp' | asset_url }}","Femme assise en tailleur sur un tapis marron, mains posées sur les genoux, soleil sur le parquet"]};
+  [].forEach.call(document.querySelectorAll('.vbe li'),function(li,k){var d=IM[k];if(!d||li.querySelector('.ph'))return;
+    var f=document.createElement('div');f.className='ph';var im=new Image();im.loading='lazy';im.alt=d[1];im.src=d[0];
+    im.onerror=function(){f.remove();};f.appendChild(im);li.insertBefore(f,li.firstChild);});
+})();
+/* Le journal, juste avant les questions */
+(function(){
+  if(document.querySelector('.vjo'))return;var ref=document.querySelector('.vfo');ref=ref&&(ref.closest('.shopify-section')||ref);if(!ref)return;
+  var A=[['N°01 · Débuter','Débuter le Pilates à la maison : le guide simple','debuter-pilates-maison'],['N°02 · Le matériel','Les 8 accessoires du Pilates, et à quoi ils servent','accessoires-pilates'],['N°03 · La régularité','Pourquoi 15 minutes par jour valent mieux qu\'une heure de temps en temps','15-minutes-par-jour']];
+  var s=document.createElement('section');s.className='vjo';s.setAttribute('aria-label','Le journal');
+  s.innerHTML='<div class="in"><div class="hd"><div><span class="k">Le journal</span><h2>Comprendre avant de bouger.</h2></div><a class="all" href="/blogs/journal">Tous les articles</a></div><ul>'+
+    A.map(function(a){return '<li><a href="/blogs/journal/'+a[2]+'"><small>'+a[0]+'</small><b>'+a[1]+'</b><span>Lire</span></a></li>';}).join('')+'</ul></div>';
+  ref.parentNode.insertBefore(s,ref);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "VAURE – les chiffres",
+  "settings": [],
+  "presets": [{ "name": "VAURE – les chiffres" }]
+}
+{% endschema %}

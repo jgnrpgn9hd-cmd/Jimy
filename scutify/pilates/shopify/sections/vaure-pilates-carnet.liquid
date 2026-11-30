@@ -1,0 +1,58 @@
+{%- comment -%}
+  Le carnet VAURE : mise en page façon portfolio (idée du reel POMA) — grandes photos, doubles pages numérotées 01 / 02 / 03,
+  libellés discrets, beaucoup de blanc. Aucune animation. Photos : celles du thème (assets).
+{%- endcomment -%}
+<style>
+  .vcn{background:#fff;color:#1E1712;padding:clamp(56px,8vw,110px) clamp(16px,4vw,56px);-webkit-font-smoothing:antialiased}
+  .vcn .in{max-width:1320px;margin:0 auto}
+  .vcn .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #1E1712;padding-bottom:12px;margin-bottom:clamp(28px,4vw,48px);font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+  .vcn .sp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px);margin-bottom:clamp(48px,7vw,96px);align-items:end}
+  .vcn .sp:last-child{margin-bottom:0}
+  .vcn figure{margin:0}
+  .vcn img{display:block;width:100%;height:100%;object-fit:cover}
+  .vcn .big{aspect-ratio:4/5;overflow:hidden;background:#EFE7DC}
+  .vcn .wide{grid-column:1/-1;aspect-ratio:21/9;overflow:hidden;background:#EFE7DC}
+  .vcn .tx{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
+  .vcn .n{font:500 12px/1 Inter,sans-serif;letter-spacing:.24em;color:#6E6862}
+  .vcn h3{font:600 clamp(26px,3vw,40px)/1.08 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;margin:14px 0 0;max-width:16ch}
+  .vcn p{font:400 16px/1.6 Inter,sans-serif;color:#4c4540;margin:14px 0 0;max-width:38ch}
+  .vcn .cap{display:flex;justify-content:space-between;margin-top:10px;font:500 11px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6E6862}
+  .vcn .rev{direction:rtl}.vcn .rev>*{direction:ltr}
+  @media (max-width:760px){.vcn .sp{grid-template-columns:1fr}.vcn .rev{direction:ltr}.vcn .wide{aspect-ratio:4/3}}
+</style>
+<section class="vcn" aria-label="Le carnet VAURE">
+  <div class="in">
+    <div class="hd"><span>Dans la vraie vie</span><span>VAURE</span></div>
+
+    <div class="sp">
+      <figure class="big"><img src="{{ 'vaure-squat-bande.webp' | asset_url }}" alt="Une femme fait un squat avec une bande élastique VAURE dans son salon" loading="lazy" width="1100" height="1173"></figure>
+      <div class="tx">
+        <span class="n">01</span>
+        <div><h3>Ton salon suffit.</h3><p>La place d'un tapis, quinze minutes, et l'accessoire du jour à portée de main. Pas de trajet, pas d'horaires.</p></div>
+        <div class="cap"><span>Le squat</span><span>Bande · Tapis</span></div>
+      </div>
+    </div>
+
+    <div class="sp">
+      <figure class="wide"><img src="{{ 'vaure-silhouette-rideau.webp' | asset_url }}" alt="Ombre d'une femme qui s'étire, derrière un rideau de lin" loading="lazy" width="1536" height="1024"></figure>
+      <div class="cap" style="grid-column:1/-1;margin-top:-6px"><span>02 · Le geste</span><span>Respire, gaine, aligne</span></div>
+    </div>
+
+    <div class="sp rev">
+      <figure class="big"><img src="{{ 'vaure-kit-vue-dessus.webp' | asset_url }}" alt="Les accessoires VAURE posés à plat : tapis, cercle, ballon, bandes, brique, sliders" loading="lazy" width="1200" height="1200"></figure>
+      <div class="tx">
+        <span class="n">03</span>
+        <div><h3>Une pièce à la fois.</h3><p>Commence par un tapis. Ajoute un cercle, des bandes ou un rouleau quand tu en as envie. Chaque produit se vend seul.</p></div>
+        <div class="cap"><span>Les pièces</span><a href="#vp-boutique" style="color:inherit">Voir la collection</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE – carnet",
+  "settings": [],
+  "presets": [{ "name": "VAURE – carnet" }]
+}
+{% endschema %}

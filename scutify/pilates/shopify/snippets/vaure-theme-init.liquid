@@ -1,0 +1,125 @@
+{%- comment -%}
+  VAURE — identité « pro » (direction validée : clair/sombre + une seule couleur chaude, façon CAVATTI, règles d'Enora).
+  Palette 70/20/10 : blanc #F8F4EE + noir profond #1E1712 (70 %), cacao #3A2820 = la couleur du kit (20 %), bronze #B08657 (10 %, petits détails).
+  2 polices sans empattements (Enora : pas de police « Chanel » pour du sport) : Inter Tight (titres, logo) + Inter (textes).
+  Chargé sur toutes les pages : couleurs du thème, titres, boutons, en-tête, pages, journal, panier.
+{%- endcomment -%}
+<script>
+  (function () { try { localStorage.removeItem('vaureTheme'); } catch (e) {} document.documentElement.removeAttribute('data-vaure-theme'); })();
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' rx='54' fill='%231E1712'/%3E%3Ccircle cx='120' cy='120' r='74' fill='none' stroke='%23F8F4EE' stroke-width='9'/%3E%3Cpath d='M92 92 L120 152 L148 92' fill='none' stroke='%23F8F4EE' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+html:root,html .color-scheme-1{--color-background:rgb(248 244 238 / 1.0);--color-background-rgb:248 244 238;--color-foreground:rgb(30 23 18 / 1.0);--color-foreground-rgb:30 23 18;--color-foreground-heading:rgb(30 23 18 / 1.0);--color-foreground-heading-rgb:30 23 18;--color-primary:rgb(122 90 58 / 1.0);--color-primary-rgb:122 90 58;--color-primary-hover:rgb(30 23 18 / 1.0);--color-primary-hover-rgb:30 23 18;--color-border:rgb(231 223 212 / 1.0);--color-border-rgb:231 223 212;--color-primary-button-background:rgb(30 23 18 / 1.0);--color-primary-button-text:rgb(248 244 238 / 1.0);--color-primary-button-border:rgb(30 23 18 / 1.0);--color-primary-button-hover-background:rgb(58 40 32 / 1.0);--color-primary-button-hover-text:rgb(248 244 238 / 1.0);--color-primary-button-hover-border:rgb(58 40 32 / 1.0);--color-secondary-button-text:rgb(30 23 18 / 1.0);--color-secondary-button-border:rgb(30 23 18 / 1.0);--color-secondary-button-hover-background:rgb(30 23 18 / 1.0);--color-secondary-button-hover-text:rgb(248 244 238 / 1.0);--color-secondary-button-hover-border:rgb(30 23 18 / 1.0);--color-input-text:rgb(30 23 18 / 1.0);--color-input-text-rgb:30 23 18;--color-input-border:rgb(220 216 210 / 1.0);--color-variant-border:rgb(231 223 212 / 1.0);--color-variant-text:rgb(30 23 18 / 1.0);--color-variant-text-rgb:30 23 18;--color-input-background:rgb(255 255 255 / 1.0)}
+html .color-scheme-2,html .color-scheme-5{--color-background:rgb(30 23 18 / 1.0);--color-background-rgb:30 23 18;--color-foreground:rgb(243 241 236 / 1.0);--color-foreground-rgb:243 241 236;--color-foreground-heading:rgb(243 241 236 / 1.0);--color-foreground-heading-rgb:243 241 236;--color-primary:rgb(201 167 126 / 1.0);--color-primary-rgb:201 167 126;--color-primary-hover:rgb(243 241 236 / 1.0);--color-primary-hover-rgb:243 241 236;--color-border:rgb(52 48 44 / 1.0);--color-border-rgb:52 48 44;--color-primary-button-background:rgb(248 244 238 / 1.0);--color-primary-button-text:rgb(30 23 18 / 1.0);--color-primary-button-border:rgb(248 244 238 / 1.0);--color-primary-button-hover-background:rgb(201 167 126 / 1.0);--color-primary-button-hover-text:rgb(30 23 18 / 1.0);--color-primary-button-hover-border:rgb(201 167 126 / 1.0);--color-secondary-button-text:rgb(243 241 236 / 1.0);--color-secondary-button-border:rgb(243 241 236 / 1.0);--color-secondary-button-hover-background:rgb(243 241 236 / 1.0);--color-secondary-button-hover-text:rgb(30 23 18 / 1.0);--color-secondary-button-hover-border:rgb(243 241 236 / 1.0);--color-input-text:rgb(30 23 18 / 1.0);--color-input-text-rgb:30 23 18;--color-input-border:rgb(220 216 210 / 1.0);--color-variant-border:rgb(52 48 44 / 1.0);--color-variant-text:rgb(243 241 236 / 1.0);--color-variant-text-rgb:243 241 236;--color-input-background:rgb(32 29 26 / 1.0)}
+html .color-scheme-3,html .color-scheme-4{--color-background:rgb(240 233 224 / 1.0);--color-background-rgb:240 233 224;--color-foreground:rgb(30 23 18 / 1.0);--color-foreground-rgb:30 23 18;--color-foreground-heading:rgb(30 23 18 / 1.0);--color-foreground-heading-rgb:30 23 18;--color-primary:rgb(122 90 58 / 1.0);--color-primary-rgb:122 90 58;--color-primary-hover:rgb(30 23 18 / 1.0);--color-primary-hover-rgb:30 23 18;--color-border:rgb(231 223 212 / 1.0);--color-border-rgb:231 223 212;--color-primary-button-background:rgb(30 23 18 / 1.0);--color-primary-button-text:rgb(248 244 238 / 1.0);--color-primary-button-border:rgb(30 23 18 / 1.0);--color-primary-button-hover-background:rgb(58 40 32 / 1.0);--color-primary-button-hover-text:rgb(248 244 238 / 1.0);--color-primary-button-hover-border:rgb(58 40 32 / 1.0);--color-secondary-button-text:rgb(30 23 18 / 1.0);--color-secondary-button-border:rgb(30 23 18 / 1.0);--color-secondary-button-hover-background:rgb(30 23 18 / 1.0);--color-secondary-button-hover-text:rgb(240 233 224 / 1.0);--color-secondary-button-hover-border:rgb(30 23 18 / 1.0);--color-input-text:rgb(30 23 18 / 1.0);--color-input-text-rgb:30 23 18;--color-input-border:rgb(220 216 210 / 1.0);--color-variant-border:rgb(231 223 212 / 1.0);--color-variant-text:rgb(30 23 18 / 1.0);--color-variant-text-rgb:30 23 18;--color-input-background:rgb(255 255 255 / 1.0)}
+  html:root{--font-heading--family:'Inter Tight',Inter,system-ui,sans-serif;--font-heading--weight:600;--font-heading--style:normal;
+    --font-body--family:Inter,system-ui,sans-serif;--font-subheading--family:Inter,system-ui,sans-serif;--font-accent--family:Inter,system-ui,sans-serif}
+  html body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  #MainContent h1,#MainContent .h1,#MainContent h2,#MainContent .h2,#MainContent h3,#MainContent .h3{font-family:'Inter Tight',Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;font-style:normal}
+  #MainContent .rte h2,#MainContent .rte h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.02em}
+  #MainContent .rte{line-height:1.7}
+  #MainContent .rte a{color:#7A5A3A;text-underline-offset:3px}
+  #MainContent .rte blockquote{border-left:2px solid #B08657;padding-left:18px;font-style:normal}
+  /* boutons du thème : nets, fins */
+  html body .button,html body button.button,html body .shopify-payment-button__button--unbranded,html body .product-form__submit{border-radius:999px!important;font-family:Inter,sans-serif!important;font-weight:600!important;letter-spacing:.04em}
+  /* en-tête : blanc pur, trait fin, liens en petites capitales espacées */
+  html body .header__row{background:#F8F4EE!important;border-bottom:1px solid #E7DFD4!important}
+  html body .header .menu-list__link,html body .header a.menu-list__link{font-family:Inter,sans-serif;font-size:12px!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase}
+  /* pied de page : sombre, élégant */
+  html body footer,html body .footer{font-family:Inter,sans-serif}
+/* anciens blocs de l'ancienne ouverture : toujours masqués */
+html:root:root body .vp .hero,html:root:root body .vp .kit{display:none!important}
+/* ===== VAURE « pro » : blanc neige, noir, bleu glacier ; 2 polices sans empattements (règles d'Enora) ===== */
+:root{--vk:#1E1712;--vt:#1E1712;--vm:#6E6862;--vl:#E7DFD4;--vb:#8A6440;--vbl:#F0E9E0;--vw:#F8F4EE}
+html:root:root body{--font-heading--family:'Inter Tight',Inter,system-ui,sans-serif;--font-heading--weight:600}
+/* fonds : blanc / gris glacier en alternance, un seul bloc noir (la puissance) en fin */
+html:root:root body .van{background:var(--vk)!important;color:#cfc9c1!important}html:root:root body .van a{color:#fff!important}
+html:root:root body .vbe,html:root:root body .vof,html:root:root body .vto,html:root:root body .vjo,html:root:root body .vp .faq,html:root:root body .vauj{background:var(--vw)!important}
+html:root:root body .vc,html:root:root body .vch,html:root:root body .vse,html:root:root body .vnv,html:root:root body .vp .pain,html:root:root body section.vap,html:root:root body .vp .prog,html:root:root body .vfo{background:#F0E9E0!important;color:var(--vt)!important}
+html:root:root body .vp .wait{background:var(--vk)!important}
+html:root:root body .vfo{background:#3A2820!important;color:#F3F1EC!important}html:root:root body .vfo *{color:inherit!important}html:root:root body .vfo blockquote b{color:inherit!important;font-weight:inherit!important}
+html:root:root body .vch .ridge path{fill:var(--vw)!important}
+/* titres : Inter Tight, nets, sans italique décoratif */
+
+html:root:root body h1,html:root:root body h2,html:root:root body h3,html:root:root body .vfo blockquote,html:root:root body .vch li b,html:root:root body .vbe li b,html:root:root body .vjo li b,html:root:root body .vpp h1,html:root:root body .vpp h2,html:root:root body .vpp h3{font-family:'Inter Tight',Inter,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:-.03em!important}
+html:root:root body h1,html:root:root body h2{font-weight:600!important}
+html:root:root body h3,html:root:root body .vbe li b,html:root:root body .vjo li b{font-weight:600!important}
+html:root:root body .vfo blockquote{font-weight:500!important;font-style:normal!important}
+html:root:root body h1 em,html:root:root body h2 em,html:root:root body h3 em,html:root:root body h2 .f,html:root:root body .vfo blockquote b{font-style:normal!important;font-weight:inherit!important;color:inherit!important}
+html:root:root body .vp .wait h2 em{color:inherit!important}
+
+html:root:root body .vbe li i.sens{font-family:Inter,sans-serif!important;font-style:normal!important;font-weight:500!important;color:var(--vb)!important}
+html:root:root body .vto figcaption span{font-family:'Inter Tight',Inter,sans-serif!important;font-weight:600!important;font-size:15px!important;transform:none!important}
+html:root:root body .vauj .d,html:root:root body .vbe li::before{font-family:'Inter Tight',Inter,sans-serif!important;font-weight:600!important;color:var(--vb)!important;font-size:18px!important}
+/* textes */
+html:root:root body .vc p,html:root:root body .vof p,html:root:root body .vse p,html:root:root body .vnv p,html:root:root body .vjo li small,html:root:root body .vch li small,html:root:root body .vp .pain p,html:root:root body .vauj .s span{color:var(--vm)!important}
+html:root:root body [class] .k,html:root:root body .vp .kicker{color:var(--vm)!important}
+html:root:root body [class] .k::before,html:root:root body .vp .kicker::before{background:var(--vb)!important}
+html:root:root body .vch li b,html:root:root body .vp .pain .n{color:var(--vt)!important}
+/* boutons : noir plein, fins */
+html:root:root body .vnext a.p,html:root:root body .vqa a.p,html:root:root body .vauj a,html:root:root body .vof .cta,html:root:root body .vse .go,html:root:root body .vnv .res a.p,html:root:root body .vc-btn,html:root:root body .vp .btn,html:root:root body .vap .btn,html:root:root body .vpp-btn{background:var(--vk)!important;color:#fff!important;border-radius:999px!important;font-family:Inter,sans-serif!important;font-weight:600!important}
+html:root:root body .vp .wait .btn,html:root:root body .vcta a{background:#fff!important;color:var(--vk)!important;border-radius:999px!important}
+html:root:root body .vcta{background:rgba(22,20,18,.94)!important;border-radius:999px!important}
+html:root:root body .vq li{border-color:var(--vl)!important;background:#fff!important;border-radius:999px!important}
+html:root:root body .vq li.pr{background:var(--vb)!important;border-color:var(--vb)!important;color:#fff!important}
+/* cartes, lignes */
+html:root:root body .vbe li,html:root:root body .vch li,html:root:root body .vse .card,html:root:root body .vnv .card{background:#fff!important;border:1px solid var(--vl)!important}
+html:root:root body .vjo li a{border-top-color:var(--vt)!important}
+html:root:root body .vc li::before,html:root:root body .vauj .live{background:var(--vb)!important}
+html:root:root body .vp .timeline .bar,html:root:root body .vp .step::before{background:var(--vb)!important;border-color:var(--vb)!important}
+html:root:root body .vp .step .d,html:root:root body .vp .prog .kicker{color:var(--vb)!important}
+/* logo d'en-tête : mot net */
+
+/* boutique multi-produits : le kit n'est montré qu'une fois (coffret) ; la rangée « pièce par pièce » fait doublon avec la collection */
+html:root:root body .vc,html:root:root body .vc .vc-pc,html:root:root body .vof,html:root:root body section.pain .fact.good{display:none!important}
+/* « Le constat » et la FAQ sont déplacés hors de leur bloc d'origine par script : règles autonomes (et la grille Horizon .grid neutralisée) */
+html:root:root body section.pain{padding:clamp(70px,9vw,120px) 0;background:#F0E9E0}
+html:root:root body section.pain>.in,html:root:root body section.faq>.in{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
+html:root:root body section.pain>.vg2,html:root:root body section.faq>.vg2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px 72px;align-items:end}
+html:root:root body section.faq>.vg2{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:start}
+html:root:root body section.pain>.vg2>.vnext,html:root:root body section.faq>.vg2>.vnext{grid-column:1/-1}
+html:root:root body section.pain h2{font:600 clamp(32px,4.2vw,56px)/1.05 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important;margin:22px 0 0}
+html:root:root body section.pain h2 em{font-style:normal!important;color:inherit!important}
+html:root:root body section.pain .facts{display:grid;gap:26px}
+html:root:root body section.pain .fact{border-top:1px solid #E7DFD4;padding-top:18px}
+html:root:root body section.pain .fact .n{font:600 48px/1 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.03em;margin:0}
+html:root:root body section.pain .fact .n small{font:400 17px Inter,sans-serif;color:#6E6862;margin-left:8px;letter-spacing:0}
+html:root:root body section.pain .fact p{color:#6E6862;margin:8px 0 0;font-size:15px}
+html:root:root body section.pain .fact.good .n span{background:linear-gradient(transparent 84%,#C9A77E 84%)}
+html:root:root body section.faq .side{position:sticky;top:120px}
+html:root:root body section.faq h2{font:600 clamp(30px,4vw,50px)/1.05 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important}
+html:root:root body section.faq summary{font:600 19px/1.3 'Inter Tight',Inter,sans-serif!important}
+@media (max-width:900px){html:root:root body section.faq .side{position:static}html:root:root body section.pain>.vg2,html:root:root body section.faq>.vg2{grid-template-columns:minmax(0,1fr)}}
+/* cocooning : photos et cartes arrondies, ombres douces, petites montées au survol */
+html:root:root body .vto .ph,html:root:root body .vto figure,html:root:root body .vbe li,html:root:root body .vch li,html:root:root body .vc .ph,html:root:root body .vc figure,html:root:root body .vse .card,html:root:root body .vnv .card,html:root:root body .vjo li{border-radius:18px!important;overflow:hidden}
+html:root:root body .vbe li,html:root:root body .vto figure{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease!important}
+html:root:root body .vbe li:hover,html:root:root body .vto figure:hover{transform:translateY(-4px);box-shadow:0 24px 48px -22px rgba(58,40,32,.45)!important}
+
+/* version « normale » : titres d'une seule couleur, sans effet, petits libellés sans trait décoratif */
+html:root:root body h1,html:root:root body h2{font-weight:600!important;letter-spacing:-.03em!important}
+html:root:root body h1 em,html:root:root body h2 em,html:root:root body h2 .f,html:root:root body h3 em{font-weight:inherit!important;font-style:normal!important;color:inherit!important;letter-spacing:inherit!important}
+html:root:root body [class] .k::before,html:root:root body .kicker::before,html:root:root body .vbq .k::before{display:none!important}
+html:root:root body .vmq{display:none!important}
+
+/* coaching mis de côté (30/11) : défi, séance du jour, comparatif « programme guidé » masqués */
+html:root:root body .vp .prog,html:root:root body .vauj,html:root:root body .vp .compare{display:none!important}
+
+/* « sympa et confiance » (30/11) : fonds crème et sable, blocs clairs au lieu de noirs, boutons chocolat arrondis */
+html:root:root body .vbq{background:#FBF6EF!important}
+html:root:root body .vbq .ph{border-radius:22px!important}
+html:root:root body .vcn{background:#F6EEE3!important}
+html:root:root body .vcn .hd{border-bottom:0!important;letter-spacing:.12em!important}
+html:root:root body .vcn .big,html:root:root body .vcn .wide{border-radius:24px}
+html:root:root body .vfo{background:#EAD9C4!important;color:#2B1E17!important}
+html:root:root body .vp .wait{background:#F1E4D3!important;color:#2B1E17!important}
+html:root:root body .vp .wait *{color:#2B1E17}
+html:root:root body .vp .wait input{background:#fff!important;color:#2B1E17!important;border:1px solid #dccbb6!important;border-radius:999px!important}
+html:root:root body .vp .wait .btn,html:root:root body .vp .wait button{background:#3A2820!important;color:#fff!important;border-radius:999px!important}
+html:root:root body .vnext a.p,html:root:root body .vqa a.p,html:root:root body .vp .btn,html:root:root body .vfo a.p{background:#3A2820!important;color:#fff!important;border-radius:999px!important}
+html:root:root body .vbe li,html:root:root body .vch li{border-radius:22px!important;border-color:#EADCCB!important}
+html:root:root body section.pain{background:#F6EEE3!important}
+html:root:root body .vcta{background:rgba(58,40,32,.95)!important}
+</style>
