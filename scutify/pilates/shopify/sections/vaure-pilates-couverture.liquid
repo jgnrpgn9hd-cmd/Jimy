@@ -5,7 +5,7 @@
   Les repères (8 pièces, défi, 15 min, prix) et le bouton sont ajoutés par vaure-pilates-chiffres dans .vcv .row>div.
 {%- endcomment -%}
 <style>
-  .vcv{--ink:#161412;--paper:#F3F1EC;--mute:#a59e96;--bronze:#B08657;background:var(--ink);color:var(--paper);position:relative;overflow:hidden;
+  .vcv{--ink:#1E1712;--paper:#F3F1EC;--mute:#a59e96;--bronze:#B08657;background:var(--ink);color:var(--paper);position:relative;overflow:hidden;
     padding:clamp(30px,5vw,70px) clamp(16px,4vw,56px) clamp(30px,4vw,52px);-webkit-font-smoothing:antialiased}
   .vcv::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:screen;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -32,10 +32,29 @@
   .vcv.on .up{opacity:1;transform:none}
   .vcv.on .up:nth-of-type(2){transition-delay:.15s}.vcv.on .r.up{transition-delay:.35s}
   /* repères et bouton injectés : version sombre */
-  html:root body .vcv .vq li{background:transparent!important;border:1px solid #3a3531!important;color:#e9e5df!important;border-radius:2px!important}
+  html:root body .vcv .vq li{background:transparent!important;border:1px solid #3a3531!important;color:#e9e5df!important;border-radius:999px!important}
   html:root body .vcv .vq li.pr{background:var(--paper)!important;border-color:var(--paper)!important;color:var(--ink)!important}
-  html:root body .vcv .vqa a.p{background:var(--paper)!important;color:var(--ink)!important;border-radius:2px!important;letter-spacing:.06em}
+  html:root body .vcv .vqa a.p{background:var(--paper)!important;color:var(--ink)!important;border-radius:999px!important;letter-spacing:.06em}
   html:root body .vcv .vqa a:not(.p){color:var(--paper)!important}
+
+  .vcv .glow{position:absolute;pointer-events:none;width:70vw;height:70vw;max-width:1000px;max-height:1000px;left:50%;top:38%;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle,rgba(214,160,104,.28) 0%,rgba(176,134,87,.10) 38%,rgba(30,23,18,0) 70%);filter:blur(10px)}
+  @media (prefers-reduced-motion:no-preference){.vcv .glow{animation:vcvbreath 7s ease-in-out infinite}}
+  @keyframes vcvbreath{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+  .vcv .w,.vcv .row,.vcv .top{position:relative;z-index:1}
+  .vfl{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(30px,4vw,52px);z-index:2;display:flex;gap:14px;align-items:flex-end}
+  .vfl a{display:block;width:clamp(96px,9vw,132px);border-radius:14px;overflow:hidden;background:#2a2019;box-shadow:0 18px 40px rgba(0,0,0,.35);text-decoration:none;color:#F3F1EC;
+    opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .vcv.on .vfl a{opacity:1;transform:none}
+  .vcv.on .vfl a:nth-child(2){transition-delay:.15s}.vcv.on .vfl a:nth-child(3){transition-delay:.3s}
+  .vfl a img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s ease}
+  .vfl a:hover img{transform:scale(1.06)}
+  .vfl a span{display:block;padding:8px 10px;font:500 11px/1.2 Inter,sans-serif;letter-spacing:.06em}
+  @media (prefers-reduced-motion:no-preference){.vfl a>img{animation:vflbob 6s ease-in-out infinite}.vfl a:nth-child(2)>img{animation-delay:-2s}.vfl a:nth-child(3)>img{animation-delay:-4s}}
+  @keyframes vflbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .vfl a:nth-child(2){margin-bottom:22px}
+  .vcv .row{padding-right:clamp(0px,32vw,470px)}
+  @media (max-width:900px){.vfl{position:relative;right:auto;bottom:auto;margin-top:26px;justify-content:flex-start}.vcv .row{padding-right:0}.vfl a:nth-child(2){margin-bottom:0}}
   /* bande de mots qui défile */
   .vmq{background:var(--ink,#161412);border-top:1px solid #2c2825;border-bottom:1px solid #2c2825;overflow:hidden;white-space:nowrap;color:#a59e96}
   .vmq div{display:inline-block;padding:14px 0;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;animation:vmq 38s linear infinite}
@@ -52,6 +71,7 @@
   @media (max-width:640px){.vcv .w{font-size:29vw;letter-spacing:-.04em;background-size:cover}.vcv .r{text-align:left}.vcv .top span:last-child{display:none}.vgt li{font-size:12px}}
 </style>
 <section class="vcv" aria-label="VAURE, le Pilates à la maison">
+  <div class="glow" aria-hidden="true"></div>
   <div class="top">
     <svg viewBox="0 8 200 82" aria-hidden="true"><circle cx="15" cy="73" r="7" fill="#B08657"/><path d="M30 78 L60 70 Q92 60 100 44 L140 20 L164 80 L186 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
     <span>Pilates · À la maison</span>
@@ -60,6 +80,11 @@
   <div class="row">
     <div><p class="k up">Le Pilates à la maison</p><p class="s up">Respire · Gaine · Aligne</p><p class="m up">Ton salon. Ton heure. Ton tapis.</p></div>
     <p class="r up">Tapis, cercle, ballon, bandes<br>et le kit complet<br><a href="#vp-boutique">Voir la collection</a></p>
+  </div>
+  <div class="vfl">
+    <a href="#vp-boutique"><img src="{{ 'vaure-tapis.webp' | asset_url }}" alt="Le tapis VAURE" width="400" height="500"><span>Le tapis</span></a>
+    <a href="#vp-boutique"><img src="{{ 'vaure-cercle.webp' | asset_url }}" alt="Le cercle VAURE" width="400" height="500"><span>Le cercle</span></a>
+    <a href="#vp-boutique"><img src="{{ 'vaure-ballon.webp' | asset_url }}" alt="Le petit ballon VAURE" width="400" height="500"><span>Le petit ballon</span></a>
   </div>
 </section>
 <div class="vmq" aria-hidden="true"><div>
