@@ -36,9 +36,9 @@
   "order": [
     "vaure_annonce",
     "vaure_couverture",
-    "vaure_boutique",
-    "vaure_carnet",
     "vaure_fondateur",
+    "vaure_carnet",
+    "vaure_boutique",
     "vaure_pilates",
     "vaure_cta",
     "vaure_chiffres"
