@@ -82,8 +82,8 @@
         "a1": {
           "type": "_announcement",
           "settings": {
-            "text": "Le défi 30 jours guidé, inclus avec le kit",
-            "link": "shopify://pages/le-defi-30-jours",
+            "text": "La collection VAURE arrive bientôt",
+            "link": "/#vp-boutique",
             "font": "var(--font-body--family)",
             "font_size": "0.75rem",
             "weight": "",
@@ -94,8 +94,8 @@
         "a2": {
           "type": "_announcement",
           "settings": {
-            "text": "Retours sous 30 jours",
-            "link": "shopify://pages/retours",
+            "text": "Exercices guidés offerts, en accès libre",
+            "link": "shopify://pages/les-exercices",
             "font": "var(--font-body--family)",
             "font_size": "0.75rem",
             "weight": "",

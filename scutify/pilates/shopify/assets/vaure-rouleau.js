@@ -43,8 +43,8 @@ drawBody=function(S,g){g=g||document.getElementById('body');g.innerHTML='';
   const strip=(t0,t1,dw,col)=>{const ts=tsr(t0,t1);shape(g,[...ts.map(t=>at(t,-(lp(TB2,t)+dw)*k)),...ts.map(t=>at(t,-(lp(TB2,t)*.4)*k)).reverse()],col);};
   shape(g,torso(-.14,1,-.14,1,0,true,true),SK);strip(.36,.95,0,SKS);
   shape(g,torso(-.14,.33,-.14,.33,.7,false,true),LG);strip(-.1,.33,.7,LGS);
-  {const a1=at(.33,(lp(TF2,.33)+.7)*k),a2=at(.33,-(lp(TB2,.33)+.7)*k);raw(g,'<path d="M'+f1(a1.x)+' '+f1(a1.y)+' L'+f1(a2.x)+' '+f1(a2.y)+'" stroke="#2ef27a" stroke-width="2.4" opacity=".9" stroke-linecap="round"/>');}
-  shape(g,torso(.55,.88,.55,.88,1,true,false),BRA);strip(.55,.88,1,BRAS);{const b1=at(.55,(lp(TF2,.55)+1)*k),b2=at(.55,-(lp(TB2,.55)+1)*k);raw(g,'<path d="M'+f1(b1.x)+' '+f1(b1.y)+' L'+f1(b2.x)+' '+f1(b2.y)+'" stroke="#2ef27a" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>');}
+  {const a1=at(.33,(lp(TF2,.33)+.7)*k),a2=at(.33,-(lp(TB2,.33)+.7)*k);raw(g,'<path d="M'+f1(a1.x)+' '+f1(a1.y)+' L'+f1(a2.x)+' '+f1(a2.y)+'" stroke="#C9A77E" stroke-width="2.4" opacity=".9" stroke-linecap="round"/>');}
+  shape(g,torso(.55,.88,.55,.88,1,true,false),BRA);strip(.55,.88,1,BRAS);{const b1=at(.55,(lp(TF2,.55)+1)*k),b2=at(.55,-(lp(TB2,.55)+1)*k);raw(g,'<path d="M'+f1(b1.x)+' '+f1(b1.y)+' L'+f1(b2.x)+' '+f1(b2.y)+'" stroke="#C9A77E" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>');}
   /* bretelle */
   {const s1=at(.79,(lp(TF2,.79)-4)*k),s2=at(1.0,-6*k);raw(g,'<path d="M'+f1(s1.x)+' '+f1(s1.y)+' Q'+f1(at(.93,2).x)+' '+f1(at(.93,2).y)+' '+f1(s2.x)+' '+f1(s2.y)+'" fill="none" stroke="'+BRA+'" stroke-width="6" stroke-linecap="round"/>');}
   /* tête : un peu plus grande, visage épuré */
@@ -72,7 +72,7 @@ drawBody=function(S,g){g=g||document.getElementById('body');g.innerHTML='';
     shape(g,ring(cap),HAIR);
     raw(g,'<path d="M'+ring([[72,23.5],[98,24.6],[124,23.8]]).map(p=>f1(p.x)+' '+f1(p.y)).join(' L')+'" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>');
     circ(g,cp(176,9),4.6,SKD);
-    if(st==='queue')circ(g,cp(150,22),4.4,'#2ef27a');
+    if(st==='queue')circ(g,cp(150,22),4.4,'#C9A77E');
   }
   /* oeil fermé/regard simple, sourcil : lecture du sens du visage sans caricature */
   {const e1=cp(26,15),e2=cp(36,15.5);raw(g,'<path d="M'+f1(e1.x)+' '+f1(e1.y)+' L'+f1(e2.x)+' '+f1(e2.y)+'" stroke="#2b1710" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>');}

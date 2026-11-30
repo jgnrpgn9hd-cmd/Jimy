@@ -37,7 +37,7 @@ UARM=[[0,9.6],[.35,9],[.75,7.2],[1,6.6]],FARM=[[0,6.6],[.25,7.1],[.8,5.3],[1,4.9
 const TF=[[-.13,12],[-.03,21],[.12,20.5],[.3,17.5],[.45,16],[.56,18],[.64,23.5],[.7,25],[.76,22],[.86,17],[1,12]],
 TB=[[-.13,16],[-.03,27],[.1,26],[.26,19],[.45,16.5],[.62,18.5],[.8,19.5],[.92,17],[1,13]];
 const lerpProf=(pr,t)=>{if(t<=pr[0][0])return pr[0][1];for(let i=1;i<pr.length;i++)if(t<=pr[i][0]){const [t0,w0]=pr[i-1],[t1,w1]=pr[i];return w0+(w1-w0)*(t-t0)/(t1-t0);}return pr[pr.length-1][1];};
-const LEG='#552b1d',LEGD='#3a1d14',TOP='#2ef27a',TOPD='#1fc864',SOCK='#f4ece2',SCARF='#2b1710';
+const LEG='#552b1d',LEGD='#3a1d14',TOP='#C9A77E',TOPD='#1fc864',SOCK='#f4ece2',SCARF='#2b1710';
 const SKINS=['#f3d2b8','#e6b792','#d8a07a','#b97b55','#8d5638','#5e3a25'];
 const HAIRS=[['#1c120d','Noirs'],['#3a2318','Bruns'],['#6b4428','Châtains'],['#b88a4e','Blonds'],['#8e3b22','Roux']];
 const STYLES=[['queue','Queue de cheval'],['chignon','Chignon'],['afro','Afro'],['tresses','Tresse'],['court','Courts'],['foulard','Foulard']];
@@ -228,7 +228,7 @@ steps:['Prends les 2 sliders. '+SOL,'Pointe des pieds sur les sliders, mains sou
 rouleau:{name:'Retour au calme',kit:'Sur le rouleau',acc:'Le rouleau',icon:'rouleau',period:8,reps:6,cues:['Inspire, ouvre les bras','Expire, relâche tout'],
 steps:['Pose le rouleau en travers du tapis.','Allonge-toi : le rouleau sous le haut du dos, juste sous les omoplates. Les fesses restent au sol.','Genoux pliés, pieds à plat. Si ta nuque tire, soutiens ta tête avec les mains.','Ouvre doucement les bras sur les côtés, sans forcer.'],easy:'Reste allongée sur le tapis, sans le rouleau.'}
 };
-const PH=[{n:'Les bases',from:1,to:7,c:'#3a2a22'},{n:'Le gainage',from:8,to:14,c:'#5c4031'},{n:'Le bas du corps',from:15,to:21,c:'#8a5e45'},{n:'Les enchaînements',from:22,to:30,c:'#2ef27a'}];
+const PH=[{n:'Les bases',from:1,to:7,c:'#3a2a22'},{n:'Le gainage',from:8,to:14,c:'#5c4031'},{n:'Le bas du corps',from:15,to:21,c:'#8a5e45'},{n:'Les enchaînements',from:22,to:30,c:'#C9A77E'}];
 const RANGE={bascule:[1,7],enroule:[1,7],hundred:[3,7],planche:[8,14],cercle:[8,14],sls:[9,14],deadbug:[11,14],
 pont:[15,21],clam:[15,18],squat:[16,21],fente:[17,21],tuck:[19,21],circles:[19,21],rollup:[22,29],teaser:[24,29],pike:[26,29]};
 const POOL={1:['hundred','enroule'],2:['planche','deadbug'],3:['planche','pont','sls','fente','squat','deadbug']};   // rappels des phases précédentes
@@ -333,7 +333,7 @@ PL=null;$('app').classList.remove('open');musSheet=false;placeDock();$('end').cl
 $('endBack').onclick=()=>$('end').classList.remove('on');
 function drawArrow(A,tri,ph){const g=$('arw');if(!A){g.innerHTML='';return;}
 if(A.orbit){const o=A.orbit,a=2*Math.PI*A.ph,p=P(o.c.x+o.rx*Math.cos(a),o.c.y+o.ry*Math.sin(a));
-g.innerHTML=`<ellipse cx="${f1(o.c.x)}" cy="${f1(o.c.y)}" rx="${o.rx}" ry="${o.ry}" stroke-dasharray="4 14" opacity=".7"/><circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="7" fill="#2ef27a" stroke="none"/>`;g.setAttribute('opacity','1');return;}
+g.innerHTML=`<ellipse cx="${f1(o.c.x)}" cy="${f1(o.c.y)}" rx="${o.rx}" ry="${o.ry}" stroke-dasharray="4 14" opacity=".7"/><circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="7" fill="#C9A77E" stroke="none"/>`;g.setAttribute('opacity','1');return;}
 const up=ph<.5;let dx=0,dy=0;if(A.dir===-1)dy=up?-1:1;else if(A.dir===1)dy=up?1:-1;else dx=up?-1:1;
 const s0=P(A.at.x-dx*34-dy*14,A.at.y-dy*34+dx*14),s1=P(A.at.x+dx*34-dy*14,A.at.y+dy*34+dx*14),c=P(A.at.x+dy*18,A.at.y-dx*18);
 g.innerHTML=`<path d="M${f1(s0.x)} ${f1(s0.y)} Q${f1(c.x)} ${f1(c.y)} ${f1(s1.x)} ${f1(s1.y)}"/><path d="M${f1(s1.x-dy*14-dx*16)} ${f1(s1.y+dx*14-dy*16)} L${f1(s1.x)} ${f1(s1.y)} L${f1(s1.x+dy*14-dx*16)} ${f1(s1.y-dx*14-dy*16)}"/>`;
