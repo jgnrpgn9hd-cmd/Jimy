@@ -1,6 +1,5 @@
 {%- comment -%}
-  Logo VAURE (moderne, épuré) : le nom seul, en capitales espacées (Inter Tight 500). Pas de symbole.
-  L'icône d'onglet (favicon, dans vaure-theme-init) = un cercle fin (le cercle de Pilates) avec un V.
+  Logo VAURE : « VAUR » en capitales espacées (Inter Tight 500) + le E remplacé par 3 traits horizontaux (idée de Jairo, 30/11).
   Paramètres : height, height_mobile. Couleur = couleur du texte (currentColor).
 {%- endcomment -%}
 {%- liquid
@@ -8,6 +7,9 @@
   assign hm = height_mobile | default: 15
 -%}
 <svg class="vaure-logo" viewBox="0 0 480 100" role="img" aria-label="VAURE" style="--vl-h:{{ h }}px;--vl-hm:{{ hm }}px">
-  <text x="0" y="86" textLength="476" lengthAdjust="spacing" font-family="'Inter Tight','Inter',system-ui,sans-serif" font-weight="500" font-size="100" fill="currentColor">VAURE</text>
+  <g font-family="'Inter Tight','Inter',system-ui,sans-serif" font-weight="500" font-size="100" fill="currentColor" text-anchor="middle">
+    <text x="36" y="86">V</text><text x="137" y="86">A</text><text x="238" y="86">U</text><text x="337" y="86">R</text>
+  </g>
+  <g fill="currentColor"><rect x="410" y="14" width="50" height="9"/><rect x="410" y="45.5" width="50" height="9"/><rect x="410" y="77" width="50" height="9"/></g>
 </svg>
 <style>.vaure-logo{display:block;height:var(--vl-hm);width:auto;overflow:visible}@media (min-width:750px){.vaure-logo{height:var(--vl-h)}}</style>
