@@ -1,46 +1,49 @@
 {%- comment -%}
-  Ouverture VAURE, version « normale » (Jairo : « ça fait trop IA ») :
-  une photo, un titre, une phrase, deux boutons. Pas d'effets (plus de lettres géantes, de halo, de cartes flottantes, de texte qui défile).
-  Sous la photo : 4 garanties vraies.
+  Ouverture VAURE — « donner envie, confiance, sympa » (Jairo, 30/11).
+  Ton chaleureux (on tutoie, phrases courtes), couleurs douces, une photo, et les garanties visibles tout de suite.
+  Uniquement des garanties vraies.
 {%- endcomment -%}
 <style>
-  .vcv{background:#F8F4EE;color:#1E1712;-webkit-font-smoothing:antialiased}
-  .vcv .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(28px,4vw,56px) clamp(16px,4vw,56px)}
-  .vcv .tx{max-width:520px}
-  .vcv .k{font:500 13px/1.4 Inter,system-ui,sans-serif;color:#6E6862;margin:0 0 14px}
-  .vcv h1{font:600 clamp(34px,4.2vw,56px)/1.06 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.03em!important;margin:0;color:#1E1712}
-  .vcv .m{font:400 18px/1.55 Inter,sans-serif;color:#4c4540;margin:18px 0 0}
+  .vcv{background:#F6EEE3;color:#2B1E17;-webkit-font-smoothing:antialiased}
+  .vcv .in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(28px,4vw,60px) clamp(16px,4vw,56px)}
+  .vcv .tx{max-width:540px}
+  .vcv .hi{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px;font:500 13px/1 Inter,system-ui,sans-serif;color:#5b4a3f;margin:0 0 18px;box-shadow:0 1px 0 rgba(43,30,23,.06)}
+  .vcv .hi i{width:8px;height:8px;border-radius:50%;background:#7FA37A;display:inline-block}
+  .vcv h1{font:600 clamp(34px,4.3vw,58px)/1.06 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.03em!important;margin:0;color:#2B1E17}
+  .vcv .m{font:400 18px/1.6 Inter,sans-serif;color:#5b4a3f;margin:18px 0 0}
   .vcv .bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .vcv .bt a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none}
-  .vcv .bt a.p{background:#1E1712;color:#F8F4EE}
-  .vcv .bt a.s{border:1px solid #cfc6ba;color:#1E1712}
-  .vcv .ph{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:5/4;background:#EFE7DC}
+  .vcv .bt a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;transition:transform .15s ease}
+  .vcv .bt a:active{transform:scale(.98)}
+  .vcv .bt a.p{background:#3A2820;color:#fff}
+  .vcv .bt a.s{background:#fff;color:#2B1E17}
+  .vcv .ok{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px}
+  .vcv .ok li{display:flex;gap:10px;align-items:center;font:500 15px/1.4 Inter,sans-serif;color:#2B1E17}
+  .vcv .ok li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:#7FA37A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+  .vcv .ph{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:5/4;background:#EADCCB}
   .vcv .ph img{width:100%;height:100%;object-fit:cover;display:block}
-  .vgt{background:#fff;border-top:1px solid #E7DFD4;border-bottom:1px solid #E7DFD4}
-  .vgt ul{list-style:none;margin:0 auto;padding:18px clamp(16px,4vw,56px);max-width:1320px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .vgt li{font:400 13px/1.35 Inter,sans-serif;color:#6E6862}
-  .vgt li b{display:block;font:600 14px/1.3 Inter,sans-serif;color:#1E1712}
-  @media (max-width:860px){.vcv .in{grid-template-columns:1fr}.vcv .ph{order:-1;aspect-ratio:4/3}.vgt ul{grid-template-columns:1fr 1fr}}
+  .vcv .note{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:18px;padding:12px 16px;max-width:260px;font:400 14px/1.4 Inter,sans-serif;color:#2B1E17;box-shadow:0 10px 30px -12px rgba(43,30,23,.35)}
+  .vcv .note b{display:block;font-weight:600;margin-bottom:2px}
+  @media (max-width:860px){.vcv .in{grid-template-columns:1fr}.vcv .ph{order:-1;aspect-ratio:4/3}.vcv .note{max-width:220px;font-size:13px}}
 </style>
 <section class="vcv" aria-label="VAURE, accessoires de Pilates pour la maison">
   <div class="in">
     <div class="tx">
-      <p class="k">VAURE · Pilates à la maison</p>
-      <h1>Des accessoires de Pilates pour pratiquer chez toi</h1>
-      <p class="m">Tapis, cercle, ballon, bandes, brique, sliders et rouleau. Chaque produit se vend seul : tu prends seulement ce qu'il te faut.</p>
-      <div class="bt"><a class="p" href="#vp-boutique">Voir la collection</a><a class="s" href="/pages/notre-histoire">Notre histoire</a></div>
+      <p class="hi"><i></i>La collection arrive bientôt</p>
+      <h1>Ton coin Pilates, à la maison</h1>
+      <p class="m">Des accessoires simples, jolis et solides pour bouger chez toi, à ton rythme. Tu commences avec une pièce, tu ajoutes les autres quand tu veux.</p>
+      <div class="bt"><a class="p" href="#vp-boutique">Découvrir les produits</a><a class="s" href="#vp-attente">Être prévenue du lancement</a></div>
+      <ul class="ok">
+        <li>Paiement sécurisé</li>
+        <li>14 jours pour changer d'avis</li>
+        <li>Une vraie personne te répond</li>
+      </ul>
     </div>
-    <figure class="ph"><img src="{{ 'vaure-pont-salon.webp' | asset_url }}" alt="Une femme fait un pont sur un tapis VAURE dans son salon, avec un ballon, un cercle et une brique à côté" width="1199" height="1312" fetchpriority="high"></figure>
+    <figure class="ph">
+      <img src="{{ 'vaure-pont-salon.webp' | asset_url }}" alt="Une femme fait un pont sur un tapis VAURE dans son salon, avec un ballon, un cercle et une brique à côté" width="1199" height="1312" fetchpriority="high">
+      <figcaption class="note"><b>Pas besoin de grand espace</b>La place d'un tapis suffit.</figcaption>
+    </figure>
   </div>
 </section>
-<div class="vgt">
-  <ul>
-    <li><b>Paiement sécurisé</b>Page de paiement chiffrée</li>
-    <li><b>14 jours pour changer d'avis</b>Ton droit de rétractation</li>
-    <li><b>Vendu à l'unité</b>Choisis seulement ce qu'il te faut</li>
-    <li><b>Une vraie personne</b>Pour répondre à tes questions</li>
-  </ul>
-</div>
 
 {% schema %}
 {
