@@ -59,7 +59,7 @@
 <script>
 /* Ordre de l'accueil : VAURE → le kit → le constat → les bénéfices → les chiffres → l'offre */
 (function(){
-  var co=document.querySelector('.vc'),anchor=co&&(co.closest('.shopify-section')||co);if(!anchor)return;
+  var co=document.querySelector('.vcn')||document.querySelector('#vp-boutique')||document.querySelector('.vc'),anchor=co&&(co.closest('.shopify-section')||co);if(!anchor)return;
   var pain=document.querySelector('.pain');
   if(pain&&!pain.dataset.vmv){pain.dataset.vmv=1;var w=document.createElement('div');w.className='vp vp-moved';w.appendChild(pain);anchor.parentNode.insertBefore(w,anchor.nextSibling);anchor=w;}
   var be=document.querySelector('.vbe');if(be&&anchor)anchor.parentNode.insertBefore(be,anchor.nextSibling);
