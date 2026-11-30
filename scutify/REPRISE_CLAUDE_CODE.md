@@ -848,3 +848,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - 30/11 10 h : demande 6 (brique EVA) envoyée. 7 à 10 refusées (limite 5 / 24 h glissantes) → reprogrammées le 30/11 à 20 h.
 - Pages Notre histoire et Questions fréquentes réécrites sans kit (vente à l'unité, « Je dois tout acheter ? Non »). Défi : « tous tes accessoires ».
 - Leçons vidéo pricing (Matteo Courquin) appliquées à la collection : boutons explicites « Recevoir l'alerte par e-mail », tapis mis en avant « Pour bien débuter » (pas de faux « plus populaire »), tableau « Quel accessoire pour quoi ? », réassurance vraie sous le tableau. Non applicable : prix en gros (pas encore connus), mensuel/annuel, avis (aucun vrai avis).
+- Typo en contraste (reel Coach Tijoux) : titres Inter Tight 700, 2e partie <em> en 300 bronze ; ouverture « Le Pilates à la maison » 800 + phrase en 300. Toujours 2 polices (Enora).
