@@ -1,20 +1,13 @@
 {%- comment -%}
-  Logo VAURE (direction « pro », inspirée du système CAVATTI) :
-  - le symbole : une seule ligne fine et continue = crête de montagne + femme en pont, la tête est le point bronze ;
-  - le nom : VAURE en capitales espacées (Inter Tight), net et lisible de loin (pub, TV).
-  Paramètres : height, height_mobile, symbol (false = nom seul). Couleur = couleur du texte (currentColor).
+  Logo VAURE (moderne, épuré) : le nom seul, en capitales espacées (Inter Tight 500). Pas de symbole.
+  L'icône d'onglet (favicon, dans vaure-theme-init) = un cercle fin (le cercle de Pilates) avec un V.
+  Paramètres : height, height_mobile. Couleur = couleur du texte (currentColor).
 {%- endcomment -%}
 {%- liquid
-  assign h = height | default: 22
-  assign hm = height_mobile | default: 18
+  assign h = height | default: 18
+  assign hm = height_mobile | default: 15
 -%}
-<svg class="vaure-logo" viewBox="{% if symbol == false %}250 0 500 100{% else %}0 0 750 100{% endif %}" role="img" aria-label="VAURE" style="--vl-h:{{ h }}px;--vl-hm:{{ hm }}px">
-  {%- unless symbol == false -%}
-  <svg x="0" y="0" width="244" height="100" viewBox="0 8 200 82" overflow="visible">
-    <circle cx="15" cy="73" r="7" fill="#B08657"/>
-    <path d="M30 78 L60 70 Q92 60 100 44 L140 20 L164 80 L186 80" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
-  </svg>
-  {%- endunless -%}
-  <text x="272" y="86" textLength="470" lengthAdjust="spacing" font-family="'Inter Tight','Inter',system-ui,sans-serif" font-weight="500" font-size="96" fill="currentColor">VAURE</text>
+<svg class="vaure-logo" viewBox="0 0 480 100" role="img" aria-label="VAURE" style="--vl-h:{{ h }}px;--vl-hm:{{ hm }}px">
+  <text x="0" y="86" textLength="476" lengthAdjust="spacing" font-family="'Inter Tight','Inter',system-ui,sans-serif" font-weight="500" font-size="100" fill="currentColor">VAURE</text>
 </svg>
 <style>.vaure-logo{display:block;height:var(--vl-hm);width:auto;overflow:visible}@media (min-width:750px){.vaure-logo{height:var(--vl-h)}}</style>

@@ -7,7 +7,7 @@
 <style>
   .vcv{--ink:#1E1712;--paper:#F3F1EC;--mute:#a59e96;--bronze:#B08657;background:var(--ink);color:var(--paper);position:relative;overflow:hidden;
     padding:clamp(30px,5vw,70px) clamp(16px,4vw,56px) clamp(30px,4vw,52px);-webkit-font-smoothing:antialiased}
-  .vcv::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:screen;
+  .vcv::before{content:none;position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
   .vcv .top{display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);margin:0 0 clamp(18px,3vw,34px)}
   .vcv .top svg{width:86px;height:auto;color:var(--paper);overflow:visible}
@@ -74,8 +74,7 @@
 <section class="vcv" aria-label="VAURE, le Pilates à la maison">
   <div class="glow" aria-hidden="true"></div>
   <div class="top">
-    <svg viewBox="0 8 200 82" aria-hidden="true"><circle cx="15" cy="73" r="7" fill="#B08657"/><path d="M30 78 L60 70 Q92 60 100 44 L140 20 L164 80 L186 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
-    <span>Pilates · À la maison</span>
+    <span>Pilates · À la maison</span><span>Collection 01</span>
   </div>
   <div class="w" role="img" aria-label="VAURE">Vaure</div>
   <div class="row">

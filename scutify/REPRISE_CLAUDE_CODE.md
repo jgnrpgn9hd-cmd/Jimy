@@ -834,3 +834,13 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Dropshipping (pas de minimum) : commentaires réécrits (prix à l'unité, frais et délai d'envoi en France ; beige ou marron, sinon le plus clair). Toujours pas envoyé : email manquant.
 - 29/11 : demandes 1 à 5 envoyées à Scutify (kit 14 pièces, cercle, bandes tissu, tapis TPE, rouleau EVA). Scutify bloque après 5 demandes par email : « Trop de demandes récentes avec cet email — réessaie demain ». Reste 6 à 19, à envoyer 5 par jour (email de Jairo : ne pas l'écrire dans le dépôt).
 - Confirmations des demandes 1 à 5 : `sourcing/Confirmations_Scutify_1-5.pdf`.
+
+## 30/11 — Site « pro, cocooning, moderne épuré » + boutique multi-produits (thème non publié 199816577406)
+- Photos : les 16 photos sont maintenant DANS le thème (assets/, envoyées depuis GitHub) → `asset_url` partout. Plus besoin que Jairo les téléverse.
+- Envoi des fichiers au thème : themeFilesUpsert type URL (raw GitHub du commit). Attention : en cas d'erreur de réglage, l'envoi URL échoue sans message → vérifier le checksum.
+- Palette : blanc chaud #F8F4EE / noir chaud #1E1712 (70 %), cacao #3A2820 (20 %), bronze #B08657 (10 %). Polices : Inter Tight (titres, logo) + Inter (textes). Couleurs du thème surchargées dans snippets/vaure-theme-init.liquid.
+- Logo : « VAURE » seul en capitales espacées (le symbole ligne/montagne retiré, jugé « ne veut rien dire »). Favicon : cercle fin (le cercle de Pilates) + V.
+- Accueil : ouverture sombre (grand VAURE rempli de la photo, lumière chaude qui respire, 3 produits qui flottent), bande de mots, 4 garanties vraies, nouvelle section « La collection » (vaure-pilates-boutique : kit 39,90 € + tapis, cercle, ballon, bandes, brique/sliders, rouleau « prix dévoilé au lancement », filtres, cœur « envies », liste « bientôt »). Doublons du kit masqués (rangée pièce par pièce, offre).
+- Constat et FAQ réparés (la grille .grid du thème Horizon cassait la mise en page → classe vg2).
+- Menu : « Le kit » → « La boutique » (/#vp-boutique). Bandeau : « La collection VAURE arrive bientôt » / « Exercices guidés offerts ». Titre SEO accueil : accessoires de Pilates.
+- Pages : exercices et défi (vert fluo → bronze), journal (texte bijoux retiré), 404 (bijoux + t-shirts de démo retirés).
