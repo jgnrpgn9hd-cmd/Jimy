@@ -858,3 +858,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Ouverture affinée : zoom très lent sur la photo, texte qui apparaît en douceur, libellé « Pilates à la maison », repères « 15 minutes · Un tapis · Ton salon », dégradé pour la lecture, bandeau du haut en sable, barre flottante cachée tant qu'on est sur la photo.
 - 30/11 20 h : demandes 7 à 10 envoyées et confirmées (petit ballon, sliders, serviette reformer, élastiques à tubes). Confirmations 6 à 10 : sourcing/Confirmations_Scutify_6-10.pdf. Reste 11 à 19.
 - Logo : le E de VAURE remplacé par 3 traits horizontaux (demande Jairo), snippets/vaure-logo.liquid.
+- Logo : trait du milieu du E plus court (36 au lieu de 50). Tout le site dans le style du logo : titres en capitales espacées, repères = 3 traits, boutons droits en capitales, photos et cartes à angles droits, favicon 3 traits.
