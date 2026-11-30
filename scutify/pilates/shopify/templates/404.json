@@ -60,7 +60,7 @@
           "name": "t:names.button",
           "settings": {
             "label": "Voir la collection",
-            "link": "/#vp-boutique",
+            "link": "/",
             "open_in_new_tab": false,
             "style_class": "button",
             "width": "fit-content",
@@ -84,8 +84,8 @@
         "vertical_alignment_flex_direction_column": "center",
         "gap": 20,
         "color_scheme": "",
-        "padding-block-start": 120,
-        "padding-block-end": 120
+        "padding-block-start": 100,
+        "padding-block-end": 100
       }
     }
   },
