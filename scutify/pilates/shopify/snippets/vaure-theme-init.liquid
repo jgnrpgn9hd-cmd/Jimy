@@ -98,10 +98,9 @@ html:root:root body .vto .ph,html:root:root body .vto figure,html:root:root body
 html:root:root body .vbe li,html:root:root body .vto figure{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease!important}
 html:root:root body .vbe li:hover,html:root:root body .vto figure:hover{transform:translateY(-4px);box-shadow:0 24px 48px -22px rgba(58,40,32,.45)!important}
 
-/* typographie en contraste (épais + fin) : 1re partie du titre en 700, 2e partie (<em>) en 300 bronze */
-html:root:root body h1,html:root:root body h2{font-weight:700!important;letter-spacing:-.04em!important}
-html:root:root body h1 em,html:root:root body h2 em,html:root:root body h2 .f{font-weight:300!important;font-style:normal!important;letter-spacing:-.03em!important;color:#8A6440!important}
-html:root:root body .vbq h2 em,html:root:root body section.pain h2 em{font-weight:300!important}
-html:root:root body .vcv p.k{font-weight:800!important}
-html:root:root body .vcv .m{font-weight:300!important;font-family:'Inter Tight',Inter,sans-serif!important;font-size:clamp(19px,1.7vw,24px)!important;letter-spacing:-.01em}
+/* version « normale » : titres d'une seule couleur, sans effet, petits libellés sans trait décoratif */
+html:root:root body h1,html:root:root body h2{font-weight:600!important;letter-spacing:-.03em!important}
+html:root:root body h1 em,html:root:root body h2 em,html:root:root body h2 .f,html:root:root body h3 em{font-weight:inherit!important;font-style:normal!important;color:inherit!important;letter-spacing:inherit!important}
+html:root:root body [class] .k::before,html:root:root body .kicker::before,html:root:root body .vbq .k::before{display:none!important}
+html:root:root body .vmq{display:none!important}
 </style>
