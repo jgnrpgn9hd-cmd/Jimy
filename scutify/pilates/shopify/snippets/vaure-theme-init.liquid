@@ -78,14 +78,9 @@ html:root:root body .vc .vc-pc,html:root:root body .vof{display:none!important}
 /* « Le constat » et la FAQ sont déplacés hors de leur bloc d'origine par script : règles autonomes (et la grille Horizon .grid neutralisée) */
 html:root:root body section.pain{padding:clamp(70px,9vw,120px) 0;background:#F0E9E0}
 html:root:root body section.pain>.in,html:root:root body section.faq>.in{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
-html:root:root body section.pain>.grid,html:root:root body section.faq>.grid{display:flex!important;flex-wrap:wrap!important;gap:40px 72px!important;align-items:flex-end;grid-template-columns:none!important}
-html:root:root body section.faq>.grid{align-items:flex-start}
-html:root:root body section.pain>.grid>*,html:root:root body section.faq>.grid>*{grid-column:auto!important;min-width:0;max-width:none!important;width:auto!important}
-html:root:root body section.pain>.grid>:first-child{flex:1 1 0!important;min-width:0!important;max-width:calc(100% - 452px)!important}
-html:root:root body section.pain>.grid>.facts{flex:0 0 380px!important;width:380px!important}
-html:root:root body section.faq>.grid>.side{flex:0 0 340px!important;width:340px!important}
-html:root:root body section.faq>.grid>.qs{flex:1 1 0!important;min-width:0!important;max-width:calc(100% - 412px)!important}
-html:root:root body section.pain>.grid>.vnext,html:root:root body section.faq>.grid>.vnext{flex:1 1 100%}
+html:root:root body section.pain>.vg2,html:root:root body section.faq>.vg2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px 72px;align-items:end}
+html:root:root body section.faq>.vg2{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:start}
+html:root:root body section.pain>.vg2>.vnext,html:root:root body section.faq>.vg2>.vnext{grid-column:1/-1}
 html:root:root body section.pain h2{font:600 clamp(32px,4.2vw,56px)/1.05 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important;margin:22px 0 0}
 html:root:root body section.pain h2 em{font-style:normal!important;color:#8A6440!important}
 html:root:root body section.pain .facts{display:grid;gap:26px}
@@ -97,7 +92,7 @@ html:root:root body section.pain .fact.good .n span{background:linear-gradient(t
 html:root:root body section.faq .side{position:sticky;top:120px}
 html:root:root body section.faq h2{font:600 clamp(30px,4vw,50px)/1.05 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important}
 html:root:root body section.faq summary{font:600 19px/1.3 'Inter Tight',Inter,sans-serif!important}
-@media (max-width:900px){html:root:root body section.faq .side{position:static}html:root:root body section.pain>.grid>*,html:root:root body section.faq>.grid>*{flex:1 1 100%!important;max-width:100%!important;width:100%!important}}
+@media (max-width:900px){html:root:root body section.faq .side{position:static}html:root:root body section.pain>.vg2,html:root:root body section.faq>.vg2{grid-template-columns:minmax(0,1fr)}}
 /* cocooning : photos et cartes arrondies, ombres douces, petites montées au survol */
 html:root:root body .vto .ph,html:root:root body .vto figure,html:root:root body .vbe li,html:root:root body .vch li,html:root:root body .vc .ph,html:root:root body .vc figure,html:root:root body .vse .card,html:root:root body .vnv .card,html:root:root body .vjo li{border-radius:18px!important;overflow:hidden}
 html:root:root body .vbe li,html:root:root body .vto figure{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease!important}

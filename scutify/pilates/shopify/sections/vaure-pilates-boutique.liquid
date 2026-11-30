@@ -81,7 +81,7 @@
   </div>
 </section>
 <script>
-document.addEventListener('DOMContentLoaded',function(){var o=document.getElementById('vp-offre'),c=document.querySelector('.vc');if(o&&c&&o!==c){o.removeAttribute('id');c.id='vp-offre'}});
+document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('section.pain>.grid,section.faq>.grid'),function(g){g.classList.remove('grid');g.classList.add('vg2')});var o=document.getElementById('vp-offre'),c=document.querySelector('.vc');if(o&&c&&o!==c){o.removeAttribute('id');c.id='vp-offre'}});
 (function(){var s=document.getElementById('vp-boutique');if(!s)return;
   var io='IntersectionObserver' in window?new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){s.classList.add('on');io.disconnect()}})},{threshold:.12}):null;
   if(io)io.observe(s);else s.classList.add('on');
