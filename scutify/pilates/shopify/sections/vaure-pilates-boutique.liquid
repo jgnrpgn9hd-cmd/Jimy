@@ -1,5 +1,5 @@
 {%- comment -%}
-  La collection VAURE : plusieurs produits de Pilates (pas un seul kit). Mécanique reprise de RYB (une collection nommée,
+  La collection VAURE : des produits de Pilates vendus à l'unité (plus de kit, décision de Jairo le 30/11). Mécanique reprise de RYB (une collection nommée,
   chaque pièce avec une accroche courte et son usage), textes écrits pour VAURE.
   Honnête : seul le kit a un prix annoncé ; les autres pièces sont « au lancement » (prix après le sourcing Scutify).
   Pièces sans photo = liste « Bientôt dans la collection ».
@@ -15,7 +15,7 @@
   .vbq .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
   .vbq .tabs button{font:500 12px/1 Inter,sans-serif;letter-spacing:.08em;padding:11px 15px;border:1px solid #E7DFD4;background:#fff;color:#1E1712;border-radius:2px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
   .vbq .tabs button[aria-pressed=true],.vbq .tabs button:hover{background:#1E1712;color:#F8F4EE;border-color:#1E1712}
-  .vbq .vgr{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px);list-style:none;margin:0;padding:0}
+  .vbq .vgr{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px);list-style:none;margin:0;padding:0}
   .vbq .vgr li{display:flex;flex-direction:column;transition:opacity .35s ease,transform .35s ease}
   .vbq .vgr li[hidden]{display:none}
   .vbq .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#EFE7DC;border-radius:16px;box-shadow:0 1px 0 rgba(30,23,18,.04);transition:box-shadow .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -50,18 +50,16 @@
 <section class="vbq" id="vp-boutique" aria-label="La collection VAURE">
   <div class="in">
     <div class="hd">
-      <div><p class="k">La collection</p><h2>Tout pour ton Pilates.<br><em>Pièce par pièce, ou en kit.</em></h2></div>
+      <div><p class="k">La collection</p><h2>Tout pour ton Pilates.<br><em>Choisis tes pièces.</em></h2></div>
       <ul class="tabs" role="list">
         <li><button type="button" data-f="all" aria-pressed="true">Tout</button></li>
         <li><button type="button" data-f="base" aria-pressed="false">Les essentiels</button></li>
         <li><button type="button" data-f="force" aria-pressed="false">Renforcement</button></li>
         <li><button type="button" data-f="recup" aria-pressed="false">Récupération</button></li>
-        <li><button type="button" data-f="kit" aria-pressed="false">Le kit</button></li>
+        
       </ul>
     </div>
     <ul class="vgr">
-      <li class="big rv" data-c="kit base force recup"><a class="ph" href="#vp-offre"><img src="{{ 'vaure-kit-vue-dessus.webp' | asset_url }}" alt="Le kit VAURE vu du dessus : tapis, cercle, petit ballon, 3 bandes, brique, 2 sliders, rouleau" loading="lazy" width="1200" height="1200"><span class="tag d">Le plus complet</span></a>
-        <p class="nm">Le kit complet <span>39,90 €</span></p><p class="ac">Les 8 pièces + le défi 30 jours guidé. Tout le studio, chez toi.</p><a class="go" href="#vp-offre">Voir le kit</a></li>
       <li class="rv" data-c="base"><div class="ph"><img src="{{ 'vaure-tapis.webp' | asset_url }}" alt="Le tapis VAURE à moitié roulé au sol" loading="lazy" width="800" height="1000"><span class="tag">Au lancement</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
         <p class="nm">Le tapis <span>6 mm</span></p><p class="ac">Ta zone de séance. Il ne glisse pas, il se roule et se range.</p><p class="note">Prix dévoilé au lancement</p><a class="go" href="#vp-attente">Être prévenue</a></li>
       <li class="rv" data-c="base force"><div class="ph"><img src="{{ 'vaure-cercle.webp' | asset_url }}" alt="Le cercle de Pilates VAURE posé au sol" loading="lazy" width="800" height="1000"><span class="tag">Au lancement</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>

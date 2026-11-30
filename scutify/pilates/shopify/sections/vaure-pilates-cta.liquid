@@ -156,7 +156,7 @@
   @media (max-width:600px){.vbe{padding:72px 0}.vbe .in{padding:0 16px}.vbe ol{grid-template-columns:1fr}}
 </style>
 <div class="vcta" id="vcta" aria-hidden="true">
-  <div class="t"><b>La collection VAURE</b><span>Tapis, cercle, ballon, bandes et le kit</span></div>
+  <div class="t"><b>La collection VAURE</b><span>Tapis, cercle, ballon, bandes, rouleau</span></div>
   <a href="#vp-attente" tabindex="-1">Être prévenue
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 </div>
@@ -176,7 +176,7 @@
   if(k){k.textContent='Bientôt disponible · 39,90 €';}
   /* Nike : on vend une identité, pas des accessoires */
   var h=inr.querySelector('h2');if(h)h.innerHTML='Deviens celle qui <em>tient son rendez-vous.</em>';
-  var sb=inr.querySelector('p.sub');if(sb)sb.textContent='15 minutes par jour, chez toi. Laisse ton e-mail : tu seras prévenue en premier du lancement du kit VAURE.';
+  var sb=inr.querySelector('p.sub');if(sb)sb.textContent='15 minutes par jour, chez toi. Laisse ton e-mail : tu seras prévenue en premier du lancement de la collection VAURE.';
   var ul=document.createElement('ul');ul.className='wperks';
   ul.innerHTML='<li>Prévenue en premier, le jour du lancement</li><li><a href="/pages/les-exercices">Les exercices guidés</a> déjà accessibles, gratuitement</li><li>Désinscription en un clic</li>';
   var f=inr.querySelector('form');(f||inr).insertAdjacentElement(f?'afterend':'beforeend',ul);
@@ -224,12 +224,12 @@
 (function(){
   {%- assign kit = all_products['kit-pilates-vaure'] -%}
   {%- capture bt -%}Je veux le kit · {{ kit.price | money }}{%- endcapture -%}
-  var BUY={% if kit and kit.available %}{href:{{ kit.url | json }},t:{{ bt | json }}}{% else %}null{% endif %};
+  var BUY=null;
   var MAIN=BUY||{href:'#vp-attente',t:'Être prévenue du lancement'};
   var nv=document.querySelector('.vnv');if(nv&&!nv.id)nv.id='vp-niveau';
   var A=[
-    ['.vp .pain .in',[{href:'#vp-offre',t:'Découvrir le kit · 39,90 €'}],false,false],
-    ['.vc-pc',[{href:'#vp-offre',t:'Voir le kit et son prix'}],false,false],
+    ['.vp .pain .in',[{href:'#vp-boutique',t:'Voir la collection'}],false,false],
+    ['.vc-pc',[{href:'#vp-boutique',t:'Voir la collection'}],false,false],
     ['.vp .prog .in',[MAIN,{href:'/pages/les-exercices',t:'Commencer le jour 1',s:1}],true,false],
     ['.vto .in',[{href:'#vp-niveau',t:'Trouver mon niveau'},{href:'/pages/les-exercices',t:'Essayer le jour 1',s:1}],false,false],
     ['.vfo .in',[MAIN,{href:'/pages/notre-histoire',t:'Lire l\'histoire',s:1}],true,false],

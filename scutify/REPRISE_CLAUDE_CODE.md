@@ -844,3 +844,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Constat et FAQ réparés (la grille .grid du thème Horizon cassait la mise en page → classe vg2).
 - Menu : « Le kit » → « La boutique » (/#vp-boutique). Bandeau : « La collection VAURE arrive bientôt » / « Exercices guidés offerts ». Titre SEO accueil : accessoires de Pilates.
 - Pages : exercices et défi (vert fluo → bronze), journal (texte bijoux retiré), 404 (bijoux + t-shirts de démo retirés).
+- 30/11 : PLUS DE KIT (décision Jairo) : carte kit, filtre « Le kit », coffret, offre, ligne « 39,90 € » du constat, puces et boutons « kit » retirés ou remplacés par « la collection ». Produits vendus à l'unité.
