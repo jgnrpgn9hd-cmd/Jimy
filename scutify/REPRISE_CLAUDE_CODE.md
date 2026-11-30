@@ -851,3 +851,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Typo en contraste (reel Coach Tijoux) : titres Inter Tight 700, 2e partie <em> en 300 bronze ; ouverture « Le Pilates à la maison » 800 + phrase en 300. Toujours 2 polices (Enora).
 - branding/typo_instagram/ : 3 posts modèles (photo, conseil, chiffre) avec la paire Inter Tight 800 + 300, planche + PNG.
 - 30/11 « trop IA » → version normale : ouverture = photo (pont dans le salon) + titre + phrase + 2 boutons, garanties simples ; plus de lettres géantes, halo, cartes flottantes, bande qui défile ; titres d'une couleur ; accueil réduit (retirés : coffret, offre, appli, séance, mosaïque, test niveau, retouches, liens).
+- Carnet VAURE (idée reel POMA, mise en page portfolio) : section vaure-pilates-carnet après la collection, 3 doubles pages 01/02/03, grandes photos, sans animation.
