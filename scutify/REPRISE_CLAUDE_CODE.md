@@ -860,3 +860,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Logo : le E de VAURE remplacé par 3 traits horizontaux (demande Jairo), snippets/vaure-logo.liquid.
 - Logo : trait du milieu du E plus court (36 au lieu de 50). Tout le site dans le style du logo : titres en capitales espacées, repères = 3 traits, boutons droits en capitales, photos et cartes à angles droits, favicon 3 traits.
 - 01/12 Logo officiel : branding/logo_officiel_VAURE/ (SVG en contours + PNG, icône E 3 traits, favicon, profil Instagram, planche, LISEZ-MOI). Site : vaure-logo.liquid en contours (plus de police à charger), favicon = icône E 3 traits.
+- 01/12 19 h 23 : demande 11 (haltères) envoyée et confirmée. 12 à 15 programmées à 20 h 15, 16 à 19 le 2/12 vers 20 h 25.
