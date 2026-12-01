@@ -1,15 +1,11 @@
 {%- comment -%}
-  Logo VAURE : « VAUR » en capitales espacées (Inter Tight 500) + le E remplacé par 3 traits horizontaux (idée de Jairo, 30/11).
-  Paramètres : height, height_mobile. Couleur = couleur du texte (currentColor).
+  Logo VAURE officiel : V A U R dessinés en contours (Inter Tight 500, capitales espacées) + le E remplacé par 3 traits
+  (épaisseur et longueur reprises du vrai E de la police ; trait du milieu plus court). Aucune police à charger.
+  Fichiers : scutify/pilates/branding/logo_officiel_VAURE/. Paramètres : height, height_mobile. Couleur = couleur du texte.
 {%- endcomment -%}
 {%- liquid
-  assign h = height | default: 18
-  assign hm = height_mobile | default: 15
+  assign h = height | default: 16
+  assign hm = height_mobile | default: 13
 -%}
-<svg class="vaure-logo" viewBox="0 0 480 100" role="img" aria-label="VAURE" style="--vl-h:{{ h }}px;--vl-hm:{{ hm }}px">
-  <g font-family="'Inter Tight','Inter',system-ui,sans-serif" font-weight="500" font-size="100" fill="currentColor" text-anchor="middle">
-    <text x="36" y="86">V</text><text x="137" y="86">A</text><text x="238" y="86">U</text><text x="337" y="86">R</text>
-  </g>
-  <g fill="currentColor"><rect x="410" y="14" width="50" height="9"/><rect x="410" y="45.5" width="36" height="9"/><rect x="410" y="77" width="50" height="9"/></g>
-</svg>
+<svg class="vaure-logo" style="--vl-h:{{ h }}px;--vl-hm:{{ hm }}px" xmlns="http://www.w3.org/2000/svg" viewBox="8 0 8863 1490" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M251 0 666 1213H682L1097 0H1339L804 1490H544L8 0Z M2207.4 1490H1968.4L2504.4 0H2764.4L3299.4 1490H3061.4L2639.4 271H2627.4ZM2247.4 907H3020.4V1095H2247.4Z M4999.8 0H5224.8V980Q5224.8 1136 5151.3 1256.5Q5077.8 1377 4944.8 1445.5Q4811.8 1514 4632.8 1514Q4454.8 1514 4321.3 1445.5Q4187.8 1377 4114.3 1256.5Q4040.8 1136 4040.8 980V0H4265.8V962Q4265.8 1063 4310.3 1141.5Q4354.8 1220 4437.3 1265.0Q4519.8 1310 4632.8 1310Q4746.8 1310 4828.8 1265.0Q4910.8 1220 4955.3 1141.5Q4999.8 1063 4999.8 962Z M6079.200000000001 1490V0H6611.200000000001Q6784.200000000001 0 6898.200000000001 59.5Q7012.200000000001 119 7069.200000000001 224.5Q7126.200000000001 330 7126.200000000001 468Q7126.200000000001 604 7069.200000000001 708.0Q7012.200000000001 812 6897.700000000001 869.0Q6783.200000000001 926 6609.200000000001 926H6208.200000000001V734H6588.200000000001Q6699.200000000001 734 6767.700000000001 702.0Q6836.200000000001 670 6867.700000000001 611.0Q6899.200000000001 552 6899.200000000001 468Q6899.200000000001 383 6867.200000000001 321.5Q6835.200000000001 260 6766.700000000001 226.5Q6698.200000000001 193 6587.200000000001 193H6304.200000000001V1490ZM6927.200000000001 1490 6566.200000000001 817H6815.200000000001L7183.200000000001 1490Z"/><rect x="7928.6" y="0.0" width="942.0" height="193.0"/><rect x="7928.6" y="648.5" width="678.0" height="193.0"/><rect x="7928.6" y="1297.0" width="942.0" height="193.0"/></g></svg>
 <style>.vaure-logo{display:block;height:var(--vl-hm);width:auto;overflow:visible}@media (min-width:750px){.vaure-logo{height:var(--vl-h)}}</style>
