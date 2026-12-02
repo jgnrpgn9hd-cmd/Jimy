@@ -863,3 +863,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - 01/12 19 h 23 : demande 11 (haltères) envoyée et confirmée. 12 à 15 programmées à 20 h 15, 16 à 19 le 2/12 vers 20 h 25.
 - 01/12 20 h 15 : demandes 12 à 15 envoyées et confirmées. Confirmations 11 à 15 : sourcing/Confirmations_Scutify_11-15.pdf. Reste 16 à 19 (2/12 20 h 25).
 - 02/12 Retour Scutify reçu (7 produits, prix TTC livrés, valables jusqu'au 15/12, délai 6-12 j) : kit beige 10 pièces 457,84 € (à clarifier : 1 ou 10 kits), cercle 22,02, bandes 17,92, brique 14,72, ballon 12,68, sliders 13,61, tubes 23,88. Couleurs vives sauf le kit beige. Analyse + prix proposés : sourcing/Analyse_retour_Scutify_02-12.xlsx (le PDF Scutify n'est pas dans le dépôt : il contient des infos personnelles).
+- 02/12 20 h 25 : demandes 16 à 19 envoyées et confirmées → les 19 demandes Scutify sont parties. Confirmations : sourcing/Confirmations_Scutify_16-19.pdf.
