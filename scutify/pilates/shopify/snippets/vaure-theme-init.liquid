@@ -134,4 +134,30 @@ html:root:root body [class] p.k::before,html:root:root body [class] span.k::befo
 html:root:root body .vcv p.k::before{filter:invert(1)}
 html:root:root body .vcv .bt a,html:root:root body .vnext a,html:root:root body .vqa a.p,html:root:root body .vp .btn,html:root:root body .vp .wait button,html:root:root body .vbq .tabs button,html:root:root body .button{border-radius:0!important;text-transform:uppercase!important;letter-spacing:.14em!important;font-size:12px!important;font-weight:600!important}
 html:root:root body .vbq .ph,html:root:root body .vcn .big,html:root:root body .vcn .wide,html:root:root body .vbe li,html:root:root body .vch li,html:root:root body .vjo li{border-radius:0!important}
+
+/* === 20 signes d'un site fait par l'IA (reel) : on les retire (02/12) === */
+/* 19. rien n'apparaît au défilement : tout est visible tout de suite */
+html:root:root body .vaure-apparait,html:root:root body .rv,html:root:root body .vbr,html:root:root body .up,html:root:root body .is-in,html:root:root body [class*="reveal"]{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+html:root:root body .vcv img{animation:none!important}
+/* 20. pas de grain sur les photos */
+html:root:root body .vto figure::before,html:root:root body .vc-pc .ph::after,html:root:root body .vof .ph::after,html:root:root body .v3-ph::after,html:root:root body .vcv::before{display:none!important}
+/* 3 + 15. pas de petit sous-titre au-dessus des titres, pas de pastille */
+html:root:root body [class] p.k,html:root:root body [class] span.k,html:root:root body .kicker,html:root:root body .vhs .n{display:none!important}
+/* 4. fond blanc, plus de crème partout */
+html:root:root body,html:root:root body .header__row,html:root:root body .vbq,html:root:root body .vcn,html:root:root body .vbe,html:root:root body .vch,html:root:root body .vjo,html:root:root body .vp .faq,html:root:root body .vhs,html:root:root body .vp,html:root:root body .vp .wait,html:root:root body .vfo,html:root:root body .vgt{background:#FFFFFF!important}
+html:root:root body .van{background:#FFFFFF!important;border-bottom:1px solid #ECE6DE}
+html:root:root body .vfo,html:root:root body .vp .wait{border-top:1px solid #ECE6DE}
+/* 7 + 13. pas de cartes ni de bordures colorées */
+html:root:root body .vbe li,html:root:root body .vch li,html:root:root body .vjo li,html:root:root body .vbq .ph{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html:root:root body .vbe li,html:root:root body .vch li{padding-left:0!important;padding-right:0!important}
+html:root:root body .vjo li a{border-top:1px solid #E7DFD4!important}
+html:root:root body .vp .faq .safe{background:transparent!important;border:0!important;padding-left:0!important}
+html:root:root body .vp .faq .safe svg{display:none!important}
+/* 1. pas de flèches sur les boutons */
+html:root:root body .vcta a svg,html:root:root body .vnext a svg,html:root:root body .vc-btn svg,html:root:root body .vp .btn svg,html:root:root body .vbq .go::after{display:none!important;content:none!important}
+/* 9 + 18. pas de numéros 01-04 ni de phrases courtes dans les bénéfices */
+html:root:root body .vbe li::before,html:root:root body .vbe li i.sens{display:none!important;content:none!important}
+/* 15. étiquettes des produits : texte simple, pas de pilule */
+html:root:root body .vbq .tag{border-radius:0!important;background:#FFFFFF!important;color:#1E1712!important;letter-spacing:.08em}
+html:root:root body .vbq .tag.d{background:#1E1712!important;color:#fff!important}
 </style>

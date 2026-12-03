@@ -105,7 +105,7 @@
 /* Le journal, juste avant les questions */
 (function(){
   if(document.querySelector('.vjo'))return;var ref=document.querySelector('.vfo');ref=ref&&(ref.closest('.shopify-section')||ref);if(!ref)return;
-  var A=[['N°01 · Débuter','Débuter le Pilates à la maison : le guide simple','debuter-pilates-maison'],['N°02 · Le matériel','Les 8 accessoires du Pilates, et à quoi ils servent','accessoires-pilates'],['N°03 · La régularité','Pourquoi 15 minutes par jour valent mieux qu\'une heure de temps en temps','15-minutes-par-jour']];
+  var A=[['Débuter','Débuter le Pilates à la maison','debuter-pilates-maison'],['Le matériel','Les 8 accessoires du Pilates, et à quoi ils servent','accessoires-pilates'],['La régularité','Pourquoi 15 minutes par jour valent mieux qu\'une heure de temps en temps','15-minutes-par-jour']];
   var s=document.createElement('section');s.className='vjo';s.setAttribute('aria-label','Le journal');
   s.innerHTML='<div class="in"><div class="hd"><div><span class="k">Le journal</span><h2>Comprendre avant de bouger.</h2></div><a class="all" href="/blogs/journal">Tous les articles</a></div><ul>'+
     A.map(function(a){return '<li><a href="/blogs/journal/'+a[2]+'"><small>'+a[0]+'</small><b>'+a[1]+'</b><span>Lire</span></a></li>';}).join('')+'</ul></div>';
