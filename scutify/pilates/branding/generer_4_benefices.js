@@ -26,14 +26,14 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
              ['Étape 3 – Quelle fonctionnalité/solution de ton produit règle ce problème ?', "Qui fait passer ton client de l'étape 1 à l'étape 2 ?"],
              ['Étape 4 – Mets tout ça ensemble en une phrase simple, claire, directe.', 'Une phrase que tu pourrais dire dans un magasin.']];
   const B = [
-    ['1', "Une séance de Pilates en studio coûte cher, alors elle en fait moins qu'elle voudrait.", 'Soulagée.',
-      'Elle a tout le matériel chez elle, payé une seule fois.', "Pour le prix de deux cours, t'as tout le matériel chez toi."],
+    ['1', "Elle adore le Pilates, mais un cours en studio coûte 25 à 35 €. Elle y va moins qu'elle voudrait.", 'Soulagée.',
+      'Un kit de 8 accessoires de Pilates (ballon, cercle, 3 bandes, brique, 2 sliders, rouleau), payé une seule fois.', "Avec ce kit, t'as tout le matériel d'un cours de Pilates chez toi, pour le prix de deux séances."],
     ['2', 'Avec le travail et la maison, elle ne trouve jamais de créneau pour aller au cours.', 'Libre.',
-      'Le matériel est chez elle, prêt à servir. Pas de réservation, pas de trajet.', 'Tu en fais quand tu veux, même à 22 h en pyjama.'],
-    ['3', 'Ses accessoires de sport sont dépareillés et moches, ils traînent dans le salon.', 'Fière.',
-      'Toutes les pièces sont assorties, dans une couleur douce qui va avec la déco.', 'Pour une fois, tes accessoires de sport vont avec ton salon.'],
+      'Le kit reste chez elle, prêt à servir, et se range dans un placard.', 'Avec ce kit chez toi, tu fais ton Pilates quand tu veux, même à 22 h en pyjama.'],
+    ['3', 'Ses accessoires de sport sont dépareillés, de toutes les couleurs, et traînent dans le salon.', 'Fière.',
+      'Les 8 accessoires sont assortis, dans une seule couleur chocolat qui va avec la déco.', 'Ce kit est tout assorti, couleur chocolat : pour une fois, tes accessoires de sport vont avec ton salon.'],
     ['4', "Elle n'ose pas aller en studio, elle a peur d'être regardée et de mal faire.", 'En confiance.',
-      "Elle a chez elle le matériel pour apprendre les bases, à son rythme.", 'Tu commences chez toi, tranquille, personne ne te regarde.']];
+      'La brique et le ballon aident à bien se placer pour apprendre les bases, chez elle, à son rythme.', 'Avec ce kit, tu apprends les bases chez toi, tranquille, personne ne te regarde.']];
   B.forEach(([titre, ...rep], i) => {
     s = pres.addSlide({ masterName: 'CONTENU' });
     s.addText(`BÉNÉFICE ${titre}`, { placeholder: 'title' });
