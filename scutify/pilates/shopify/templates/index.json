@@ -27,10 +27,6 @@
     "vaure_boutique": {
       "type": "vaure-pilates-boutique",
       "settings": {}
-    },
-    "vaure_carnet": {
-      "type": "vaure-pilates-carnet",
-      "settings": {}
     }
   },
   "order": [
