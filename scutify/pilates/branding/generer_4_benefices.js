@@ -26,17 +26,17 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
              ['Étape 3 – Quelle fonctionnalité/solution de ton produit règle ce problème ?', "Qui fait passer ton client de l'étape 1 à l'étape 2 ?"],
              ['Étape 4 – Mets tout ça ensemble en une phrase simple, claire, directe.', 'Une phrase que tu pourrais dire dans un magasin.']];
   const B = [
-    ['LE PRIX', 'Elle adore le Pilates en studio, mais une séance coûte 25 à 35 €. Elle annule ou culpabilise.', 'Le soulagement.',
-      "Tous les accessoires d'un cours au sol (ballon, cercle, 3 bandes, brique, 2 sliders, rouleau) pour 49,90 €, une seule fois.", "Pour le prix de deux cours en studio, t'as tout le matériel chez toi."],
-    ['LES HORAIRES', 'Entre le travail, les trajets et la maison, les créneaux ne collent jamais. Elle rate ses cours, puis arrête.', 'La liberté.',
-      'Le matériel reste chez elle, prêt à servir, et se range dans un placard. Pas de réservation, pas de trajet.', 'Tu en fais quand tu veux, même à 22 h en pyjama.'],
-    ["LE BAZAR", "Des accessoires achetés au hasard, dépareillés, de toutes les couleurs. Ils finissent au fond d'un placard.", 'La fierté.',
-      'Les 8 pièces sont assorties, dans une seule couleur chocolat qui va avec la déco.', 'Pour une fois, tes accessoires de sport vont avec ton salon.'],
-    ['DÉBUTER', "Elle n'ose pas entrer dans un studio où tout le monde a l'air de savoir faire. Peur d'être regardée.", 'La confiance.',
-      'La brique pour se placer, le ballon et le cercle pour les bases, le rouleau pour finir en douceur.', 'Tu commences chez toi, tranquille, personne ne te regarde.']];
+    ['1', "Une séance de Pilates en studio coûte cher, alors elle en fait moins qu'elle voudrait.", 'Soulagée.',
+      'Elle a tout le matériel chez elle, payé une seule fois.', "Pour le prix de deux cours, t'as tout le matériel chez toi."],
+    ['2', 'Avec le travail et la maison, elle ne trouve jamais de créneau pour aller au cours.', 'Libre.',
+      'Le matériel est chez elle, prêt à servir. Pas de réservation, pas de trajet.', 'Tu en fais quand tu veux, même à 22 h en pyjama.'],
+    ['3', 'Ses accessoires de sport sont dépareillés et moches, ils traînent dans le salon.', 'Fière.',
+      'Toutes les pièces sont assorties, dans une couleur douce qui va avec la déco.', 'Pour une fois, tes accessoires de sport vont avec ton salon.'],
+    ['4', "Elle n'ose pas aller en studio, elle a peur d'être regardée et de mal faire.", 'En confiance.',
+      "Elle a chez elle le matériel pour apprendre les bases, à son rythme.", 'Tu commences chez toi, tranquille, personne ne te regarde.']];
   B.forEach(([titre, ...rep], i) => {
     s = pres.addSlide({ masterName: 'CONTENU' });
-    s.addText(`BÉNÉFICE ${i + 1} · ${titre}`, { placeholder: 'title' });
+    s.addText(`BÉNÉFICE ${titre}`, { placeholder: 'title' });
     rep.forEach((r, j) => {
       const y = 1.15 + j * 0.98, last = j === 3;
       if (last) s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: y - 0.08, w: 8.8, h: 0.92, fill: { color: '85CED1' }, line: { type: 'none' }, objectName: 'bloc étape 4' });
