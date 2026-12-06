@@ -52,6 +52,17 @@
   .vbq td.ok{color:#1E1712;font-weight:500}
   .vbq .rs{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font:500 13px/1.4 Inter,sans-serif;color:#1E1712}
   .vbq .rs span::before{content:"✓";color:#B08657;margin-right:8px;font-weight:700}
+
+  .vbq .kit{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;margin:0 0 clamp(48px,6vw,80px)}
+  .vbq .kit figure{margin:0;aspect-ratio:1/1;overflow:hidden;background:#EFE7DC}
+  .vbq .kit img{width:100%;height:100%;object-fit:cover;display:block}
+  .vbq .kp{font:600 clamp(32px,3.4vw,44px)/1 'Inter Tight',Inter,sans-serif;margin:0;letter-spacing:-.01em}
+  .vbq .kd{font:400 17px/1.6 Inter,sans-serif;color:#4c4540;margin:16px 0 0;max-width:42ch}
+  .vbq .kit ul{margin:18px 0 0;padding-left:18px;font:400 16px/1.8 Inter,sans-serif}
+  .vbq .kb{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;margin-top:24px;background:#1E1712;color:#fff;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+  .vbq .kn{font:400 14px/1.5 Inter,sans-serif;color:#6E6862;margin:14px 0 0}
+  .vbq .dd{font:500 clamp(20px,2vw,26px)/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0 0 20px}
+  @media (max-width:860px){.vbq .kit{grid-template-columns:1fr}}
   .vbq .soon{margin-top:clamp(26px,3vw,40px);padding-top:22px;border-top:1px solid #E7DFD4;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline}
   .vbq .soon b{font:500 11px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6E6862}
   .vbq .soon span{font:500 15px/1.4 'Inter Tight',Inter,sans-serif;color:#1E1712}
@@ -64,34 +75,36 @@
 <section class="vbq" id="vp-boutique" aria-label="La collection VAURE">
   <div class="in">
     <div class="hd">
-      <div><p class="k">Pour commencer</p><h2>Nos essentiels</h2></div>
-      <ul class="tabs" role="list">
-        <li><button type="button" data-f="all" aria-pressed="true">Tout</button></li>
-        <li><button type="button" data-f="base" aria-pressed="false">Les essentiels</button></li>
-        <li><button type="button" data-f="force" aria-pressed="false">Renforcement</button></li>
-        <li><button type="button" data-f="recup" aria-pressed="false">Récupération</button></li>
-        
-      </ul>
+      <div><h2>Le kit VAURE</h2></div>
     </div>
+    <div class="kit">
+      <figure><img src="{{ 'vaure-kit-vue-dessus.webp' | asset_url }}" alt="Le kit VAURE couleur chocolat vu du dessus" loading="lazy" width="1200" height="1200"></figure>
+      <div class="kt">
+        <p class="kp">49,90 €</p>
+        <p class="kd">Tout le nécessaire pour le Pilates à la maison, dans une seule couleur chocolat qui reste jolie dans ton salon.</p>
+        <ul><li>Un petit ballon</li><li>Un cercle de Pilates</li><li>3 bandes en tissu, trois tensions</li><li>Une brique</li><li>2 sliders</li><li>Un rouleau</li></ul>
+        <a class="kb" href="#vp-attente">Être prévenue du lancement</a>
+        <p class="kn">Paiement sécurisé. 14 jours pour changer d'avis.</p>
+      </div>
+    </div>
+    <h3 class="dd">Ce qu'il y a dedans</h3>
     <ul class="vgr">
-      <li class="vbr" data-c="base"><div class="ph"><img src="{{ 'vaure-tapis.webp' | asset_url }}" alt="Le tapis VAURE à moitié roulé au sol" loading="lazy" width="800" height="1000"><span class="tag d">Pour bien débuter</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
-        <p class="nm">Le tapis <span>6 mm</span></p><p class="ac">Ta zone de séance. Il ne glisse pas, il se roule et se range.</p><p class="note">Prix dévoilé au lancement</p><a class="go" href="#vp-attente">Recevoir l'alerte par e-mail</a></li>
-      <li class="vbr" data-c="base force"><div class="ph"><img src="{{ 'vaure-cercle.webp' | asset_url }}" alt="Le cercle de Pilates VAURE posé au sol" loading="lazy" width="800" height="1000"><span class="tag">Au lancement</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
-        <p class="nm">Le cercle <span>38 cm</span></p><p class="ac">Tu le serres, il résiste. Bras, intérieur des cuisses.</p><p class="note">Prix dévoilé au lancement</p><a class="go" href="#vp-attente">Recevoir l'alerte par e-mail</a></li>
-      <li class="vbr" data-c="base force"><div class="ph"><img src="{{ 'vaure-ballon.webp' | asset_url }}" alt="Le petit ballon VAURE posé au sol" loading="lazy" width="800" height="1000"><span class="tag">Au lancement</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
-        <p class="nm">Le petit ballon <span>25 cm</span></p><p class="ac">Un peu d'instabilité pour faire travailler les muscles profonds.</p><p class="note">Prix dévoilé au lancement</p><a class="go" href="#vp-attente">Recevoir l'alerte par e-mail</a></li>
-      <li class="vbr" data-c="force"><div class="ph"><img src="{{ 'vaure-bandes.webp' | asset_url }}" alt="Les 3 bandes élastiques en tissu VAURE" loading="lazy" width="800" height="1000"><span class="tag">Au lancement</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
-        <p class="nm">Les 3 bandes <span>tissu</span></p><p class="ac">Douce, moyenne, forte. Fessiers et cuisses, sans rouler sur la peau.</p><p class="note">Prix dévoilé au lancement</p><a class="go" href="#vp-attente">Recevoir l'alerte par e-mail</a></li>
-      <li class="vbr" data-c="base force"><div class="ph"><img src="{{ 'vaure-brique-sliders.webp' | asset_url }}" alt="La brique et les deux sliders VAURE" loading="lazy" width="800" height="1000"><span class="tag">Au lancement</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
-        <p class="nm">Brique et sliders <span>la paire</span></p><p class="ac">La brique pour bien te placer, les sliders pour glisser lentement.</p><p class="note">Prix dévoilé au lancement</p><a class="go" href="#vp-attente">Recevoir l'alerte par e-mail</a></li>
-      <li class="vbr" data-c="recup"><div class="ph"><img src="{{ 'vaure-rouleau-dos.webp' | asset_url }}" alt="Une femme allongée sur le rouleau VAURE, le haut du dos relâché" loading="lazy" width="800" height="1000"><span class="tag">Au lancement</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
-        <p class="nm">Le rouleau <span>30 cm</span></p><p class="ac">En fin de séance, pour relâcher le haut du dos.</p><p class="note">Prix dévoilé au lancement</p><a class="go" href="#vp-attente">Recevoir l'alerte par e-mail</a></li>
+      <li class="vbr" data-c="base force"><div class="ph"><img src="{{ 'vaure-cercle.webp' | asset_url }}" alt="Le cercle de Pilates VAURE posé au sol" loading="lazy" width="800" height="1000"><span class="tag">Dans le kit</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+        <p class="nm">Le cercle <span>38 cm</span></p><p class="ac">Tu le serres, il résiste. Bras, intérieur des cuisses.</p></li>
+      <li class="vbr" data-c="base force"><div class="ph"><img src="{{ 'vaure-ballon.webp' | asset_url }}" alt="Le petit ballon VAURE posé au sol" loading="lazy" width="800" height="1000"><span class="tag">Dans le kit</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+        <p class="nm">Le petit ballon <span>25 cm</span></p><p class="ac">Un peu d'instabilité pour faire travailler les muscles profonds.</p></li>
+      <li class="vbr" data-c="force"><div class="ph"><img src="{{ 'vaure-bandes.webp' | asset_url }}" alt="Les 3 bandes élastiques en tissu VAURE" loading="lazy" width="800" height="1000"><span class="tag">Dans le kit</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+        <p class="nm">Les 3 bandes <span>tissu</span></p><p class="ac">Douce, moyenne, forte. Fessiers et cuisses, sans rouler sur la peau.</p></li>
+      <li class="vbr" data-c="base force"><div class="ph"><img src="{{ 'vaure-brique-sliders.webp' | asset_url }}" alt="La brique et les deux sliders VAURE" loading="lazy" width="800" height="1000"><span class="tag">Dans le kit</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+        <p class="nm">Brique et sliders <span>la paire</span></p><p class="ac">La brique pour bien te placer, les sliders pour glisser lentement.</p></li>
+      <li class="vbr" data-c="recup"><div class="ph"><img src="{{ 'vaure-rouleau-dos.webp' | asset_url }}" alt="Une femme allongée sur le rouleau VAURE, le haut du dos relâché" loading="lazy" width="800" height="1000"><span class="tag">Dans le kit</span><button class="lk" type="button" aria-pressed="false" aria-label="Ajouter à mes envies"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+        <p class="nm">Le rouleau <span>30 cm</span></p><p class="ac">En fin de séance, pour relâcher le haut du dos.</p></li>
     </ul>
     <div class="cmp">
       <h3>Quel accessoire pour quoi ?</h3>
       <div class="sc"><table>
         <thead><tr><th scope="col">Produit</th><th scope="col">À quoi il sert</th><th scope="col">Ce qu'il fait travailler</th><th scope="col">Niveau</th></tr></thead>
-        <tbody><tr><th scope="row">Le tapis</th><td>La base de chaque séance : confort et adhérence</td><td>Tout le corps</td><td><span class="lv" aria-label="Tous niveaux"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><th scope="row">Le cercle</th><td>Tu le serres : il résiste</td><td>Bras, intérieur des cuisses</td><td><span class="lv" aria-label="Débutante à confirmée"><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><th scope="row">Le petit ballon</th><td>Un peu d'instabilité</td><td>Ventre, muscles profonds</td><td><span class="lv" aria-label="Débutante à confirmée"><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><th scope="row">Les 3 bandes</th><td>Trois tensions, de douce à forte</td><td>Fessiers, cuisses</td><td><span class="lv" aria-label="Débutante à confirmée"><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><th scope="row">Brique et sliders</th><td>Se placer, puis glisser lentement</td><td>Gainage, jambes</td><td><span class="lv" aria-label="Débutante à confirmée"><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><th scope="row">Le rouleau</th><td>Relâcher après la séance</td><td>Haut du dos</td><td><span class="lv" aria-label="Tous niveaux"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr></tbody>
+        <tbody><tr><th scope="row">Le cercle</th><td>Tu le serres : il résiste</td><td>Bras, intérieur des cuisses</td><td><span class="lv" aria-label="Débutante à confirmée"><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><th scope="row">Le petit ballon</th><td>Un peu d'instabilité</td><td>Ventre, muscles profonds</td><td><span class="lv" aria-label="Débutante à confirmée"><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><th scope="row">Les 3 bandes</th><td>Trois tensions, de douce à forte</td><td>Fessiers, cuisses</td><td><span class="lv" aria-label="Débutante à confirmée"><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><th scope="row">Brique et sliders</th><td>Se placer, puis glisser lentement</td><td>Gainage, jambes</td><td><span class="lv" aria-label="Débutante à confirmée"><i class="on"></i><i class="on"></i><i></i></span></td></tr><tr><th scope="row">Le rouleau</th><td>Relâcher après la séance</td><td>Haut du dos</td><td><span class="lv" aria-label="Tous niveaux"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr></tbody>
       </table></div>
       <div class="rs"><span>Paiement sécurisé</span><span>14 jours pour changer d'avis</span><span>Vendu à l'unité</span><span>On répond à tes questions</span></div>
     </div>
