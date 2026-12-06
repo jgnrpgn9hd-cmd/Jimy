@@ -2,7 +2,7 @@
 (même épaisseur de trait, bouts coupés net, hauteur 100)."""
 import math, json, sys
 
-def logo(t=12, gap=30, mid=0.70, color='#1E1712', ecolor=None, aw=78, crossbar=True, uid='v'):
+def logo(t=12, gap=30, mid=0.70, color='#1E1712', ecolor=None, aw=78, crossbar=True, uid='v', egap=0.95):
     H = 100.0
     h = t / 2
     parts = []
@@ -30,7 +30,7 @@ def logo(t=12, gap=30, mid=0.70, color='#1E1712', ecolor=None, aw=78, crossbar=T
     rr = (mid_y - top) / 2
     parts.append(f'<path d="M{x+h:.2f} {H+20} L{x+h:.2f} {top:.2f} L{x+rw-h-rr:.2f} {top:.2f} A{rr:.2f} {rr:.2f} 0 0 1 {x+rw-h-rr:.2f} {mid_y:.2f} L{x+h:.2f} {mid_y:.2f}" fill="none" stroke-linejoin="miter"/>')
     parts.append(f'<path d="M{x+rw*0.48:.2f} {mid_y:.2f} L{x+rw-h+2:.2f} {H+12:.2f}" fill="none"/>')
-    x += rw + gap * 0.95
+    x += rw + gap * egap
     # E : trois traits, celui du milieu plus court
     ew = 58
     bars = f'<path d="M{x:.2f} {h:.2f} H{x+ew:.2f} M{x:.2f} {H/2:.2f} H{x+ew*mid:.2f} M{x:.2f} {H-h:.2f} H{x+ew:.2f}" fill="none" stroke="{ecolor or color}"/>'
