@@ -900,3 +900,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Document pour Énora : diapo 10 « Leurs sites en un coup d'œil » ajoutée (16 diapos), sommaire à jour.
 - Étude de marché (Scutify_Mes_concurrents_VAURE_Pilates.xlsx) mise à jour à l'offre actuelle (kit chocolat 49,90 €, sans tapis ni défi).
 - Dossier à envoyer : branding/Dossier_Enora/ + Dossier_Enora.zip (PDF, pptx, étude de marché, questionnaire à copier dans Google Forms, mail, captures, 3 logos).
+- Jairo : « pas 3 logos, 3 noms différents » → diapo « 3 logos, 3 noms » : VAURE (Pilates), VAURIVA (même dessin à traits fins), STUDIO GALBE (GALBE en Inter Tight 300 + E à 3 traits, STUDIO au-dessus). Dossier_Enora (Logos/, PDF, pptx) et zip mis à jour.

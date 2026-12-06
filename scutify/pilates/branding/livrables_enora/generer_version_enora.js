@@ -39,7 +39,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
     ['Statistiques vérifiées', '8', 'Fait, avec les sources'],
     ['Concurrents et leurs prix', '9-10', 'Fait, avec les captures de leurs sites'],
     ['3 noms de marque en .com', '11', 'Libres le 06/12. Recherche INPI en cours'],
-    ['3 logos', '12', 'Fait'],
+    ['3 logos (un par nom)', '12', 'Fait'],
     ['3 palettes de couleurs', '13', 'Fait'],
     ['2 typographies', '14', 'Fait'],
     ['Questionnaire clients', '15', 'Écrit, diffusion en cours'],
@@ -164,15 +164,15 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
   tx(s, "Les 3 .com sont libres (registre des .com vérifié le 06/12/2026). Avant de réserver, je vérifie que le nom n'est pas déjà déposé à l'INPI.", { x: 0.6, y: 4.35, w: 8.8, h: 0.5, fontSize: 10.5, color: C.text2 });
 
   // 11 Logos
-  s = sl('3 PROPOSITIONS DE LOGO');
-  const LG = [['logo_n1.png', 1292, 'Proposition 1', 'Traits fins, lettres reliées. Barre du A et E décollés (3 traits, celui du milieu plus court).'],
-    ['logo_n8.png', 1231, 'Proposition 2', 'Lettres séparées, A sans barre, E en aqua.'],
-    ['logo_n9.png', 1390, 'Proposition 3', 'Lettres séparées, R carré, traits très fins.']];
-  LG.forEach(([f, w, t, d], i) => { const y = 1.05 + i * 1.38, h = 0.95;
+  s = sl('3 LOGOS, 3 NOMS');
+  const LG = [['logo_n1.png', 1292, 340, 'VAURE Pilates', 'Traits fins, lettres reliées. Barre du A et E décollés, 3 traits, celui du milieu plus court.'],
+    ['logo_vauriva.png', 1758, 340, 'Vauriva', 'Le même dessin, appliqué à un nom inventé, plus doux. Les deux A gardent leur barre décollée.'],
+    ['logo_studiogalbe.png', 1357, 459, 'Studio Galbe', 'GALBE en grand, STUDIO en petit au-dessus. Le E à 3 traits fait le lien avec les deux autres.']];
+  LG.forEach(([f, wp, hp, t, d], i) => { const y = 1.05 + i * 1.38; let h = i === 2 ? 1.15 : 0.9, w = h * wp / hp; if (w > 4.6) { w = 4.6; h = w * hp / wp; }
     s.addShape(pres.shapes.LINE, { x: 0.6, y: y - 0.06, w: 8.8, h: 0, line: { color: 'D9D4CF', width: 0.75 }, objectName: 'ligne logo ' + (i + 1) });
-    s.addImage({ path: A + f, x: 0.6, y: y + 0.1, w: h * w / 340, h, altText: 'Logo ' + t });
-    tx(s, t.toUpperCase(), { x: 5.4, y: y + 0.2, w: 4.0, h: 0.3, fontSize: 10, bold: true, charSpacing: 2 });
-    tx(s, d, { x: 5.4, y: y + 0.55, w: 4.0, h: 0.6, fontSize: 11.5 }); });
+    s.addImage({ path: A + f, x: 0.6, y: y + 0.08, w, h, altText: 'Logo ' + t });
+    tx(s, t.toUpperCase(), { x: 5.6, y: y + 0.15, w: 3.8, h: 0.3, fontSize: 10, bold: true, charSpacing: 2 });
+    tx(s, d, { x: 5.6, y: y + 0.5, w: 3.8, h: 0.75, fontSize: 11 }); });
   note(s, 'Des logos simples, faits pour être reconnus vite, en noir sur blanc comme en couleur.');
 
   // 12 Palettes
