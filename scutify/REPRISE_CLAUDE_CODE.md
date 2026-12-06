@@ -877,3 +877,7 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - 06/12 LOGO FINAL = n° 1 des 100 + barre du A décollée des jambes (comme le E) : branding/logo_officiel_VAURE/final_n1/ (SVG chocolat/blanc/noir/aqua, PNG, icône Instagram, favicon, présentation, LISEZ-MOI). Site : snippets/vaure-logo.liquid + favicon dans vaure-theme-init. Charte mise à jour (branding/charte_2027).
 - 06/12 4 bénéfices émotionnels (méthode Scutify 4 étapes) pour le kit chocolat 49,90 € : branding/4_benefices_emotionnels_kit_VAURE.docx (prix du studio, horaires, bazar d'accessoires, peur de débuter).
 - 06/12 Bénéfices réécrits « moins IA » (ton parlé, détails concrets) dans le docx.
+
+## 06/12 – PowerPoint des 4 bénéfices émotionnels
+- `scutify/pilates/branding/VAURE_4_benefices_emotionnels.pptx` (7 diapos, aqua #85CED1 + chocolat, logo final n°1) : couverture, les 4 phrases, 1 diapo par bénéfice (situation / émotion / produit / phrase), règles suivies. Généré par `generer_powerpoint_benefices.js` (pptxgenjs).
+- Correctif : les PNG `vaure-logo-chocolat.png` et `vaure-logo-blanc.png` (final_n1) étaient rognés en haut et en bas ; refaits en 2400×576.
