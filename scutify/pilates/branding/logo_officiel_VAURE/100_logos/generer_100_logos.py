@@ -25,9 +25,11 @@ def A(x, t, s, st):
     split = st.startswith('split'); g = s/2 + a if split else 0
     out = [bd(cx-g, 0, x+a, H, t), bd(cx+g, 0, x+w-a, H, t)]
     yb = 64; f = yb / H
-    li = (cx-g) + (x - (cx-g)) * f + a
-    ri = (cx+g) + ((x+w) - (cx+g)) * f - a
-    if st.endswith('bar'):
+    li = (cx-g) + ((x+a) - (cx-g)) * f + a        # bord intérieur de la jambe gauche à la hauteur de la barre
+    ri = (cx+g) + ((x+w-a) - (cx+g)) * f - a      # bord intérieur de la jambe droite
+    if st.endswith('floatbar'):
+        out.append(bh(li + s, ri - s, yb, t))          # barre décollée des jambes, comme le E
+    elif st.endswith('bar'):
         out.append(bh(li + (s if split else 0), ri - (s if split else 0), yb, t))
     elif st.endswith('dot'):
         out.append(f'<circle cx="{cx:.2f}" cy="{yb+4:.2f}" r="{t*0.75:.2f}"/>')
@@ -67,8 +69,9 @@ def logo(t, gap, vs, as_, us, rs, mid, ecol, color='#1E1712'):
     p, w = U(x, t, s, us); parts += p; x += w + gap
     p, w = R(x, t, s, rs); parts += p; x += w + gap * 0.55
     p, w = E(x, t, mid, ecol); parts += p; x += w
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 {x+4:.1f} {H:.0f}" role="img" aria-label="VAURE" '
-            f'style="color:{color}"><g fill="{color}">{"".join(parts)}</g></svg>')
+    body = "".join(parts).replace('stroke="currentColor"', f'stroke="{color}"')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 {x+4:.1f} {H:.0f}" role="img" aria-label="VAURE">'
+            f'<g fill="{color}">{body}</g></svg>')
 
 if __name__ == '__main__':
     random.seed(7)
