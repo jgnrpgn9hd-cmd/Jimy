@@ -887,3 +887,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Jairo (photo de la fiche Scutify) : « aucun nom de marque, juste tu réponds 4 fois à ça ». Nouveau fichier `scutify/pilates/branding/4_benefices_emotionnels.pptx` (5 diapos : couverture + 1 diapo par bénéfice reprenant mot pour mot les questions Étape 1 à 4 de la fiche, avec la réponse). Aucun « VAURE » nulle part. L'ancien VAURE_4_benefices_emotionnels.pptx est supprimé. Script : generer_4_benefices.js.
 - Réponses simplifiées (version courte validée par Jairo) mises dans 4_benefices_emotionnels.pptx, titres « Bénéfice 1 » à « Bénéfice 4 ».
 - Relecture selon la fiche Scutify : étape 3 = le PRODUIT (le kit et ses pièces nommées), étape 4 = situation + émotion + produit en une phrase « de magasin ». Réponses corrigées dans 4_benefices_emotionnels.pptx (toujours sans nom de marque).
+
+## 06/12 – Fichier complet des livrables d'Énora (séance branding du 27/11)
+- Jairo a envoyé les fiches Scutify « Branding » et « Bénéfices émotionnels » + les notes Gemini de la séance du 27/11 : « fais tout ce qu'a demandé Énora ».
+- `scutify/pilates/branding/Branding_livrables_Enora.pptx` (15 diapos, aqua) : liste d'Énora avec état, qui on est (cible, valeurs, personnalité, ton, unicité), forces = arguments directs, SWOT, 4 bénéfices émotionnels, 4 fonctionnels (avec « à vérifier »), 4 statistiques sourcées, concurrents (graphique des prix), 3 noms .com, 3 logos (n°1, 8, 9), 3 palettes, 2 typographies (Inter Tight / Inter), questionnaire (13 questions mises à jour pour le kit sans programme), ce qu'il reste à faire pour Jairo.
+- Mis à jour pour l'offre actuelle : kit chocolat 8 accessoires à 49,90 €, sans tapis ni défi 30 jours.
+- Non revérifié : disponibilité des .com (réseau bloque RDAP/whois) → reste « libres le 29/11, à revérifier GoDaddy + INPI ».
+- Script + images : `branding/livrables_enora/`.
