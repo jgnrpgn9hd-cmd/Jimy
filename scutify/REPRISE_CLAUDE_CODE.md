@@ -881,3 +881,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 ## 06/12 – PowerPoint des 4 bénéfices émotionnels
 - `scutify/pilates/branding/VAURE_4_benefices_emotionnels.pptx` (7 diapos, aqua #85CED1 + chocolat, logo final n°1) : couverture, les 4 phrases, 1 diapo par bénéfice (situation / émotion / produit / phrase), règles suivies. Généré par `generer_powerpoint_benefices.js` (pptxgenjs).
 - Correctif : les PNG `vaure-logo-chocolat.png` et `vaure-logo-blanc.png` (final_n1) étaient rognés en haut et en bas ; refaits en 2400×576.
+- Jairo : « on n'a pas encore créé de logo, prends juste la couleur ». Logo retiré du PowerPoint, remplacé par le nom VAURE en texte simple (couleurs inchangées). Le logo reste dans le dossier branding et sur le thème (non publié) en attendant.
