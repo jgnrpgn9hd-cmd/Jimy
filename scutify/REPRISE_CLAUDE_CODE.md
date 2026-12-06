@@ -894,3 +894,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Mis à jour pour l'offre actuelle : kit chocolat 8 accessoires à 49,90 €, sans tapis ni défi 30 jours.
 - Non revérifié : disponibilité des .com (réseau bloque RDAP/whois) → reste « libres le 29/11, à revérifier GoDaddy + INPI ».
 - Script + images : `branding/livrables_enora/`.
+- Version propre à envoyer à Énora : branding/Branding_Jairo_pour_Enora.pptx + .pdf (écrite à la 1re personne par Jairo, sommaire au lieu de la liste « toi », plus de notes « Énora : », prochaines étapes). Script : livrables_enora/generer_version_enora.js.
