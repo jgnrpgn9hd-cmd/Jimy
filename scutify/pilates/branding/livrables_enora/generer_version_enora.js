@@ -37,13 +37,13 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
     ['4 bénéfices émotionnels', '6', 'Fait'],
     ['4 bénéfices fonctionnels', '7', 'Fait, chiffres à confirmer avec la fiche technique'],
     ['Statistiques vérifiées', '8', 'Fait, avec les sources'],
-    ['Concurrents et leurs prix', '9', 'Fait. Captures Canva en cours'],
-    ['3 noms de marque en .com', '10', 'Libres le 29/11. Vérification INPI en cours'],
-    ['3 logos', '11', 'Fait'],
-    ['3 palettes de couleurs', '12', 'Fait'],
-    ['2 typographies', '13', 'Fait'],
-    ['Questionnaire clients', '14', 'Écrit, diffusion en cours'],
-    ['Prochaines étapes', '15', '']];
+    ['Concurrents et leurs prix', '9-10', 'Fait, avec les captures de leurs sites'],
+    ['3 noms de marque en .com', '11', 'Libres le 06/12. Recherche INPI en cours'],
+    ['3 logos', '12', 'Fait'],
+    ['3 palettes de couleurs', '13', 'Fait'],
+    ['2 typographies', '14', 'Fait'],
+    ['Questionnaire clients', '15', 'Écrit, diffusion en cours'],
+    ['Prochaines étapes', '16', '']];
   s.addTable(rows, { x: 0.6, y: 1.05, w: 8.8, colW: [4.0, 0.8, 4.0], rowH: 0.28, fontSize: 10, color: '1E1712', fontFace: 'Arial',
     border: { type: 'solid', pt: 0.5, color: 'D9D4CF' }, fill: { color: 'FFFFFF' }, margin: [0.03, 0.08, 0.03, 0.08], valign: 'middle' });
 
@@ -135,10 +135,23 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
     { text: 'Osmose : 5. Fitcore : 5.', options: { breakLine: true } },
     { text: 'Refyn : anneau, ballon, 3 bandes, poids, programme vidéo.', options: { breakLine: true } },
     { text: 'Studio : 25 à 35 € la séance.' }], { x: 6.4, y: 1.2, w: 3.0, h: 2.6, fontSize: 11, paraSpaceAfter: 5 });
-  tx(s, "Les captures d'écran de leurs sites (images, couleurs, prix) sont en cours sur Canva.", { x: 6.4, y: 3.95, w: 3.0, h: 0.9, fontSize: 10, color: C.text2 });
+  tx(s, 'Les captures de leurs sites sont sur la diapo suivante.', { x: 6.4, y: 3.95, w: 3.0, h: 0.9, fontSize: 10, color: C.text2 });
   note(s, 'Prix relevés sur les sites le 29/11/2026.');
 
-  // 10 Noms
+  // 10 Captures
+  s = sl('LEURS SITES EN UN COUP D\'ŒIL');
+  const CAP = [['refyn.png', 'Refyn : couleurs bordeaux, ambiance cadeau, livraison relais offerte.'],
+    ['gaia-core.png', 'Gaia Core : 49 € (59 € barré), 1 mois de vidéos offert.'],
+    ['osmose.png', 'Osmose : 49,90 € (89,90 € barré, -44 %).'],
+    ['fitcore.png', 'Fitcore : 79,99 € (99,99 € barré), kit rose.'],
+    ['betterme.png', "BetterMe : d'abord une application, le matériel vient en plus."]];
+  CAP.forEach(([f, t], i) => { const x = 0.6 + (i % 3) * 2.97, y = 0.98 + Math.floor(i / 3) * 2.08;
+    s.addImage({ path: '/home/user/Jimy/scutify/pilates/branding/concurrents_captures/' + f, x, y, w: 2.6, h: 2.6 * 850 / 1366, line: { color: 'D9D4CF', width: 0.5 }, altText: 'Capture du site ' + t.split(' :')[0] });
+    tx(s, t, { x, y: y + 1.66, w: 2.8, h: 0.34, fontSize: 8.5 }); });
+  tx(s, 'Ce que je retiens : presque tous affichent des prix barrés. Je ne le ferai pas : un prix, un seul, et vrai.', { x: 6.54, y: 3.3, w: 2.8, h: 1.6, fontSize: 11, bold: true });
+  note(s, 'Captures faites le 06/12/2026 (pages d\'accueil ou page du kit).');
+
+  // 11 Noms
   s = sl('3 NOMS DE MARQUE EN .COM');
   const N = [['VAURE Pilates', 'vaurepilates.com', 'Garde le nom actuel (vaure.com est déjà pris). Court, se dit facilement en français.'],
     ['Studio Galbe', 'studiogalbe.com', '« Galbe » parle tout de suite à une Française. galbe.com est pris.'],
@@ -148,7 +161,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
     tx(s, n, { x: x + 0.2, y: 1.35, w: 2.4, h: 0.5, fontSize: 18, bold: true });
     tx(s, d, { x: x + 0.2, y: 1.9, w: 2.4, h: 0.3, fontSize: 11, color: '3E9599' });
     tx(s, w, { x: x + 0.2, y: 2.4, w: 2.4, h: 1.5, fontSize: 11.5 }); });
-  tx(s, "Les 3 .com étaient libres sur GoDaddy le 29/11/2026. Avant de réserver, je vérifie que le nom n'est pas déjà déposé à l'INPI.", { x: 0.6, y: 4.35, w: 8.8, h: 0.5, fontSize: 10.5, color: C.text2 });
+  tx(s, "Les 3 .com sont libres (registre des .com vérifié le 06/12/2026). Avant de réserver, je vérifie que le nom n'est pas déjà déposé à l'INPI.", { x: 0.6, y: 4.35, w: 8.8, h: 0.5, fontSize: 10.5, color: C.text2 });
 
   // 11 Logos
   s = sl('3 PROPOSITIONS DE LOGO');
@@ -196,7 +209,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
 
   // 15 À faire
   s = sl('PROCHAINES ÉTAPES');
-  const T = ['Diffuser le questionnaire et récolter les réponses.', "Finir les captures d'écran des concurrents sur Canva.",
+  const T = ['Diffuser le questionnaire et récolter les réponses.', "Mettre les captures des concurrents sur Canva pour les comparer.",
     "Vérifier le nom choisi à l'INPI, puis réserver le .com.",
     'Recevoir la fiche technique du kit (matières, résistances, dimensions).', 'Choisir avec toi 1 nom, 1 logo et 1 palette à la séance de validation.'];
   T.forEach((t, i) => { const y = 1.05 + i * 0.66;
