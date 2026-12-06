@@ -895,3 +895,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Non revérifié : disponibilité des .com (réseau bloque RDAP/whois) → reste « libres le 29/11, à revérifier GoDaddy + INPI ».
 - Script + images : `branding/livrables_enora/`.
 - Version propre à envoyer à Énora : branding/Branding_Jairo_pour_Enora.pptx + .pdf (écrite à la 1re personne par Jairo, sommaire au lieu de la liste « toi », plus de notes « Énora : », prochaines étapes). Script : livrables_enora/generer_version_enora.js.
+- 06/12 « Fais tout » : capture refyn.png faite (branding/concurrents_captures/). Bloqués : autres sites concurrents, INPI et RDAP (hôtes ajoutés à l'environnement avec accord, mais l'accès a ensuite été refusé par le contrôle de sécurité de la session) ; Gmail sans permission (pas d'envoi à Énora, pas de recherche de son adresse) ; Google Forms impossible sans connecteur. Texte du mail et étapes Google Forms donnés à Jairo.
