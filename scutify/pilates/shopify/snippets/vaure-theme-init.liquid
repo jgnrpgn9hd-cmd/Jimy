@@ -160,4 +160,30 @@ html:root:root body .vbe li::before,html:root:root body .vbe li i.sens{display:n
 /* 15. étiquettes des produits : texte simple, pas de pilule */
 html:root:root body .vbq .tag{border-radius:0!important;background:#FFFFFF!important;color:#1E1712!important;letter-spacing:.08em}
 html:root:root body .vbq .tag.d{background:#1E1712!important;color:#fff!important}
+
+/* === Version « très propre, sans image » + Aqua Splash (Pantone 2027, ~#85CED1) — 06/12 === */
+html:root:root body{--vaq:#85CED1;--vaql:#E8F6F6}
+/* aucune image sur l'accueil et sur Notre histoire */
+html:root:root body .vbq .ph,html:root:root body .vbq .kit figure,html:root:root body .vbe li .ph,html:root:root body .vbe li img,html:root:root body .vhs figure,html:root:root body .vhs .top img,html:root:root body .vcn,html:root:root body .vbq .lk{display:none!important}
+/* le kit : un panneau propre, sans photo */
+html:root:root body .vbq .kit{grid-template-columns:1fr!important;background:var(--vaql);padding:clamp(28px,4vw,56px)!important;gap:0!important}
+html:root:root body .vbq .kit .kt{max-width:640px}
+html:root:root body .vbq .kb{background:#1E1712!important}
+/* « Ce qu'il y a dedans » : une liste nette, sans cartes */
+html:root:root body .vbq .vgr{grid-template-columns:repeat(3,1fr)!important;gap:0 32px!important}
+html:root:root body .vbq .vgr li{border-top:1px solid #1E1712;padding:16px 0 26px!important}
+html:root:root body .vbq .vgr li .nm{margin-top:0!important}
+@media (max-width:860px){html:root:root body .vbq .vgr{grid-template-columns:1fr!important}}
+/* bénéfices : texte seul */
+html:root:root body .vbe li{border-top:1px solid #1E1712!important;padding-top:16px!important}
+/* Notre histoire sans photos : colonnes de texte */
+html:root:root body .vhs .top{min-height:0!important;background:var(--vaq)!important;color:#1E1712!important}
+html:root:root body .vhs .top::after{display:none!important}
+html:root:root body .vhs .top h1{color:#1E1712!important}
+html:root:root body .vhs .bl{grid-template-columns:1fr!important;max-width:760px!important;padding-top:clamp(36px,5vw,64px)!important;border-top:1px solid #1E1712}
+html:root:root body .vhs .pr{background:var(--vaql)!important}
+/* couleur d'accent : petits détails en Aqua Splash */
+html:root:root body .vbq .lv i.on{background:#1E1712!important}
+html:root:root body .vbq .soon span::before{background:var(--vaq)!important}
+html:root:root body .vp .wait{background:var(--vaql)!important}
 </style>
