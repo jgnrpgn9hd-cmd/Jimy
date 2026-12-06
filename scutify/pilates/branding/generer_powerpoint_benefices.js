@@ -18,13 +18,12 @@ const THEME = { name: 'VAURE', headFontFace: 'Arial', bodyFontFace: 'Arial',
     objects: [{ placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 1.9, w: 8.4, h: 1.5, fontSize: 38, bold: false, color: C.text1, charSpacing: 2, valign: 'top' }, text: '' } },
               { placeholder: { options: { name: 'body', type: 'body', x: 0.6, y: 3.45, w: 7.5, h: 0.9, fontSize: 16, color: C.text1, valign: 'top' }, text: '' } }] });
   pres.defineSlideMaster({ title: 'CONTENU', background: { color: 'FFFFFF' },
-    objects: [{ placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 0.45, w: 8.8, h: 0.75, fontSize: 26, color: C.text1, charSpacing: 2, valign: 'top' }, text: '' } },
-              { text: { text: 'VAURE', options: { x: 7.9, y: 5.08, w: 1.5, h: 0.25, fontSize: 10, color: '1E1712', charSpacing: 4, align: 'right', margin: 0 } } }],
+    objects: [{ placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 0.45, w: 8.8, h: 0.75, fontSize: 26, color: C.text1, charSpacing: 2, valign: 'top' }, text: '' } }],
     slideNumber: { x: 0.6, y: 5.1, w: 0.6, h: 0.25, fontSize: 9, color: '4C4540' } });
 
   // 1. Couverture
   let s = pres.addSlide({ masterName: 'COUVERTURE' });
-  s.addText('VAURE', { x: 0.6, y: 0.6, w: 3, h: 0.4, fontSize: 16, color: C.text1, charSpacing: 6, margin: 0, isTextBox: true });
+  
   s.addText('LES 4 BÉNÉFICES ÉMOTIONNELS DU KIT', { placeholder: 'title' });
   s.addText('Le kit VAURE couleur chocolat, 49,90 €. Méthode Scutify en 4 étapes.', { placeholder: 'body' });
   s.addNotes('Présentation des 4 bénéfices émotionnels du kit VAURE, construits avec la méthode Scutify.');

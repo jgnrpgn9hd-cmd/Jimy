@@ -883,3 +883,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Correctif : les PNG `vaure-logo-chocolat.png` et `vaure-logo-blanc.png` (final_n1) étaient rognés en haut et en bas ; refaits en 2400×576.
 - Jairo : « on n'a pas encore créé de logo, prends juste la couleur ». Logo retiré du PowerPoint, remplacé par le nom VAURE en texte simple (couleurs inchangées). Le logo reste dans le dossier branding et sur le thème (non publié) en attendant.
 - Site aussi : `snippets/vaure-logo.liquid` affiche maintenant le nom VAURE en texte (Inter Tight 500, capitales espacées), plus de logo dessiné. Favicon = simple rond aqua #85CED1 (dans vaure-theme-init).
+- Correction (Jairo : « reviens comme avant, je parle du fichier ») : site remis comme avant (logo n°1 + favicon E). Dans le PowerPoint seulement, plus aucune marque VAURE (ni logo ni nom en titre/pied de page), juste les couleurs.
