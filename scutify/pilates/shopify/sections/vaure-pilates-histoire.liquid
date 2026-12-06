@@ -1,0 +1,90 @@
+{%- comment -%}
+  Page « Notre histoire » en blocs alternés photo / texte (mécanique vue sur le site d'un élève Scutify, textes VAURE).
+  Uniquement les faits validés sur Léo (fondateur, pseudonyme). Photos : celles du thème.
+{%- endcomment -%}
+<style>
+  .vhs{background:#F8F4EE;color:#1E1712;-webkit-font-smoothing:antialiased}
+  .vhs .top{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;overflow:hidden;background:#3A2820;color:#fff}
+  .vhs .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+  .vhs .top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,23,18,0) 40%,rgba(30,23,18,.55))}
+  .vhs .top .tx{position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px)}
+  .vhs .top p{font:500 13px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F3E6D6;margin:0 0 14px}
+  .vhs .top h1{font:500 clamp(34px,4.6vw,64px)/1.05 'Inter Tight',Inter,sans-serif!important;letter-spacing:.04em!important;text-transform:uppercase;margin:0;color:#fff}
+  .vhs .bl{max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,88px) clamp(16px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+  .vhs .bl+.bl{padding-top:0}
+  .vhs .bl figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#EFE7DC}
+  .vhs .bl img{width:100%;height:100%;object-fit:cover;display:block}
+  .vhs .bl.rv figure{order:2}
+  .vhs .n{font:500 12px/1 Inter,sans-serif;letter-spacing:.24em;color:#8a8178}
+  .vhs h2{font:500 clamp(24px,2.6vw,36px)/1.15 'Inter Tight',Inter,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase;margin:14px 0 0}
+  .vhs .bl p{font:400 17px/1.7 Inter,sans-serif;color:#4c4540;margin:16px 0 0;max-width:46ch}
+  .vhs .bl p b{color:#1E1712;font-weight:600}
+  .vhs .pr{background:#EAD9C4}
+  .vhs .pr .in{max-width:1200px;margin:0 auto;padding:clamp(44px,6vw,88px) clamp(16px,4vw,48px)}
+  .vhs .pr ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px}
+  .vhs .pr li{font:400 17px/1.5 Inter,sans-serif;padding-left:30px;position:relative}
+  .vhs .pr li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:12px;background:linear-gradient(#1E1712,#1E1712) 0 0/100% 2px no-repeat,linear-gradient(#1E1712,#1E1712) 0 5px/70% 2px no-repeat,linear-gradient(#1E1712,#1E1712) 0 10px/100% 2px no-repeat}
+  .vhs .sig{font:500 15px Inter,sans-serif;margin-top:28px}
+  .vhs .end{text-align:center;padding:clamp(48px,7vw,96px) 16px}
+  .vhs .end h2{margin:0 auto;max-width:22ch}
+  .vhs .end p{font:400 17px/1.6 Inter,sans-serif;color:#4c4540;margin:14px auto 0;max-width:46ch}
+  .vhs .end .bt{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .vhs .end a{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+  .vhs .end a.p{background:#1E1712;color:#fff}.vhs .end a.s{border:1px solid #1E1712;color:#1E1712}
+  @media (max-width:760px){.vhs .bl{grid-template-columns:1fr}.vhs .bl.rv figure{order:0}.vhs .pr ul{grid-template-columns:1fr}}
+</style>
+<div class="vhs">
+  <section class="top">
+    <img src="{{ 'vaure-silhouette-rideau.webp' | asset_url }}" alt="Ombre d'une femme qui s'étire derrière un rideau" width="1536" height="1024">
+    <div class="tx"><h1>VAURE, le Pilates chez soi</h1></div>
+  </section>
+
+  <section class="bl">
+    <figure><img src="{{ 'vaure-squat-bande.webp' | asset_url }}" alt="Une femme fait un squat avec une bande élastique dans son salon" loading="lazy" width="1100" height="1173"></figure>
+    <div><h2>La régularité avant tout</h2>
+      <p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps. <b>C'est la régularité.</b></p></div>
+  </section>
+
+  <section class="bl rv">
+    <figure><img src="{{ 'vaure-pont-salon.webp' | asset_url }}" alt="Une femme fait un pont sur un tapis dans son salon" loading="lazy" width="1199" height="1312"></figure>
+    <div><h2>La découverte du Pilates</h2>
+      <p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent <b>le centre du corps et la posture</b>.</p></div>
+  </section>
+
+  <section class="bl">
+    <figure><img src="{{ 'vaure-planche-foulard.webp' | asset_url }}" alt="Une femme fait la planche sur un tapis, dans une chambre lumineuse" loading="lazy" width="1100" height="733"></figure>
+    <div><h2>Ce qui bloquait</h2>
+      <p>En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. Et quand on achète des accessoires de son côté, on se retrouve souvent avec du matériel <b>sans savoir quoi en faire</b>.</p></div>
+  </section>
+
+  <section class="bl rv">
+    <figure><img src="{{ 'vaure-kit-vue-dessus.webp' | asset_url }}" alt="Des accessoires de Pilates posés à plat : tapis, cercle, ballon, bandes, brique" loading="lazy" width="1200" height="1200"></figure>
+    <div><h2>Pourquoi VAURE</h2>
+      <p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, <b>assez beaux pour rester dans le salon</b> plutôt que de finir au fond d'un placard. Quand le matériel est sous tes yeux, la séance est plus facile à lancer.</p></div>
+  </section>
+
+  <section class="pr"><div class="in">
+    <h2>Ce que je te promets</h2>
+    <ul>
+      <li>Des produits choisis pour le Pilates à la maison, dans des couleurs qui vont ensemble.</li>
+      <li>Pas de promesse miracle : on parle de tonus, de posture et de bien-être.</li>
+      <li>Pas de faux avis, pas de fausse promotion, pas de faux compte à rebours.</li>
+      <li>Quelqu'un de l'équipe répond à chacune de tes questions.</li>
+    </ul>
+    <p class="sig">Léo, fondateur de VAURE</p>
+  </div></section>
+
+  <section class="end">
+    <h2>Et si on commençait ensemble ?</h2>
+    <p>La collection arrive bientôt. Laisse ton e-mail sur l'accueil pour être prévenue en premier.</p>
+    <div class="bt"><a class="p" href="/#vp-attente">Être prévenue du lancement</a><a class="s" href="/#vp-boutique">Voir nos essentiels</a></div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "VAURE – notre histoire",
+  "settings": [],
+  "presets": [{ "name": "VAURE – notre histoire" }]
+}
+{% endschema %}

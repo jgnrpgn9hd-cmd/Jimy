@@ -1,0 +1,302 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Caveat:wght@500;600&display=swap">
+<style>
+  .vcta{position:fixed;left:50%;bottom:16px;z-index:60;transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.9,.25,1);width:min(560px,calc(100% - 24px));
+    display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(43,23,16,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    color:#fbf7f2;font-family:'Inter',system-ui,sans-serif;box-shadow:0 18px 40px -12px rgba(20,11,8,.55);-webkit-font-smoothing:antialiased}
+  .vcta.on{transform:translate(-50%,0)}
+  .vcta .t{flex:1;min-width:0;line-height:1.25}
+  .vcta .t b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vcta .t span{font-size:12px;color:#d9c6b5}
+  .vcta a{flex:none;display:inline-flex;align-items:center;gap:8px;background:#2ef27a;color:#2b1710;font-weight:700;font-size:14px;padding:13px 18px;border-radius:999px;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .1s ease-out}
+  .vcta a:active{transform:scale(.96)}
+  @media (max-width:380px){.vcta .t span{display:none}.vcta a{padding:12px 14px}}
+  @media (prefers-reduced-motion:reduce){.vcta{transition:none}}
+  /* Liste d'attente : visuel du kit, prix et petites assurances */
+  .vp .wait .wkit{display:block;width:min(260px,62vw);height:auto;margin:0 auto 34px;border-radius:24px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);transform:rotate(-3deg)}
+  .vp .wait .wperks{list-style:none;padding:0;margin:28px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:14px;color:var(--soft,#d9c6b5)}
+  .vp .wait .wperks li{display:flex;align-items:center;gap:8px}
+  .vp .wait .wperks li::before{content:"";width:12px;height:2px;background:currentColor;opacity:.6}
+  .vp .wait .msg a,.vp .wait .wperks a{color:inherit;text-underline-offset:3px}
+  /* Page épurée : on retire les doublons */
+  .vsb{display:none!important}                                  /* 2e barre collante (doublon de celle-ci) */
+  .vsp{display:none!important}                                  /* bloc « −95 % » : trop « promo », on garde le constat chiffré plus sobre */
+  .vp .compare{display:none!important}                          /* tableau comparatif : doublon du constat */
+  .vc>.in{display:none!important}.vc .vc-pc{margin-top:0}       /* coffret : la photo du kit est déjà dans l'ouverture */
+  .vc .vc-pc h3{font-size:clamp(30px,3.6vw,48px);margin-bottom:28px}
+  /* Chaque bloc se termine par une action */
+  .vnext{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:36px}
+  .vnext a.p{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;background:#2b1710;color:#fbf7f2;font-family:'Inter',system-ui,sans-serif;transition:transform .1s ease-out}
+  .vnext a.p:active{transform:scale(.97)}
+  .vnext a.s{font-size:15px;font-weight:600;color:inherit;text-underline-offset:4px;font-family:'Inter',system-ui,sans-serif}
+  .vnext.dk a.p{background:#2ef27a;color:#2b1710}
+  .vnext.ct{justify-content:center}
+  /* Une seule typo de titres sur tout l'accueil (condensée sportive) */
+  .vof h2,.vse h2,.vnv h2,.vc .vc-pc h3{font-family:'Barlow Condensed','Outfit',sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:-.005em!important;line-height:.92!important;font-size:clamp(40px,5.4vw,76px)!important}
+  .vof h2 em,.vse h2 em,.vnv h2 em,.vc .vc-pc h3 em{font-style:italic!important;font-weight:800!important;color:#552b1d!important}
+  .v3-b h1 em,.v3-b h2 em{color:#552b1d!important}
+  /* Légendes de la mosaïque lisibles sur les photos claires */
+  .vto figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,rgba(20,11,8,0),rgba(20,11,8,.55));pointer-events:none}
+  .vto figcaption{z-index:1}.vto figcaption span{font-size:13px!important;font-weight:600!important;padding:0!important}
+  /* Bloc de réassurance en double avant l'inscription */
+  .vp .promises{display:none!important}
+  .vp .wait .wperks li{display:block}.vp .wait .wperks li::before{display:inline-block;vertical-align:middle;margin-right:8px}
+  .vp .faq .vnext{grid-column:1/-1}
+  /* « Pièce par pièce » en stories (téléphone) : barres de progression, défilement auto, toucher pour avancer */
+  .vst-bars{display:none}
+  @media (max-width:900px){
+    .vc-pc .rw{scroll-behavior:smooth}
+    .vc-pc .vnext{padding:0 16px}
+    .vc-pc figure{flex:0 0 84%!important}
+    .vc-pc .ph{aspect-ratio:4/5;border-radius:18px}
+    .vst-bars{display:flex;gap:4px;padding:0 16px 12px}
+    .vst-bars i{flex:1;height:3px;border-radius:3px;background:rgba(43,23,16,.15);overflow:hidden;position:relative}
+    .vst-bars i b{position:absolute;inset:0;background:#2b1710;transform-origin:left;transform:scaleX(0)}
+    .vst-bars i.done b{transform:none}
+    .vst-bars i.on b{animation:vstp var(--d,3.6s) linear forwards}
+    @keyframes vstp{to{transform:none}}
+  }
+  /* ===== Direction premium : titres serif élégants, boutons chocolat sobres, angles doux, fluo retiré ===== */
+  html body .v3-b h1,html body .v3-b h2,html body .vc h2,html body .vp h2,html body .vof h2,html body .vse h2,html body .vnv h2,html body .vc .vc-pc h3,html body .vto h2,html body .vap h2,html body .vsp h2{
+    font-family:'Fraunces','Outfit',Georgia,serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.025em!important;line-height:1.02!important;font-variation-settings:'opsz' 96}
+  html body .v3-b h1,html body .v3-b h2{font-size:clamp(46px,6.2vw,92px)!important}
+  html body .vc h2,html body .vp h2,html body .vof h2,html body .vse h2,html body .vnv h2,html body .vto h2,html body .vap h2{font-size:clamp(38px,4.8vw,68px)!important}
+  html body .vc .vc-pc h3{font-size:clamp(32px,3.8vw,52px)!important}
+  html body .v3-b h1 em,html body .v3-b h2 em,html body .vc h2 em,html body .vp h2 em,html body .vp h2 .f,html body .vof h2 em,html body .vse h2 em,html body .vnv h2 em,html body .vc-pc h3 em,html body .vto h2 em,html body .vap h2 em{
+    font-style:italic!important;font-weight:300!important;color:#7a4a35!important}
+  html body .vp .prog h2 em,html body .vp .prog h2 .f,html body .vp .wait h2 em,html body .vap h2 em{color:#d9c6b5!important}
+  .vfo blockquote{font-family:'Fraunces','Outfit',Georgia,serif!important;font-weight:300!important;font-style:italic}
+  .vfo blockquote b{font-style:normal;font-weight:500!important}
+  /* Boutons : chocolat plein, angles légers, pas de lueur */
+  .v3-btn,.vc-btn,.vnext a.p,.vof .cta,.vse .go,.vnv .res a.p,.vp .btn,.vap .btn,.vf-end a,.vcta a{
+    background:#2b1710!important;color:#fbf7f2!important;border-radius:4px!important;box-shadow:none!important;font-weight:600!important;letter-spacing:.02em}
+  .vp .prog .vnext a.p,.vfo .vnext a.p,.vp .wait .btn,.vap .btn,.vf-end a,.vcta a{background:#f4ece2!important;color:#2b1710!important}
+  .vnv .res a.s{border-radius:4px!important}
+  .vp .wait .field{border-radius:6px!important}
+  .vp .wait .field .btn{border-radius:4px!important}
+  /* Barre collante : plus discrète */
+  .vcta{border-radius:8px!important;padding:8px 8px 8px 16px!important}
+  /* Angles doux partout (fini les grosses bulles) */
+  .v3-ph,.vof .ph,.vse .card,.vnv .card,.vto figure,.vc-pc .ph,.vnv .opts button,.vp .faq details,.vp .safe{border-radius:6px!important}
+  .vse .tabs button{border-radius:4px!important}
+  /* Repères et puces : chocolat au lieu du fluo */
+  .vof .k::before,.vse .k::before,.vnv .k::before,.vto .k::before,.v3-b .k::before,.vp .kicker::before{background:#552b1d!important}
+  .vp .prog .kicker::before,.vp .wait .kicker::before,.vap .k::before{background:#c4a284!important}
+  .v3-tag i{display:none}
+  .vse .bar i[style*="2ef27a"]{background:#c4a284!important}
+  .vse li i[style*="2ef27a"]{background:#c4a284!important}
+  .vp .pain .fact.good .n span{background:none!important;box-shadow:inset 0 -3px 0 #552b1d}
+  /* Fin des traces sportives fluo : appli, défi, film (sauf l'écran de l'appli, qui reste l'appli) */
+  html body .vap .k{color:#c4a284!important}
+  html body .vap li b{color:#c4a284!important}
+  html body .vap li h3{font-family:'Fraunces','Outfit',Georgia,serif!important;font-weight:400!important;text-transform:none!important;font-size:24px!important;line-height:1.1!important;letter-spacing:-.01em}
+  html body .vap .try{background:#f4ece2!important;color:#2b1710!important}
+  html body .vp .timeline .bar{background:#c4a284!important}
+  html body .vp .step::before{border-color:#c4a284!important}
+  html body .vp .step .d{color:#c4a284!important}
+  html body .vp .prog .kicker{color:#d9c6b5!important}
+  html body .vf-end p{font-family:'Fraunces','Outfit',Georgia,serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.02em}
+  html body .v3{--fluo:#7a4a35}  /* repères de l'ouverture : chocolat, plus de fluo */
+  /* ===== De la vie, sans effet « IA » ===== */
+  /* Grain argentique léger sur les photos : moins lisse, plus vrai */
+  .vc-pc .ph,.vof .ph,.v3-ph{position:relative}
+  .vto figure::before,.vc-pc .ph::after,.vof .ph::after,.v3-ph::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.16;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* Légendes de la mosaïque écrites à la main, comme dans un carnet */
+  .vto figcaption span{font-family:'Caveat',cursive!important;font-size:24px!important;font-weight:600!important;letter-spacing:0!important;transform:rotate(-2.5deg);transform-origin:left bottom;text-shadow:0 1px 12px rgba(0,0,0,.5)!important}
+  .vto figure:nth-child(even) figcaption span{transform:rotate(2deg)}
+  @media (max-width:760px){.vto figcaption span{font-size:19px!important}}
+  /* Photos qui « respirent » doucement en entrant à l'écran */
+  @media (prefers-reduced-motion:no-preference){
+    .vto figure.vis img,.vc-pc .ph img{animation:vbreath 9s ease-out both}
+    @keyframes vbreath{from{transform:scale(1.08)}to{transform:scale(1)}}
+  }
+  /* Aujourd'hui : la vraie date et la séance du jour */
+  .vauj{background:#fbf7f2;border-top:1px solid #eadfd2;border-bottom:1px solid #eadfd2;font-family:'Inter',system-ui,sans-serif;color:#2b1710;-webkit-font-smoothing:antialiased}
+  .vauj .in{max-width:1200px;margin:0 auto;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+  .vauj .d{font-family:'Caveat',cursive;font-size:30px;line-height:1;color:#7a4a35;white-space:nowrap}
+  .vauj .s{flex:1;min-width:220px;font-size:15px;line-height:1.45}
+  .vauj .s b{font-weight:600}
+  .vauj .s span{color:#7a5a48}
+  .vauj .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7a4a35;margin-right:8px;vertical-align:middle;animation:vpulse 2.4s ease-in-out infinite}
+  @keyframes vpulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .vauj a{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:4px;background:#2b1710;color:#fbf7f2;font-weight:600;font-size:14px;text-decoration:none}
+  @media (max-width:760px){.vauj .in{padding:18px 16px}.vauj a{width:100%;justify-content:center}}
+  @media (prefers-reduced-motion:reduce){.vauj .live{animation:none}}
+  /* ===== Ambiance beige clair (référence « couverture magazine ») : le chocolat reste pour les boutons et l'inscription ===== */
+  html body .van{background:#e9dfd2;color:#3d2a20}html body .van a{color:#2b1710}
+  html body section.vap{background:#efe7dc;color:#2b1710}
+  html body section.vap::before{background:repeating-linear-gradient(-58deg,rgba(43,23,16,.03) 0 2px,transparent 2px 22px)}
+  html body section.vap .k{color:#7a4a35!important}html body section.vap .k::before{background:#7a4a35!important}
+  html body section.vap h2 em{color:#7a4a35!important}html body section.vap li b{color:#7a4a35!important}
+  html body section.vap .lead,html body section.vap .mus{color:#5a4134}html body section.vap .mus b{color:#2b1710}html body section.vap li p{color:#6b5446}
+  html body section.vap .btn,html body section.vap .try{background:#2b1710!important;color:#fbf7f2!important}
+  html body section.vap .frame{box-shadow:0 0 0 2px #d9cbbb,0 40px 90px -30px rgba(43,23,16,.45)}
+  html body .vp .prog{background:#e9dfd2;color:#2b1710}
+  html body .vp .prog .kicker{color:#7a4a35!important}html body .vp .prog .kicker::before{background:#7a4a35!important}
+  html body .vp .prog h2 em,html body .vp .prog h2 .f{color:#7a4a35!important}
+  html body .vp .prog .step p{color:#6b5446}html body .vp .timeline::before{background:rgba(43,23,16,.15)}
+  html body .vp .timeline .bar{background:#7a4a35!important}html body .vp .step::before{background:#e9dfd2;border-color:#7a4a35!important}html body .vp .step .d{color:#7a4a35!important}
+  html body .vp .prog .vnext a.p,html body .vfo .vnext a.p{background:#2b1710!important;color:#fbf7f2!important}
+  html body .vfo{background:#efe7dc;color:#2b1710}html body .vfo .k{color:#7a4a35}
+  html body .vfo .who{border-top-color:rgba(43,23,16,.16)}html body .vfo .who span{color:#6b5446}html body .vfo .who a{color:#2b1710}
+  /* Les 4 bénéfices */
+  .vbe{background:#f7f1ea;color:#2b1710;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:96px 0}
+  .vbe .in{max-width:1200px;margin:0 auto;padding:0 24px}
+  .vbe .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#7a5a48;display:flex;align-items:center;gap:10px}
+  .vbe .k::before{content:"";width:24px;height:2px;background:#552b1d}
+  .vbe h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1.02;letter-spacing:-.025em;margin:16px 0 44px;max-width:18ch}
+  .vbe h2 em{font-style:italic;font-weight:300;color:#7a4a35}
+  .vbe ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:b}
+  .vbe li{counter-increment:b;background:#fff;border:1px solid #eadfd2;border-radius:6px;padding:26px 22px 24px;display:flex;flex-direction:column;gap:12px}
+  .vbe li::before{content:"0" counter(b);font-family:'Caveat',cursive;font-size:30px;line-height:1;color:#7a4a35}
+  .vbe li b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+  .vbe li span{font-size:14px;line-height:1.55;color:#6b5446}
+  @media (max-width:980px){.vbe ol{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.vbe{padding:72px 0}.vbe .in{padding:0 16px}.vbe ol{grid-template-columns:1fr}}
+</style>
+<div class="vcta" id="vcta" aria-hidden="true">
+  <div class="t"><b>La collection VAURE</b><span>Tapis, cercle, ballon, bandes, rouleau</span></div>
+  <a href="#vp-attente" tabindex="-1">Être prévenue
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</div>
+<script>
+(function(){var bar=document.getElementById('vcta');if(!bar)return;var link=bar.querySelector('a');
+  var hero=document.querySelector('.v3'),form=document.getElementById('vp-attente'),formIn=false,t=false;
+  if(form&&window.IntersectionObserver)new IntersectionObserver(function(e){formIn=e[0].isIntersecting;up();},{threshold:.1}).observe(form);
+  function up(){t=false;var past=hero?hero.getBoundingClientRect().bottom<innerHeight*.5:scrollY>innerHeight;
+    var near=(innerHeight+scrollY)>=document.documentElement.scrollHeight-40,show=past&&!formIn&&!near;
+    bar.classList.toggle('on',show);bar.setAttribute('aria-hidden',show?'false':'true');link.tabIndex=show?0:-1;}
+  addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(up);}},{passive:true});up();
+})();
+</script>
+<script>
+(function(){var w=document.getElementById('vp-attente');if(!w||w.dataset.vx)return;w.dataset.vx=1;var inr=w.querySelector('.in')||w;
+  var k=inr.querySelector('.kicker');
+  if(k){k.textContent='Bientôt disponible';}
+  /* Nike : on vend une identité, pas des accessoires */
+  var h=inr.querySelector('h2');if(h)h.innerHTML='Sois prévenue du lancement.';
+  var sb=inr.querySelector('p.sub');if(sb)sb.textContent='Laisse ton e-mail : tu seras prévenue en premier quand la collection VAURE sera en vente.';
+  var ul=document.createElement('ul');ul.className='wperks';
+  ul.innerHTML='<li>Prévenue en premier, le jour du lancement</li><li>Un seul e-mail au lancement, pas de spam</li><li>Désinscription en un clic</li>';
+  var f=inr.querySelector('form');(f||inr).insertAdjacentElement(f?'afterend':'beforeend',ul);
+  var ok=inr.querySelector('.msg.good');/* (coaching retiré) */
+})();
+</script>
+<script>
+/* Un fil logique pour l'accueil : promesse → constat → le kit → la méthode → le défi → pour toutes → questions → inscription */
+(function(){
+  var home=document.querySelector('.vp');if(!home)return;
+  function wrapOf(sel){var e=document.querySelector(sel);return e&&(e.closest('.shopify-section')||e);}
+  function moveAfter(sel,afterSel){var el=home.querySelector(sel),ref=wrapOf(afterSel);if(!el||!ref||el.dataset.moved)return;el.dataset.moved=1;
+    var w=document.createElement('div');w.className=home.className+' vp-moved';ref.parentNode.insertBefore(w,ref.nextSibling);w.appendChild(el);}
+  moveAfter('.pain','.v3');      /* le constat, juste après la promesse */
+  moveAfter('.prog','.vse');     /* le défi 30 jours, juste après la séance type */
+})();
+</script>
+<script>
+/* Petits mouvements : photos qui suivent la souris (ordinateur), chiffres de l'offre qui comptent */
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  /* 1. Profondeur au survol, seulement avec une souris */
+  if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    [].forEach.call(document.querySelectorAll('.vto figure,.vc-pc .ph,.vof .ph'),function(box){
+      var img=box.querySelector('img');if(!img)return;img.style.transition='transform .7s cubic-bezier(.2,.8,.2,1)';img.style.willChange='transform';
+      box.addEventListener('mousemove',function(e){var r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        img.style.transform='scale(1.07) translate('+(-x*14).toFixed(1)+'px,'+(-y*14).toFixed(1)+'px)';});
+      box.addEventListener('mouseleave',function(){img.style.transform='';});
+    });
+  }
+  /* 2. Les chiffres 8 · 30 · 15 de l'offre comptent quand on arrive dessus */
+  var nums=[].slice.call(document.querySelectorAll('.vof li b'));
+  if(nums.length&&window.IntersectionObserver){
+    nums.forEach(function(b){b.dataset.to=b.textContent;b.textContent='0';});
+    var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+      nums.forEach(function(b,k){var to=+b.dataset.to,t0=null;
+        function st(ts){if(t0===null)t0=ts+k*120;var p=Math.max(0,Math.min(1,(ts-t0)/900));p=1-Math.pow(1-p,3);b.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(st);}
+        requestAnimationFrame(st);});},{threshold:.4});
+    io.observe(nums[0].closest('ul'));
+  }
+})();
+</script>
+<script>
+/* Coca-Cola : chaque bloc finit par une action. Le bouton suit l'état du produit (liste d'attente puis achat). */
+(function(){
+  {%- assign kit = all_products['kit-pilates-vaure'] -%}
+  {%- capture bt -%}Je veux le kit · {{ kit.price | money }}{%- endcapture -%}
+  var BUY=null;
+  var MAIN=BUY||{href:'#vp-attente',t:'Être prévenue du lancement'};
+  var nv=document.querySelector('.vnv');if(nv&&!nv.id)nv.id='vp-niveau';
+  var A=[
+    ['.vp .pain .in',[{href:'#vp-boutique',t:'Voir la collection'}],false,false],
+    ['.vc-pc',[{href:'#vp-boutique',t:'Voir la collection'}],false,false],
+    ['.vp .prog .in',[MAIN,{href:'/pages/les-exercices',t:'Commencer le jour 1',s:1}],true,false],
+    ['.vto .in',[{href:'#vp-niveau',t:'Trouver mon niveau'},{href:'/pages/les-exercices',t:'Essayer le jour 1',s:1}],false,false],
+    ['.vfo .in',[MAIN,{href:'/pages/notre-histoire',t:'Lire l\'histoire',s:1}],true,false],
+    ['.vp .faq .in',[MAIN,{href:'/pages/nous-contacter',t:'Poser une autre question',s:1}],false,true]
+  ];
+  A.forEach(function(a){var box=document.querySelector(a[0]);if(!box||box.querySelector('.vnext'))return;
+    var d=document.createElement('div');d.className='vnext'+(a[2]?' dk':'')+(a[3]?' ct':'');
+    d.innerHTML=a[1].map(function(l){return '<a class="'+(l.s?'s':'p')+'" href="'+l.href+'">'+l.t+'</a>';}).join('');box.appendChild(d);});
+  /* la citation du fondateur a déjà son lien « Lire l'histoire » : on le retire pour ne pas doubler */
+  var w=document.querySelector('.vfo .who a');if(w)w.remove();
+})();
+</script>
+<script>
+/* Stories façon Instagram pour « Pièce par pièce », uniquement sur téléphone */
+(function(){
+  if(innerWidth>900)return;var rw=document.querySelector('.vc-pc .rw');if(!rw)return;
+  var figs=[].slice.call(rw.children);if(figs.length<2)return;
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,D=3600;
+  var bars=document.createElement('div');bars.className='vst-bars';bars.setAttribute('aria-hidden','true');
+  bars.innerHTML=figs.map(function(){return '<i><b></b></i>';}).join('');rw.parentNode.insertBefore(bars,rw);
+  var B=[].slice.call(bars.children),cur=0,timer=null,vis=false,paused=false;
+  function mark(i){B.forEach(function(b,k){b.classList.toggle('done',k<i);b.classList.remove('on');});void bars.offsetWidth;if(!RM&&vis&&!paused){B[i].style.setProperty('--d',D+'ms');B[i].classList.add('on');}else B[i].classList.add('done');}
+  function go(i,scroll){cur=(i+figs.length)%figs.length;if(scroll)rw.scrollTo({left:figs[cur].offsetLeft-16,behavior:'smooth'});mark(cur);clearTimeout(timer);
+    if(!RM&&vis&&!paused)timer=setTimeout(function(){go(cur+1,true);},D);}
+  /* toucher à droite = suivante, à gauche = précédente */
+  rw.addEventListener('click',function(e){var r=rw.getBoundingClientRect();go(cur+((e.clientX-r.left)>r.width*.35?1:-1),true);});
+  /* glisser au doigt : on suit la carte la plus visible et on met en pause */
+  var st=null;rw.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var x=rw.scrollLeft+16,best=0,dm=1e9;figs.forEach(function(f,k){var d=Math.abs(f.offsetLeft-x);if(d<dm){dm=d;best=k;}});if(best!==cur){cur=best;mark(cur);}},120);},{passive:true});
+  rw.addEventListener('touchstart',function(){paused=true;clearTimeout(timer);mark(cur);},{passive:true});
+  rw.addEventListener('touchend',function(){paused=false;go(cur,false);},{passive:true});
+  if(window.IntersectionObserver)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)go(cur,false);else{clearTimeout(timer);mark(cur);}},{threshold:.6}).observe(rw);
+  mark(0);
+})();
+</script>
+
+<script>
+/* « Aujourd'hui » : la date du jour et le contenu réel de la séance du jour 1, juste après la promesse */
+(function(){
+  var hero=document.querySelector('.v3');if(!hero||document.querySelector('.vauj'))return;
+  var ref=hero.closest('.shopify-section')||hero,d=new Date(),txt;
+  try{txt=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});}catch(e){txt='';}
+  var s=document.createElement('section');s.className='vauj';s.setAttribute('aria-label','La séance du jour');
+  s.innerHTML='<div class="in"><span class="d">'+(txt?'Aujourd\'hui, '+txt:'Aujourd\'hui')+'</span>'+
+    '<p class="s"><i class="live" aria-hidden="true"></i><b>Jour 1 · Les bases</b> <span>· respiration, bascule du bassin, enroulé de colonne, retour au calme sur le rouleau · 14 min</span></p>'+
+    '<a href="/pages/les-exercices">La faire maintenant</a></div>';
+  ref.parentNode.insertBefore(s,ref.nextSibling);
+})();
+/* Les 4 bénéfices émotionnels, juste après le constat */
+(function(){
+  var pain=document.querySelector('.pain');if(!pain||document.querySelector('.vbe'))return;
+  var ref=pain.closest('.vp-moved')||pain.closest('.shopify-section')||pain;
+  var s=document.createElement('section');s.className='vbe';s.setAttribute('aria-label','Ce que VAURE change');
+  s.innerHTML='<div class="in"><span class="k">Ce que ça change</span><h2>Pourquoi des accessoires chez soi</h2><ol>'+
+   '<li><b>Ton tapis déroulé en dix secondes, et tu bouges dès que tu as un moment.</b><span>Pas de trajet, pas de créneau à réserver.</span></li>'+
+   '<li><b>Le studio de Pilates dans ton salon, à l\'heure que tu veux.</b><span>Les accessoires d\'un cours au sol, sans payer 25 à 35 € la séance.</span></li>'+
+   '<li><b>Des accessoires assez beaux pour rester dans le salon.</b><span>Sous tes yeux, ils te donnent envie de t\'y mettre.</span></li>'+
+   '<li><b>Tu commences par une pièce, et tu complètes quand tu veux.</b><span>Chaque produit se vend seul.</span></li>'+
+   '</ol></div>';
+  ref.parentNode.insertBefore(s,ref.nextSibling);
+})();
+/* FAQ de l'accueil : question reformulée */
+(function(){[].forEach.call(document.querySelectorAll('.vp .faq summary'),function(s){var n=s.firstChild;if(n&&n.nodeType===3&&n.nodeValue.indexOf('se trouvent pas cher')>-1)n.nodeValue='On trouve des accessoires moins chers ailleurs. Pourquoi VAURE ?';});})();
+</script>
+{% schema %}
+{
+  "name": "VAURE – barre d'action",
+  "settings": [],
+  "presets": [{ "name": "VAURE – barre d'action" }]
+}
+{% endschema %}

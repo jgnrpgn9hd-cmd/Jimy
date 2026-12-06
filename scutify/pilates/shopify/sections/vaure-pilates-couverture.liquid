@@ -1,0 +1,45 @@
+{%- comment -%}
+  Ouverture VAURE — la marque d'abord, pas les produits (Jairo : « dès le début tu mets les produits, ça fait dropshipping »).
+  Une grande photo, une phrase humaine, un lien vers l'histoire. Les produits viennent plus bas.
+  Photo : vaure-silhouette-rideau (choisie par Jairo). À remplacer par une vraie photo dès qu'il en a une.
+{%- endcomment -%}
+<style>
+  .vcv{position:relative;min-height:min(88vh,840px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#3A2820;-webkit-font-smoothing:antialiased}
+  .vcv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform-origin:60% 40%}
+  @media (prefers-reduced-motion:no-preference){.vcv img{animation:vcvzoom 24s ease-in-out infinite alternate}}
+  @keyframes vcvzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+  .vcv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,30,23,.42) 0%,rgba(43,30,23,.12) 55%,rgba(43,30,23,0) 100%),linear-gradient(180deg,rgba(43,30,23,0) 45%,rgba(43,30,23,.5) 100%)}
+  .vcv .tx{position:relative;z-index:1;max-width:1280px;width:100%;margin:0 auto;padding:clamp(28px,5vw,80px) clamp(16px,4vw,56px)}
+  html:root:root body .vcv p.k{font:500 13px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F3E6D6!important;margin:0 0 16px}
+  html body .vcta.vhide{opacity:0!important;pointer-events:none!important;transform:translate(-50%,20px)!important}
+  .vcv h1{font:500 clamp(38px,5.4vw,76px)/1.03 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important;margin:0;max-width:13ch;color:#fff}
+  .vcv p.m{font:400 clamp(17px,1.5vw,20px)/1.55 Inter,sans-serif;margin:18px 0 0;max-width:42ch;color:#fbf3ea}
+  .vcv .bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .vcv .bt a{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;transition:background .2s,color .2s}
+  .vcv .bt a.p{background:#fff;color:#2B1E17}.vcv .bt a.p:hover{background:#F3E6D6}
+  .vcv .bt a.s{color:#fff;border:1px solid rgba(255,255,255,.7)}.vcv .bt a.s:hover{background:rgba(255,255,255,.12)}
+  .vcv .fx{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 0;padding:0;list-style:none;font:500 14px/1 Inter,sans-serif;color:#f3e6d6}
+  .vcv .fx li+li::before{content:"·";margin-right:18px;opacity:.7}
+  .vcv .up{opacity:0;transform:translateY(12px)}
+  .vcv.on .up{opacity:1;transform:none;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .vcv.on .up:nth-child(2){transition-delay:.12s}.vcv.on .up:nth-child(3){transition-delay:.24s}.vcv.on .up:nth-child(4){transition-delay:.36s}.vcv.on .up:nth-child(5){transition-delay:.48s}
+  @media (max-width:640px){.vcv{min-height:82vh}.vcv::after{background:linear-gradient(180deg,rgba(43,30,23,0) 30%,rgba(43,30,23,.6) 100%)}}
+</style>
+<section class="vcv" aria-label="VAURE">
+  <img src="{{ 'vaure-silhouette-rideau.webp' | asset_url }}" alt="Ombre d'une femme qui s'étire derrière un rideau, lumière du matin" width="1536" height="1024" fetchpriority="high">
+  <div class="tx">
+    <h1 class="up">Un moment pour toi, chez toi.</h1>
+    <p class="m up">Un tapis, quelques mouvements, et un quart d'heure pour toi quand tu en as envie, sans quitter ton salon.</p>
+    <div class="bt up"><a class="p" href="/pages/notre-histoire">Lire notre histoire</a><a class="s" href="#vp-boutique">Nos essentiels</a></div>
+  </div>
+</section>
+<script>(function(){var s=document.querySelector('.vcv');if(!s)return;requestAnimationFrame(function(){setTimeout(function(){s.classList.add('on')},60)});
+  function f(){var b=document.querySelector('.vcta');if(b)b.classList.toggle('vhide',scrollY<s.offsetHeight*0.6)}addEventListener('scroll',f,{passive:true});addEventListener('load',f);setTimeout(f,800);})();</script>
+
+{% schema %}
+{
+  "name": "VAURE – couverture",
+  "settings": [],
+  "presets": [{ "name": "VAURE – couverture" }]
+}
+{% endschema %}
