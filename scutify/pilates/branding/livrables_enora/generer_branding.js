@@ -153,9 +153,9 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
   // 11 Logos
   s = sl('3 LOGOS, 3 NOMS');
   const LG = [['logo_n1.png', 1292, 340, 'VAURE Pilates', 'Style géométrique : capitales dessinées en traits fins, le E en 3 traits. Calme et épuré.'],
-    ['logo_vauriva.png', 1170, 318, 'Vauriva', 'Style rond et doux : minuscules épaisses et un symbole aqua, un anneau de Pilates vu de face.'],
-    ['logo_studiogalbe.png', 1272, 340, 'Studio Galbe', 'Style studio : monogramme SG dans un rond, lettres à empattements, « Pilates à la maison » dessous.']];
-  LG.forEach(([f, wp, hp, t, d], i) => { const y = 1.05 + i * 1.38; let h = 0.9, w = h * wp / hp; if (w > 4.6) { w = 4.6; h = w * hp / wp; }
+    ['logo_vauriva.png', 1032, 290, 'Vauriva', 'Style vivant : le symbole est une femme en « teaser », la posture en V du Pilates, qui reprend le V du nom. Minuscules rondes et franches.'],
+    ['logo_studiogalbe.png', 566, 461, 'Studio Galbe', 'Style élégant : deux courbes dessinent la ligne d\'une taille, le « galbe ». Capitales à empattements espacées, comme un studio.']];
+  LG.forEach(([f, wp, hp, t, d], i) => { const y = 1.05 + i * 1.38; let h = i === 2 ? 1.22 : 0.9, w = h * wp / hp; if (w > 4.6) { w = 4.6; h = w * hp / wp; }
     s.addShape(pres.shapes.LINE, { x: 0.6, y: y - 0.06, w: 8.8, h: 0, line: { color: 'D9D4CF', width: 0.75 }, objectName: 'ligne logo ' + (i + 1) });
     s.addImage({ path: A + f, x: 0.6, y: y + 0.08, w, h, altText: 'Logo ' + t });
     tx(s, t.toUpperCase(), { x: 5.6, y: y + 0.15, w: 3.8, h: 0.3, fontSize: 10, bold: true, charSpacing: 2 });
