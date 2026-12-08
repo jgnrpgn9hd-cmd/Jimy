@@ -2,7 +2,7 @@
   Fiche produit du kit VAURE — réécrite le 08/12 sur l'offre actuelle :
   kit chocolat (ballon, cercle, 3 bandes, brique, 2 sliders, rouleau), 49,90 €, pas de tapis, pas de défi, pas de programme, pas d'appli.
   Pas de photo pour l'instant : un panneau aqua où les accessoires se dessinent au trait.
-  Quand les vraies photos du kit seront ajoutées au produit dans Shopify, elles s'affichent à la place.
+  Pour montrer les vraies photos du produit : cocher « Montrer les photos du produit » dans les réglages de la section.
   Seulement des faits vrais : pas de faux avis, pas de prix barré, pas de compte à rebours, pas de promesse médicale.
 {%- endcomment -%}
 <style>
@@ -92,7 +92,7 @@
 {%- assign v = product.selected_or_first_available_variant -%}
 <div class="vpp">
   <div class="vpp-top">
-    {%- if product.media.size > 0 -%}
+    {%- if section.settings.photos and product.media.size > 0 -%}
       <div class="vpp-vis ph">{{ product.featured_media | image_url: width: 1400 | image_tag: loading: 'eager', alt: product.featured_media.alt | default: product.title, sizes: '(min-width: 980px) 55vw, 100vw' }}</div>
     {%- else -%}
       <div class="vpp-vis" role="img" aria-label="Les accessoires du kit VAURE dessinés au trait : petit ballon, cercle, 3 bandes, brique, 2 sliders et rouleau">
@@ -194,7 +194,9 @@
 {% schema %}
 {
   "name": "VAURE – fiche produit",
-  "settings": [],
+  "settings": [
+    { "type": "checkbox", "id": "photos", "label": "Montrer les photos du produit (sinon : dessins au trait)", "default": false }
+  ],
   "presets": [{ "name": "VAURE – fiche produit" }]
 }
 {% endschema %}
