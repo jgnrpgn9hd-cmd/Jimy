@@ -4,7 +4,7 @@
   mêmes polices et couleurs du kit partout, cartes du journal, formulaire, boutique vide remplacée par « le kit arrive bientôt ».
   Pas de photo. Ne touche ni l'accueil ni la page « Notre histoire » (elle a déjà son bandeau).
 {%- endcomment -%}
-{%- unless template.name == 'index' or template.name == 'product' or template.suffix == 'histoire' -%}
+{%- unless template.name == 'index' or template.name == 'product' -%}
 {%- liquid
   case template.name
     when 'blog', 'article'
@@ -22,7 +22,7 @@
 <style>
   /* ---------- bandeau du haut ---------- */
   .vph{position:relative;overflow:hidden;isolation:isolate;background:#85CED1;color:#1E1712;padding:clamp(64px,9vw,120px) 0 clamp(52px,7vw,96px);-webkit-font-smoothing:antialiased}
-  .vph .bl{position:absolute;border-radius:50%;filter:blur(56px);z-index:-1;pointer-events:none}
+  .vph .vb{position:absolute;border-radius:50%;filter:blur(56px);z-index:-1;pointer-events:none}
   .vph .b1{width:46vw;height:46vw;left:-10vw;top:-24vw;background:#E8F6F6;opacity:.8;animation:vphA 15s ease-in-out infinite alternate}
   .vph .b2{width:36vw;height:36vw;right:-8vw;bottom:-22vw;background:#5FB8BC;opacity:.55;animation:vphB 18s ease-in-out infinite alternate}
   @keyframes vphA{50%{transform:translate(20vw,8vw) scale(1.25)}to{transform:translate(8vw,14vw) scale(.95)}}
@@ -47,6 +47,15 @@
   /* le titre d'origine, une fois déplacé, ne laisse pas de trou */
   .vph-vide{display:none!important}
 
+  /* « Notre histoire » : bandeau existant animé sur place */
+  html:root:root body .vhs .top.vph{display:block!important;padding:clamp(64px,9vw,120px) 0 clamp(52px,7vw,96px)!important;background:#85CED1!important}
+  html:root:root body .vhs .top.vph .tx{padding:0 clamp(16px,4vw,48px)!important;max-width:1200px}
+  html:root:root body .vhs .end a.p{background:#5B2E1C!important;transition:background .3s,transform .3s}
+  html:root:root body .vhs .end a.p:hover{background:#46200F!important;transform:translateY(-2px)}
+  html:root:root body .vhs .end a.s{border-color:#5B2E1C!important;color:#5B2E1C!important}
+  /* boutons du thème (panier, page introuvable…) : chocolat */
+  html:root:root body #MainContent a.button:not(.button-secondary),html:root:root body #MainContent button.button:not(.button-secondary){background:#5B2E1C!important;border-color:#5B2E1C!important;color:#fff!important;transition:background .3s,transform .3s!important}
+  html:root:root body #MainContent a.button:not(.button-secondary):hover,html:root:root body #MainContent button.button:not(.button-secondary):hover{background:#46200F!important;transform:translateY(-2px)}
   /* ---------- textes des pages ---------- */
   html:root:root body #MainContent .rte{color:#3A2820;font-family:Inter,sans-serif}
   html:root:root body #MainContent .rte p,html:root:root body #MainContent .rte li{font-size:17px!important;line-height:1.75!important;max-width:68ch}
@@ -98,7 +107,7 @@
   .vks .bt a.p2{border:1px solid #5B2E1C;color:#5B2E1C}.vks .bt a.p2:hover{background:#5B2E1C;color:#fff}
   @media (max-width:860px){.vks .bx{grid-template-columns:1fr}.vks ul{grid-template-columns:1fr}}
 
-  @media (prefers-reduced-motion:reduce){.vph .bl,.vph svg g,.vks .bx::before{animation:none!important}.vph svg *{animation:none!important;stroke-dashoffset:0!important}.vph h1 .w>span,.vph .k{animation:none!important;transform:none!important;opacity:1!important}}
+  @media (prefers-reduced-motion:reduce){.vph .vb,.vph svg g,.vks .bx::before{animation:none!important}.vph svg *{animation:none!important;stroke-dashoffset:0!important}.vph h1 .w>span,.vph .k{animation:none!important;transform:none!important;opacity:1!important}}
 </style>
 <script>
   (function () {
@@ -108,17 +117,24 @@
       if (!main || main.querySelector('.vph')) return;
       var h1 = main.querySelector('h1');
       if (!h1) return;
-      /* bandeau du haut */
-      var band = document.createElement('section');
-      band.className = 'vph';
-      band.innerHTML = '<i class="bl b1" aria-hidden="true"></i><i class="bl b2" aria-hidden="true"></i>' +
+      /* « Notre histoire » a déjà son bandeau : on l'anime sur place */
+      var top = main.querySelector('.vhs .top');
+      var band = top || document.createElement('section');
+      if (top) band.classList.add('vph', 'vph-sur-place');
+      else band.className = 'vph';
+      var deco = '<i class="vb b1" aria-hidden="true"></i><i class="vb b2" aria-hidden="true"></i>' +
         '<svg class="o1" style="--k:0" viewBox="0 0 120 120" aria-hidden="true"><g><circle pathLength="1" cx="60" cy="60" r="44"/><rect pathLength="1" x="5" y="48" width="14" height="24" rx="7"/><rect pathLength="1" x="101" y="48" width="14" height="24" rx="7"/></g></svg>' +
         '<svg class="o2" style="--k:1" viewBox="0 0 100 100" aria-hidden="true"><g><circle pathLength="1" cx="50" cy="50" r="44"/><path pathLength="1" d="M14 38c20 10 52 10 72 0M14 62c20-10 52-10 72 0"/></g></svg>' +
         '<svg class="o3" style="--k:2" viewBox="0 0 220 60" aria-hidden="true"><g><path pathLength="1" d="M4 30c26-30 46-30 72 0s46 30 72 0 46-30 68 0"/></g></svg>' +
-        '<div class="in"><p class="k">{{ vph_k | escape }}</p></div>';
-      var holder = h1.parentElement;
-      band.querySelector('.in').appendChild(h1);
-      if (holder && !holder.textContent.trim()) holder.classList.add('vph-vide');
+        '';
+      if (top) {
+        band.insertAdjacentHTML('afterbegin', deco);
+      } else {
+        band.innerHTML = deco + '<div class="in"></div>';
+        var holder = h1.parentElement;
+        band.querySelector('.in').appendChild(h1);
+        if (holder && !holder.textContent.trim()) holder.classList.add('vph-vide');
+      }
       /* mot par mot */
       var label = h1.textContent.replace(/\s+/g, ' ').trim();
       {%- if template.name == 'collection' and collection.handle == 'all' %}
@@ -128,7 +144,7 @@
       h1.innerHTML = label.split(' ').map(function (w, i) {
         return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }) + '</span></span>';
       }).join('');
-      main.insertBefore(band, main.firstChild);
+      if (!top) main.insertBefore(band, main.firstChild);
 
       {%- if template.name == 'collection' and collection.products_count == 0 %}
       /* boutique encore vide : on montre le kit qui arrive, avec des faits vrais */
