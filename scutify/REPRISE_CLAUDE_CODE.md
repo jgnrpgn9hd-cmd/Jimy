@@ -925,3 +925,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Nouveau `snippets/vaure-couleurs.liquid` (rendu à la fin de vaure-anime) : boutons et bandeau = chocolat #5B2E1C, barre du kit = #513D2F, petits titres taupe (#85694F lisible), bordures lin #D1C8BB, fonds crème #EFE3D3 / #F7F1E8 en alternance, trait des sections taupe → aqua.
 - Teintes relevées sur le visuel IA du kit : à ajuster à la réception de l'échantillon.
 - 08/12 : Jairo « tu fais n'importe quoi » → section « Les couleurs du kit » retirée de l'accueil (fichier gardé, plus affiché). Le site garde seulement les couleurs du kit (snippet vaure-couleurs).
+
+## 08/12 — « Ok fait le site » : pages intérieures au niveau de l'accueil
+- Nouveau `snippets/vaure-pages.liquid` (rendu à la fin de vaure-anime ; pas sur l'accueil, la fiche produit ni « Notre histoire ») : bandeau aqua vivant en haut de chaque page (petit titre de rubrique, h1 déplacé dedans et qui monte mot par mot, taches qui bougent, cercle/ballon/bande qui se dessinent et flottent) ; textes en Inter 17px chocolat, h2 Inter Tight majuscules numérotés 01, 02… avec trait aqua ; liens chocolat soulignés aqua ; accordéons ; cartes du journal (bord lin, trait aqua au survol) ; formulaire de contact (focus aqua, bouton chocolat) ; boutique vide (« Aucun produit trouvé ») remplacée par « Le kit arrive bientôt. 49,90 € » + les 6 types d'accessoires + boutons Être prévenue / Voir le kit.
+- Page Shopify « Utilisation et entretien » : partie « Le tapis » retirée (pas dans le kit), « échauffement du programme » → « quelques minutes d'échauffement ».
+- À noter : vieilles pages bijoux encore dans Shopify (a-propos, faq, a-offrir, coffret, huiles-d-olives, mentions-legales « culinary consulting »), non liées au menu.

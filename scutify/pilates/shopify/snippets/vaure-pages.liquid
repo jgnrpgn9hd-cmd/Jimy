@@ -1,0 +1,147 @@
+{%- comment -%}
+  Pages intérieures au niveau de l'accueil (Jairo, 08/12 : « fait le site »).
+  Bandeau aqua vivant en haut de chaque page (titre qui monte mot par mot, accessoires au trait qui flottent),
+  mêmes polices et couleurs du kit partout, cartes du journal, formulaire, boutique vide remplacée par « le kit arrive bientôt ».
+  Pas de photo. Ne touche ni l'accueil ni la page « Notre histoire » (elle a déjà son bandeau).
+{%- endcomment -%}
+{%- unless template.name == 'index' or template.name == 'product' or template.suffix == 'histoire' -%}
+{%- liquid
+  case template.name
+    when 'blog', 'article'
+      assign vph_k = 'Le journal'
+    when 'collection', 'list-collections', 'search'
+      assign vph_k = 'La boutique'
+    when 'product'
+      assign vph_k = 'Le kit'
+    when 'cart'
+      assign vph_k = 'Ton panier'
+    else
+      assign vph_k = 'VAURE'
+  endcase
+-%}
+<style>
+  /* ---------- bandeau du haut ---------- */
+  .vph{position:relative;overflow:hidden;isolation:isolate;background:#85CED1;color:#1E1712;padding:clamp(64px,9vw,120px) 0 clamp(52px,7vw,96px);-webkit-font-smoothing:antialiased}
+  .vph .bl{position:absolute;border-radius:50%;filter:blur(56px);z-index:-1;pointer-events:none}
+  .vph .b1{width:46vw;height:46vw;left:-10vw;top:-24vw;background:#E8F6F6;opacity:.8;animation:vphA 15s ease-in-out infinite alternate}
+  .vph .b2{width:36vw;height:36vw;right:-8vw;bottom:-22vw;background:#5FB8BC;opacity:.55;animation:vphB 18s ease-in-out infinite alternate}
+  @keyframes vphA{50%{transform:translate(20vw,8vw) scale(1.25)}to{transform:translate(8vw,14vw) scale(.95)}}
+  @keyframes vphB{50%{transform:translate(-18vw,-6vw) scale(1.3)}to{transform:translate(-6vw,-12vw)}}
+  .vph svg{position:absolute;fill:none;stroke:#1E1712;stroke-width:1.4;opacity:.45;pointer-events:none;overflow:visible}
+  .vph svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:vphD 2s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(.3s + var(--k,0) * .25s)}
+  @keyframes vphD{to{stroke-dashoffset:0}}
+  .vph svg g{animation:vphF var(--t,8s) ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  @keyframes vphF{from{transform:translateY(-12px) rotate(-7deg)}to{transform:translateY(12px) rotate(7deg)}}
+  .vph .o1{width:clamp(110px,13vw,200px);right:8%;top:18%;--t:9s}
+  .vph .o2{width:clamp(56px,6vw,90px);right:26%;top:56%;--t:7s}
+  .vph .o3{width:clamp(130px,15vw,230px);right:-2%;top:70%;--t:11s}
+  .vph .in{position:relative;max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+  .vph .k{font:500 11px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:0 0 18px;display:flex;align-items:center;gap:12px;opacity:0;animation:vphU .8s .1s cubic-bezier(.2,.7,.2,1) forwards}
+  .vph .k::before{content:"";width:28px;height:1px;background:#1E1712}
+  html:root:root body .vph h1{font:500 clamp(40px,6.4vw,92px)/1.02 'Inter Tight',Inter,sans-serif!important;letter-spacing:.015em!important;text-transform:uppercase!important;margin:0!important;max-width:14ch;color:#1E1712!important;text-align:left!important}
+  .vph h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin:0 .22em -.06em 0}
+  .vph h1 .w>span{display:inline-block;transform:translateY(105%) rotate(5deg);animation:vphW 1s cubic-bezier(.2,.75,.15,1) forwards;animation-delay:calc(.2s + var(--i) * .08s)}
+  @keyframes vphW{to{transform:none}}
+  @keyframes vphU{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (max-width:760px){.vph .o2{display:none}.vph .o1{right:-4%;top:10%;opacity:.3}.vph .o3{right:-20%}}
+  /* le titre d'origine, une fois déplacé, ne laisse pas de trou */
+  .vph-vide{display:none!important}
+
+  /* ---------- textes des pages ---------- */
+  html:root:root body #MainContent .rte{color:#3A2820;font-family:Inter,sans-serif}
+  html:root:root body #MainContent .rte p,html:root:root body #MainContent .rte li{font-size:17px!important;line-height:1.75!important;max-width:68ch}
+  html:root:root body #MainContent .rte{counter-reset:vph}
+  html:root:root body #MainContent .rte h2{counter-increment:vph;font:500 clamp(22px,2.4vw,30px)/1.15 'Inter Tight',Inter,sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:#1E1712!important;margin:56px 0 14px!important;padding-top:22px;border-top:1px solid #D1C8BB;position:relative}
+  html:root:root body #MainContent .rte h2::before{content:counter(vph,decimal-leading-zero);display:block;font:500 11px/1 Inter,sans-serif;letter-spacing:.3em;color:#85694F;margin-bottom:12px}
+  html:root:root body #MainContent .rte h2::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:56px;background:#85CED1;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1) .2s}
+  html:root:root body #MainContent .rte h2.vzh-on::after{transform:scaleX(1)}
+  html:root:root body #MainContent .rte a{color:#5B2E1C!important;text-decoration:none!important;background:linear-gradient(#85CED1,#85CED1) 0 100%/100% 2px no-repeat;transition:background-size .35s ease,color .3s}
+  html:root:root body #MainContent .rte a:hover{background-size:100% 100%;color:#1E1712!important}
+  html:root:root body #MainContent .rte strong{color:#1E1712}
+
+  /* ---------- questions (accordéons) ---------- */
+  html:root:root body #MainContent .rte details{border-bottom:1px solid #D1C8BB!important;padding:4px 0}
+  html:root:root body #MainContent .rte summary{cursor:pointer;font-weight:500;color:#1E1712;padding:14px 0;transition:color .3s,padding-left .35s cubic-bezier(.2,.7,.2,1)}
+  html:root:root body #MainContent .rte summary:hover{color:#5B2E1C;padding-left:8px}
+
+  /* ---------- journal : cartes ---------- */
+  html:root:root body #MainContent .blog-post-card{background:#fff!important;border:1px solid #D1C8BB!important;border-radius:4px!important;padding:clamp(22px,2.4vw,34px)!important;position:relative;overflow:hidden;transition:border-color .4s ease,box-shadow .5s ease}
+  html:root:root body #MainContent .blog-post-card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:#85CED1;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  html:root:root body #MainContent .blog-post-card:hover::before{transform:scaleX(1)}
+  html:root:root body #MainContent .blog-post-card:hover{box-shadow:0 24px 40px -28px rgba(91,46,28,.45)}
+  html:root:root body #MainContent .blog-post-card a{color:#1E1712!important;text-decoration:none!important}
+  html:root:root body #MainContent .blog-post-card h4,html:root:root body #MainContent .blog-post-card .h4,html:root:root body #MainContent .blog-post-card h3{font:500 clamp(20px,1.8vw,26px)/1.2 'Inter Tight',Inter,sans-serif!important;color:#1E1712!important;letter-spacing:0!important}
+  html:root:root body #MainContent .blog-post-card p{color:#4A3A30!important}
+  html:root:root body #MainContent .blog-post-card a[href*="/blogs/"]:last-of-type{color:#5B2E1C!important}
+
+  /* ---------- formulaire de contact ---------- */
+  html:root:root body #MainContent form input:not([type=checkbox]):not([type=radio]):not([type=submit]),html:root:root body #MainContent form textarea{border:1px solid #D1C8BB!important;border-radius:4px!important;background:#fff!important;transition:border-color .3s,box-shadow .3s}
+  html:root:root body #MainContent form input:focus,html:root:root body #MainContent form textarea:focus{border-color:#5FB8BC!important;box-shadow:0 0 0 4px rgba(133,206,209,.35)!important;outline:none!important}
+  html:root:root body #MainContent form button[type=submit],html:root:root body #MainContent form input[type=submit]{background:#5B2E1C!important;color:#fff!important;border:0!important;border-radius:0!important;min-height:52px;padding:0 32px!important;font:600 12px Inter,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;transition:background .3s,transform .3s}
+  html:root:root body #MainContent form button[type=submit]:hover{background:#46200F!important;transform:translateY(-2px)}
+
+  /* ---------- boutique vide : le kit arrive ---------- */
+  .vks{max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(16px,4vw,48px)}
+  .vks .bx{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;background:#F7F1E8;border:1px solid #D1C8BB;border-radius:4px;padding:clamp(28px,5vw,64px);position:relative;overflow:hidden}
+  .vks .bx::before{content:"";position:absolute;width:55%;aspect-ratio:1;right:-14%;top:-40%;border-radius:50%;background:radial-gradient(circle,rgba(133,206,209,.6),rgba(133,206,209,0) 70%);animation:vzH 9s ease-in-out infinite alternate;pointer-events:none}
+  .vks .bx>*{position:relative}
+  .vks h2{font:500 clamp(28px,3.6vw,48px)/1.05 'Inter Tight',Inter,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0;color:#1E1712}
+  .vks .p{font:500 clamp(34px,4vw,52px)/1 'Inter Tight',Inter,sans-serif;color:#5B2E1C;margin:18px 0 0}
+  .vks p.t{font:400 17px/1.65 Inter,sans-serif;color:#3A2820;margin:16px 0 0;max-width:44ch}
+  .vks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+  .vks li{font:400 15px/1.4 Inter,sans-serif;color:#1E1712;padding:14px 0;border-top:1px solid #D1C8BB;display:flex;gap:10px;align-items:center}
+  .vks li::before{content:"";width:8px;height:8px;border-radius:50%;background:#5B2E1C;flex:none}
+  .vks .bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .vks .bt a{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .3s,background .3s}
+  .vks .bt a.p1{background:#5B2E1C;color:#fff}.vks .bt a.p1:hover{background:#46200F;transform:translateY(-2px)}
+  .vks .bt a.p2{border:1px solid #5B2E1C;color:#5B2E1C}.vks .bt a.p2:hover{background:#5B2E1C;color:#fff}
+  @media (max-width:860px){.vks .bx{grid-template-columns:1fr}.vks ul{grid-template-columns:1fr}}
+
+  @media (prefers-reduced-motion:reduce){.vph .bl,.vph svg g,.vks .bx::before{animation:none!important}.vph svg *{animation:none!important;stroke-dashoffset:0!important}.vph h1 .w>span,.vph .k{animation:none!important;transform:none!important;opacity:1!important}}
+</style>
+<script>
+  (function () {
+    function ready(f) { document.readyState !== 'loading' ? f() : document.addEventListener('DOMContentLoaded', f); }
+    ready(function () {
+      var main = document.getElementById('MainContent');
+      if (!main || main.querySelector('.vph')) return;
+      var h1 = main.querySelector('h1');
+      if (!h1) return;
+      /* bandeau du haut */
+      var band = document.createElement('section');
+      band.className = 'vph';
+      band.innerHTML = '<i class="bl b1" aria-hidden="true"></i><i class="bl b2" aria-hidden="true"></i>' +
+        '<svg class="o1" style="--k:0" viewBox="0 0 120 120" aria-hidden="true"><g><circle pathLength="1" cx="60" cy="60" r="44"/><rect pathLength="1" x="5" y="48" width="14" height="24" rx="7"/><rect pathLength="1" x="101" y="48" width="14" height="24" rx="7"/></g></svg>' +
+        '<svg class="o2" style="--k:1" viewBox="0 0 100 100" aria-hidden="true"><g><circle pathLength="1" cx="50" cy="50" r="44"/><path pathLength="1" d="M14 38c20 10 52 10 72 0M14 62c20-10 52-10 72 0"/></g></svg>' +
+        '<svg class="o3" style="--k:2" viewBox="0 0 220 60" aria-hidden="true"><g><path pathLength="1" d="M4 30c26-30 46-30 72 0s46 30 72 0 46-30 68 0"/></g></svg>' +
+        '<div class="in"><p class="k">{{ vph_k | escape }}</p></div>';
+      var holder = h1.parentElement;
+      band.querySelector('.in').appendChild(h1);
+      if (holder && !holder.textContent.trim()) holder.classList.add('vph-vide');
+      /* mot par mot */
+      var label = h1.textContent.replace(/\s+/g, ' ').trim();
+      h1.setAttribute('aria-label', label);
+      h1.innerHTML = label.split(' ').map(function (w, i) {
+        return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }) + '</span></span>';
+      }).join('');
+      main.insertBefore(band, main.firstChild);
+
+      {%- if template.name == 'collection' and collection.products_count == 0 %}
+      /* boutique encore vide : on montre le kit qui arrive, avec des faits vrais */
+      var grid = main.querySelector('results-list, .product-grid-container');
+      if (grid) {
+        var box = document.createElement('div');
+        box.className = 'vks';
+        box.innerHTML = '<div class="bx"><div><h2>Le kit arrive bientôt.</h2><p class="p">49,90 €</p>' +
+          '<p class="t">Tout le nécessaire pour le Pilates à la maison, dans une seule couleur chocolat. Laisse ton e-mail pour être prévenue le jour du lancement.</p>' +
+          '<div class="bt"><a class="p1" href="/#vp-attente">Être prévenue</a><a class="p2" href="/#vp-boutique">Voir le kit</a></div></div>' +
+          '<ul><li>Un petit ballon</li><li>Un cercle de Pilates</li><li>3 bandes en tissu</li><li>Une brique</li><li>2 sliders</li><li>Un rouleau</li></ul></div>';
+        var wrap = grid.closest('[id^="shopify-section"]') || grid;
+        wrap.style.display = 'none';
+        wrap.parentNode.insertBefore(box, wrap);
+      }
+      {%- endif %}
+    });
+  })();
+</script>
+{%- endunless -%}
