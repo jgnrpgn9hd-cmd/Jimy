@@ -1,0 +1,38 @@
+{%- comment -%}
+  Le site prend les couleurs du kit (Jairo, 08/12 : « le lien entre les couleurs et le site »).
+  Chocolat #5B2E1C (ballon, cercle, sliders, rouleau) : boutons + bandeau qui défile.
+  Chocolat foncé #513D2F (bande forte) : la barre du kit en bas de l'écran.
+  Taupe #9C7E66 (bande moyenne) : petits titres (version plus foncée #85694F pour la lisibilité) et traits.
+  Lin #D1C8BB (bande douce) : bordures.  Crème #EFE3D3 (brique) : fonds.  Aqua #85CED1 : couleur VAURE.
+  Teintes relevées sur le visuel du kit, à ajuster quand l'échantillon arrive.
+{%- endcomment -%}
+<style>
+  :root{--vk-choco:#5B2E1C;--vk-choco-h:#46200F;--vk-fonce:#513D2F;--vk-taupe:#9C7E66;--vk-taupe-t:#85694F;--vk-lin:#D1C8BB;--vk-creme:#EFE3D3;--vk-creme-l:#F7F1E8;--vk-aqua:#85CED1}
+  /* boutons : chocolat du ballon */
+  html:root:root body .vcv .bt a.p{background:var(--vk-choco)!important}
+  html:root:root body .vcv .bt a.p::before{background:var(--vk-choco-h)!important}
+  html:root:root body .vcv .bt a.s{border-color:var(--vk-choco)!important;color:var(--vk-choco)!important}
+  html:root:root body .vcv .bt a.s::before{background:var(--vk-choco)!important}
+  html:root:root body .vcv .bt a.s:hover{color:#fff!important}
+  html:root:root body #MainContent a.kb,html:root:root body #MainContent .vnext a,html:root:root body #MainContent .vp .btn,html:root:root body #MainContent .vp .wait button,html:root:root body #MainContent .vfo a.kb{background:var(--vk-choco)!important;border-color:var(--vk-choco)!important;color:#fff!important}
+  html:root:root body #MainContent a.kb:hover,html:root:root body #MainContent .vnext a:hover,html:root:root body #MainContent .vp .btn:hover,html:root:root body #MainContent .vp .wait button:hover{background:var(--vk-choco-h)!important}
+  /* bandeau qui défile : chocolat, points aqua */
+  html:root:root body .vmr{background:var(--vk-choco)!important;color:var(--vk-creme)!important}
+  /* barre du kit en bas : chocolat foncé de la bande forte */
+  html:root:root body .vcta{background:var(--vk-fonce)!important}
+  html:root:root body .vcta a{color:var(--vk-fonce)!important}
+  /* petits titres : taupe */
+  html:root:root body #MainContent .k,html:root:root body #MainContent .eyebrow{color:var(--vk-taupe-t)!important}
+  html:root:root body #MainContent .k::before{background:var(--vk-taupe)!important}
+  /* bordures : lin */
+  html:root:root body .vbq .vgr li{border-top-color:var(--vk-lin)!important}
+  html:root:root body .vbe li{border-color:var(--vk-lin)!important}
+  html:root:root body #MainContent details,html:root:root body #MainContent .tbl,html:root:root body #MainContent table td,html:root:root body #MainContent table th{border-color:var(--vk-lin)!important}
+  /* fonds : crème de la brique, en alternance */
+  html:root:root body #MainContent .vfo{background:var(--vk-creme)!important}
+  html:root:root body #MainContent .vbq{background:#FFFFFF!important}
+  html:root:root body #MainContent .vbe{background:var(--vk-creme-l)!important}
+  html:root:root body #MainContent .vch{background:var(--vk-creme)!important}
+  /* trait sous les sections et barre de lecture : du taupe à l'aqua */
+  html body .vzs::after{background:linear-gradient(90deg,var(--vk-taupe),var(--vk-aqua))!important}
+</style>

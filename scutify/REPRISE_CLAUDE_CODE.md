@@ -918,3 +918,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 ## 08/12 — Images du kit à créer (Jairo : « pour le moment met pas d'image, prends le kit et crée de nouvelles images, donne-moi le prompt et le kit »)
 - Rien de changé sur le site.
 - `pilates/images_a_creer/` (+ .zip) : kit_reference/ (kit complet sans tapis + 6 découpes : ballon, cercle, 3 bandes, brique, sliders, rouleau, tirées de kit_vaure_sans_logo_fond_blanc.jpg) et PROMPTS_images_kit.txt (bloc commun anti « look IA », sans logo ni tapis chocolat, + 10 prompts : vue du dessus, fond aqua, salon, femme avec cercle, bandes, ballon, brique+sliders, rouleau, séance finie, kit rangé).
+
+## 08/12 — Lien couleurs du kit ↔ site (Jairo : « fait le site et le lien entre les couleurs et le site »)
+- Pas de photo sur l'accueil (elles étaient déjà toutes cachées).
+- Nouvelle section `sections/vaure-pilates-couleurs.liquid` (après la boutique dans index.json) : « Les couleurs du kit sont celles du site. » 6 bandes de couleur (chocolat, chocolat foncé, taupe, lin, crème, aqua), chacune avec les pièces qui la portent dessinées au trait et où on la retrouve sur le site ; elles montent en rideau, les dessins se tracent, s'élargissent au survol ; sur téléphone, bandes horizontales.
+- Nouveau `snippets/vaure-couleurs.liquid` (rendu à la fin de vaure-anime) : boutons et bandeau = chocolat #5B2E1C, barre du kit = #513D2F, petits titres taupe (#85694F lisible), bordures lin #D1C8BB, fonds crème #EFE3D3 / #F7F1E8 en alternance, trait des sections taupe → aqua.
+- Teintes relevées sur le visuel IA du kit : à ajuster à la réception de l'échantillon.

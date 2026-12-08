@@ -58,7 +58,7 @@
       if (calm || !('IntersectionObserver' in window)) return;
       /* apparition douce : titres, textes, listes, blocs */
       var sel = 'h2,h3,blockquote,p,li,details,table,.kit,.kb,.who,.bt,.soon,.cmp';
-      var skip = '.vcv,.vmr,header,.header,.vcta,footer,.footer,[aria-hidden="true"],.vzp';
+      var skip = '.vcv,.vmr,.vco ul,header,.header,.vcta,footer,.footer,[aria-hidden="true"],.vzp';
       var els = [].slice.call(main.querySelectorAll(sel)).filter(function (e) {
         if (e.closest(skip)) return false;
         if (e.offsetParent === null) return false;
@@ -264,3 +264,4 @@
     });
   })();
 </script>
+{% render 'vaure-couleurs' %}
