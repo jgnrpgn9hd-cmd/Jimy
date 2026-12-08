@@ -1,0 +1,95 @@
+{%- comment -%}
+  VAURE — couche « vivante » (Jairo, 08/12 : « que ça fasse vivant, là c'est trop mort »).
+  Mécaniques reprises des sites animés à la mode (motionsites.ai), sans copier de code ni de visuel :
+  apparition douce au défilement, barre de lecture aqua, en-tête qui se pose, prix qui compte, petites montées au survol.
+  Classes à part (vaz / vaz-on) pour ne pas être bloquées par l'ancienne règle « rien n'apparaît au défilement ».
+  Si le JS ne charge pas, rien n'est caché. Tout s'arrête avec « réduire les animations ».
+{%- endcomment -%}
+<style>
+  .vaz{opacity:0;transform:translate3d(0,34px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--vzd,0s)}
+  .vaz.vaz-on{opacity:1;transform:none}
+  .vaz-l{transform:translate3d(-40px,0,0)}
+  /* barre de lecture en haut de page */
+  .vzp{position:fixed;left:0;top:0;height:3px;width:100%;background:#85CED1;transform-origin:left;transform:scaleX(var(--vzp,0));z-index:2147483000;pointer-events:none}
+  /* en-tête qui se pose au défilement */
+  html body .header__row{transition:box-shadow .4s ease,background-color .4s ease}
+  html.vz-sc body .header__row{box-shadow:0 10px 30px -18px rgba(30,23,18,.35)!important}
+  /* survols : tout répond sous la souris */
+  html:root:root body .vbq .vgr li{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s ease}
+  html:root:root body .vbq .vgr li:hover{transform:translateY(-6px);border-top-color:#5FB8BC!important}
+  html:root:root body .vbq .vgr li .nm{transition:color .3s ease}
+  html:root:root body .vbq .vgr li:hover .nm{color:#3E9599!important}
+  html:root:root body .vbe li{transition:transform .5s cubic-bezier(.2,.7,.2,1)!important}
+  html:root:root body .vbe li:hover{transform:translateY(-6px)}
+  html:root:root body #MainContent a.kb,html:root:root body #MainContent .vnext a,html:root:root body #MainContent .vp .btn,html:root:root body #MainContent .vp .wait button{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease!important}
+  html:root:root body #MainContent a.kb:hover,html:root:root body #MainContent .vnext a:hover,html:root:root body #MainContent .vp .btn:hover,html:root:root body #MainContent .vp .wait button:hover{transform:translateY(-3px);box-shadow:0 16px 30px -16px rgba(30,23,18,.6)!important}
+  /* le panneau du kit : un léger halo aqua qui respire */
+  html:root:root body .vbq .kit{position:relative;overflow:hidden}
+  html:root:root body .vbq .kit::before{content:"";position:absolute;width:60%;aspect-ratio:1;right:-18%;top:-40%;border-radius:50%;background:radial-gradient(circle,rgba(133,206,209,.55),rgba(133,206,209,0) 70%);animation:vzH 9s ease-in-out infinite alternate;pointer-events:none}
+  html:root:root body .vbq .kit>*{position:relative}
+  @keyframes vzH{to{transform:translate(-20%,30%) scale(1.25)}}
+  /* traits des listes qui se dessinent */
+  html:root:root body .vbq .vgr li.vaz,html:root:root body .vbe li.vaz{background-image:linear-gradient(#5FB8BC,#5FB8BC)!important;background-repeat:no-repeat!important;background-size:0 2px!important;background-position:0 -1px!important;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),background-size 1.2s cubic-bezier(.2,.7,.2,1) .3s!important;transition-delay:var(--vzd,0s)!important}
+  html:root:root body .vbq .vgr li.vaz-on,html:root:root body .vbe li.vaz-on{background-size:100% 2px!important}
+  @media (prefers-reduced-motion:reduce){.vaz{opacity:1!important;transform:none!important;transition:none!important}.vzp{display:none}html:root:root body .vbq .kit::before{animation:none!important}}
+</style>
+<script>
+  (function () {
+    if (window.__vaz) return; window.__vaz = 1;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function ready(f) { document.readyState !== 'loading' ? f() : document.addEventListener('DOMContentLoaded', f); }
+    ready(function () {
+      var main = document.getElementById('MainContent') || document.querySelector('main');
+      if (!main) return;
+      /* barre de lecture + en-tête */
+      var bar = document.createElement('div'); bar.className = 'vzp'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+      var t = false;
+      function onScroll() {
+        if (t) return; t = true;
+        requestAnimationFrame(function () {
+          var h = document.documentElement.scrollHeight - innerHeight;
+          bar.style.setProperty('--vzp', h > 0 ? (scrollY / h).toFixed(4) : 0);
+          document.documentElement.classList.toggle('vz-sc', scrollY > 30);
+          t = false;
+        });
+      }
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      if (calm || !('IntersectionObserver' in window)) return;
+      /* apparition douce : titres, textes, listes, blocs */
+      var sel = 'h2,h3,blockquote,p,li,details,table,.kit,.kb,.who,.bt,.soon,.cmp';
+      var skip = '.vcv,.vmr,header,.header,.vcta,footer,.footer,[aria-hidden="true"],.vzp';
+      var els = [].slice.call(main.querySelectorAll(sel)).filter(function (e) {
+        if (e.closest(skip)) return false;
+        if (e.offsetParent === null) return false;
+        var p = e.parentElement && e.parentElement.closest(sel);
+        return !(p && main.contains(p) && !p.closest(skip) && p.matches('p,li,blockquote,table,details,.kit,.who,.bt'));
+      });
+      var io = new IntersectionObserver(function (en) {
+        en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vaz-on'); io.unobserve(x.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      var last = null, n = 0;
+      els.forEach(function (e) {
+        var par = e.parentElement;
+        n = par === last ? n + 1 : 0; last = par;
+        e.style.setProperty('--vzd', Math.min(n, 6) * 0.08 + 's');
+        e.classList.add('vaz');
+        io.observe(e);
+      });
+      /* le prix compte jusqu'à 49,90 € quand il apparaît */
+      [].forEach.call(main.querySelectorAll('.vbq .kp'), function (k) {
+        var m = k.textContent.match(/(\d+),(\d{2})/); if (!m) return;
+        var end = parseFloat(m[1] + '.' + m[2]), done = false, txt = k.textContent;
+        var o = new IntersectionObserver(function (en) {
+          if (!en[0].isIntersecting || done) return; done = true; o.disconnect();
+          var t0 = performance.now(), d = 1400;
+          (function step(now) {
+            var p = Math.min((now - t0) / d, 1), v = end * (1 - Math.pow(1 - p, 3));
+            k.textContent = txt.replace(m[0], v.toFixed(2).replace('.', ','));
+            if (p < 1) requestAnimationFrame(step); else k.textContent = txt;
+          })(t0);
+        }, { threshold: 0.6 });
+        o.observe(k);
+      });
+    });
+  })();
+</script>
