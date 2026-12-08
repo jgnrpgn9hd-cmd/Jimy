@@ -8,20 +8,32 @@
   .vcv{position:relative;overflow:hidden;background:#85CED1;color:#1E1712;-webkit-font-smoothing:antialiased;min-height:min(92svh,980px);display:flex;align-items:center;isolation:isolate}
   .vcv .bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
   .vcv .bl{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;will-change:transform}
-  .vcv .b1{width:52vw;height:52vw;left:-12vw;top:-18vw;background:#E8F6F6;animation:vcvA 22s ease-in-out infinite alternate}
-  .vcv .b2{width:44vw;height:44vw;right:-10vw;bottom:-20vw;background:#5FB8BC;opacity:.55;animation:vcvB 26s ease-in-out infinite alternate}
-  .vcv .b3{width:30vw;height:30vw;right:22vw;top:-8vw;background:#BFE6E7;opacity:.7;animation:vcvC 18s ease-in-out infinite alternate}
-  @keyframes vcvA{to{transform:translate(14vw,10vw) scale(1.15)}}
-  @keyframes vcvB{to{transform:translate(-12vw,-8vw) scale(1.2)}}
-  @keyframes vcvC{to{transform:translate(-8vw,14vw) scale(.85)}}
+  .vcv .b1{width:52vw;height:52vw;left:-12vw;top:-18vw;background:#E8F6F6;animation:vcvA 16s ease-in-out infinite alternate}
+  .vcv .b2{width:44vw;height:44vw;right:-10vw;bottom:-20vw;background:#5FB8BC;opacity:.55;animation:vcvB 19s ease-in-out infinite alternate}
+  .vcv .b3{width:30vw;height:30vw;right:22vw;top:-8vw;background:#BFE6E7;opacity:.7;animation:vcvC 13s ease-in-out infinite alternate}
+  @keyframes vcvA{50%{transform:translate(22vw,6vw) scale(1.3)}to{transform:translate(8vw,16vw) scale(.95)}}
+  @keyframes vcvB{50%{transform:translate(-20vw,-4vw) scale(1.35)}to{transform:translate(-6vw,-14vw) scale(1.05)}}
+  @keyframes vcvC{50%{transform:translate(-18vw,10vw) scale(1.2)}to{transform:translate(-4vw,20vw) scale(.8)}}
   .vcv .ob{position:absolute;inset:0;z-index:0;pointer-events:none}
   .vcv .ob svg{position:absolute;fill:none;stroke:#1E1712;stroke-width:1.4;opacity:.5;overflow:visible;transform:translate3d(calc(var(--mx,0) * var(--d)),calc(var(--my,0) * var(--d) + var(--sy,0) * var(--d)),0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
   .vcv .ob svg>g{animation:vcvF var(--t,8s) ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
-  @keyframes vcvF{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(5deg)}}
   .vcv .o1{width:clamp(150px,19vw,290px);right:9%;top:16%;--d:28px;--t:9s}
   .vcv .o2{width:clamp(70px,8vw,120px);right:31%;top:60%;--d:46px;--t:7s}
   .vcv .o3{width:clamp(160px,20vw,300px);right:4%;top:64%;--d:18px;--t:11s}
   .vcv .o4{width:clamp(60px,6vw,96px);right:36%;top:20%;--d:38px;--t:8s}
+
+  .vcv .ob svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:vcvD 2.2s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(.4s + var(--k,0) * .25s)}
+  @keyframes vcvD{to{stroke-dashoffset:0}}
+  @keyframes vcvF{0%{transform:translateY(-16px) rotate(-8deg)}50%{transform:translateY(10px) rotate(4deg) scale(1.04)}100%{transform:translateY(18px) rotate(9deg)}}
+  .vcv .o5{width:clamp(18px,1.6vw,26px);right:46%;top:76%;--d:60px;--t:5s}
+  .vcv .o6{width:clamp(12px,1.1vw,18px);right:20%;top:44%;--d:70px;--t:6s}
+  .vcv .o5,.vcv .o6{stroke-width:2;opacity:.6}
+  .vcv .sp{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(600px circle at calc(50% + var(--mx,0) * 100%) calc(50% + var(--my,0) * 100%),rgba(255,255,255,.45),rgba(255,255,255,0) 60%);transition:background .2s}
+  .vcv .tx{transform:translate3d(0,calc(var(--sy,0) * 60px),0);opacity:calc(1 - var(--sy,0) * .45)}
+  .vcv h1 .w>span{animation-name:vcvW2}
+  @keyframes vcvW2{from{transform:translateY(105%) rotate(6deg);filter:blur(6px)}to{transform:none;filter:none}}
+  .vcv h1 .w:hover>span{color:#fff;transition:color .3s}
+  @media (max-width:760px){.vcv .o5,.vcv .o6{display:none}}
   .vcv .tx{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:clamp(72px,10vw,140px) clamp(16px,4vw,48px)}
   html:root:root body .vcv h1{font:500 clamp(40px,6.6vw,98px)/1.02 'Inter Tight',Inter,sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase!important;margin:0;max-width:13ch;color:#1E1712!important}
   .vcv h1 .w{display:inline-block;overflow:hidden;margin-right:.24em;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
@@ -55,15 +67,18 @@
   .vmr li{display:flex;align-items:center;gap:28px;padding-right:28px;white-space:nowrap;font:500 13px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}
   .vmr li::after{content:"";width:7px;height:7px;border-radius:50%;background:#85CED1}
   @keyframes vmrM{to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.vcv .bl,.vcv .ob svg>g,.vmr .tr,.vcv .sc i::after{animation:none!important}.vcv h1 .w>span,.vcv .fd{animation:none!important;transform:none!important;opacity:1!important}}
+  @media (prefers-reduced-motion:reduce){.vcv .ob svg *{animation:none!important;stroke-dashoffset:0!important}.vcv .tx{transform:none!important;opacity:1!important}.vcv .bl,.vcv .ob svg>g,.vmr .tr,.vcv .sc i::after{animation:none!important}.vcv h1 .w>span,.vcv .fd{animation:none!important;transform:none!important;opacity:1!important}}
 </style>
 <section class="vcv" aria-label="VAURE">
   <div class="bg" aria-hidden="true"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i></div>
+  <div class="sp" aria-hidden="true"></div>
   <div class="ob" aria-hidden="true">
-    <svg class="o1" viewBox="0 0 120 120"><g><circle cx="60" cy="60" r="44"/><rect x="5" y="48" width="14" height="24" rx="7"/><rect x="101" y="48" width="14" height="24" rx="7"/></g></svg>
-    <svg class="o2" viewBox="0 0 100 100"><g><circle cx="50" cy="50" r="44"/><path d="M14 38c20 10 52 10 72 0M14 62c20-10 52-10 72 0"/></g></svg>
-    <svg class="o3" viewBox="0 0 220 60"><g><path d="M4 30c26-30 46-30 72 0s46 30 72 0 46-30 68 0"/></g></svg>
-    <svg class="o4" viewBox="0 0 100 70"><g><rect x="6" y="10" width="88" height="50" rx="8"/><path d="M6 24h88"/></g></svg>
+    <svg style="--k:0" class="o1" viewBox="0 0 120 120"><g><circle pathLength="1" cx="60" cy="60" r="44"/><rect pathLength="1" x="5" y="48" width="14" height="24" rx="7"/><rect pathLength="1" x="101" y="48" width="14" height="24" rx="7"/></g></svg>
+    <svg style="--k:1" class="o2" viewBox="0 0 100 100"><g><circle pathLength="1" cx="50" cy="50" r="44"/><path pathLength="1" d="M14 38c20 10 52 10 72 0M14 62c20-10 52-10 72 0"/></g></svg>
+    <svg style="--k:2" class="o3" viewBox="0 0 220 60"><g><path pathLength="1" d="M4 30c26-30 46-30 72 0s46 30 72 0 46-30 68 0"/></g></svg>
+    <svg style="--k:3" class="o4" viewBox="0 0 100 70"><g><rect pathLength="1" x="6" y="10" width="88" height="50" rx="8"/><path pathLength="1" d="M6 24h88"/></g></svg>
+      <svg class="o5" style="--k:4" viewBox="0 0 20 20"><g><circle pathLength="1" cx="10" cy="10" r="8"/></g></svg>
+    <svg class="o6" style="--k:5" viewBox="0 0 20 20"><g><path pathLength="1" d="M10 2v16M2 10h16"/></g></svg>
   </div>
   <div class="tx">
     <h1 aria-label="Un moment pour toi, chez toi.">{%- assign mots = "Un moment pour toi, chez toi." | split: " " -%}{%- for m in mots -%}<span class="w" aria-hidden="true"><span style="--i:{{ forloop.index0 }}">{{ m }}</span></span>{%- endfor -%}</h1>

@@ -94,3 +94,173 @@
     });
   })();
 </script>
+{%- comment -%}
+  Couche « très vivant » (Jairo, 08/12 : « il faut le rendre vivant, très vivant »).
+  Titres qui montent mot par mot, citation qui s'allume en lisant, halo aqua qui suit la souris,
+  cartes et photos qui s'inclinent, boutons aimantés, grande bande de texte qui glisse au défilement,
+  bandeau qui penche avec la vitesse. Tout est décoratif : le texte reste lisible sans JS.
+{%- endcomment -%}
+<style>
+  /* titres : chaque mot sort d'un masque */
+  .vzw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+  .vzw>span{display:inline-block;transform:translate3d(0,110%,0) rotate(4deg);transform-origin:left bottom;transition:transform 1.05s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i,0) * .06s)}
+  .vzh-on .vzw>span{transform:none}
+  /* citation : les mots s'allument au fil de la lecture */
+  .vzq{transition:opacity .25s linear,color .25s linear;opacity:.16}
+  .vzq.on{opacity:1}
+  /* halo aqua qui suit la souris */
+  .vzg{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2147482000;background:radial-gradient(circle,rgba(133,206,209,.42) 0,rgba(133,206,209,.16) 38%,rgba(133,206,209,0) 68%);mix-blend-mode:multiply;transform:translate3d(-999px,-999px,0) scale(var(--gs,1));transition:opacity .4s ease;will-change:transform}
+  .vzd{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#1E1712;pointer-events:none;z-index:2147483001;transform:translate3d(-999px,-999px,0);transition:width .3s,height .3s,margin .3s,background-color .3s,opacity .3s}
+  html.vz-lk .vzd{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(133,206,209,.45)}
+  /* photos : rideau qui s'ouvre + zoom lent, inclinaison sous la souris */
+  html:root:root body .vbq .ph{overflow:hidden;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  html:root:root body .vbq .ph img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1),clip-path 1.3s cubic-bezier(.7,0,.2,1)!important}
+  html:root:root body .vbq .ph.vzi img{clip-path:inset(100% 0 0 0);transform:scale(1.25)}
+  html:root:root body .vbq .ph.vzi.on img{clip-path:inset(0 0 0 0);transform:scale(1)}
+  html:root:root body .vbq .ph.on:hover img{transform:scale(1.07)}
+  /* grande bande de texte qui glisse avec le défilement */
+  .vzb{overflow:hidden;padding:clamp(40px,7vw,90px) 0;background:#fff;pointer-events:none;user-select:none}
+  .vzb div{white-space:nowrap;font:500 clamp(54px,11vw,170px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em;text-transform:uppercase;will-change:transform}
+  .vzb .l1{color:#1E1712;transform:translate3d(calc(var(--bp,0) * -38%),0,0)}
+  .vzb .l2{color:transparent;-webkit-text-stroke:1.2px #3E9599;transform:translate3d(calc(-38% + var(--bp,0) * 38%),0,0)}
+  .vzb i{display:inline-block;width:.32em;height:.32em;border-radius:50%;background:#85CED1;margin:0 .35em;vertical-align:.2em}
+  /* le bandeau penche avec la vitesse du défilement */
+  .vmr ul{transform:skewX(calc(var(--vv,0) * 1deg));transition:transform .35s ease-out}
+  /* sections : une vague aqua discrète qui monte à l'entrée */
+  .vzs{position:relative}
+  .vzs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#85CED1,#5FB8BC,#85CED1);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.7,0,.2,1);pointer-events:none}
+  .vzs.on::after{transform:scaleX(1)}
+  @media (pointer:coarse){.vzg,.vzd{display:none}}
+  @media (prefers-reduced-motion:reduce){.vzw>span{transform:none!important;transition:none!important}.vzq{opacity:1!important}.vzg,.vzd,.vzb{display:none!important}html:root:root body .vbq .ph.vzi img{clip-path:none!important;transform:none!important}.vmr ul{transform:none!important}}
+</style>
+<script>
+  (function () {
+    if (window.__vaz2) return; window.__vaz2 = 1;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    function ready(f) { document.readyState !== 'loading' ? f() : document.addEventListener('DOMContentLoaded', f); }
+    function words(el, cls, inner) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n, i = 0, out = [];
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        var parts = t.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+        parts.forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+          var o = document.createElement('span'); o.className = cls;
+          if (inner) { var s = document.createElement('span'); s.style.setProperty('--i', i); s.textContent = w; o.appendChild(s); }
+          else o.textContent = w;
+          frag.appendChild(o); out.push(o); i++;
+        });
+        t.parentNode.replaceChild(frag, t);
+      });
+      return out;
+    }
+    ready(function () {
+      var main = document.getElementById('MainContent') || document.querySelector('main');
+      if (!main) return;
+      var fine = window.matchMedia('(pointer: fine)').matches;
+
+      /* 1. titres mot par mot */
+      var once = function (els, cls, opt) {
+        var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add(cls); io.unobserve(x.target); } }); }, opt || { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+        els.forEach(function (e) { io.observe(e); });
+      };
+      var hs = [].filter.call(main.querySelectorAll('h2'), function (h) { return !h.closest('.vcv,.vmr,[aria-hidden="true"]') && h.offsetParent !== null; });
+      hs.forEach(function (h) {
+        if (!h.getAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+        words(h, 'vzw', true);
+        [].forEach.call(h.querySelectorAll('.vzw'), function (w) { w.setAttribute('aria-hidden', 'true'); });
+        h.classList.remove('vaz'); h.classList.add('vaz-on');
+      });
+      once(hs, 'vzh-on');
+
+      /* 2. citation du fondateur qui s'allume en lisant */
+      var qs = [].slice.call(main.querySelectorAll('blockquote')).map(function (q) { q.classList.remove('vaz'); q.classList.add('vaz-on'); return { el: q, w: words(q, 'vzq', false) }; });
+
+      /* 3. photos : rideau */
+      var phs = [].slice.call(main.querySelectorAll('.vbq .ph'));
+      phs.forEach(function (p) { p.classList.add('vzi'); });
+      once(phs, 'on', { threshold: 0.15 });
+
+      /* 4. traits aqua sous les sections */
+      var secs = [].slice.call(main.querySelectorAll('.vfo,.vbq,.vp,.vbe')).filter(function (s) { return s.offsetParent !== null; });
+      secs.forEach(function (s) { s.classList.add('vzs'); });
+      once(secs, 'on', { threshold: 0.25 });
+
+      /* 5. grande bande de texte avant l'appel final */
+      var cta = main.querySelector('.vcta');
+      var anchor = cta && (cta.closest('[id^="shopify-section"]') || cta);
+      var band = null;
+      if (anchor) {
+        band = document.createElement('div'); band.className = 'vzb'; band.setAttribute('aria-hidden', 'true');
+        var line = 'Un moment pour toi <i></i> Chez toi <i></i> Quand tu veux <i></i> ';
+        band.innerHTML = '<div class="l1">' + line + line + line + '</div><div class="l2">' + line + line + line + '</div>';
+        anchor.parentNode.insertBefore(band, anchor);
+      }
+
+      /* boucle de défilement : vitesse, citation, bande */
+      var lastY = scrollY, vv = 0, root = document.documentElement, ticking = false;
+      function frame() {
+        var y = scrollY, d = y - lastY; lastY = y;
+        vv += (Math.max(-12, Math.min(12, d * 0.25)) - vv) * 0.2;
+        root.style.setProperty('--vv', vv.toFixed(2));
+        var H = innerHeight;
+        qs.forEach(function (q) {
+          var r = q.el.getBoundingClientRect();
+          var p = Math.max(0, Math.min(1, (H * 0.85 - r.top) / (r.height + H * 0.35)));
+          var k = Math.round(p * q.w.length);
+          q.w.forEach(function (w, i) { w.classList.toggle('on', i < k); });
+        });
+        if (band) {
+          var b = band.getBoundingClientRect();
+          band.style.setProperty('--bp', Math.max(0, Math.min(1, (H - b.top) / (H + b.height))).toFixed(4));
+        }
+        if (Math.abs(vv) > 0.05) requestAnimationFrame(frame); else { root.style.setProperty('--vv', 0); ticking = false; }
+      }
+      addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+      ticking = true; requestAnimationFrame(frame);
+
+      if (!fine) return;
+      /* 6. halo + point qui suivent la souris */
+      var g = document.createElement('div'); g.className = 'vzg'; g.setAttribute('aria-hidden', 'true');
+      var dot = document.createElement('div'); dot.className = 'vzd'; dot.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(g); document.body.appendChild(dot);
+      var mx = -999, my = -999, gx = mx, gy = my, run = false;
+      function loop() {
+        gx += (mx - gx) * 0.12; gy += (my - gy) * 0.12;
+        g.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)';
+        if (Math.abs(mx - gx) + Math.abs(my - gy) > 0.5) requestAnimationFrame(loop); else run = false;
+      }
+      addEventListener('pointermove', function (e) {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+        root.classList.toggle('vz-lk', !!(e.target.closest && e.target.closest('a,button,summary,label,input')));
+        if (!run) { run = true; requestAnimationFrame(loop); }
+      }, { passive: true });
+      document.addEventListener('pointerleave', function () { mx = my = -999; });
+
+      /* 7. cartes et photos qui s'inclinent sous la souris */
+      [].forEach.call(main.querySelectorAll('.vbq .ph,.vbq .kit,.vbe li,.vp .step,.vp .fact'), function (c) {
+        c.addEventListener('pointermove', function (e) {
+          var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          var amp = c.classList.contains('kit') ? 3 : 7;
+          c.style.setProperty('transform', 'perspective(900px) rotateX(' + (-y * amp).toFixed(2) + 'deg) rotateY(' + (x * amp).toFixed(2) + 'deg) translateY(-4px)', 'important');
+          c.style.setProperty('transition', 'transform .15s ease-out', 'important');
+        });
+        c.addEventListener('pointerleave', function () {
+          c.style.setProperty('transition', 'transform .7s cubic-bezier(.2,.7,.2,1)', 'important');
+          c.style.setProperty('transform', 'none', 'important');
+        });
+      });
+
+      /* 8. boutons aimantés */
+      [].forEach.call(document.querySelectorAll('.vcv .bt a,#MainContent a.kb,#MainContent .vnext a,#MainContent .vcta button,#MainContent .vp .btn'), function (bt) {
+        bt.addEventListener('pointermove', function (e) {
+          var r = bt.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+          bt.style.setProperty('transform', 'translate(' + (x * .25).toFixed(1) + 'px,' + (y * .35).toFixed(1) + 'px)', 'important');
+        });
+        bt.addEventListener('pointerleave', function () { bt.style.setProperty('transform', 'none', 'important'); });
+      });
+    });
+  })();
+</script>
