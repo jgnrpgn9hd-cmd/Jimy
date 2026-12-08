@@ -65,7 +65,8 @@
   html:root:root body #MainContent .rte summary:hover{color:#5B2E1C;padding-left:8px}
 
   /* ---------- journal : cartes ---------- */
-  html:root:root body #MainContent .blog-post-card{background:#fff!important;border:1px solid #D1C8BB!important;border-radius:4px!important;padding:clamp(22px,2.4vw,34px)!important;position:relative;overflow:hidden;transition:border-color .4s ease,box-shadow .5s ease}
+  html:root:root body #MainContent .blog-post-item{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+  html:root:root body #MainContent .blog-post-card{background:#fff!important;border:1px solid #D1C8BB!important;border-radius:4px!important;padding:clamp(22px,2.4vw,34px)!important;height:100%;position:relative;overflow:hidden;transition:border-color .4s ease,box-shadow .5s ease}
   html:root:root body #MainContent .blog-post-card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:#85CED1;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   html:root:root body #MainContent .blog-post-card:hover::before{transform:scaleX(1)}
   html:root:root body #MainContent .blog-post-card:hover{box-shadow:0 24px 40px -28px rgba(91,46,28,.45)}
@@ -120,6 +121,9 @@
       if (holder && !holder.textContent.trim()) holder.classList.add('vph-vide');
       /* mot par mot */
       var label = h1.textContent.replace(/\s+/g, ' ').trim();
+      {%- if template.name == 'collection' and collection.handle == 'all' %}
+      if (label === 'Produits') label = 'La boutique';
+      {%- endif %}
       h1.setAttribute('aria-label', label);
       h1.innerHTML = label.split(' ').map(function (w, i) {
         return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }) + '</span></span>';
