@@ -931,3 +931,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Page Shopify « Utilisation et entretien » : partie « Le tapis » retirée (pas dans le kit), « échauffement du programme » → « quelques minutes d'échauffement ».
 - À noter : vieilles pages bijoux encore dans Shopify (a-propos, faq, a-offrir, coffret, huiles-d-olives, mentions-legales « culinary consulting »), non liées au menu.
 - Retouches : cadre double du journal retiré, « Produits » → « La boutique », page Contact sans « le programme ».
+- 08/12 « Go » : pages bijoux déjà en brouillon (rien à faire). « 14 jours pour changer d'avis » → « 30 jours » (boutique ×2 + bandeau header-group), aligné sur CGV/Retours (30 j). CGV §2 : phrase « programme d'exercices guidés inclus » remplacée (pas de programme).
