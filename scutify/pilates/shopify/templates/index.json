@@ -27,10 +27,6 @@
     "vaure_boutique": {
       "type": "vaure-pilates-boutique",
       "settings": {}
-    },
-    "vaure_couleurs": {
-      "type": "vaure-pilates-couleurs",
-      "settings": {}
     }
   },
   "order": [
@@ -38,7 +34,6 @@
     "vaure_couverture",
     "vaure_fondateur",
     "vaure_boutique",
-    "vaure_couleurs",
     "vaure_pilates",
     "vaure_cta",
     "vaure_chiffres"
