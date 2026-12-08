@@ -914,3 +914,7 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 ## 08/12 (suite) — « Très vivant »
 - Couverture : taches aqua plus amples et plus rapides, accessoires qui se dessinent au trait à l'ouverture, 2 petites formes en plus, lumière blanche qui suit la souris, mots du titre qui sortent du flou, texte qui s'éloigne au défilement.
 - `vaure-anime.liquid`, 2e couche : chaque titre h2 monte mot par mot, la citation de Léo s'allume mot après mot pendant la lecture, photos du kit qui s'ouvrent en rideau + zoom, trait aqua qui se trace sous les sections, grande bande « Un moment pour toi · Chez toi · Quand tu veux » qui glisse avec le défilement avant l'inscription, bandeau chocolat qui penche selon la vitesse, halo aqua + point qui suivent la souris (grossit sur les liens), cartes qui s'inclinent en 3D, boutons aimantés. Souris uniquement pour halo/inclinaison/aimant ; tout coupé avec « réduire les animations ».
+
+## 08/12 — Images du kit à créer (Jairo : « pour le moment met pas d'image, prends le kit et crée de nouvelles images, donne-moi le prompt et le kit »)
+- Rien de changé sur le site.
+- `pilates/images_a_creer/` (+ .zip) : kit_reference/ (kit complet sans tapis + 6 découpes : ballon, cercle, 3 bandes, brique, sliders, rouleau, tirées de kit_vaure_sans_logo_fond_blanc.jpg) et PROMPTS_images_kit.txt (bloc commun anti « look IA », sans logo ni tapis chocolat, + 10 prompts : vue du dessus, fond aqua, salon, femme avec cercle, bandes, ballon, brique+sliders, rouleau, séance finie, kit rangé).

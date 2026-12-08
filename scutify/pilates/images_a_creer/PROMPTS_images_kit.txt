@@ -1,0 +1,116 @@
+PROMPTS POUR CRÉER LES IMAGES DU KIT
+=====================================
+
+Comment faire (ChatGPT image, Gemini, Canva IA, Midjourney…) :
+1. Joins l'image de référence indiquée (dossier kit_reference/).
+2. Copie d'abord le BLOC COMMUN, puis le prompt de l'image.
+3. Garde seulement les images où les accessoires ressemblent vraiment au kit
+   (mêmes formes, mêmes couleurs, bon nombre de pièces).
+4. Pas de tapis dans le kit : s'il en apparaît un chocolat, on refait.
+
+Le kit = 8 accessoires : 1 petit ballon, 1 cercle de Pilates, 3 bandes en tissu
+(crème, taupe, chocolat), 1 brique crème, 2 sliders, 1 rouleau.
+
+
+-------------------------------------------------
+BLOC COMMUN (à mettre au début de chaque prompt)
+-------------------------------------------------
+Use the attached image as the exact product reference. Keep every accessory identical
+to it: same shapes, same proportions, same colours (chocolate brown, taupe, cream),
+same number of pieces. Do not add any logo, brand name, text, letters or watermark.
+Do not add a yoga mat in chocolate colour. Real photograph, not a 3D render:
+shot on a full-frame camera, 50mm lens, soft natural window light, gentle real shadows,
+slight film grain, true-to-life textures (matte fabric, soft foam, smooth PVC),
+small natural imperfections. Calm, warm, minimal, premium French home-wellness mood.
+No over-saturation, no plastic CGI look, no glossy AI sheen, no hands with extra fingers.
+
+
+-------------------------------------------------
+1. LE KIT COMPLET VU DU DESSUS (page d'accueil, fiche produit)
+Référence : 00_kit_complet_8_accessoires_sans_tapis.png — format 4:5
+-------------------------------------------------
+Flat lay, top-down view of the 8 accessories neatly arranged with generous space
+between them on a smooth warm cream paper background (#F3F1EC). Soft daylight from
+the upper left, delicate natural shadows. Calm, orderly, editorial.
+
+-------------------------------------------------
+2. LE KIT SUR FOND AQUA (couleur de la marque)
+Référence : 00_kit_complet_8_accessoires_sans_tapis.png — format 16:9
+-------------------------------------------------
+Same 8 accessories arranged in a loose, elegant composition on the right two thirds
+of the frame, on a seamless soft aqua background (#85CED1), with empty space on the
+left for a headline. Soft diffused studio daylight, subtle shadows, matte surfaces.
+
+-------------------------------------------------
+3. DANS LE SALON (ambiance, « chez toi »)
+Référence : 00_kit_complet_8_accessoires_sans_tapis.png — format 16:9
+-------------------------------------------------
+The accessories casually placed on a light oak wooden floor in a bright, lived-in
+Parisian living room: linen sofa, a plant, morning light through sheer curtains.
+The ball rests against the brick, the bands are loosely folded, the circle lies flat.
+No person. Feels real and slightly imperfect, like a photo taken at home.
+
+-------------------------------------------------
+4. UNE FEMME QUI S'ENTRAÎNE CHEZ ELLE (cercle)
+Référence : 02_cercle_pilates.png — format 4:5
+-------------------------------------------------
+A woman in her early thirties, natural look, cream ribbed sportswear, doing a calm
+Pilates exercise on her living-room floor, squeezing the chocolate Pilates ring
+between her knees while lying on her back. Seen from the side, face partly turned
+away, relaxed expression. Light wooden floor, plain light-grey mat of her own
+(not chocolate), soft morning light. Natural body, realistic skin, no posing for camera.
+
+-------------------------------------------------
+5. LES BANDES EN TISSU (gros plan matière)
+Référence : 03_trois_bandes_tissu.png — format 4:5
+-------------------------------------------------
+Close-up of the three fabric resistance bands (cream, taupe, chocolate) stacked and
+slightly overlapping on a cream linen surface. Macro detail of the woven fabric
+texture, soft side light, shallow depth of field.
+
+-------------------------------------------------
+6. LE PETIT BALLON
+Référence : 01_petit_ballon.png — format 4:5
+-------------------------------------------------
+The small chocolate Pilates ball alone on a cream background, soft shadow beneath,
+slight satin reflection only, centred with lots of empty space. Minimal still life.
+
+-------------------------------------------------
+7. LA BRIQUE ET LES SLIDERS
+Références : 04_brique.png + 05_deux_sliders.png — format 4:5
+-------------------------------------------------
+The cream foam brick standing upright, the two chocolate sliders leaning against it,
+on a light oak floor. Soft window light from the side, gentle shadows, calm still life.
+
+-------------------------------------------------
+8. LE ROULEAU
+Référence : 06_rouleau.png — format 4:5
+-------------------------------------------------
+The chocolate textured roller lying diagonally on a cream background, side light
+revealing the relief pattern of its surface, soft shadow. Minimal product photo.
+
+-------------------------------------------------
+9. LA SÉANCE FINIE (émotion : fière, apaisée)
+Référence : 00_kit_complet_8_accessoires_sans_tapis.png — format 16:9
+-------------------------------------------------
+After a home workout: a woman sitting cross-legged on her living-room floor, eyes
+closed, a slight smile, holding a glass of water, the chocolate accessories tidily
+placed beside her. Golden late-afternoon light, warm and peaceful. Face soft, natural.
+
+-------------------------------------------------
+10. LE KIT RANGÉ (« il reste joli dans le salon »)
+Référence : 00_kit_complet_8_accessoires_sans_tapis.png — format 4:5
+-------------------------------------------------
+The accessories tidily stored in an open woven basket on a low wooden shelf in a
+bright living room, next to a book and a small vase. They look like decor objects.
+Soft natural light, realistic interior photo.
+
+
+-------------------------------------------------
+À SAVOIR
+-------------------------------------------------
+- Ce sont des visuels faits par IA, pas des photos du vrai kit. Dès que tu reçois
+  l'échantillon, on les remplace par de vraies photos.
+- Si une image montre quelque chose de faux (mauvaise couleur, pièce en plus,
+  tapis chocolat, logo), on ne la met pas sur le site.
+- Pas d'images Pinterest.
