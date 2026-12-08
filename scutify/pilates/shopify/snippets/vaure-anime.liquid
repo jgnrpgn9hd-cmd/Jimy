@@ -50,6 +50,7 @@
           var h = document.documentElement.scrollHeight - innerHeight;
           bar.style.setProperty('--vzp', h > 0 ? (scrollY / h).toFixed(4) : 0);
           document.documentElement.classList.toggle('vz-sc', scrollY > 30);
+          if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) [].forEach.call(document.querySelectorAll('.vaz'), function (e) { e.classList.add('vaz-on'); });
           t = false;
         });
       }
