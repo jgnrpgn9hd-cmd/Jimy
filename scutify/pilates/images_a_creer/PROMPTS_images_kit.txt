@@ -1,15 +1,18 @@
 PROMPTS POUR CRÉER LES IMAGES DU KIT
 =====================================
 
-Comment faire (ChatGPT image, Gemini, Canva IA, Midjourney…) :
+Comment faire avec ChatGPT (ou Gemini, Canva IA) :
+0. Une image par conversation : joins la référence, colle le BLOC COMMUN + le prompt,
+   envoie. Si une pièce change de forme, réponds : « Garde exactement les accessoires
+   de l'image jointe, même forme, même couleur, même nombre. »
 1. Joins l'image de référence indiquée (dossier kit_reference/).
 2. Copie d'abord le BLOC COMMUN, puis le prompt de l'image.
 3. Garde seulement les images où les accessoires ressemblent vraiment au kit
    (mêmes formes, mêmes couleurs, bon nombre de pièces).
 4. Pas de tapis dans le kit : s'il en apparaît un chocolat, on refait.
 
-Le kit = 8 accessoires : 1 petit ballon, 1 cercle de Pilates, 3 bandes en tissu
-(crème, taupe, chocolat), 1 brique crème, 2 sliders, 1 rouleau.
+Le kit = 1 petit ballon, 1 cercle de Pilates, 3 bandes en tissu (crème, taupe,
+chocolat), 1 brique crème, 2 sliders, 1 rouleau. Pas de tapis.
 
 
 -------------------------------------------------
@@ -27,23 +30,23 @@ No over-saturation, no plastic CGI look, no glossy AI sheen, no hands with extra
 
 -------------------------------------------------
 1. LE KIT COMPLET VU DU DESSUS (page d'accueil, fiche produit)
-Référence : 00_kit_complet_8_accessoires_sans_tapis.png — format 4:5
+Référence : 00_kit_complet.png — format 4:5
 -------------------------------------------------
-Flat lay, top-down view of the 8 accessories neatly arranged with generous space
+Flat lay, top-down view of all the accessories neatly arranged with generous space
 between them on a smooth warm cream paper background (#F3F1EC). Soft daylight from
 the upper left, delicate natural shadows. Calm, orderly, editorial.
 
 -------------------------------------------------
 2. LE KIT SUR FOND AQUA (couleur de la marque)
-Référence : 00_kit_complet_8_accessoires_sans_tapis.png — format 16:9
+Référence : 00_kit_complet.png — format 16:9
 -------------------------------------------------
-Same 8 accessories arranged in a loose, elegant composition on the right two thirds
+The same accessories arranged in a loose, elegant composition on the right two thirds
 of the frame, on a seamless soft aqua background (#85CED1), with empty space on the
 left for a headline. Soft diffused studio daylight, subtle shadows, matte surfaces.
 
 -------------------------------------------------
 3. DANS LE SALON (ambiance, « chez toi »)
-Référence : 00_kit_complet_8_accessoires_sans_tapis.png — format 16:9
+Référence : 00_kit_complet.png — format 16:9
 -------------------------------------------------
 The accessories casually placed on a light oak wooden floor in a bright, lived-in
 Parisian living room: linen sofa, a plant, morning light through sheer curtains.
@@ -91,7 +94,7 @@ revealing the relief pattern of its surface, soft shadow. Minimal product photo.
 
 -------------------------------------------------
 9. LA SÉANCE FINIE (émotion : fière, apaisée)
-Référence : 00_kit_complet_8_accessoires_sans_tapis.png — format 16:9
+Référence : 00_kit_complet.png — format 16:9
 -------------------------------------------------
 After a home workout: a woman sitting cross-legged on her living-room floor, eyes
 closed, a slight smile, holding a glass of water, the chocolate accessories tidily
@@ -99,12 +102,37 @@ placed beside her. Golden late-afternoon light, warm and peaceful. Face soft, na
 
 -------------------------------------------------
 10. LE KIT RANGÉ (« il reste joli dans le salon »)
-Référence : 00_kit_complet_8_accessoires_sans_tapis.png — format 4:5
+Référence : 00_kit_complet.png — format 4:5
 -------------------------------------------------
 The accessories tidily stored in an open woven basket on a low wooden shelf in a
 bright living room, next to a book and a small vase. They look like decor objects.
 Soft natural light, realistic interior photo.
 
+
+-------------------------------------------------
+LES 3 IMAGES DU RÉCIT « RESPIRE · ALIGNE · RENFORCE » (accueil)
+Même style pour les trois : même femme, même salon, même lumière, cadrage large
+avec beaucoup d'espace vide, couleurs douces (crème, aqua, chocolat). Format 16:9.
+-------------------------------------------------
+11. RESPIRE (le calme)
+Référence : 01_petit_ballon.png
+A woman in her early thirties sitting calmly on the floor of a bright, minimal living
+room, eyes closed, hands resting on her ribs, breathing slowly. The small chocolate
+Pilates ball rests beside her. Early morning light, pale aqua wall, lots of empty space.
+Quiet, still, intimate. Natural body, realistic skin, face partly turned away.
+
+12. ALIGNE (le contrôle)
+Référence : 06_rouleau.png
+The same woman lying on her back on her own plain light-grey mat, knees bent, spine
+long, the chocolate roller placed lengthwise next to her, a slow and precise movement.
+Seen from the side at floor level, clean lines, soft daylight, cream walls.
+Calm concentration, no effort on the face.
+
+13. RENFORCE (la force douce)
+Référence : 03_trois_bandes_tissu.png
+The same woman doing a slow glute bridge with the taupe fabric band around her thighs,
+on her own plain light-grey mat, in the same living room. Warm late-afternoon light,
+chocolate and cream tones. Strong but serene, no sweat, no gym look.
 
 -------------------------------------------------
 À SAVOIR
