@@ -41,6 +41,37 @@
   html:root:root body .menu-drawer__list-item{border:0!important}
   /* rien ne flotte par-dessus le menu ouvert */
   html:has(.menu-drawer-container[open]) :is(.vaure-flottants,.vcta,.vzp),html:has(header details[open] .menu-drawer) :is(.vaure-flottants,.vcta,.vzp){display:none!important}
+
+  /* ---------- vie du menu ---------- */
+  /* rubriques du haut : trait qui se dessine au survol / quand le panneau est ouvert */
+  html:root:root body header .menu-list__link-title{position:relative;display:inline-block}
+  html:root:root body header .menu-list__link-title::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:#5B2E1C;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+  html:root:root body header .menu-list__link:hover .menu-list__link-title::after,html:root:root body header .menu-list__link[aria-expanded="true"] .menu-list__link-title::after{transform:scaleX(1);transform-origin:left}
+  /* liens du panneau : arrivent un par un, le lien survolé ressort, les autres s'effacent */
+  html:root:root body header .vmn .mega-menu__column>div{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  [data-active] .vmn .mega-menu__column>div,.menu-list__list-item:hover .vmn .mega-menu__column>div,.menu-list__list-item:focus-within .vmn .mega-menu__column>div{opacity:1;transform:none}
+  .vmn .mega-menu__column>div:nth-child(2){transition-delay:.05s!important}
+  .vmn .mega-menu__column>div:nth-child(3){transition-delay:.1s!important}
+  .vmn .mega-menu__column>div:nth-child(4){transition-delay:.15s!important}
+  .vmn .mega-menu__column>div:nth-child(5){transition-delay:.2s!important}
+  html:root:root body header .vmn .mega-menu__column:hover .mega-menu__link{opacity:.32}
+  html:root:root body header .vmn .mega-menu__column:hover .mega-menu__link:hover{opacity:1}
+  html:root:root body header .vmn .mega-menu__link{transition:color .2s,opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)!important}
+  html:root:root body header .vmn .mega-menu__link::after{content:"→";font:400 20px/1 Inter,sans-serif;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+  html:root:root body header .vmn .mega-menu__link:hover::after{opacity:1;transform:none}
+  /* carte : l'image respire au survol, le lien s'étire */
+  .vmn-c img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .vmn-c:hover img{transform:translateY(-6px) rotate(-3deg)}
+  .vmn-c:hover img+img{transform:translateY(-4px) scale(1.06)}
+  .vmn-c span{transition:padding-right .45s cubic-bezier(.2,.7,.2,1)}
+  .vmn-c:hover span{padding-right:28px}
+  /* téléphone : carte du kit en bas du menu */
+  .vmd{display:block;margin:26px 0 10px;padding:20px;background:#EFE3D3;color:#2A1810!important;text-decoration:none!important;position:relative;overflow:hidden;min-height:150px}
+  .vmd img{position:absolute;right:-8px;top:10px;width:46%;height:auto;filter:drop-shadow(0 10px 12px rgba(42,24,16,.18))}
+  .vmd small{display:block;font:500 12px/1 Inter,sans-serif;letter-spacing:.06em;color:#85694F;margin-bottom:8px}
+  .vmd b{display:block;font:500 22px/1.15 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;max-width:52%}
+  .vmd span{display:inline-flex;margin-top:16px;padding:12px 18px;background:#5B2E1C;color:#fff;font:500 13px/1 Inter,sans-serif}
+  @media (prefers-reduced-motion:reduce){html:root:root body header .vmn .mega-menu__column>div{opacity:1!important;transform:none!important}}
 </style>
 <script>
   (function () {
@@ -62,6 +93,15 @@
         g.appendChild(c); g.classList.add('vmn');
       });
     }
+    /* téléphone : carte du kit en bas du menu */
+    function drawer() {
+      var n = document.querySelector('.menu-drawer__navigation'); if (!n || n.querySelector('.vmd')) return;
+      var a = document.createElement('a'); a.className = 'vmd'; a.href = '/#vp-boutique';
+      a.innerHTML = '<img src="' + C + '" alt="" loading="lazy"><small>Le kit VAURE</small><b>Ton studio, chez toi. 49,90 €</b><span>Voir le kit</span>';
+      n.appendChild(a);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drawer); else drawer();
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('header summary')) setTimeout(drawer, 50); });
     /* Horizon reconstruit le menu après le chargement : on complète au chargement et à chaque ouverture */
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
     addEventListener('load', run);

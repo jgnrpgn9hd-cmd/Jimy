@@ -975,3 +975,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Boutons flottants : plus de « haut de page » ; sur téléphone, plus de bouton contact flottant (il est dans le menu et le pied de page).
 - Accueil téléphone : « Notre histoire » reste un bouton en contour.
 - Menu ordinateur : carte à droite des liens, fond crème continu (le fond « header__underlay » du thème laissait une bande blanche), images de la carte au-dessus du texte. Commentaires d'article vides masqués.
+
+## Plus de fluidité et de vie (09/12)
+- snippets/vaure-fluide.liquid (rendu depuis vaure-anime) : défilement doux Lenis 1.1.13 (MIT, hébergé dans assets/vaure-lenis.min.js, ordinateur seulement, coupé si « réduire les animations » ou menu/panier ouvert), ancres qui glissent, profondeur des pièces du kit au défilement, apparition douce des pages.
+- Menu : trait animé sous les rubriques, liens qui arrivent un par un, lien survolé mis en avant, carte qui bouge au survol ; sur téléphone, carte du kit en bas du menu.
+- En-tête : réapparaît quand on remonte (enable_sticky_header = scroll-up) au lieu de rester collé.
