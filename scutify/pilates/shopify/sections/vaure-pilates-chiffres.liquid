@@ -83,7 +83,7 @@
 })();
 /* Ressenti de marque : montagne l'hiver (silence, cocon) / l'été (air, respiration) + l'effort réel */
 (function(){
-  var S=['La chaleur qui monte. La goutte qui perle. Le jour 12, coché.','Ton salon. Ton heure. Ton tapis.','Personne ne te regarde. Juste toi et ta respiration.','Le silence d\'un matin de neige. Ton dos qui se relâche.'];
+  var S=['La chaleur qui monte. La goutte qui perle. Une séance de plus.','Ton salon. Ton heure. Tes accessoires.','Personne ne te regarde. Juste toi et ta respiration.','Le silence d\'un matin de neige. Ton dos qui se relâche.'];
   [].forEach.call(document.querySelectorAll('.vbe li'),function(li,k){if(!S[k]||li.querySelector('.sens'))return;var i=document.createElement('i');i.className='sens';i.textContent=S[k];li.insertBefore(i,li.firstChild.nextSibling?li.firstChild:li.firstChild);});
 })();
 /* L'essentiel dès l'arrivée : contenu, défi, durée, prix, bouton */
