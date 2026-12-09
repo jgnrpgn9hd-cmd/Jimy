@@ -71,7 +71,18 @@
   .vbq.on .vbr{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
   @media (max-width:1000px){.vbq .vgr{grid-template-columns:1fr 1fr}.vbq li.big{grid-column:span 2}.vbq li.big .ph{aspect-ratio:16/10;height:auto}}
   @media (max-width:640px){.vbq .tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.vbq .tabs button{white-space:nowrap}.vbq .nm{font-size:15px}.vbq .ac{font-size:13px}}
+  /* le kit dessiné au trait, à droite du prix : se trace à l'arrivée puis flotte (08/12 « faut animer la chose ») */
+  html:root:root body .vbq .kit{grid-template-columns:1fr 1fr!important;align-items:center!important;gap:clamp(20px,4vw,56px)!important}
+  .vbq .kv{position:relative;display:flex;align-items:center;justify-content:center}
+  .vbq .kv svg{width:min(100%,420px);height:auto;fill:none;stroke:#5B2E1C;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+  .vkv-js .vbq .kv svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.6,0,.2,1);transition-delay:calc(.15s + var(--k,0) * .16s)}
+  .vbq .kv.on svg *{stroke-dashoffset:0}
+  .vbq .kv g.f{animation:vkvF var(--t,8s) ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  @keyframes vkvF{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(8px) rotate(3deg)}}
+  @media (max-width:760px){html:root:root body .vbq .kit{grid-template-columns:1fr!important}.vbq .kv{order:-1;margin-bottom:8px}.vbq .kv svg{width:min(72%,300px)}}
+  @media (prefers-reduced-motion:reduce){.vbq .kv svg *{stroke-dashoffset:0!important;transition:none!important}.vbq .kv g.f{animation:none!important}}
 </style>
+<script>document.documentElement.classList.add("vkv-js")</script>
 <section class="vbq" id="vp-boutique" aria-label="La collection VAURE">
   <div class="in">
     <div class="hd">
@@ -85,6 +96,16 @@
         <ul><li>Un petit ballon</li><li>Un cercle de Pilates</li><li>3 bandes en tissu, trois tensions</li><li>Une brique</li><li>2 sliders</li><li>Un rouleau</li></ul>
         <a class="kb" href="#vp-attente">Être prévenue du lancement</a>
         <p class="kn">Paiement sécurisé. 30 jours pour changer d'avis.</p>
+      </div>
+      <div class="kv" aria-hidden="true">
+        <svg viewBox="0 0 400 500">
+          <g class="f" style="--t:8s"><circle pathLength="1" style="--k:0" cx="92" cy="92" r="52"/></g>
+          <g class="f" style="--t:10s"><ellipse pathLength="1" style="--k:1" cx="250" cy="110" rx="92" ry="62"/><rect pathLength="1" style="--k:1" x="146" y="96" width="22" height="30" rx="10"/><rect pathLength="1" style="--k:1" x="332" y="96" width="22" height="30" rx="10"/></g>
+          <g class="f" style="--t:9s"><rect pathLength="1" style="--k:2" x="44" y="210" width="34" height="150" rx="4"/><rect pathLength="1" style="--k:3" x="92" y="210" width="34" height="150" rx="4"/><rect pathLength="1" style="--k:4" x="140" y="210" width="34" height="150" rx="4"/></g>
+          <g class="f" style="--t:11s"><path pathLength="1" style="--k:5" d="M218 248l50-22h96l-50 22z"/><path pathLength="1" style="--k:5" d="M218 248v66h96v-66M314 314l50-22v-66"/></g>
+          <g class="f" style="--t:7s"><rect pathLength="1" style="--k:6" x="44" y="398" width="130" height="34" rx="17"/><rect pathLength="1" style="--k:6" x="44" y="444" width="130" height="34" rx="17"/></g>
+          <g class="f" style="--t:12s"><rect pathLength="1" style="--k:7" x="226" y="362" width="132" height="112" rx="10"/><path pathLength="1" style="--k:7" d="M226 390l132-14M226 418l132-14M226 446l132-14"/></g>
+        </svg>
       </div>
     </div>
     <h3 class="dd">Ce qu'il y a dedans</h3>
@@ -128,6 +149,14 @@ document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document
 })();
 </script>
 
+<script>
+  (function () {
+    var k = document.querySelector('.vbq .kv'); if (!k) return;
+    if (!('IntersectionObserver' in window)) { k.classList.add('on'); return; }
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { k.classList.add('on'); io.disconnect(); } }, { threshold: 0.3 });
+    io.observe(k);
+  })();
+</script>
 {% schema %}
 {
   "name": "VAURE – collection",
