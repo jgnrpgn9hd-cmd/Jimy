@@ -967,3 +967,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Une seule famille : Inter Tight (titres) + Inter (texte), titres sans majuscules forcées (vaure-couleurs).
 - Menu « vaure-pilates » (API menuUpdate) : sous-menus La boutique / Le journal / La maison VAURE / Aide.
 - Menu déroulant mis en forme (snippets/vaure-menu.liquid, rendu depuis vaure-anime) : panneau crème, nom de la rubrique + phrase, liens en grand avec flèche au survol, carte aqua avec dessin au trait (kit 49,90 €, article à lire en premier, notre histoire, contact sous 24 h ouvrées) ; menu téléphone en Inter Tight.
+- Images du kit sur le site (visuels IA d'après le kit de référence, à remplacer par de vraies photos) : assets/vaure-kit-*.webp (8 pièces détourées), snippets/vaure-kit-composition.liquid (nature morte qui monte pièce par pièce), utilisé dans le bloc du kit (accueil, à la place du dessin au trait) et sur la fiche produit.
