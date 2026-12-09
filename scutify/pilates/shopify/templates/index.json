@@ -27,11 +27,16 @@
     "vaure_boutique": {
       "type": "vaure-pilates-boutique",
       "settings": {}
+    },
+    "vaure_recit": {
+      "type": "vaure-pilates-recit",
+      "settings": {}
     }
   },
   "order": [
     "vaure_annonce",
     "vaure_couverture",
+    "vaure_recit",
     "vaure_fondateur",
     "vaure_boutique",
     "vaure_pilates",

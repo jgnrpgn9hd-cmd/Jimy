@@ -58,7 +58,7 @@
       if (calm || !('IntersectionObserver' in window)) return;
       /* apparition douce : titres, textes, listes, blocs */
       var sel = 'h2,h3,blockquote,p,li,details,table,.kit,.kb,.who,.bt,.soon,.cmp';
-      var skip = '.vcv,.vmr,.vco ul,header,.header,.vcta,footer,.footer,[aria-hidden="true"],.vzp';
+      var skip = '.vcv,.vmr,.vco ul,.vrc,header,.header,.vcta,footer,.footer,[aria-hidden="true"],.vzp';
       var els = [].slice.call(main.querySelectorAll(sel)).filter(function (e) {
         if (e.closest(skip)) return false;
         if (e.offsetParent === null) return false;
@@ -165,7 +165,7 @@
         var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add(cls); io.unobserve(x.target); } }); }, opt || { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
         els.forEach(function (e) { io.observe(e); });
       };
-      var hs = [].filter.call(main.querySelectorAll('h2'), function (h) { return !h.closest('.vcv,.vmr,[aria-hidden="true"]') && h.offsetParent !== null; });
+      var hs = [].filter.call(main.querySelectorAll('h2'), function (h) { return !h.closest('.vcv,.vmr,.vrc,[aria-hidden="true"]') && h.offsetParent !== null; });
       hs.forEach(function (h) {
         if (!h.getAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
         words(h, 'vzw', true);
