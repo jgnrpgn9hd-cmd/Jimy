@@ -974,3 +974,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Articles : retirés « Les bijoux du Journal » (t-shirts d'exemple !) et la lettre sombre (templates/article.json) ; titres d'article sans majuscules forcées ni double numéro « 01 / 1. ».
 - Boutons flottants : plus de « haut de page » ; sur téléphone, plus de bouton contact flottant (il est dans le menu et le pied de page).
 - Accueil téléphone : « Notre histoire » reste un bouton en contour.
+- Menu ordinateur : carte à droite des liens, fond crème continu (le fond « header__underlay » du thème laissait une bande blanche), images de la carte au-dessus du texte. Commentaires d'article vides masqués.
