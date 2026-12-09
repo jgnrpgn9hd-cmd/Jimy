@@ -949,3 +949,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Nouvelle section `sections/vaure-pilates-recit.liquid` juste après la couverture (index.json) : scène collée à l'écran pendant 6 écrans de défilement ; chapitres 22 h « La maison est calme. » / Soulagée « Tout est déjà là. » / Libre « C'est toi qui choisis l'heure. » / En confiance « Personne ne te regarde. » / Fière « Même rangé, c'est beau. » / « Un moment pour toi. Chez toi. » + 49,90 € une seule fois + Voir le kit. Mots qui montent/sortent, fond qui change de couleur, cercle qui grandit/rétrécit, points de progression. Sans JS / réduire les animations : chapitres empilés.
 - vaure-anime : .vrc exclu des apparitions et du découpage des titres.
 - Vidéo de démo (avant le récit) : pilates/video_site_VAURE_anime.mp4.
+- Correctif : titres du récit et de la fiche produit écrasés par la règle globale « #MainContent h2 » (petits, majuscules) → sélecteurs avec #MainContent.
