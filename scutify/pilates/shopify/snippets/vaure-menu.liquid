@@ -59,6 +59,10 @@
         g.insertBefore(i, g.firstChild); g.appendChild(c); g.classList.add('vmn');
       });
     }
+    /* Horizon reconstruit le menu après le chargement : on (re)complète au chargement et à chaque ouverture */
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+    addEventListener('load', run);
+    document.addEventListener('pointerover', function (e) { if (e.target.closest && e.target.closest('header .menu-list__list-item')) run(); }, { passive: true });
+    document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('header .menu-list__list-item')) run(); });
   })();
 </script>
