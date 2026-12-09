@@ -966,3 +966,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Accueil raccourci : section chiffres désactivée (bloc journal + « Bouger un peu chaque jour »), détails du kit retirés du bloc boutique (cartes, tableau, « Bientôt »), grande bande de texte et halo de souris retirés.
 - Une seule famille : Inter Tight (titres) + Inter (texte), titres sans majuscules forcées (vaure-couleurs).
 - Menu « vaure-pilates » (API menuUpdate) : sous-menus La boutique / Le journal / La maison VAURE / Aide.
+- Menu déroulant mis en forme (snippets/vaure-menu.liquid, rendu depuis vaure-anime) : panneau crème, nom de la rubrique + phrase, liens en grand avec flèche au survol, carte aqua avec dessin au trait (kit 49,90 €, article à lire en premier, notre histoire, contact sous 24 h ouvrées) ; menu téléphone en Inter Tight.
