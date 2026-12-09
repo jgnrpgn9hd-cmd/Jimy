@@ -950,3 +950,12 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - vaure-anime : .vrc exclu des apparitions et du découpage des titres.
 - Vidéo de démo (avant le récit) : pilates/video_site_VAURE_anime.mp4.
 - Correctif : titres du récit et de la fiche produit écrasés par la règle globale « #MainContent h2 » (petits, majuscules) → sélecteurs avec #MainContent.
+
+## Textes « émotion d'abord » (branding : on vend la sensation, pas le produit)
+- Couverture : h1 « Respire. Aligne. Renforce. », texte « Ton rituel Pilates, chez toi… », bouton « Commencer ton rituel », bandeau défilant Respire / Aligne / Renforce / Ton rituel, chez toi / Un moment rien qu'à toi.
+- Récit en 3 actes : 22 h → Acte 1 Respire (le calme) → Acte 2 Aligne (le contrôle) → Acte 3 Renforce (la force douce) → « Ton studio, chez toi. » → final « Tu n'achètes pas des accessoires, tu t'offres un rituel. 49,90 € une seule fois » + « Commencer ton rituel ».
+- Bloc kit : h2 « Ton studio, chez toi. », phrase émotion d'abord puis la liste en preuve, « Les pièces de ton rituel ».
+- Section « Pourquoi un studio chez soi » (4 lignes réécrites, mêmes faits).
+- Fiche produit : lead « Tu n'achètes pas des accessoires : tu t'offres un rituel… », h2 « Les pièces de ton rituel. », légende Respire · Aligne · Renforce.
+- Grand bandeau d'animation : « Ton rituel · Ton studio · Chez toi ».
+- Adapté au vrai kit (pas de Reformer, pas de bois, pas de ressorts), aucune promesse médicale, pas de « fitness » ni « équipement de sport » en titre.
