@@ -980,3 +980,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - snippets/vaure-fluide.liquid (rendu depuis vaure-anime) : défilement doux Lenis 1.1.13 (MIT, hébergé dans assets/vaure-lenis.min.js, ordinateur seulement, coupé si « réduire les animations » ou menu/panier ouvert), ancres qui glissent, profondeur des pièces du kit au défilement, apparition douce des pages.
 - Menu : trait animé sous les rubriques, liens qui arrivent un par un, lien survolé mis en avant, carte qui bouge au survol ; sur téléphone, carte du kit en bas du menu.
 - En-tête : réapparaît quand on remonte (enable_sticky_header = scroll-up) au lieu de rester collé.
+- 2026-12-09 Menu : correction de la visibilité des liens (spécificité), petits dessins au trait animés dans les cartes Journal / Maison / Aide. QA ordinateur + téléphone OK, Lenis actif.

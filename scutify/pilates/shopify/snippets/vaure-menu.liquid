@@ -65,22 +65,30 @@
   .vmn-c:hover img+img{transform:translateY(-4px) scale(1.06)}
   .vmn-c span{transition:padding-right .45s cubic-bezier(.2,.7,.2,1)}
   .vmn-c:hover span{padding-right:28px}
+  .vmn-c svg{position:absolute;right:22px;top:22px;width:58%;height:auto;fill:none;stroke:#85694F;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1) .15s}
+  html:root:root body header [data-active] .vmn-c svg,html:root:root body header .menu-list__list-item:hover .vmn-c svg,html:root:root body header .menu-list__list-item:focus-within .vmn-c svg{stroke-dashoffset:0}
+  .vmn-c:hover svg{stroke:#5B2E1C}
   /* téléphone : carte du kit en bas du menu */
   .vmd{display:block;margin:26px 0 10px;padding:20px;background:#EFE3D3;color:#2A1810!important;text-decoration:none!important;position:relative;overflow:hidden;min-height:150px}
   .vmd img{position:absolute;right:-8px;top:10px;width:46%;height:auto;filter:drop-shadow(0 10px 12px rgba(42,24,16,.18))}
   .vmd small{display:block;font:500 12px/1 Inter,sans-serif;letter-spacing:.06em;color:#85694F;margin-bottom:8px}
   .vmd b{display:block;font:500 22px/1.15 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;max-width:52%}
   .vmd span{display:inline-flex;margin-top:16px;padding:12px 18px;background:#5B2E1C;color:#fff;font:500 13px/1 Inter,sans-serif}
-  @media (prefers-reduced-motion:reduce){html:root:root body header .vmn .mega-menu__column>div{opacity:1!important;transform:none!important}}
+  @media (prefers-reduced-motion:reduce){html:root:root body header .vmn .mega-menu__column>div{opacity:1!important;transform:none!important}.vmn-c svg{stroke-dashoffset:0!important}}
 </style>
 <script>
   (function () {
     var K = '{{ "vaure-kit-ballon.webp" | asset_url }}', C = '{{ "vaure-kit-cercle.webp" | asset_url }}';
     var D = {
       'La boutique': ['/#vp-boutique', 'Le kit VAURE', '49,90 €, une seule fois.', 'Voir le kit', true],
-      'Le journal': ['/blogs/journal/debuter-pilates-maison', 'À lire en premier', 'Débuter le Pilates à la maison.', 'Lire l\'article'],
-      'La maison VAURE': ['/pages/notre-histoire', 'Notre histoire', '« Ce qui change vraiment les choses, c\'est la régularité. » Léo', 'Lire l\'histoire'],
-      'Aide': ['/pages/nous-contacter', 'Une question ?', 'On te répond sous 24 h ouvrées.', 'Nous écrire']
+      'Le journal': ['/blogs/journal/debuter-pilates-maison', 'À lire en premier', 'Débuter le Pilates à la maison.', 'Lire l\'article', 0, 'w'],
+      'La maison VAURE': ['/pages/notre-histoire', 'Notre histoire', '« Ce qui change vraiment les choses, c\'est la régularité. » Léo', 'Lire l\'histoire', 0, 'c'],
+      'Aide': ['/pages/nous-contacter', 'Une question ?', 'On te répond sous 24 h ouvrées.', 'Nous écrire', 0, 'b']
+    };
+    var S = {
+      w: '<path d="M8 60 C38 20 68 20 98 60 S158 100 188 60"/>',
+      c: '<circle cx="98" cy="58" r="40"/><path d="M50 50 v16 M146 50 v16"/>',
+      b: '<circle cx="98" cy="58" r="38"/><path d="M66 46 C86 56 110 56 130 46 M68 72 C88 62 108 62 128 72"/>'
     };
     function run() {
       [].forEach.call(document.querySelectorAll('header .menu-list__list-item'), function (li) {
@@ -89,6 +97,7 @@
         var d = D[a.textContent.trim()]; if (!d) return;
         var c = document.createElement('a'); c.className = 'vmn-c'; c.href = d[0];
         c.innerHTML = (d[4] ? '<img src="' + C + '" alt="" loading="lazy"><img src="' + K + '" alt="" loading="lazy">' : '') +
+          (d[5] ? '<svg viewBox="0 0 196 116" aria-hidden="true">' + S[d[5]] + '</svg>' : '') +
           '<small>' + d[1] + '</small><b>' + d[2] + '</b><span>' + d[3] + '</span>';
         g.appendChild(c); g.classList.add('vmn');
       });
