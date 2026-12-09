@@ -49,7 +49,7 @@
   html:root:root body header .menu-list__link:hover .menu-list__link-title::after,html:root:root body header .menu-list__link[aria-expanded="true"] .menu-list__link-title::after{transform:scaleX(1);transform-origin:left}
   /* liens du panneau : arrivent un par un, le lien survolé ressort, les autres s'effacent */
   html:root:root body header .vmn .mega-menu__column>div{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-  [data-active] .vmn .mega-menu__column>div,.menu-list__list-item:hover .vmn .mega-menu__column>div,.menu-list__list-item:focus-within .vmn .mega-menu__column>div{opacity:1;transform:none}
+  html:root:root body header [data-active] .vmn .mega-menu__column>div,html:root:root body header .menu-list__list-item:hover .vmn .mega-menu__column>div,html:root:root body header .menu-list__list-item:focus-within .vmn .mega-menu__column>div,html:root:root body header .menu-list__submenu[data-active] .vmn .mega-menu__column>div{opacity:1;transform:none}
   .vmn .mega-menu__column>div:nth-child(2){transition-delay:.05s!important}
   .vmn .mega-menu__column>div:nth-child(3){transition-delay:.1s!important}
   .vmn .mega-menu__column>div:nth-child(4){transition-delay:.15s!important}
