@@ -130,7 +130,7 @@
   .vzs{position:relative}
   .vzs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#85CED1,#5FB8BC,#85CED1);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.7,0,.2,1);pointer-events:none}
   .vzs.on::after{transform:scaleX(1)}
-  @media (pointer:coarse){.vzg,.vzd{display:none}}
+  .vzg,.vzd{display:none!important} /* halo souris retiré (09/12 : trop « effet IA ») */
   @media (prefers-reduced-motion:reduce){.vzw>span{transform:none!important;transition:none!important}.vzq{opacity:1!important}.vzg,.vzd,.vzb{display:none!important}html:root:root body .vbq .ph.vzi img{clip-path:none!important;transform:none!important}.vmr ul{transform:none!important}}
 </style>
 <script>
@@ -191,7 +191,7 @@
       var cta = main.querySelector('.vcta');
       var anchor = cta && (cta.closest('[id^="shopify-section"]') || cta);
       var band = null;
-      if (anchor) {
+      if (anchor && window.vzBand) { /* bande retirée (09/12 : trop chargé) */
         band = document.createElement('div'); band.className = 'vzb'; band.setAttribute('aria-hidden', 'true');
         var line = 'Ton rituel <i></i> Ton studio <i></i> Chez toi <i></i> ';
         band.innerHTML = '<div class="l1">' + line + line + line + '</div><div class="l2">' + line + line + line + '</div>';

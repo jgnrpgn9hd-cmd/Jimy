@@ -959,3 +959,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Fiche produit : lead « Tu n'achètes pas des accessoires : tu t'offres un rituel… », h2 « Les pièces de ton rituel. », légende Respire · Aligne · Renforce.
 - Grand bandeau d'animation : « Ton rituel · Ton studio · Chez toi ».
 - Adapté au vrai kit (pas de Reformer, pas de bois, pas de ressorts), aucune promesse médicale, pas de « fitness » ni « équipement de sport » en titre.
+
+## Accueil plus court, récit sobre, une seule police, menu déroulant (09/12)
+- Retours Jairo : page trop longue, passage qui défile « trop IA », texte partout, trop de polices.
+- Récit réécrit : 3 actes Respire / Aligne / Renforce + « Ton studio, chez toi. » ; fonds unis, compteur 01/03, un dessin au trait par acte, fine barre de progression. Plus de cercle lumineux, de halo, de « Inspire/Expire », de points.
+- Accueil raccourci : section chiffres désactivée (bloc journal + « Bouger un peu chaque jour »), détails du kit retirés du bloc boutique (cartes, tableau, « Bientôt »), grande bande de texte et halo de souris retirés.
+- Une seule famille : Inter Tight (titres) + Inter (texte), titres sans majuscules forcées (vaure-couleurs).
+- Menu « vaure-pilates » (API menuUpdate) : sous-menus La boutique / Le journal / La maison VAURE / Aide.

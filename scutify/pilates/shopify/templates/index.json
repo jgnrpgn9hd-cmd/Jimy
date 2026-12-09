@@ -18,7 +18,8 @@
     },
     "vaure_chiffres": {
       "type": "vaure-pilates-chiffres",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "vaure_couverture": {
       "type": "vaure-pilates-couverture",

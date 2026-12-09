@@ -1,79 +1,66 @@
 {%- comment -%}
-  Le récit VAURE (09/12, Jairo : « les gens n'achètent pas le produit mais ce qu'il dégage, comme Apple, une vraie DA »).
-  DA « le moment à soi » : un écran = une idée, très grandes phrases, beaucoup de vide.
-  Un grand cercle qui respire (signature : la respiration du Pilates). La couleur suit l'heure et l'émotion.
-  Chapitres : 22 h, puis 3 actes Respire (le calme) → Aligne (le contrôle) → Renforce (la force douce), puis le rituel. Le kit n'arrive qu'à la fin.
-  Seulement des sensations et des faits vrais. Sans JS ou avec « réduire les animations » : chapitres empilés, lisibles.
+  Le récit VAURE, version sobre (09/12, Jairo : « ça fait trop IA, du texte partout, ça change souvent de police »).
+  3 actes Respire → Aligne → Renforce, puis l'appel. Un écran = un mot, une phrase, un dessin au trait.
+  Fonds unis (pas de halo, pas de flou), une seule famille : Inter Tight (titre) + Inter (texte).
+  Sans JS ou avec « réduire les animations » : chapitres empilés, lisibles.
 {%- endcomment -%}
 <style>
   .vrc{position:relative;-webkit-font-smoothing:antialiased;font-family:Inter,sans-serif}
-  .vrc .ch{min-height:86vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(64px,10vw,140px) clamp(20px,5vw,64px);background:var(--bg);color:var(--fg)}
-  .vrc .ch .t{max-width:980px}
-  .vrc .ch small{display:block;font:500 12px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;opacity:.7;margin-bottom:26px}
-  html:root:root body #MainContent .vrc .ch h2{font:500 clamp(52px,10vw,150px)/.95 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.01em!important;text-transform:none!important;margin:0!important;color:inherit!important}
-  .vrc .ch p{font:400 clamp(19px,2vw,26px)/1.5 Inter,sans-serif;margin:30px auto 0;max-width:30ch;opacity:.85}
-  .vrc .ch a{display:inline-flex;align-items:center;min-height:56px;padding:0 34px;margin-top:40px;background:#5B2E1C;color:#fff;font:600 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-  .vrc .ch a::before{content:"";position:absolute;inset:0;background:#1E1712;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-  .vrc .ch a:hover{transform:translateY(-2px)}.vrc .ch a:hover::before{transform:scaleX(1)}
-  .vrc .ch a span{position:relative}
-  .vrc .ring,.vrc .dots,.vrc .breath{display:none}
+  .vrc .ch{min-height:80vh;display:flex;align-items:center;padding:clamp(64px,9vw,120px) clamp(20px,6vw,96px);background:var(--bg);color:var(--fg)}
+  .vrc .ch .g{width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,6vw,96px);align-items:center}
+  .vrc .ch.fin .g{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .vrc .ch .n{display:block;font:500 13px/1 Inter,sans-serif;letter-spacing:.08em;opacity:.6;margin-bottom:28px;font-variant-numeric:tabular-nums}
+  html:root:root:root body #MainContent .vrc .ch h2{font:500 clamp(56px,9vw,136px)/.95 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important;text-transform:none!important;margin:0!important;color:inherit!important}
+  html:root:root:root body #MainContent .vrc .ch.fin h2{font-size:clamp(40px,6vw,88px)!important}
+  .vrc .ch p{font:400 clamp(18px,1.6vw,22px)/1.55 Inter,sans-serif;margin:28px 0 0;max-width:30ch;opacity:.8}
+  .vrc .ch.fin p{margin-left:auto;margin-right:auto}
+  .vrc .ch a{display:inline-flex;align-items:center;min-height:54px;padding:0 32px;margin-top:36px;background:#5B2E1C;color:#fff;font:500 14px Inter,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .3s}
+  .vrc .ch a:hover{background:#46200F}
+  .vrc .ch svg{width:100%;max-width:420px;justify-self:center;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;opacity:.85;overflow:visible}
 
   /* ---------- mode récit (JS) ---------- */
-  .vrc.on{height:calc(var(--n) * 100vh)}
-  .vrc.on .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--sbg,#2A1810);color:var(--sfg,#F3E7DA);transition:background-color 1.1s ease,color 1.1s ease}
-  .vrc.on .ch{position:absolute;inset:0;min-height:0;background:none;color:inherit;pointer-events:none}
-  .vrc.on .ch.act{pointer-events:auto}
-  .vrc.on .ch .t{opacity:0;transition:opacity .45s ease .3s}
-  .vrc.on .ch.act .t{opacity:1;transition-delay:0s}
-  .vrc.on .ch small,.vrc.on .ch p,.vrc.on .ch a{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
-  .vrc.on .ch .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin:0 .2em -.08em 0}
-  .vrc.on .ch .w>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform 1.1s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i) * .07s)}
-  .vrc.on .ch.out .w>span{transform:translateY(-110%) rotate(-3deg);transition-duration:.7s;transition-delay:0s}
+  .vrc.on{height:calc(var(--n) * 85vh)}
+  .vrc.on .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--sbg,#EFE3D3);color:var(--sfg,#2A1810);transition:background-color .9s ease,color .9s ease}
+  .vrc.on .ch{position:absolute;inset:0;min-height:0;background:none;color:inherit;pointer-events:none;visibility:hidden;transition:visibility 0s .6s}
+  .vrc.on .ch.act{pointer-events:auto;visibility:visible;transition-delay:0s}
+  .vrc.on .ch .n,.vrc.on .ch p,.vrc.on .ch a{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .vrc.on .ch .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin:0 .22em -.1em 0}
+  .vrc.on .ch .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i) * .06s)}
   .vrc.on .ch.act .w>span{transform:none}
-  .vrc.on .ch.act small{opacity:.7;transform:none;transition-delay:.15s}
-  .vrc.on .ch.act p{opacity:.85;transform:none;transition-delay:.45s}
-  .vrc.on .ch.act a{opacity:1;transform:none;transition-delay:.7s}
-  .vrc.on .ch.out small,.vrc.on .ch.out p,.vrc.on .ch.out a{opacity:0;transform:translateY(-20px);transition-delay:0s}
-  /* le cercle qui respire */
-  .vrc.on .ring{display:block;position:absolute;left:50%;top:50%;width:min(78vmin,720px);aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--rs,1));transition:transform 1.4s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-  .vrc.on .ring i{position:absolute;inset:0;border-radius:50%;border:1.5px solid currentColor;opacity:.22;animation:vrcB 8s ease-in-out infinite}
-  .vrc.on .ring i:nth-child(2){inset:9%;opacity:.12;animation-delay:-.6s}
-  .vrc.on .ring i:nth-child(3){inset:-9%;opacity:.08;animation-delay:.6s}
-  .vrc.on .ring b{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(133,206,209,.35)),transparent 70%);animation:vrcB 8s ease-in-out infinite;filter:blur(8px)}
-  @keyframes vrcB{0%,100%{transform:scale(.9)}45%,55%{transform:scale(1.06)}}
-  .vrc.on .breath{display:block;position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font:500 11px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;opacity:.55;pointer-events:none}
-  .vrc.on .breath span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;animation:vrcI 8s ease-in-out infinite}
-  .vrc.on .breath span+span{animation-name:vrcE}
-  @keyframes vrcI{0%,45%{opacity:1}50%,100%{opacity:0}}
-  @keyframes vrcE{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
-  .vrc.on .dots{display:flex;flex-direction:column;gap:10px;position:absolute;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%)}
-  .vrc.on .dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25;transition:opacity .4s,transform .4s}
-  .vrc.on .dots i.act{opacity:.9;transform:scale(1.6)}
-  @media (prefers-reduced-motion:reduce){.vrc.on .ring i,.vrc.on .ring b,.vrc.on .breath span{animation:none!important}}
+  .vrc.on .ch.act .n{opacity:.6;transform:none;transition-delay:.1s}
+  .vrc.on .ch.act p{opacity:.8;transform:none;transition-delay:.35s}
+  .vrc.on .ch.act a{opacity:1;transform:none;transition-delay:.55s}
+  .vrc.on .ch svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1) .2s}
+  .vrc.on .ch.act svg *{stroke-dashoffset:0}
+  .vrc.on .ch.out .w>span{transform:translateY(-105%);transition-duration:.5s;transition-delay:0s}
+  .vrc.on .ch.out .n,.vrc.on .ch.out p,.vrc.on .ch.out a{opacity:0;transition-delay:0s}
+  .vrc .bar{display:none}
+  .vrc.on .bar{display:block;position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);bottom:32px;height:1px;background:currentColor;opacity:.18}
+  .vrc.on .bar i{position:absolute;left:0;top:0;height:1px;width:100%;background:currentColor;transform-origin:left;transform:scaleX(var(--p,0))}
+  @media (max-width:749px){
+    .vrc .ch .g{grid-template-columns:1fr}
+    .vrc .ch svg{max-width:200px;order:-1;justify-self:start}
+    .vrc .ch.fin svg{display:none}
+  }
 </style>
-<section class="vrc" aria-label="Un moment pour toi">
+<section class="vrc" aria-label="Respire, aligne, renforce">
   <div class="stage">
-    <div class="ring" aria-hidden="true"><b></b><i></i><i></i><i></i></div>
-    <div class="ch" style="--bg:#2A1810;--fg:#F3E7DA" data-bg="#2A1810" data-fg="#F3E7DA" data-glow="rgba(133,206,209,.22)" data-rs=".8">
-      <div class="t"><small>22 h</small><h2>La maison est calme.</h2><p>Le téléphone est posé. La journée est finie. Il reste un moment, rien qu'à toi.</p></div>
+    <div class="ch" style="--bg:#EFE3D3;--fg:#2A1810" data-bg="#EFE3D3" data-fg="#2A1810">
+      <div class="g"><div class="t"><span class="n">01 / 03</span><h2>Respire.</h2><p>Le téléphone est posé. Tu ralentis, souffle après souffle, et tu reviens à toi.</p></div>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle pathLength="1" cx="100" cy="100" r="78"/><path pathLength="1" d="M28 76c40 22 104 22 144 0M28 124c40-22 104-22 144 0"/></svg></div>
     </div>
-    <div class="ch" style="--bg:#85CED1;--fg:#1E1712" data-bg="#85CED1" data-fg="#1E1712" data-glow="rgba(255,255,255,.55)" data-rs="1.15">
-      <div class="t"><small>Acte 1 · Le calme</small><h2>Respire.</h2><p>Tu ralentis. Souffle après souffle, tu reviens à toi.</p></div>
+    <div class="ch" style="--bg:#85CED1;--fg:#1E1712" data-bg="#85CED1" data-fg="#1E1712">
+      <div class="g"><div class="t"><span class="n">02 / 03</span><h2>Aligne.</h2><p>Des gestes lents et précis. Tu sens ton centre, ta posture, chaque mouvement.</p></div>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle pathLength="1" cx="100" cy="100" r="72"/><rect pathLength="1" x="14" y="82" width="20" height="36" rx="10"/><rect pathLength="1" x="166" y="82" width="20" height="36" rx="10"/></svg></div>
     </div>
-    <div class="ch" style="--bg:#EFE3D3;--fg:#2A1810" data-bg="#EFE3D3" data-fg="#2A1810" data-glow="rgba(133,206,209,.45)" data-rs=".95">
-      <div class="t"><small>Acte 2 · Le contrôle</small><h2>Aligne.</h2><p>Des gestes lents et précis. Tu sens ton centre, ta posture, chaque mouvement.</p></div>
+    <div class="ch" style="--bg:#5B2E1C;--fg:#F3E7DA" data-bg="#5B2E1C" data-fg="#F3E7DA">
+      <div class="g"><div class="t"><span class="n">03 / 03</span><h2>Renforce.</h2><p>Sans sauter, sans forcer. Une force douce, séance après séance.</p></div>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M10 70c30-26 50-26 80 0s50 26 100 0"/><path pathLength="1" d="M10 100c30-26 50-26 80 0s50 26 100 0"/><path pathLength="1" d="M10 130c30-26 50-26 80 0s50 26 100 0"/></svg></div>
     </div>
-    <div class="ch" style="--bg:#5B2E1C;--fg:#F3E7DA" data-bg="#5B2E1C" data-fg="#F3E7DA" data-glow="rgba(133,206,209,.3)" data-rs="1.25">
-      <div class="t"><small>Acte 3 · La force douce</small><h2>Renforce.</h2><p>Sans sauter, sans forcer. Une force calme, séance après séance.</p></div>
+    <div class="ch fin" style="--bg:#F7F1E8;--fg:#2A1810" data-bg="#F7F1E8" data-fg="#2A1810">
+      <div class="g"><div class="t"><h2>Ton studio, chez toi.</h2><p>Tu n'achètes pas des accessoires, tu t'offres un rituel. 49,90&nbsp;€ une seule fois.</p><a href="#vp-boutique">Commencer ton rituel</a></div></div>
     </div>
-    <div class="ch" style="--bg:#BFE6E7;--fg:#1E1712" data-bg="#BFE6E7" data-fg="#1E1712" data-glow="rgba(255,255,255,.6)" data-rs="1">
-      <div class="t"><small>Ton rituel</small><h2>Ton studio, chez toi.</h2><p>Personne ne te regarde. Pas de trajet, pas d'abonnement. Et tout reste beau, même rangé dans ton salon.</p></div>
-    </div>
-    <div class="ch" style="--bg:#85CED1;--fg:#1E1712" data-bg="#85CED1" data-fg="#1E1712" data-glow="rgba(255,255,255,.55)" data-rs=".7">
-      <div class="t"><small>VAURE</small><h2>Un moment pour toi. Chez toi.</h2><p>Tu n'achètes pas des accessoires, tu t'offres un rituel. 49,90&nbsp;€ une seule fois.</p><a href="#vp-boutique"><span>Commencer ton rituel</span></a></div>
-    </div>
-    <div class="dots" aria-hidden="true"></div>
-    <div class="breath" aria-hidden="true"><span>Inspire</span><span>Expire</span></div>
+    <div class="bar" aria-hidden="true"><i></i></div>
   </div>
 </section>
 <script>
@@ -81,26 +68,20 @@
     var s = document.currentScript.previousElementSibling;
     if (!s || !s.classList.contains('vrc')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var st = s.querySelector('.stage'), ch = [].slice.call(s.querySelectorAll('.ch')), ring = s.querySelector('.ring'), dots = s.querySelector('.dots');
+    var st = s.querySelector('.stage'), ch = [].slice.call(s.querySelectorAll('.ch')), bar = s.querySelector('.bar');
     var n = ch.length;
     ch.forEach(function (c) {
       var h = c.querySelector('h2'), t = h.textContent.trim();
       h.setAttribute('aria-label', t);
       h.innerHTML = t.split(' ').map(function (w, i) { return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w + '</span></span>'; }).join('');
-      h.classList.add('vrc-h');
-      dots.appendChild(document.createElement('i'));
     });
-    var ds = [].slice.call(dots.children);
-    s.style.setProperty('--n', n + 0.4);
+    s.style.setProperty('--n', n + 0.3);
     s.classList.add('on');
     var cur = -1;
     function set(k) {
       if (k === cur) return;
       ch.forEach(function (c, i) { c.classList.toggle('act', i === k); c.classList.toggle('out', i < k); c.setAttribute('aria-hidden', i === k ? 'false' : 'true'); });
-      ds.forEach(function (d, i) { d.classList.toggle('act', i === k); });
-      var c = ch[k];
-      st.style.setProperty('--sbg', c.dataset.bg); st.style.setProperty('--sfg', c.dataset.fg);
-      ring.style.setProperty('--rs', c.dataset.rs); ring.style.setProperty('--glow', c.dataset.glow);
+      st.style.setProperty('--sbg', ch[k].dataset.bg); st.style.setProperty('--sfg', ch[k].dataset.fg);
       cur = k;
     }
     var tk = false;
@@ -108,6 +89,7 @@
       tk = false;
       var r = s.getBoundingClientRect(), tot = s.offsetHeight - innerHeight;
       var p = Math.max(0, Math.min(0.999, -r.top / (tot || 1)));
+      bar.style.setProperty('--p', p.toFixed(3));
       set(Math.floor(p * n));
     }
     addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
