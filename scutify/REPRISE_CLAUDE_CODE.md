@@ -968,3 +968,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Menu « vaure-pilates » (API menuUpdate) : sous-menus La boutique / Le journal / La maison VAURE / Aide.
 - Menu déroulant mis en forme (snippets/vaure-menu.liquid, rendu depuis vaure-anime) : panneau crème, nom de la rubrique + phrase, liens en grand avec flèche au survol, carte aqua avec dessin au trait (kit 49,90 €, article à lire en premier, notre histoire, contact sous 24 h ouvrées) ; menu téléphone en Inter Tight.
 - Images du kit sur le site (visuels IA d'après le kit de référence, à remplacer par de vraies photos) : assets/vaure-kit-*.webp (8 pièces détourées), snippets/vaure-kit-composition.liquid (nature morte qui monte pièce par pièce), utilisé dans le bloc du kit (accueil, à la place du dessin au trait) et sur la fiche produit.
+
+## Revue « comme une visiteuse » (09/12, Jairo : « le menu ça va pas du tout »)
+- Menu refait (snippets/vaure-menu.liquid) : ordinateur = liens en grand + une seule carte (kit en image pour La boutique, phrase vraie sinon), plus d'icônes dessinées ni de phrase d'intro ; téléphone = vraie hiérarchie (rubrique 26 px, liens 16 px), rien ne flotte par-dessus le menu ouvert.
+- Articles : retirés « Les bijoux du Journal » (t-shirts d'exemple !) et la lettre sombre (templates/article.json) ; titres d'article sans majuscules forcées ni double numéro « 01 / 1. ».
+- Boutons flottants : plus de « haut de page » ; sur téléphone, plus de bouton contact flottant (il est dans le menu et le pied de page).
+- Accueil téléphone : « Notre histoire » reste un bouton en contour.

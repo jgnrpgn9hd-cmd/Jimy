@@ -40,6 +40,9 @@
   /* Accueil : un seul bandeau d'annonce (celui du lancement), on masque celui du thème */
   #header-group .shopify-section:has(.announcement-bar){display:none}
   {%- endif %}
+  /* 09/12 : moins de choses qui flottent. Plus de bouton « haut de page » ; sur téléphone, le contact est dans le menu et le pied de page. */
+  .vaure-haut{display:none!important}
+  @media (max-width:749px){.vaure-flottants{display:none!important}}
   .vaure-flottants{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;transition:bottom .35s ease}
   /* Les boutons flottants passent au-dessus de la barre d'achat collante */
   body:has(.vcta.on) .vaure-flottants{bottom:calc(84px + env(safe-area-inset-bottom))}

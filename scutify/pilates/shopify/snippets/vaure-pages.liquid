@@ -38,7 +38,7 @@
   .vph .in{position:relative;max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
   .vph .k{font:500 11px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:0 0 18px;display:flex;align-items:center;gap:12px;opacity:0;animation:vphU .8s .1s cubic-bezier(.2,.7,.2,1) forwards}
   .vph .k::before{content:"";width:28px;height:1px;background:#1E1712}
-  html:root:root body .vph h1{font:500 clamp(40px,6.4vw,92px)/1.02 'Inter Tight',Inter,sans-serif!important;letter-spacing:.015em!important;text-transform:uppercase!important;margin:0!important;max-width:14ch;color:#1E1712!important;text-align:left!important}
+  html:root:root body .vph h1{font:500 clamp(40px,6.4vw,92px)/1.02 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.03em!important;text-transform:none!important;margin:0!important;max-width:14ch;color:#1E1712!important;text-align:left!important}
   .vph h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin:0 .22em -.06em 0}
   .vph h1 .w>span{display:inline-block;transform:translateY(105%) rotate(5deg);animation:vphW 1s cubic-bezier(.2,.75,.15,1) forwards;animation-delay:calc(.2s + var(--i) * .08s)}
   @keyframes vphW{to{transform:none}}
@@ -60,8 +60,8 @@
   html:root:root body #MainContent .rte{color:#3A2820;font-family:Inter,sans-serif}
   html:root:root body #MainContent .rte p,html:root:root body #MainContent .rte li{font-size:17px!important;line-height:1.75!important;max-width:68ch}
   html:root:root body #MainContent .rte{counter-reset:vph}
-  html:root:root body #MainContent .rte h2{counter-increment:vph;font:500 clamp(22px,2.4vw,30px)/1.15 'Inter Tight',Inter,sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:#1E1712!important;margin:56px 0 14px!important;padding-top:22px;border-top:1px solid #D1C8BB;position:relative}
-  html:root:root body #MainContent .rte h2::before{content:counter(vph,decimal-leading-zero);display:block;font:500 11px/1 Inter,sans-serif;letter-spacing:.3em;color:#85694F;margin-bottom:12px}
+  html:root:root body #MainContent .rte h2{counter-increment:vph;font:500 clamp(22px,2.4vw,30px)/1.15 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.015em!important;text-transform:none!important;color:#1E1712!important;margin:56px 0 14px!important;padding-top:22px;border-top:1px solid #D1C8BB;position:relative}
+  html:root:root body #MainContent .rte h2::before{content:none!important;display:block;font:500 11px/1 Inter,sans-serif;letter-spacing:.3em;color:#85694F;margin-bottom:12px}
   html:root:root body #MainContent .rte h2::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:56px;background:#85CED1;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1) .2s}
   html:root:root body #MainContent .rte h2.vzh-on::after{transform:scaleX(1)}
   html:root:root body #MainContent .rte a{color:#5B2E1C!important;text-decoration:none!important;background:linear-gradient(#85CED1,#85CED1) 0 100%/100% 2px no-repeat;transition:background-size .35s ease,color .3s}

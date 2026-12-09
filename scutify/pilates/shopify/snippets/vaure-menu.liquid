@@ -1,66 +1,65 @@
 {%- comment -%}
-  Menu déroulant VAURE (09/12, Jairo : « il faut travailler le menu déroulant »).
-  Panneau éditorial : à gauche le nom de la rubrique + une phrase, au centre les liens en grand,
-  à droite une carte (dessin au trait + une info vraie). Même famille de police que le site.
-  Ne touche qu'au rendu : les liens viennent du menu Shopify « vaure-pilates ».
+  Menu VAURE (refait le 09/12 après revue « comme une visiteuse »).
+  Ordinateur : panneau crème sobre, liens en grand à gauche, une seule carte à droite
+  (le kit en image pour La boutique, une phrase vraie pour les autres rubriques). Pas d'icône dessinée.
+  Téléphone : vraie hiérarchie (rubrique en grand, liens en petit dessous), rien ne flotte par-dessus.
+  Les liens viennent du menu Shopify « vaure-pilates ».
 {%- endcomment -%}
 <style>
-  html:root:root body header .mega-menu{padding-block:clamp(28px,3.4vw,48px)!important}
-  html:root:root body header .menu-list__submenu{background:#F7F1E8!important;border-top:1px solid #D1C8BB;box-shadow:0 24px 48px -28px rgba(42,24,16,.25)}
-  html:root:root body header .mega-menu__grid.vmn{display:grid!important;grid-template-columns:1fr 1.25fr 1fr;gap:clamp(24px,4vw,72px);align-items:start}
-  html:root:root body header .vmn .mega-menu__list{display:block!important;grid-column:auto!important;margin:0!important}
-  html:root:root body header .vmn .mega-menu__column{display:flex;flex-direction:column;border-top:1px solid #D1C8BB}
-  html:root:root body header .vmn .mega-menu__column>div{border-bottom:1px solid #D1C8BB}
-  html:root:root body header .vmn .mega-menu__link{display:flex!important;align-items:center;justify-content:space-between;gap:16px;padding:14px 0!important;font:500 clamp(18px,1.5vw,22px)/1.25 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.015em!important;text-transform:none!important;color:#2A1810!important;text-decoration:none!important;transition:color .25s,padding .35s cubic-bezier(.2,.7,.2,1)}
-  html:root:root body header .vmn .mega-menu__link::after{content:"→";font:400 16px/1 Inter,sans-serif;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1);color:#5B2E1C}
-  html:root:root body header .vmn .mega-menu__link:hover,html:root:root body header .vmn .mega-menu__link:focus-visible{color:#5B2E1C!important;padding-left:6px!important}
-  html:root:root body header .vmn .mega-menu__link:hover::after,html:root:root body header .vmn .mega-menu__link:focus-visible::after{opacity:1;transform:none}
-  .vmn-i h3{margin:0 0 12px!important;font:500 clamp(28px,2.6vw,40px)/1 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.03em!important;text-transform:none!important;color:#2A1810!important}
-  html:root:root body header .vmn-i,html:root:root body header .vmn-i *{white-space:normal!important}
-  .vmn-i p{margin:0;max-width:26ch;font:400 15px/1.55 Inter,sans-serif;color:#513D2F}
-  .vmn-c{display:block;padding:22px;background:#85CED1;color:#1E1712!important;text-decoration:none!important;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s}
-  .vmn-c:hover{transform:translateY(-3px);background:#7CC4C7}
-  .vmn-c svg{display:block;width:100%;height:110px;margin-bottom:18px;fill:none;stroke:#1E1712;stroke-width:1.1;stroke-linecap:round}
-  .vmn-c b{display:block;font:500 18px/1.3 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em}
-  .vmn-c span{display:block;margin-top:6px;font:400 14px/1.5 Inter,sans-serif;opacity:.8}
-  /* apparition douce */
-  .vmn>*{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  /* ---------- ordinateur ---------- */
+  html:root:root body header .menu-list__submenu{background:#F7F1E8!important;border-top:1px solid #E4DBCF!important;box-shadow:0 30px 40px -30px rgba(42,24,16,.18)!important}
+  html:root:root body header .mega-menu{padding-block:36px 44px!important}
+  html:root:root body header .mega-menu__grid.vmn{display:grid!important;grid-template-columns:minmax(0,1fr) 380px!important;gap:64px!important;align-items:start}
+  html:root:root body header .vmn .mega-menu__list{display:block!important;margin:0!important;max-width:520px}
+  html:root:root body header .vmn .mega-menu__column{display:flex;flex-direction:column;gap:2px}
+  html:root:root body header .vmn .mega-menu__link{display:inline-flex!important;align-items:center;gap:12px;padding:8px 0!important;font:500 26px/1.15 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.025em!important;text-transform:none!important;color:#2A1810!important;text-decoration:none!important;white-space:normal!important;transition:color .2s,transform .3s cubic-bezier(.2,.7,.2,1)}
+  html:root:root body header .vmn .mega-menu__link:hover,html:root:root body header .vmn .mega-menu__link:focus-visible{color:#5B2E1C!important;transform:translateX(6px)}
+  .vmn-c{display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;padding:24px;background:#EFE3D3;color:#2A1810!important;text-decoration:none!important;position:relative;overflow:hidden;transition:background .3s}
+  .vmn-c:hover{background:#E8DAC6}
+  .vmn-c img{position:absolute;right:-10px;top:-14px;width:62%;height:auto;filter:drop-shadow(0 12px 14px rgba(42,24,16,.18))}
+  .vmn-c img+img{right:auto;left:18px;top:22px;width:34%}
+  .vmn-c small{display:block;font:500 12px/1 Inter,sans-serif!important;letter-spacing:.06em;color:#85694F;margin-bottom:10px;position:relative}
+  .vmn-c b{display:block;font:500 22px/1.2 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.02em;position:relative;white-space:normal}
+  .vmn-c span{display:inline-block;margin-top:12px;font:500 14px/1 Inter,sans-serif!important;border-bottom:1px solid currentColor;padding-bottom:3px;position:relative}
+  .vmn>*{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
   [data-active] .vmn>*,.menu-list__list-item:hover .vmn>*,.menu-list__list-item:focus-within .vmn>*{opacity:1;transform:none}
-  [data-active] .vmn>*:nth-child(2),.menu-list__list-item:hover .vmn>*:nth-child(2){transition-delay:.06s}
-  [data-active] .vmn>*:nth-child(3),.menu-list__list-item:hover .vmn>*:nth-child(3){transition-delay:.12s}
-  .vmn-c svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1) .2s}
-  [data-active] .vmn-c svg *,.menu-list__list-item:hover .vmn-c svg *{stroke-dashoffset:0}
-  @media (prefers-reduced-motion:reduce){.vmn>*,.vmn-c svg *{opacity:1!important;transform:none!important;stroke-dashoffset:0!important;transition:none!important}}
-  /* menu du téléphone */
-  html:root:root body .menu-drawer__menu-item-text{font:500 24px/1.2 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.02em!important;text-transform:none!important;color:#2A1810}
+  [data-active] .vmn>*+*,.menu-list__list-item:hover .vmn>*+*{transition-delay:.07s}
+  @media (prefers-reduced-motion:reduce){.vmn>*{opacity:1!important;transform:none!important;transition:none!important}}
+
+  /* ---------- téléphone ---------- */
   html:root:root body .menu-drawer{background:#F7F1E8!important}
-  html:root:root body .menu-drawer__menu-item{border-bottom:1px solid #D1C8BB}
+  html:root:root body .menu-drawer__navigation{padding-top:8px!important}
+  html:root:root body .menu-drawer__list-item--flat{border-bottom:1px solid #E4DBCF;padding:18px 0 16px!important;margin:0!important}
+  html:root:root body .menu-drawer__menu-item--mainlist{padding:0 0 8px!important;min-height:0!important}
+  html:root:root body .menu-drawer__menu-item--mainlist .menu-drawer__menu-item-text{font:500 26px/1.1 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.025em!important;text-transform:none!important;color:#2A1810!important}
+  html:root:root body .menu-drawer__menu--childlist{padding:0!important;margin:0!important}
+  html:root:root body .menu-drawer__menu-item--child{padding:6px 0!important;min-height:0!important}
+  html:root:root body .menu-drawer__menu-item--child .menu-drawer__menu-item-text{font:400 16px/1.35 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#513D2F!important}
+  html:root:root body .menu-drawer__list-item{border:0!important}
+  /* rien ne flotte par-dessus le menu ouvert */
+  html:has(.menu-drawer-container[open]) :is(.vaure-flottants,.vcta,.vzp),html:has(header details[open] .menu-drawer) :is(.vaure-flottants,.vcta,.vzp){display:none!important}
 </style>
 <script>
   (function () {
+    var K = '{{ "vaure-kit-ballon.webp" | asset_url }}', C = '{{ "vaure-kit-cercle.webp" | asset_url }}';
     var D = {
-      'La boutique': ['Un seul kit, tout assorti en chocolat. Pour ton rituel chez toi.', '/#vp-boutique', 'Le kit VAURE, 49,90 €', 'Une seule fois, pas d\'abonnement.',
-        '<circle pathLength="1" cx="40" cy="55" r="30"/><circle pathLength="1" cx="130" cy="55" r="38"/><rect pathLength="1" x="84" y="44" width="10" height="22" rx="5"/><rect pathLength="1" x="166" y="44" width="10" height="22" rx="5"/><rect pathLength="1" x="200" y="30" width="56" height="50" rx="4"/>'],
-      'Le journal': ['Comprendre avant de bouger. Des articles simples, pour débuter sereinement.', '/blogs/journal/debuter-pilates-maison', 'À lire en premier', 'Débuter le Pilates à la maison : le guide simple.',
-        '<rect pathLength="1" x="70" y="12" width="70" height="90" rx="3"/><rect pathLength="1" x="140" y="12" width="70" height="90" rx="3"/><path pathLength="1" d="M84 34h42M84 50h42M84 66h30M154 34h42M154 50h42M154 66h30"/>'],
-      'La maison VAURE': ['Une petite marque, pensée par Léo pour le Pilates à la maison.', '/pages/notre-histoire', 'Notre histoire', 'Pourquoi VAURE existe, et ce qu\'on refuse de faire.',
-        '<path pathLength="1" d="M60 100V48l80-36 80 36v52z"/><path pathLength="1" d="M122 100V68h36v32"/>'],
-      'Aide': ['Une question avant de commander ? On te répond.', '/pages/nous-contacter', 'Écris-nous', 'Réponse sous 24 h ouvrées.',
-        '<rect pathLength="1" x="70" y="18" width="140" height="70" rx="10"/><path pathLength="1" d="M90 88l-12 18 30-18M96 44h88M96 62h56"/>']
+      'La boutique': ['/#vp-boutique', 'Le kit VAURE', '49,90 €, une seule fois.', 'Voir le kit', true],
+      'Le journal': ['/blogs/journal/debuter-pilates-maison', 'À lire en premier', 'Débuter le Pilates à la maison.', 'Lire l\'article'],
+      'La maison VAURE': ['/pages/notre-histoire', 'Notre histoire', '« Ce qui change vraiment les choses, c\'est la régularité. » Léo', 'Lire l\'histoire'],
+      'Aide': ['/pages/nous-contacter', 'Une question ?', 'On te répond sous 24 h ouvrées.', 'Nous écrire']
     };
     function run() {
       [].forEach.call(document.querySelectorAll('header .menu-list__list-item'), function (li) {
         var a = li.querySelector('.menu-list__link'), g = li.querySelector('.mega-menu__grid');
         if (!a || !g || g.classList.contains('vmn')) return;
-        var t = a.textContent.trim(), d = D[t]; if (!d) return;
-        var i = document.createElement('div'); i.className = 'vmn-i';
-        i.innerHTML = '<h3>' + t + '</h3><p>' + d[0] + '</p>';
-        var c = document.createElement('a'); c.className = 'vmn-c'; c.href = d[1];
-        c.innerHTML = '<svg viewBox="0 0 280 110" aria-hidden="true">' + d[4] + '</svg><b>' + d[2] + '</b><span>' + d[3] + '</span>';
-        g.insertBefore(i, g.firstChild); g.appendChild(c); g.classList.add('vmn');
+        var d = D[a.textContent.trim()]; if (!d) return;
+        var c = document.createElement('a'); c.className = 'vmn-c'; c.href = d[0];
+        c.innerHTML = (d[4] ? '<img src="' + C + '" alt="" loading="lazy"><img src="' + K + '" alt="" loading="lazy">' : '') +
+          '<small>' + d[1] + '</small><b>' + d[2] + '</b><span>' + d[3] + '</span>';
+        g.appendChild(c); g.classList.add('vmn');
       });
     }
-    /* Horizon reconstruit le menu après le chargement : on (re)complète au chargement et à chaque ouverture */
+    /* Horizon reconstruit le menu après le chargement : on complète au chargement et à chaque ouverture */
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
     addEventListener('load', run);
     document.addEventListener('pointerover', function (e) { if (e.target.closest && e.target.closest('header .menu-list__list-item')) run(); }, { passive: true });
