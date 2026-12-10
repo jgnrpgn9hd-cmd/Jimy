@@ -22,14 +22,16 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
   const box = (s, o, name) => s.addShape(pres.shapes.RECTANGLE, Object.assign({ line: { type: 'none' }, objectName: name }, o));
   const note = (s, t) => tx(s, t, { x: 1.3, y: 5.22, w: 8.1, h: 0.3, fontSize: 8.5, color: C.text2 });
 
+  let s;
+  const H = (t) => ({ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: '1E1712' } } });
+  if (false) { // diapos retirées à la demande de Jairo : couverture et sommaire
   // 1 Couverture
-  let s = pres.addSlide({ masterName: 'COUVERTURE' });
+  s = pres.addSlide({ masterName: 'COUVERTURE' });
   s.addText('BRANDING DU KIT DE PILATES', { placeholder: 'title' });
   s.addText('Les livrables de la séance du 27/11/2026. Jairo, le 06/12/2026.', { placeholder: 'body' });
 
   // 2 Liste
   s = sl('SOMMAIRE');
-  const H = (t) => ({ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: '1E1712' } } });
   const rows = [[H('Livrable'), H('Diapo'), H('Où j\'en suis')],
     ['Qui on est (cible, valeurs, ton)', '3', 'Fait'],
     ['Forces = arguments de vente', '4', 'Fait'],
@@ -47,6 +49,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
   s.addTable(rows, { x: 0.6, y: 1.05, w: 8.8, colW: [4.0, 0.8, 4.0], rowH: 0.28, fontSize: 10, color: '1E1712', fontFace: 'Arial',
     border: { type: 'solid', pt: 0.5, color: 'D9D4CF' }, fill: { color: 'FFFFFF' }, margin: [0.03, 0.08, 0.03, 0.08], valign: 'middle' });
 
+  }
   // 3 Qui on est
   s = sl('QUI ON EST');
   const id = [['La cible', 'Des femmes de 25 à 45 ans, souvent en appartement, qui aiment le Pilates mais trouvent le studio cher et peu pratique.'],
@@ -196,6 +199,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
   s.addImage({ path: A + 'typo_texte.png', x: 0.6, y: 3.1, w: 7.0, h: 7.0 * 244 / 1400, altText: 'Exemple Inter' });
   tx(s, "Pourquoi : deux polices sans empattements, modernes et propres, faciles à lire sur téléphone. Gratuites (Google Fonts). Pas de police de luxe, qui irait mal avec un produit de sport.", { x: 0.6, y: 4.5, w: 8.8, h: 0.6, fontSize: 10.5, color: C.text2 });
 
+  if (false) { // diapos retirées : questionnaire et prochaines étapes
   // 14 Questionnaire
   s = sl('LE QUESTIONNAIRE CLIENTS');
   const Q = ['Quel âge as-tu ?', 'Fais-tu du sport en ce moment ? Combien de fois par semaine ?', 'As-tu déjà essayé le Pilates ? Où (studio, vidéo, maison) ?',
@@ -215,6 +219,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
   T.forEach((t, i) => { const y = 1.05 + i * 0.66;
     tx(s, String(i + 1), { x: 0.6, y, w: 0.5, h: 0.5, fontSize: 16, bold: true, align: 'center', valign: 'middle', fill: { color: 'E8F6F6' } });
     tx(s, t, { x: 1.3, y, w: 8.1, h: 0.5, fontSize: 13, valign: 'middle' }); });
+  }
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
