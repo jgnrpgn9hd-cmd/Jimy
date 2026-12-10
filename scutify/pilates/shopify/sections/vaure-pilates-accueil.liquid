@@ -26,9 +26,9 @@
   html:root:root:root body #MainContent .vfr h1,html:root:root:root body #MainContent .vfr h2{font-family:'Inter Tight',Inter,sans-serif!important;font-weight:600!important;text-transform:none!important;color:var(--c);margin:0 0 18px;text-wrap:balance}
   html:root:root:root body #MainContent .vfr h1{font-size:clamp(44px,6.4vw,92px)!important;line-height:.98!important;letter-spacing:-.045em!important}
   html:root:root:root body #MainContent .vfr h2{font-size:clamp(30px,3.6vw,50px)!important;line-height:1.04!important;letter-spacing:-.035em!important}
-  html:root:root:root body #MainContent .vfr h1 em,html:root:root:root body #MainContent .vfr h2 em{font-style:normal;color:var(--aqd)}
+  html:root:root:root:root body #MainContent .vfr h1 em,html:root:root:root:root body #MainContent .vfr h2 em{font-style:normal!important;color:#2E7F84!important;-webkit-text-fill-color:#2E7F84!important}
   html:root:root:root body #MainContent .vfr .dk h2,html:root:root:root body #MainContent .vfr .dk h2 em{color:#fff}
-  html:root:root:root body #MainContent .vfr .dk h2 em{color:var(--aq)}
+  html:root:root:root:root body #MainContent .vfr .dk h2 em{color:#85CED1!important;-webkit-text-fill-color:#85CED1!important}
   .vfr p{font-size:16.5px;line-height:1.6;color:var(--c2);margin:0 0 14px;max-width:540px}
   .vfr .src{font-size:12.5px;font-style:italic;color:#85694F;margin-top:6px}
   .vfr ul.ck{list-style:none;padding:0;margin:8px 0 26px}
@@ -46,7 +46,8 @@
   .vfr .bt.o:hover{background:var(--c);color:#fff!important}
   /* cartes */
   .vfr .card{border-radius:28px;overflow:hidden;background:var(--sa)}
-  .vfr .split{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+  .vfr .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:560px}
+  .vfr .split>*,.vfr .hero>*,.vfr .faq>*,.vfr .wt>*{min-width:0}
   .vfr .split .tx{padding:clamp(32px,5vw,72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
   .vfr .split .vi{position:relative;min-height:380px;display:grid;place-items:center;padding:clamp(24px,4vw,56px)}
   .vfr .split .vi .vkc{width:min(100%,460px)}
@@ -81,14 +82,14 @@
   /* 4. le kit */
   .vfr .kit{background:var(--w)}
   .vfr .kit .vi{background:var(--aq);border-radius:0 28px 28px 0}
-  .vfr .kit .price{display:flex;align-items:baseline;gap:12px;margin:0 0 22px}
+  .vfr .kit .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin:0 0 22px}
   .vfr .kit .price b{font:600 40px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;color:var(--c)}
   .vfr .kit .price span{font-size:14px;color:var(--c2)}
   .vfr .kit .acts{display:flex;gap:12px;flex-wrap:wrap}
   /* 5. une pièce, un geste */
   .vfr .pcs{background:var(--c);position:relative}
   .vfr .pcs .tx p{color:#E9DCCB}
-  .vfr .pcs .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:clamp(20px,3vw,40px);align-content:center}
+  .vfr .pcs .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:clamp(20px,3vw,40px);align-content:center}
   .vfr .pcs .pc{background:#F7F1E8;border-radius:20px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .vfr .pcs .pc:hover{transform:translateY(-6px)}
   .vfr .pcs .pc .im{aspect-ratio:1.25;display:grid;place-items:center;background:#E8F6F6;border-radius:14px;overflow:hidden}
@@ -156,7 +157,7 @@
     .vfr .split .vi{order:-1}
     .vfr .steps{grid-template-columns:repeat(2,1fr)}
     .vfr .jr{grid-template-columns:1fr}
-    .vfr .pcs .grid{grid-template-columns:repeat(2,1fr)}
+    .vfr .pcs .pg{grid-template-columns:repeat(2,1fr)}
     .vfr .wt .vi{min-height:220px}
   }
   @media (max-width:560px){
@@ -236,7 +237,7 @@
         <p class="fv" style="--d:.12s">Pas d'accessoire gadget : chaque pièce sert un mouvement précis du Pilates au sol. Tu n'as rien d'autre à acheter, à part un tapis si tu n'en as pas.</p>
         <div class="fv" style="--d:.18s;margin-top:14px"><a class="bt w" href="/blogs/journal/accessoires-pilates">À quoi sert chaque accessoire <i>→</i></a></div>
       </div>
-      <div class="grid">
+      <div class="pg">
         <div class="pc fv"><div class="im"><img src="{{ i_ballon }}" alt="" loading="lazy"></div><b>Le petit ballon</b><small>Abdos et intérieur des cuisses.</small></div>
         <div class="pc fv" style="--d:.06s"><div class="im"><img src="{{ i_cercle }}" alt="" loading="lazy"></div><b>Le cercle</b><small>Bras, cuisses et gainage.</small></div>
         <div class="pc fv" style="--d:.12s"><div class="im"><img src="{{ i_taupe }}" alt="" loading="lazy"></div><b>Les 3 bandes</b><small>Fessiers et cuisses.</small></div>
@@ -255,7 +256,7 @@
       <div class="steps">
         <div class="st fv"><div class="im"><img src="{{ i_rouleau }}" alt="" loading="lazy"></div><small>Étape n°1</small><p><b>Déroule un tapis</b> dans un coin du salon</p></div>
         <div class="st fv" style="--d:.08s"><div class="im"><img src="{{ i_ballon }}" alt="" loading="lazy"></div><small>Étape n°2</small><p><b>Choisis 2 ou 3 pièces</b> du kit</p></div>
-        <div class="st fv" style="--d:.16s"><div class="im"><img src="{{ i_choco }}" alt="" loading="lazy"></div><small>Étape n°3</small><p><b>Bouge 15 minutes</b>, à ton rythme</p></div>
+        <div class="st fv" style="--d:.16s"><div class="im"><img src="{{ i_cercle }}" alt="" loading="lazy"></div><small>Étape n°3</small><p><b>Bouge 15 minutes</b>, à ton rythme</p></div>
         <div class="st fv" style="--d:.24s"><div class="im"><img src="{{ i_brique }}" alt="" loading="lazy"></div><small>Étape n°4</small><p><b>Range tout</b> dans sa boîte</p></div>
       </div>
     </section>
