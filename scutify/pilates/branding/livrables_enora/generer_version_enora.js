@@ -32,7 +32,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
   const H = (t) => ({ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: '1E1712' } } });
   const rows = [[H('Livrable'), H('Diapo'), H('Où j\'en suis')],
     ['Qui on est (cible, valeurs, ton)', '3', 'Fait'],
-    ['Forces = arguments directs pour le site', '4', 'Fait'],
+    ['Forces = arguments de vente', '4', 'Fait'],
     ['SWOT retravaillé', '5', 'Fait'],
     ['4 bénéfices émotionnels', '6', 'Fait'],
     ['4 bénéfices fonctionnels', '7', 'Fait, chiffres à confirmer avec la fiche technique'],
@@ -61,7 +61,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
     tx(s, v, { x: x + 0.2, y: y + 0.55, w: 2.4, h: 1.15, fontSize: 11.5 }); });
 
   // 4 Forces
-  s = sl('NOS FORCES = ARGUMENTS POUR LE SITE');
+  s = sl('NOS FORCES = ARGUMENTS DE VENTE');
   const F = [['Kit corps complet', 'Cercle et ballon pour les abdos et les cuisses, bandes pour les fessiers et les bras, sliders pour le gainage, rouleau pour s\'étirer.'],
     ['Économie', '49,90 € une seule fois : le prix de deux séances en studio (25 à 35 € la séance).'],
     ['Tout assorti', '8 accessoires dans une seule couleur chocolat, qui vont avec la déco.'],
@@ -99,7 +99,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
 
   // 7 Bénéfices fonctionnels
   s = sl('4 BÉNÉFICES FONCTIONNELS');
-  const FF = [[H('Caractéristique (le fait)'), H('Ce que ça justifie'), H('À confirmer avant le site')],
+  const FF = [[H('Caractéristique (le fait)'), H('Ce que ça justifie'), H('À confirmer avant de l\'écrire')],
     ['8 accessoires : ballon, cercle, 3 bandes, brique, 2 sliders, rouleau', 'Tout le cours au sol, rien à racheter', 'Contenu exact avec Scutify'],
     ['3 bandes de 3 résistances (légère, moyenne, forte)', 'On progresse à son rythme', 'Résistances sur la fiche technique'],
     ['Une seule couleur chocolat, toutes les pièces assorties', 'Joli chez soi, on le laisse sortir', 'Teinte réelle sur photo du fournisseur'],
@@ -177,7 +177,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
 
   // 12 Palettes
   s = sl('3 PALETTES DE COULEURS');
-  const P = [['A · Aqua 2027 (le site actuel)', 'Calme et confiance : le bleu-vert rassure, le pastel apaise.', [['85CED1', 'Aqua'], ['E8F6F6', 'Aqua clair'], ['FFFFFF', 'Blanc'], ['4C4540', 'Gris chaud'], ['1E1712', 'Chocolat']]],
+  const P = [['A · Aqua 2027', 'Calme et confiance : le bleu-vert rassure, le pastel apaise.', [['85CED1', 'Aqua'], ['E8F6F6', 'Aqua clair'], ['FFFFFF', 'Blanc'], ['4C4540', 'Gris chaud'], ['1E1712', 'Chocolat']]],
     ['B · Chocolat et crème (la couleur du kit)', 'Réconfort : le marron fait cocon, rassurant pour 30-45 ans.', [['F4ECE2', 'Crème'], ['D9C3A5', 'Sable'], ['8A5A3C', 'Caramel'], ['552B1D', 'Chocolat'], ['2B1710', 'Noir chaud']]],
     ['C · Brume de montagne', 'Silence et douceur : blanc neige, bois, comme un chalet.', [['F6F3EE', 'Neige'], ['ECE7DF', 'Brume'], ['C4A284', 'Beige'], ['5A3E2B', 'Bois'], ['1E1712', 'Chocolat']]]];
   P.forEach(([t, d, cols], i) => { const y = 1.0 + i * 1.38;
@@ -205,7 +205,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
     'Où découvres-tu de nouvelles marques de sport ?', 'Quels mots utiliserais-tu pour décrire le corps que tu veux ?'];
   const col = (arr, x, start) => tx(s, arr.map((q, k) => ({ text: `${start + k}. ${q}`, options: { breakLine: k < arr.length - 1 } })), { x, y: 1.05, w: 4.3, h: 3.5, fontSize: 12, paraSpaceAfter: 9 });
   col(Q.slice(0, 7), 0.6, 1); col(Q.slice(7), 5.1, 8);
-  tx(s, 'Je le mets sur Google Forms et je le partage (stories, groupes Pilates). Les réponses serviront pour la FAQ et pour reprendre les mots des clientes sur le site.', { x: 0.6, y: 4.65, w: 8.8, h: 0.45, fontSize: 10.5, color: C.text2 });
+  tx(s, 'Je le mets sur Google Forms et je le partage (stories, groupes Pilates). Les réponses me donneront les vraies questions et les vrais mots des clientes.', { x: 0.6, y: 4.65, w: 8.8, h: 0.45, fontSize: 10.5, color: C.text2 });
 
   // 15 À faire
   s = sl('PROCHAINES ÉTAPES');
