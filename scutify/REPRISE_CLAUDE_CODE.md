@@ -989,3 +989,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - 2026-12-10 Étude de marché revue selon les notes du 27/11 : chiffre non vérifié (3,9 M pratiquants) retiré, faiblesses centrées sur la qualité perçue, tapis « à part », mission et proposition de valeur sur la spécialisation (conseil Énora : valeur = durabilité, qualité, spécialisation, pas le prix), fautes Refyn corrigées. PDF refait.
 - 2026-12-10 4_benefices_emotionnels.pptx : couverture retirée (4 diapos, une par bénéfice).
 - 2026-12-10 4_benefices_emotionnels.pdf ajouté (4 pages).
+- 2026-12-10 4 bénéfices émotionnels : seulement les réponses (questions Scutify retirées), pptx + PDF.

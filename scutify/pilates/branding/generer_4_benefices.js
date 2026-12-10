@@ -39,9 +39,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
       const y = 1.15 + j * 0.98, last = j === 3;
       if (last) s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: y - 0.08, w: 8.8, h: 0.92, fill: { color: '85CED1' }, line: { type: 'none' }, objectName: 'bloc étape 4' });
       else s.addShape(pres.shapes.LINE, { x: 0.6, y: y - 0.08, w: 8.8, h: 0, line: { color: 'D9D4CF', width: 0.75 }, objectName: 'ligne ' + (j + 1) });
-      s.addText([{ text: Q[j][0], options: { bold: true, fontSize: 10.5, breakLine: true } }, { text: '(' + Q[j][1] + ')', options: { fontSize: 9, color: '4C4540' } }],
-        { x: last ? 0.8 : 0.6, y, w: 3.6, h: 0.76, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
-      s.addText(last ? '« ' + r + ' »' : r, { x: 4.6, y, w: last ? 4.6 : 4.8, h: 0.76, fontSize: last ? 16 : (j === 1 ? 18 : 13), bold: last || j === 1, color: C.text1, margin: 0, valign: 'top', isTextBox: true });
+      s.addText(last ? '« ' + r + ' »' : r, { x: last ? 0.8 : 0.6, y, w: last ? 8.4 : 8.8, h: 0.76, fontSize: last ? 18 : (j === 1 ? 20 : 15), bold: last || j === 1, color: C.text1, margin: 0, valign: last ? 'middle' : 'top', isTextBox: true });
     });
   });
   await pres.writeFile({ fileName: OUT });
