@@ -1,0 +1,33 @@
+{% comment %}Panier vide : à la place des produits exemples et de l'ancien comparatif bijoux.{% endcomment %}
+{%- if cart.item_count == 0 -%}
+<style>
+  html:root:root body #MainContent .shopify-section:has(.cart-page){display:none!important}
+  .vpn{background:#F7F1E8;color:#2A1810;padding:clamp(56px,9vw,120px) 20px}
+  .vpn .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+  .vpn small{display:block;font:500 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#85694F;margin-bottom:18px}
+  html:root:root:root body #MainContent .vpn h1{font:500 clamp(38px,5.4vw,68px)/1.02 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important;text-transform:none!important;margin:0 0 20px;color:#2A1810}
+  .vpn p{font:400 17px/1.6 Inter,sans-serif;color:#513D2F;max-width:430px;margin:0 0 30px}
+  .vpn .b{display:flex;gap:12px;flex-wrap:wrap}
+  .vpn .b a{display:inline-flex;align-items:center;padding:16px 24px;font:500 13px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid #5B2E1C;transition:background .3s,color .3s}
+  .vpn .b a:first-child{background:#5B2E1C;color:#fff}
+  .vpn .b a:first-child:hover{background:#2A1810;border-color:#2A1810}
+  .vpn .b a+a{color:#5B2E1C}
+  .vpn .b a+a:hover{background:#5B2E1C;color:#fff}
+  .vpn .v{background:#EFE3D3;padding:6%}
+  @media (max-width:749px){.vpn .in{grid-template-columns:1fr}.vpn .v{order:-1}}
+</style>
+<section class="vpn">
+  <div class="in">
+    <div>
+      <small>Ton panier</small>
+      <h1>Ton panier est encore vide.</h1>
+      <p>Le kit VAURE arrive bientôt : un petit ballon, un cercle, 3 bandes en tissu, une brique, 2 sliders et un rouleau, tout en couleur chocolat. 49,90&nbsp;€, une seule fois.</p>
+      <div class="b"><a href="/#vp-boutique">Voir le kit</a><a href="/#vp-attente">Être prévenue</a></div>
+    </div>
+    <div class="v">{% render 'vaure-kit-composition' %}</div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{"name":"VAURE panier vide","settings":[]}
+{% endschema %}

@@ -1,0 +1,46 @@
+{% comment %}Recherche : affiche aussi les articles du Journal et les pages (Horizon n'affiche que les produits).{% endcomment %}
+{%- liquid
+  assign autres = 0
+  for r in search.results
+    if r.object_type != 'product'
+      assign autres = autres | plus: 1
+    endif
+  endfor
+-%}
+{%- if search.performed -%}
+<style>
+  .vrs{background:#F7F1E8;color:#2A1810;padding:0 20px clamp(56px,8vw,96px)}
+  .vrs .in{max-width:880px;margin:0 auto}
+  .vrs small{display:block;font:500 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#85694F;margin:0 0 14px}
+  .vrs ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(42,24,16,.14)}
+  .vrs li{border-bottom:1px solid rgba(42,24,16,.14)}
+  .vrs a{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;color:#2A1810;text-decoration:none;transition:padding .45s cubic-bezier(.2,.7,.2,1),color .3s}
+  .vrs a:hover{padding-left:10px;color:#5B2E1C}
+  .vrs b{font:500 clamp(20px,2.4vw,26px)/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+  .vrs i{font:normal 500 12px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#85694F;white-space:nowrap}
+  .vrs p{font:400 16px/1.6 Inter,sans-serif;color:#513D2F}
+  .vrs p a{display:inline;padding:0;border-bottom:1px solid currentColor}
+  {%- if autres > 0 -%}
+  html:root:root body #MainContent .search-results .main-collection-grid__empty,html:root:root body #MainContent [class*="grid__empty"],html:root:root body #MainContent .facets-block-wrapper{display:none!important}
+  {%- endif -%}
+</style>
+<section class="vrs">
+  <div class="in">
+    {%- if autres > 0 -%}
+      <small>Dans le journal et les pages</small>
+      <ul>
+        {%- for r in search.results -%}
+          {%- unless r.object_type == 'product' -%}
+            <li><a href="{{ r.url }}"><b>{{ r.title | escape }}</b><i>{% if r.object_type == 'article' %}Journal{% else %}Page{% endif %} →</i></a></li>
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+    {%- elsif search.results_count == 0 -%}
+      <p>Rien trouvé pour « {{ search.terms | escape }} ». Tu peux voir <a href="/#vp-boutique">le kit VAURE</a>, lire <a href="/blogs/journal">le journal</a> ou consulter <a href="/pages/questions-frequentes">les questions fréquentes</a>.</p>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{"name":"VAURE recherche","settings":[]}
+{% endschema %}
