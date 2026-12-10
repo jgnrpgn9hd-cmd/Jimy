@@ -990,3 +990,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - 2026-12-10 4_benefices_emotionnels.pptx : couverture retirée (4 diapos, une par bénéfice).
 - 2026-12-10 4_benefices_emotionnels.pdf ajouté (4 pages).
 - 2026-12-10 4 bénéfices émotionnels : seulement les réponses (questions Scutify retirées), pptx + PDF.
+- 2026-12-10 Analyse fruggies.com (hôte ajouté à l'environnement avec accord) : en-tête en pilule flottante, menu déroulant avec cartes produits, hero vidéo plein écran + titre 2 couleurs, bandeau logos presse, bloc problème + chiffre sourcé, blocs image/texte en cartes arrondies, procédé expliqué, bandeau de garanties défilant, étapes en 4 cartes photo, fondateurs, abonnement, avis, FAQ, Instagram. Police unique (Haffer). À reprendre pour VAURE : mécaniques seulement, sans faux avis ni logos presse.
