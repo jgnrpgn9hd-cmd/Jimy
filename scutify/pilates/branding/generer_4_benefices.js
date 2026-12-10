@@ -17,9 +17,7 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
     objects: [{ placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 0.35, w: 8.8, h: 0.6, fontSize: 24, color: C.text1, charSpacing: 2, valign: 'top' }, text: '' } }],
     slideNumber: { x: 0.6, y: 5.2, w: 0.6, h: 0.25, fontSize: 9, color: '4C4540' } });
 
-  let s = pres.addSlide({ masterName: 'COUVERTURE' });
-  s.addText('TROUVE TES BÉNÉFICES ÉMOTIONNELS EN 4 ÉTAPES', { placeholder: 'title' });
-  s.addText('4 réponses, une par bénéfice.', { placeholder: 'body' });
+  let s; // couverture retirée à la demande de Jairo
 
   const Q = [['Étape 1 – Quelle situation inconfortable vit ton client ?', "Qu'est-ce qu'il vit de frustrant, douloureux dans son quotidien ?"],
              ['Étape 2 – Quelle émotion ressentirait-il si ce problème disparaissait ?', "Qu'est-ce qu'il ressentirait si tu réglais ça d'un coup ?"],
