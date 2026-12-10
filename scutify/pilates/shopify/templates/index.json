@@ -1,47 +1,11 @@
 {
   "sections": {
-    "vaure_pilates": {
-      "type": "vaure-pilates-home",
-      "settings": {}
-    },
-    "vaure_cta": {
-      "type": "vaure-pilates-cta",
-      "settings": {}
-    },
-    "vaure_annonce": {
-      "type": "vaure-pilates-annonce",
-      "settings": {}
-    },
-    "vaure_fondateur": {
-      "type": "vaure-pilates-fondateur",
-      "settings": {}
-    },
-    "vaure_chiffres": {
-      "type": "vaure-pilates-chiffres",
-      "settings": {},
-      "disabled": true
-    },
-    "vaure_couverture": {
-      "type": "vaure-pilates-couverture",
-      "settings": {}
-    },
-    "vaure_boutique": {
-      "type": "vaure-pilates-boutique",
-      "settings": {}
-    },
-    "vaure_recit": {
-      "type": "vaure-pilates-recit",
+    "vaure_accueil": {
+      "type": "vaure-pilates-accueil",
       "settings": {}
     }
   },
   "order": [
-    "vaure_annonce",
-    "vaure_couverture",
-    "vaure_recit",
-    "vaure_fondateur",
-    "vaure_boutique",
-    "vaure_pilates",
-    "vaure_cta",
-    "vaure_chiffres"
+    "vaure_accueil"
   ]
 }
