@@ -77,8 +77,8 @@ const THEME = { name: 'Aqua', headFontFace: 'Arial', bodyFontFace: 'Arial',
   // 5 SWOT
   s = sl('SWOT DU KIT');
   const W = [['FORCES', 'E8F6F6', '8 accessoires assortis à 49,90 €.\nMoins cher que deux séances en studio.\nUne couleur qui va avec la déco.'],
-    ['FAIBLESSES', 'F4F4F4', "Qualité perçue d'un kit acheté en ligne (bandes, matières).\nPas encore d'avis clients.\nPas de tapis dans le kit."],
-    ['OPPORTUNITÉS', 'F4F4F4', 'Le Pilates grandit en France.\nPlus de sport seule chez soi : 8 % en 2018, 12 % en 2024 (INJEP).\nAjouter un tapis plus tard. Défis sur Instagram.'],
+    ['FAIBLESSES', 'F4F4F4', "Qualité perçue d'un kit acheté en ligne (bandes, matières).\nPas encore d'avis clients.\nLe tapis n'est pas dans le kit : il s'achète à part."],
+    ['OPPORTUNITÉS', 'F4F4F4', 'Le Pilates grandit en France.\nPlus de sport seule chez soi : 8 % en 2018, 12 % en 2024 (INJEP).\nProposer le tapis à part. Défis sur Instagram.'],
     ['MENACES', 'E8F6F6', 'Vidéos et applis gratuites.\nKits moins chers sur les grandes plateformes.\nGrandes enseignes (Decathlon 39,99 €).\nRègles sur certaines matières (ex. silicone).']];
   W.forEach(([k, c, v], i) => { const x = 0.6 + (i % 2) * 4.45, y = 1.05 + Math.floor(i / 2) * 2.08;
     box(s, { x, y, w: 4.35, h: 1.98, fill: { color: c } }, 'swot ' + k);

@@ -982,3 +982,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - En-tête : réapparaît quand on remonte (enable_sticky_header = scroll-up) au lieu de rester collé.
 - 2026-12-09 Menu : correction de la visibilité des liens (spécificité), petits dessins au trait animés dans les cartes Journal / Maison / Aide. QA ordinateur + téléphone OK, Lenis actif.
 - 2026-12-10 Dossier Énora : toute mention de notre site retirée (Jairo n'a pas encore parlé du site à Énora) : « le site actuel », « arguments pour le site », « FAQ / sur le site ». PDF, pptx et zip régénérés. Les mentions restantes concernent les sites des concurrents.
+- 2026-12-10 Dossier Énora aligné sur la séance du 27/11 (notes Gemini) : tapis « s'achète à part » comme elle l'avait conseillé. Rien sur le site.
