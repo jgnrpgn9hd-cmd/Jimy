@@ -13,6 +13,12 @@
   assign i_brique = 'vaure-kit-brique.webp' | asset_url
   assign i_sliders = 'vaure-kit-sliders.webp' | asset_url
   assign i_rouleau = 'vaure-kit-rouleau.webp' | asset_url
+  assign p_squat = 'vaure-squat-bande.webp' | asset_url
+  assign p_assise = 'vaure-apaisement-tapis.webp' | asset_url
+  assign p_pont = 'vaure-pont-salon.webp' | asset_url
+  assign p_sliders = 'vaure-sliders-genoux.webp' | asset_url
+  assign p_rouleau = 'vaure-rouleau-dos.webp' | asset_url
+  assign p_planche = 'vaure-planche-foulard.webp' | asset_url
 -%}
 <style>
   .vfr{--c:#174E5C;--c2:#3D6F76;--ch:#174E5C;--aq:#85CED1;--aqd:#2E7F84;--cr:#FFFFFF;--sa:#EEF8F8;--sa2:#E8F6F6;--ln:#D6ECED;--w:#fff;
@@ -260,6 +266,20 @@
     .vfr .kit2 .pg{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:560px){.vfr .st2{grid-template-columns:1fr}.vfr .st2 li{border-right:0;margin-right:0;border-bottom:1px solid var(--ln);padding:20px 0}.vfr .st2 span{margin-bottom:10px}}
+  /* photos en situation (12/12) */
+  .vfr .hero .vi.ph{padding:0!important;overflow:hidden;position:relative}
+  .vfr .hero .vi.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;max-width:none!important}
+  .vfr .st2 .im{aspect-ratio:4/5;border-radius:16px;overflow:hidden;margin-bottom:18px;background:var(--sa2)}
+  .vfr .st2 .im img{width:100%;height:100%;object-fit:cover;max-width:none!important;display:block}
+  .vfr .st2 span{margin-bottom:10px}
+  .vfr .st2{border-top:0}
+  .vfr .st2 li{border-right:0;margin-right:0;padding:0 8px 0 0}
+  .vfr .st2{gap:18px}
+  .vfr .band .bi{border-radius:24px;overflow:hidden}
+  .vfr .band img{display:block;width:100%;height:min(70vh,640px);object-fit:cover;object-position:50% 55%;max-width:none!important}
+  .vfr .band .cap{max-width:none;margin-top:14px;font:300 15px/1.5 'Hanken Grotesk',sans-serif;color:var(--c2)}
+  @media (max-width:989px){.vfr .hero .vi.ph{min-height:420px;margin:0 clamp(16px,2.6vw,40px)!important;border-radius:20px}.vfr .st2 li:nth-child(2){border-right:0}}
+  @media (max-width:560px){.vfr .st2{grid-template-columns:1fr 1fr;gap:14px}.vfr .st2 li{border-bottom:0;padding:0}.vfr .st2 .im{margin-bottom:10px}.vfr .band img{height:300px}}
 </style>
 
 <div class="vfr" id="vp-accueil">
@@ -272,7 +292,7 @@
         <div class="acts fv" style="--d:.18s">{% render 'vaure-ajout-panier', texte: 'Commander · 49,90 €', sans_fleche: true %}<a class="lk" href="#vp-boutique">Voir ce qu'il y a dedans</a></div>
         <p class="meta fv" style="--d:.26s">Sans abonnement · Livraison suivie · Retours sous 30 jours</p>
       </div>
-      <div class="vi fv" style="--d:.08s">{% render 'vaure-kit-composition' %}</div>
+      <div class="vi ph fv" style="--d:.08s"><img src="{{ p_squat }}" alt="Une femme fait un squat avec une bande en tissu du kit, dans son salon" width="1100" height="1173" fetchpriority="high"></div>
     </section>
 
     {%- comment -%} 2. Engagements qui défilent {%- endcomment -%}
@@ -317,12 +337,15 @@
     <section class="blk" aria-label="Comment ça se passe">
       <h2 class="fv">Comment ça se passe</h2>
       <ol class="st2">
-        <li class="fv"><span>01</span><b>Déroule ton tapis</b><p>Un coin du salon suffit, pas besoin de plus de place.</p></li>
-        <li class="fv" style="--d:.06s"><span>02</span><b>Prends 2 ou 3 pièces</b><p>Le ballon et le cercle pour commencer, par exemple.</p></li>
-        <li class="fv" style="--d:.12s"><span>03</span><b>Bouge 15 minutes</b><p>À ton rythme, le matin ou le soir, quand ça t'arrange.</p></li>
-        <li class="fv" style="--d:.18s"><span>04</span><b>Range tout</b><p>Tout retourne dans sa boîte, le salon reste rangé.</p></li>
+        <li class="fv"><div class="im"><img src="{{ p_assise }}" alt="Une femme assise en tailleur sur un tapis" loading="lazy" width="1122" height="842"></div><span>01</span><b>Déroule ton tapis</b><p>Un coin du salon suffit, pas besoin de plus de place.</p></li>
+        <li class="fv" style="--d:.06s"><div class="im"><img src="{{ p_pont }}" alt="Une femme fait un pont avec une bande, le ballon, le cercle et la brique à côté d'elle" loading="lazy" width="1199" height="1312"></div><span>02</span><b>Prends 2 ou 3 pièces</b><p>Une bande et le ballon pour commencer, par exemple.</p></li>
+        <li class="fv" style="--d:.12s"><div class="im"><img src="{{ p_sliders }}" alt="Une femme fait des montées de genoux avec les sliders" loading="lazy" width="1100" height="733"></div><span>03</span><b>Bouge 15 minutes</b><p>À ton rythme, le matin ou le soir, quand ça t'arrange.</p></li>
+        <li class="fv" style="--d:.18s"><div class="im"><img src="{{ p_rouleau }}" alt="Une femme allongée, le rouleau sous le dos" loading="lazy" width="900" height="1125"></div><span>04</span><b>Termine en douceur</b><p>Le rouleau sous le dos pour relâcher, puis tout se range dans la boîte.</p></li>
       </ol>
     </section>
+
+    {%- comment -%} 5 bis. Grande photo {%- endcomment -%}
+    <div class="blk band fv"><div class="bi"><img src="{{ p_planche }}" alt="Une femme fait la planche sur un tapis, le ballon, la brique et le cercle posés à côté" loading="lazy" width="1100" height="733"></div><p class="cap">Le kit reste dans le salon&nbsp;: c'est plus facile de s'y mettre quand tout est là.</p></div>
 
     {%- comment -%} 6. Léo {%- endcomment -%}
     <section class="blk leo2" aria-label="Pourquoi VAURE">
