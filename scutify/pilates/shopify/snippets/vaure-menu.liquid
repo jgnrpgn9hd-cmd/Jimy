@@ -75,6 +75,12 @@
   .vmd b{display:block;font:500 22px/1.15 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;max-width:52%}
   .vmd span{display:inline-flex;margin-top:16px;padding:12px 18px;background:#1E1712;color:#fff;font:500 13px/1 Inter,sans-serif}
   @media (prefers-reduced-motion:reduce){html:root:root body header .vmn .mega-menu__column>div{opacity:1!important;transform:none!important}.vmn-c svg{stroke-dashoffset:0!important}}
+  /* en-tête en pilule qui flotte (construction type grande marque) */
+  html:root:root body .header-section .header__underlay-closed{background:transparent!important}
+  html:root:root body header-component .header__row--top{background:transparent!important;box-shadow:none!important;border:0!important}
+  html:root:root body header-component .header__row--top .header__columns{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;margin:12px auto;width:calc(100% - 48px);max-width:1312px;padding:6px 14px 6px 26px;box-shadow:0 10px 30px -20px rgba(30,23,18,.45);transition:background .3s}
+  html:root:root body:has(#vp-accueil){background:#E8F6F6}
+  @media (max-width:749px){html:root:root body header-component .header__row--top .header__columns{width:calc(100% - 20px);margin:8px auto;padding:4px 8px 4px 14px}}
 </style>
 <script>
   (function () {

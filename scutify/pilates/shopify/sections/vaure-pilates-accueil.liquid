@@ -52,12 +52,13 @@
   .vfr .split .vi{position:relative;min-height:380px;display:grid;place-items:center;padding:clamp(24px,4vw,56px)}
   .vfr .split .vi .vkc{width:min(100%,460px)}
   /* 1. ouverture */
-  .vfr .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,3vw,40px);align-items:stretch;padding-top:clamp(16px,2vw,28px)}
+  .vfr .hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;width:100vw;margin-left:calc(50% - 50vw);min-height:min(88vh,820px);background:linear-gradient(90deg,#E8F6F6 0 52%,#85CED1 52%)}
+  .vfr .hero .tx{padding-left:max(clamp(16px,2.6vw,40px),calc(50vw - 640px))!important;padding-right:clamp(20px,4vw,64px)!important}
   .vfr .hero .tx{padding:clamp(28px,5vw,72px) 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
   .vfr .hero p{font-size:18px;max-width:520px}
   .vfr .hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--c2)}
   .vfr .hero .meta span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--aqd);margin-right:8px;vertical-align:2px}
-  .vfr .hero .vi{border-radius:28px;background:var(--aq);position:relative;display:grid;place-items:center;padding:clamp(28px,4vw,60px);min-height:min(78vh,720px);overflow:hidden}
+  .vfr .hero .vi{border-radius:0;background:var(--aq);position:relative;display:grid;place-items:center;padding:clamp(28px,4vw,60px);min-height:min(78vh,720px);overflow:hidden}
   .vfr .hero .vi:before,.vfr .hero .vi:after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;}
   .vfr .hero .vi:before{width:60%;height:60%;left:-12%;top:-10%;background:#E8F6F6}
   .vfr .hero .vi:after{width:50%;height:50%;right:-10%;bottom:-12%;background:#5FB8BC;animation-delay:-6s}
@@ -81,13 +82,14 @@
   .vfr .pb .big{font:600 clamp(64px,8vw,112px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.05em;color:var(--aqd);margin:0 0 6px}
   /* 4. le kit */
   .vfr .kit{background:var(--sa)}
-  .vfr .kit .vi{background:var(--aq);border-radius:0 28px 28px 0}
+  .vfr .kit .vi{background:var(--aq);order:-1}
   .vfr .kit .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin:0 0 22px}
   .vfr .kit .price b{font:600 40px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;color:var(--c)}
   .vfr .kit .price span{font-size:14px;color:var(--c2)}
   .vfr .kit .acts{display:flex;gap:12px;flex-wrap:wrap}
   /* 5. une pièce, un geste */
-  .vfr .pcs{background:var(--c);position:relative}
+  .vfr .pcsw{width:100vw;margin-left:calc(50% - 50vw);background:radial-gradient(120% 90% at 20% 10%,#E8F6F6 0,#85CED1 55%,#5FB8BC 100%);padding:clamp(28px,5vw,72px) max(clamp(16px,2.6vw,40px),calc(50vw - 640px))}
+  .vfr .pcs{background:rgba(30,23,18,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;margin-top:0!important}
   .vfr .pcs .tx p{color:#E8F6F6}
   .vfr .pcs .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:clamp(20px,3vw,40px);align-content:center}
   .vfr .pcs .pc{background:#fff;border-radius:20px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -152,7 +154,9 @@
   .vfr.js .fv.on{opacity:1;transform:none}
   @media (max-width:989px){
     .vfr .hero,.vfr .split,.vfr .faq,.vfr .wt{grid-template-columns:1fr}
+    .vfr .hero{background:#E8F6F6}
     .vfr .hero .vi{min-height:440px}
+    .vfr .kit .vi{order:-1}
     .vfr .kit .vi{border-radius:0}
     .vfr .split .vi{order:-1}
     .vfr .steps{grid-template-columns:repeat(2,1fr)}
@@ -230,7 +234,8 @@
     </section>
 
     {%- comment -%} 5. Une pièce, un geste {%- endcomment -%}
-    <section class="blk card split pcs dk" aria-label="Les pièces du kit">
+    <div class="pcsw blk">
+    <section class="card split pcs dk" aria-label="Les pièces du kit">
       <div class="tx">
         <span class="tag l fv">Chaque pièce a son rôle</span>
         <h2 class="fv" style="--d:.06s">Une pièce, <em>un geste.</em></h2>
@@ -246,6 +251,7 @@
         <div class="pc fv" style="--d:.3s"><div class="im"><img src="{{ i_rouleau }}" alt="" loading="lazy"></div><b>Le rouleau</b><small>S'étirer et relâcher le dos.</small></div>
       </div>
     </section>
+    </div>
 
     {%- comment -%} 6. Les étapes {%- endcomment -%}
     <section class="blk" aria-label="Comment ça se passe">
