@@ -124,3 +124,14 @@
     document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('header .menu-list__list-item')) run(); });
   })();
 </script>
+<script>
+/* en-tête en pilule : se resserre et prend une ombre quand on descend */
+(function () { var b = document.body, f = false;
+  function m() { f = false; b.classList.toggle('vmh-bas', scrollY > 40); }
+  addEventListener('scroll', function () { if (!f) { f = true; requestAnimationFrame(m); } }, { passive: true }); m(); })();
+</script>
+<style>
+html:root:root body header-component .header__row--top .header__columns{transition:margin .4s cubic-bezier(.2,.7,.2,1),padding .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,background .3s}
+html:root:root body.vmh-bas header-component .header__row--top .header__columns{margin-top:6px;margin-bottom:6px;box-shadow:0 14px 34px -18px rgba(23,78,92,.35);background:rgba(255,255,255,.94)}
+@media (prefers-reduced-motion:reduce){html:root:root body header-component .header__row--top .header__columns{transition:none}}
+</style>

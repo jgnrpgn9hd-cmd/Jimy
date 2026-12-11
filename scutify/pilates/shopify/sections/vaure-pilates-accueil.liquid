@@ -287,6 +287,34 @@
   .vfr .pb2 .n{font-size:clamp(80px,10vw,150px);margin-bottom:14px}
   @media (max-width:989px){.vfr .pb2{grid-template-columns:1fr}.vfr .pb2 .vd{aspect-ratio:4/3;max-height:none}}
   @media (prefers-reduced-motion:reduce){.vfr .pb2 .vd video{display:none}.vfr .pb2 .vd{background:url("{{ 'vaure-studio-vide-image.jpg' | asset_url }}") center/cover}}
+  /* animations (12/12) : discrètes, toutes coupées si l'appareil demande moins de mouvement */
+  .vfr.js .hero h1.fv{transform:translateY(34px);transition-duration:1.1s}
+  .vfr.js .hero .vi.ph img{transform:scale(1.1);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+  .vfr.js .hero .vi.ph.on img{transform:scale(1)}
+  .vfr.js .hero .vi.ph{clip-path:inset(8% 0 0 0 round 24px);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1),opacity .9s}
+  .vfr.js .hero .vi.ph.on{clip-path:inset(0 0 0 0 round 24px)}
+  .vfr.js .st2 li.fv .im{clip-path:inset(22% 0 0 0 round 16px);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .vfr.js .st2 li.fv.on .im{clip-path:inset(0 0 0 0 round 16px)}
+  .vfr .st2 .im img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  .vfr .st2 li:hover .im img{transform:scale(1.05)}
+  .vfr.js .band.fv .bi{clip-path:inset(0 6% 0 6% round 24px);transition:clip-path 1.4s cubic-bezier(.2,.7,.2,1)}
+  .vfr.js .band.fv.on .bi{clip-path:inset(0 0 0 0 round 24px)}
+  .vfr .band .bi img{transform:scale(1.12);will-change:transform}
+  .vfr.js .pb2 .vd.fv{clip-path:inset(12% 0 0 0 round 24px);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1),opacity .9s}
+  .vfr.js .pb2 .vd.fv.on{clip-path:inset(0 0 0 0 round 24px)}
+  .vfr .kit2 .pc{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,opacity .9s cubic-bezier(.2,.7,.2,1)}
+  .vfr .kit2 .pc:hover{transform:translateY(-5px);box-shadow:0 18px 30px -22px rgba(23,78,92,.45)}
+  .vfr .kit2 .pc img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .vfr .kit2 .pc:hover img{transform:scale(1.08) rotate(-4deg)}
+  .vfr .bt{transition:background .3s,transform .3s}
+  .vfr .bt:hover{transform:translateY(-2px)}
+  .vfr .lk{border-bottom:0!important;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .45s cubic-bezier(.7,0,.2,1),color .3s}
+  .vfr .lk:hover{background-size:0 1px;background-position:100% 100%}
+  .vfr .jr .im img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .vfr .jr a:hover .im img{transform:scale(1.06) rotate(-2deg)}
+  .vfr .faq details p{animation:vfrO .45s cubic-bezier(.2,.7,.2,1)}
+  @keyframes vfrO{from{opacity:0;transform:translateY(-6px)}}
+  @media (prefers-reduced-motion:reduce){.vfr .band .bi img{transform:none}.vfr .faq details p{animation:none}}
 </style>
 
 <div class="vfr" id="vp-accueil">
@@ -315,7 +343,7 @@
     <section class="blk pb2" aria-label="Le constat">
       <div class="vd fv"><video src="{{ 'vaure-studio-vide.mp4' | asset_url }}" poster="{{ 'vaure-studio-vide-image.jpg' | asset_url }}" autoplay muted loop playsinline preload="metadata" aria-hidden="true" width="540" height="960"></video></div>
       <div class="fv" style="--d:.08s">
-        <div class="n">20&nbsp;%</div>
+        <div class="n"><span data-compte="20">20</span>&nbsp;%</div>
         <h2>des femmes seulement font le renforcement musculaire recommandé.</h2>
         <p>Le studio coûte 25 à 35&nbsp;€ la séance, les horaires ne collent pas toujours, et les accessoires achetés un par un finissent au fond d'un placard. L'idée de VAURE est simple&nbsp;: tout le matériel au même endroit, chez toi, prêt à sortir.</p>
         <p class="src">Source&nbsp;: Santé publique France, Baromètre 2021.</p>
@@ -413,12 +441,26 @@
   var r = document.getElementById('vp-accueil'); if (!r) return;
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   r.classList.add('js');
+  [].forEach.call(r.querySelectorAll('[data-compte]'), function (c) { c.textContent = '0'; });
+  var vu = false;
   var io = new IntersectionObserver(function (en) {
-    en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+    en.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      vu = true; x.target.classList.add('on'); io.unobserve(x.target);
+      /* le chiffre compte de 0 à sa valeur */
+      var c = x.target.querySelector('[data-compte]');
+      if (c) { var fin = +c.getAttribute('data-compte'), t0 = null;
+        (function pas(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400); c.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); })(performance.now()); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   [].forEach.call(r.querySelectorAll('.fv'), function (e) { io.observe(e); });
-  /* filet de sécurité : tout s'affiche après 4 s quoi qu'il arrive */
-  setTimeout(function () { [].forEach.call(r.querySelectorAll('.fv'), function (e) { e.classList.add('on'); }); }, 4000);
+  /* filet de sécurité : si rien ne s'est affiché (navigateur capricieux), on montre tout */
+  setTimeout(function () { if (!vu) [].forEach.call(r.querySelectorAll('.fv'), function (e) { e.classList.add('on'); }); }, 3000);
+  /* léger effet de profondeur sur la grande photo */
+  var bi = r.querySelector('.band .bi img'), en_cours = false;
+  function para() { en_cours = false; if (!bi) return; var b = bi.parentNode.getBoundingClientRect(), h = innerHeight;
+    if (b.bottom < 0 || b.top > h) return; var d = (b.top + b.height / 2 - h / 2) / h; bi.style.transform = 'translate3d(0,' + (d * -6).toFixed(2) + '%,0) scale(1.12)'; }
+  addEventListener('scroll', function () { if (!en_cours) { en_cours = true; requestAnimationFrame(para); } }, { passive: true }); para();
 })();
 </script>
 
