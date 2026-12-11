@@ -208,7 +208,8 @@
   html:root:root:root body #MainContent .vfr h1,html:root:root:root body #MainContent .vfr h2{font-family:'Instrument Sans',sans-serif!important;font-weight:500!important}
   html:root:root:root body #MainContent .vfr h1{font-size:clamp(42px,5.6vw,80px)!important;line-height:1.02!important;letter-spacing:-.03em!important}
   html:root:root:root body #MainContent .vfr h2{font-size:clamp(28px,3vw,42px)!important;line-height:1.1!important;letter-spacing:-.02em!important}
-  .vfr,.vfr p,.vfr small,.vfr b,.vfr summary,.vfr a{font-family:'Instrument Sans',sans-serif}
+  .vfr,.vfr b,.vfr summary,.vfr a{font-family:'Instrument Sans',sans-serif}
+  .vfr p,.vfr small,.vfr li p{font-family:'Hanken Grotesk',sans-serif;font-weight:300}
   .vfr p{font-size:17px;color:var(--c2)}
   .vfr .bt{padding:17px 28px!important;gap:0;font:500 15.5px/1 'Instrument Sans',sans-serif!important}
   .vfr .bt i{display:none}
@@ -267,7 +268,7 @@
     <section class="hero" aria-label="Ouverture">
       <div class="tx">
         <h1 class="fv">Ton cours de Pilates, <em>à la maison.</em></h1>
-        <p class="fv" style="--d:.1s">Petit ballon, cercle, 3 bandes en tissu, brique, 2 sliders et rouleau : tout le matériel d'un cours au sol, dans une seule couleur chocolat.</p>
+        <p class="fv" style="--d:.1s">Petit ballon, cercle, 3 bandes en tissu, brique, 2 sliders et rouleau&nbsp;: tout le matériel d'un cours au sol, dans une seule couleur chocolat.</p>
         <div class="acts fv" style="--d:.18s">{% render 'vaure-ajout-panier', texte: 'Commander · 49,90 €', sans_fleche: true %}<a class="lk" href="#vp-boutique">Voir ce qu'il y a dedans</a></div>
         <p class="meta fv" style="--d:.26s">Sans abonnement · Livraison suivie · Retours sous 30 jours</p>
       </div>
@@ -288,19 +289,19 @@
       <div class="n fv">20&nbsp;%</div>
       <div class="fv" style="--d:.08s">
         <h2>des femmes seulement font le renforcement musculaire recommandé.</h2>
-        <p>Le studio coûte 25 à 35 € la séance, les horaires ne collent pas toujours, et les accessoires achetés un par un finissent au fond d'un placard. L'idée de VAURE est simple : tout le matériel au même endroit, prêt à sortir.</p>
-        <p class="src">Source : Santé publique France, Baromètre 2021.</p>
+        <p>Le studio coûte 25 à 35 € la séance, les horaires ne collent pas toujours, et les accessoires achetés un par un finissent au fond d'un placard. L'idée de VAURE est simple&nbsp;: tout le matériel au même endroit, prêt à sortir.</p>
+        <p class="src">Source&nbsp;: Santé publique France, Baromètre 2021.</p>
       </div>
     </section>
 
-    {%- comment -%} 4. Le kit : ce qu'il y a dans la boîte {%- endcomment -%}
+    {%- comment -%} 4. Le kit&nbsp;: ce qu'il y a dans la boîte {%- endcomment -%}
     <section class="blk card split kit2" id="vp-boutique" aria-label="Le kit VAURE">
       <div class="tx">
         <h2 class="fv">Ce qu'il y a dans la boîte</h2>
         <p class="fv" style="--d:.08s">Tous les accessoires, dans la même teinte chocolat. De quoi travailler les abdos, les cuisses, les fessiers, les bras et le dos, sur un simple tapis.</p>
         <div class="price fv" style="--d:.14s"><b>49,90&nbsp;€</b><span>une seule fois, sans abonnement</span></div>
         <div class="acts fv" style="--d:.2s">{% render 'vaure-ajout-panier', sans_fleche: true %}<a class="lk" href="/products/kit-pilates-vaure">Voir le détail</a></div>
-        <p class="note fv" style="--d:.24s">Le tapis n'est pas inclus : celui que tu as déjà fera très bien l'affaire.</p>
+        <p class="note fv" style="--d:.24s">Le tapis n'est pas inclus&nbsp;: celui que tu as déjà fera très bien l'affaire.</p>
       </div>
       <div class="pg">
         <div class="pc fv"><div class="im"><img src="{{ i_ballon }}" alt="Le petit ballon" loading="lazy"></div><b>Le petit ballon</b><small>Abdos et intérieur des cuisses</small></div>
@@ -355,7 +356,7 @@
         <details class="fv"><summary>J'ai un petit appartement, j'ai la place&nbsp;?</summary><p>La place d'un tapis suffit. Après la séance, tout se range dans une boîte.</p></details>
         <details class="fv"><summary>Ça remplace un cours en studio&nbsp;?</summary><p>Non, ce n'est pas le but. VAURE sert à pratiquer chez toi entre deux cours, ou quand le studio n'est pas possible.</p></details>
         <details class="fv"><summary>Et si le kit ne me convient pas&nbsp;?</summary><p>Tu as 30 jours après réception pour changer d'avis. Les délais de livraison sont indiqués avant la commande.</p></details>
-        <details class="fv"><summary>Je peux l'offrir&nbsp;?</summary><p>Oui. Tu peux le faire livrer directement chez la personne : il suffit d'indiquer son adresse au moment de la commande.</p></details>
+        <details class="fv"><summary>Je peux l'offrir&nbsp;?</summary><p>Oui. Tu peux le faire livrer directement chez la personne&nbsp;: il suffit d'indiquer son adresse au moment de la commande.</p></details>
         <details class="fv"><summary>Il y a des précautions à prendre&nbsp;?</summary><p>Commence par quelques minutes d'échauffement. En cas de grossesse, de douleur ou de problème de dos, demande l'avis d'un professionnel de santé avant de commencer.</p></details>
       </div>
     </section>
@@ -367,7 +368,7 @@
         <a class="lk fv" href="/blogs/journal">Tous les articles</a>
       </div>
       <div class="jr">
-        <a class="fv" href="/blogs/journal/debuter-pilates-maison"><div class="im"><img src="{{ i_brique }}" alt="" loading="lazy"></div><div class="t"><small>Bien commencer</small><b>Débuter le Pilates à la maison : le guide simple</b></div></a>
+        <a class="fv" href="/blogs/journal/debuter-pilates-maison"><div class="im"><img src="{{ i_brique }}" alt="" loading="lazy"></div><div class="t"><small>Bien commencer</small><b>Débuter le Pilates à la maison&nbsp;: le guide simple</b></div></a>
         <a class="fv" style="--d:.08s" href="/blogs/journal/accessoires-pilates"><div class="im"><img src="{{ i_cercle }}" alt="" loading="lazy"></div><div class="t"><small>Le matériel</small><b>Les accessoires du Pilates, et à quoi ils servent</b></div></a>
         <a class="fv" style="--d:.16s" href="/blogs/journal/15-minutes-par-jour"><div class="im"><img src="{{ i_sliders }}" alt="" loading="lazy"></div><div class="t"><small>La régularité</small><b>Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps</b></div></a>
       </div>
