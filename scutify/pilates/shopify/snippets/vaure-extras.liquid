@@ -248,10 +248,10 @@
 
     /* Formulaire envoyé / erreur */
     var p = new URLSearchParams(location.search);
-    if (p.get('contact_posted') === 'true') toast('Merci, ton message est bien envoyé. On te répond sous 24 h ouvrées.');
-    if (p.get('customer_posted') === 'true') toast('C’est noté : tu seras prévenue en premier du lancement.');
+    if (p.get('contact_posted') === 'true') toast('Merci, votre message est bien envoyé. Nous vous répondons sous 24 h ouvrées.');
+    if (p.get('customer_posted') === 'true') toast('C’est noté : vous recevrez nos nouvelles en premier.');
     if (document.querySelector('#MainContent .errors, #MainContent [class*="form__message--error"], #MainContent .form-status--error, footer .errors')) {
-      toast('Un champ n’est pas bien rempli. Vérifie le formulaire et réessaie.', true);
+      toast('Un champ n’est pas bien rempli. Vérifiez le formulaire et réessayez.', true);
     }
 
     /* Suivi UTM : on garde la source de la visite et on l'attache au panier */

@@ -89,7 +89,7 @@
       'La boutique': ['/#vp-boutique', 'Le kit VAURE', '49,90 €, une seule fois.', 'Voir le kit', true],
       'Le journal': ['/blogs/journal/debuter-pilates-maison', 'À lire en premier', 'Débuter le Pilates à la maison.', 'Lire l\'article', 0, 'w'],
       'La maison VAURE': ['/pages/notre-histoire', 'Notre histoire', '« Ce qui change vraiment les choses, c\'est la régularité. » Léo', 'Lire l\'histoire', 0, 'c'],
-      'Aide': ['/pages/nous-contacter', 'Une question ?', 'On te répond sous 24 h ouvrées.', 'Nous écrire', 0, 'b']
+      'Aide': ['/pages/nous-contacter', 'Une question ?', 'Nous vous répondons sous 24 h ouvrées.', 'Nous écrire', 0, 'b']
     };
     var S = {
       w: '<path d="M8 60 C38 20 68 20 98 60 S158 100 188 60"/>',
@@ -112,7 +112,7 @@
     function drawer() {
       var n = document.querySelector('.menu-drawer__navigation'); if (!n || n.querySelector('.vmd')) return;
       var a = document.createElement('a'); a.className = 'vmd'; a.href = '/#vp-boutique';
-      a.innerHTML = '<img src="' + C + '" alt="" loading="lazy"><small>Le kit VAURE</small><b>Ton studio, chez toi. 49,90 €</b><span>Voir le kit</span>';
+      a.innerHTML = '<img src="' + C + '" alt="" loading="lazy"><small>Le kit VAURE</small><b>Votre studio, chez vous. 49,90 €</b><span>Voir le kit</span>';
       n.appendChild(a);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drawer); else drawer();

@@ -6,7 +6,7 @@ X.rouleau=t=>{kit0();rollerEnd(KB,304,-22,20);const d=ease(t),sh=P(280,-62),hip=
 const knee=ik(hip,ank,L.thigh,L.shin,(a,b)=>a.y<b.y?a:b),aa=lerp(-12,132,d),elb=pol(sh,aa,86),hand=pol(sh,aa,166);
 return {S:{sh,hip,knee,ank,foot,elb,hand,front:P(0,-1),headDir:P(-1,0),farArm:{e:off(elb,-6,4),h:off(hand,-8,6)},farLeg:FL(knee,ank,foot)},hl:mix(sh,hip,.5),arrow:{at:P(250,-170),dir:-1},at:P(340,-21)};};
 ICON.rouleau='<rect x="14" y="26" width="52" height="28" rx="9" fill="#5a2e20"/><path d="M24 28v24M33 28v24M42 28v24M51 28v24M60 28v24" stroke="#3f1f15" stroke-width="3"/><path d="M20 32h40" stroke="#7a4430" stroke-width="3" stroke-linecap="round" opacity=".8"/>';
-EX.rouleau.steps=['Pose le rouleau en travers du tapis.','Allonge-toi : le rouleau sous le haut du dos, juste sous les omoplates. Les fesses restent au sol.','Genoux pliés, pieds à plat. Si ta nuque tire, soutiens ta tête avec les mains.','Ouvre doucement les bras sur les côtés, sans forcer.'];
+EX.rouleau.steps=['Posez le rouleau en travers du tapis.','Allongez-vous : le rouleau sous le haut du dos, juste sous les omoplates. Les fesses restent au sol.','Genoux pliés, pieds à plat. Si votre nuque tire, soutenez votre tête avec les mains.','Ouvrez doucement les bras sur les côtés, sans forcer.'];
 if(typeof renderHome==='function')renderHome();})();
 /* VAURE : silhouettes v2. Proportions athlétiques, tenue chocolat assortie au kit, visage épuré. */
 (function(){

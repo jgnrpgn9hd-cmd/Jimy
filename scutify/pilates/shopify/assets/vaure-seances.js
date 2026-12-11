@@ -189,44 +189,44 @@ rouleau:'<rect x="14" y="26" width="52" height="28" rx="9" fill="#5a2e20"/><path
 slider1:'<ellipse cx="40" cy="44" rx="26" ry="9" fill="#4e2719"/><ellipse cx="40" cy="41" rx="26" ry="8" fill="#6e3a27"/>',
 sliders:'<ellipse cx="40" cy="30" rx="26" ry="8" fill="#4e2719"/><ellipse cx="40" cy="27" rx="26" ry="7" fill="#6e3a27"/><ellipse cx="40" cy="55" rx="26" ry="8" fill="#4e2719"/><ellipse cx="40" cy="52" rx="26" ry="7" fill="#6e3a27"/>'};
 const bandIcon=c=>'<rect x="14" y="20" width="52" height="40" rx="14" fill="none" stroke="'+c+'" stroke-width="12"/>';
-const SOL='Pose-les au sol, hors du tapis : ils doivent pouvoir glisser.';
+const SOL='Posez-les au sol, hors du tapis : ils doivent pouvoir glisser.';
 const EX={
-resp:{name:'Respiration latérale',kit:'Avec le tapis',acc:'Le tapis',icon:'tapis',period:6,reps:8,cues:['Inspire, ouvre les côtes','Expire, ventre rentré'],
-steps:['Déroule le tapis à plat, dans un endroit dégagé.','Allonge-toi sur le dos, genoux pliés, pieds à plat.','Pose tes mains sur les côtés de tes côtes.','Inspire par le nez : tes côtes s\'écartent sous tes mains.'],easy:'Fais-le assise, le dos droit.'},
-bascule:{name:'Bascule du bassin',kit:'Avec la brique',acc:'La brique',icon:'brique',period:4,reps:10,cues:['Expire, bascule le bassin','Inspire, reviens doucement'],
-steps:['Prends la brique.','Allonge-toi sur le dos, genoux pliés, pieds à plat.','Serre la brique entre tes genoux.','Bras le long du corps, paumes vers le sol.'],easy:'Sans la brique, genoux simplement serrés.'},
-hundred:{name:'Le Hundred',kit:'Avec le tapis · version débutante',acc:'Le tapis',icon:'tapis',type:'beats',period:1,cueEvery:5,reps:50,cues:['Inspire sur 5 battements','Expire sur 5 battements'],
-steps:['Allonge-toi sur le dos.','Monte les jambes, genoux pliés à 90°, tibias parallèles au sol.','Décolle la tête et les épaules, regard vers tes genoux.','Bras tendus le long du corps : tape l\'air en petits battements.'],easy:'Garde la tête posée et les pieds sur le tapis.'},
-enroule:{name:'Enroulé de colonne',kit:'Avec la brique',acc:'La brique',icon:'brique',period:7,reps:6,cues:['Expire, enroule-toi vers le bas','Inspire, déroule pour remonter'],
-steps:['Pose la brique debout, devant tes pieds.','Debout, pieds écartés de la largeur des hanches, genoux souples.','Descends en enroulant le dos, la tête en premier.','Touche la brique du bout des doigts, puis déroule pour remonter.'],easy:'Plie un peu plus les genoux et descends moins bas.'},
-planche:{name:'Planche',kit:'Sur les avant-bras',acc:'Le tapis',icon:'tapis',type:'hold',period:4,cueEvery:4,reps:30,cues:['Respire calmement','Ventre serré, dos plat'],
-steps:['Mets-toi à plat ventre sur le tapis.','Avant-bras au sol, coudes sous les épaules.','Décolle le corps : appui sur les avant-bras et la pointe des pieds.','Ventre serré, fesses dans l\'alignement du dos.'],easy:'Pose les genoux au sol.'},
-sls:{name:'Single leg stretch',kit:'Avec le tapis',acc:'Le tapis',icon:'tapis',period:3,reps:10,cues:['Expire, change de jambe','Inspire, allonge bien'],
-steps:['Allonge-toi sur le dos.','Décolle la tête et les épaules, regard vers le ventre.','Ramène un genou vers la poitrine, mains posées dessus.','Allonge l\'autre jambe en diagonale, puis change.'],easy:'Tête posée au sol, jambe tendue plus haut.'},
-cercle:{name:'Cercle entre les genoux',kit:'Avec le cercle',acc:'Le cercle',icon:'cercle',period:4,reps:12,cues:['Expire, serre le cercle','Inspire, relâche doucement'],
-steps:['Prends le cercle.','Allonge-toi sur le dos, genoux pliés, pieds à plat.','Place le cercle entre tes genoux, bien centré.','Bras le long du corps, épaules relâchées.'],easy:'Serre moins fort, moins longtemps.'},
-deadbug:{name:'Dead bug',kit:'Avec le petit ballon',acc:'Le petit ballon',icon:'ballon',period:4,reps:10,cues:['Expire, allonge bras et jambe','Inspire, reviens au centre'],
-steps:['Prends le petit ballon.','Allonge-toi sur le dos, jambes en l\'air, genoux pliés à 90°.','Tiens le ballon à deux mains, bras tendus au-dessus de toi.','Allonge une jambe à la fois, bas du dos collé au tapis.'],easy:'Allonge la jambe moins loin, pied plus haut.'},
-pont:{name:'Pont fessier',kit:'Avec la bande moyenne',acc:'La bande moyenne',icon:'band:'+BAND.mid,period:3.2,reps:12,cues:['Expire, monte le bassin','Inspire, redescends'],
-steps:['Prends la bande moyenne, la taupe.','Enfile-la au-dessus des genoux, bien à plat, sans la vriller.','Allonge-toi sur le dos, pieds à plat, écartés de la largeur des hanches.','Pendant tout l\'exercice, pousse doucement les genoux vers l\'extérieur.'],easy:'Avec la bande légère, ou sans bande.'},
-clam:{name:'Clamshell',kit:'Avec la bande légère',acc:'La bande légère',icon:'band:'+BAND.leg,period:3,reps:12,cues:['Expire, ouvre le genou','Inspire, referme doucement'],
-steps:['Prends la bande légère, la plus claire.','Enfile-la au-dessus des genoux.','Allonge-toi sur le côté, genoux pliés, pieds l\'un sur l\'autre.','Pieds collés, ouvre le genou du dessus. À mi-temps, change de côté.'],easy:'Sans la bande.'},
-squat:{name:'Squat avec bande',kit:'Avec la bande forte',acc:'La bande forte',icon:'band:'+BAND.fort,period:3.4,reps:12,cues:['Inspire, descends','Expire, pousse dans les talons'],
-steps:['Prends la bande forte, la plus foncée.','Place-la au-dessus des genoux.','Debout, pieds écartés de la largeur des épaules.','Garde les genoux dans l\'axe des pieds en descendant.'],easy:'Avec la bande moyenne, et descends moins bas.'},
-fente:{name:'Fente arrière',kit:'Avec 1 slider',acc:'Un slider',icon:'slider1',period:4,reps:10,cues:['Inspire, glisse la jambe en arrière','Expire, ramène-la sous toi'],
-steps:['Pose un slider au sol, hors du tapis : il doit pouvoir glisser.','Debout, pose la pointe d\'un pied sur le slider.','Glisse ce pied vers l\'arrière en pliant le genou de devant.','Ramène le pied sous toi. À mi-temps, change de jambe.'],easy:'Descends moins bas, en te tenant à une chaise.'},
-circles:{name:'Leg circles',kit:'Avec le tapis',acc:'Le tapis',icon:'tapis',period:4,reps:8,cues:['Dessine un petit cercle','Garde le bassin immobile'],
-steps:['Allonge-toi sur le dos.','Plie une jambe, pied à plat sur le tapis.','Monte l\'autre jambe vers le plafond.','Dessine de petits cercles avec le pied. À mi-temps, change de jambe.'],easy:'Plus petits cercles, genou un peu plié.'},
-tuck:{name:'Genoux à la poitrine',kit:'Avec les 2 sliders',acc:'Les 2 sliders',icon:'sliders',period:3,reps:10,cues:['Expire, ramène les genoux','Inspire, repousse'],
-steps:['Prends les 2 sliders. '+SOL,'Mets la pointe de chaque pied sur un slider.','Mains sous les épaules, corps droit comme une planche.','Garde le ventre serré : le dos ne doit pas creuser.'],easy:'Ramène un genou à la fois.'},
-rollup:{name:'Roll up',kit:'Avec le tapis',acc:'Le tapis',icon:'tapis',period:7,reps:6,cues:['Expire, enroule-toi vers tes pieds','Inspire, déroule vers le tapis'],
-steps:['Allonge-toi sur le dos, jambes tendues, pointes de pieds vers toi.','Bras tendus au-dessus de la tête.','Monte les bras, puis enroule le dos pour aller vers tes pieds.','Redescends en déroulant le dos, petit à petit.'],easy:'Genoux pliés, mains derrière les cuisses pour t\'aider.'},
-teaser:{name:'Teaser guidé',kit:'Avec le petit ballon',acc:'Le petit ballon',icon:'ballon',period:5,reps:6,cues:['Expire, décolle les pieds','Inspire, repose les pieds'],
-steps:['Prends le petit ballon.','Assise, genoux pliés, pieds à plat.','Tiens le ballon bras tendus devant toi.','Penche-toi en arrière, dos droit, et décolle les pieds.'],easy:'Garde les pieds au sol et penche-toi moins.'},
-pike:{name:'Pike sur sliders',kit:'Avec les 2 sliders',acc:'Les 2 sliders',icon:'sliders',period:4,reps:8,cues:['Expire, monte les fesses','Inspire, reviens en planche'],
-steps:['Prends les 2 sliders. '+SOL,'Pointe des pieds sur les sliders, mains sous les épaules.','Jambes tendues, monte les fesses vers le plafond.','Les pieds glissent vers les mains, puis reviens en planche.'],easy:'Fais plutôt « genoux à la poitrine ».'},
-rouleau:{name:'Retour au calme',kit:'Sur le rouleau',acc:'Le rouleau',icon:'rouleau',period:8,reps:6,cues:['Inspire, ouvre les bras','Expire, relâche tout'],
-steps:['Pose le rouleau en travers du tapis.','Allonge-toi : le rouleau sous le haut du dos, juste sous les omoplates. Les fesses restent au sol.','Genoux pliés, pieds à plat. Si ta nuque tire, soutiens ta tête avec les mains.','Ouvre doucement les bras sur les côtés, sans forcer.'],easy:'Reste allongée sur le tapis, sans le rouleau.'}
+resp:{name:'Respiration latérale',kit:'Avec le tapis',acc:'Le tapis',icon:'tapis',period:6,reps:8,cues:['Inspirez, ouvrez les côtes','Expirez, ventre rentré'],
+steps:['Déroulez le tapis à plat, dans un endroit dégagé.','Allongez-vous sur le dos, genoux pliés, pieds à plat.','Posez vos mains sur les côtés de vos côtes.','Inspirez par le nez : vos côtes s\'écartent sous vos mains.'],easy:'Faites-le assise, le dos droit.'},
+bascule:{name:'Bascule du bassin',kit:'Avec la brique',acc:'La brique',icon:'brique',period:4,reps:10,cues:['Expirez, basculez le bassin','Inspirez, revenez doucement'],
+steps:['Prenez la brique.','Allongez-vous sur le dos, genoux pliés, pieds à plat.','Serrez la brique entre vos genoux.','Bras le long du corps, paumes vers le sol.'],easy:'Sans la brique, genoux simplement serrés.'},
+hundred:{name:'Le Hundred',kit:'Avec le tapis · version débutante',acc:'Le tapis',icon:'tapis',type:'beats',period:1,cueEvery:5,reps:50,cues:['Inspirez sur 5 battements','Expirez sur 5 battements'],
+steps:['Allongez-vous sur le dos.','Montez les jambes, genoux pliés à 90°, tibias parallèles au sol.','Décollez la tête et les épaules, regard vers vos genoux.','Bras tendus le long du corps : tapez l\'air en petits battements.'],easy:'Gardez la tête posée et les pieds sur le tapis.'},
+enroule:{name:'Enroulé de colonne',kit:'Avec la brique',acc:'La brique',icon:'brique',period:7,reps:6,cues:['Expirez, enroulez-vous vers le bas','Inspirez, déroulez pour remonter'],
+steps:['Posez la brique debout, devant vos pieds.','Debout, pieds écartés de la largeur des hanches, genoux souples.','Descendez en enroulant le dos, la tête en premier.','Touchez la brique du bout des doigts, puis déroulez pour remonter.'],easy:'Pliez un peu plus les genoux et descendez moins bas.'},
+planche:{name:'Planche',kit:'Sur les avant-bras',acc:'Le tapis',icon:'tapis',type:'hold',period:4,cueEvery:4,reps:30,cues:['Respirez calmement','Ventre serré, dos plat'],
+steps:['Mettez-vous à plat ventre sur le tapis.','Avant-bras au sol, coudes sous les épaules.','Décollez le corps : appui sur les avant-bras et la pointe des pieds.','Ventre serré, fesses dans l\'alignement du dos.'],easy:'Posez les genoux au sol.'},
+sls:{name:'Single leg stretch',kit:'Avec le tapis',acc:'Le tapis',icon:'tapis',period:3,reps:10,cues:['Expirez, changez de jambe','Inspirez, allongez bien'],
+steps:['Allongez-vous sur le dos.','Décollez la tête et les épaules, regard vers le ventre.','Ramenez un genou vers la poitrine, mains posées dessus.','Allongez l\'autre jambe en diagonale, puis changez.'],easy:'Tête posée au sol, jambe tendue plus haut.'},
+cercle:{name:'Cercle entre les genoux',kit:'Avec le cercle',acc:'Le cercle',icon:'cercle',period:4,reps:12,cues:['Expirez, serrez le cercle','Inspirez, relâchez doucement'],
+steps:['Prenez le cercle.','Allongez-vous sur le dos, genoux pliés, pieds à plat.','Placez le cercle entre vos genoux, bien centré.','Bras le long du corps, épaules relâchées.'],easy:'Serrez moins fort, moins longtemps.'},
+deadbug:{name:'Dead bug',kit:'Avec le petit ballon',acc:'Le petit ballon',icon:'ballon',period:4,reps:10,cues:['Expirez, allongez bras et jambe','Inspirez, revenez au centre'],
+steps:['Prenez le petit ballon.','Allongez-vous sur le dos, jambes en l\'air, genoux pliés à 90°.','Tenez le ballon à deux mains, bras tendus au-dessus de vous.','Allongez une jambe à la fois, bas du dos collé au tapis.'],easy:'Allongez la jambe moins loin, pied plus haut.'},
+pont:{name:'Pont fessier',kit:'Avec la bande moyenne',acc:'La bande moyenne',icon:'band:'+BAND.mid,period:3.2,reps:12,cues:['Expirez, montez le bassin','Inspirez, redescendez'],
+steps:['Prenez la bande moyenne, la taupe.','Enfilez-la au-dessus des genoux, bien à plat, sans la vriller.','Allongez-vous sur le dos, pieds à plat, écartés de la largeur des hanches.','Pendant tout l\'exercice, poussez doucement les genoux vers l\'extérieur.'],easy:'Avec la bande légère, ou sans bande.'},
+clam:{name:'Clamshell',kit:'Avec la bande légère',acc:'La bande légère',icon:'band:'+BAND.leg,period:3,reps:12,cues:['Expirez, ouvrez le genou','Inspirez, refermez doucement'],
+steps:['Prenez la bande légère, la plus claire.','Enfilez-la au-dessus des genoux.','Allongez-vous sur le côté, genoux pliés, pieds l\'un sur l\'autre.','Pieds collés, ouvrez le genou du dessus. À mi-temps, changez de côté.'],easy:'Sans la bande.'},
+squat:{name:'Squat avec bande',kit:'Avec la bande forte',acc:'La bande forte',icon:'band:'+BAND.fort,period:3.4,reps:12,cues:['Inspirez, descendez','Expirez, poussez dans les talons'],
+steps:['Prenez la bande forte, la plus foncée.','Placez-la au-dessus des genoux.','Debout, pieds écartés de la largeur des épaules.','Gardez les genoux dans l\'axe des pieds en descendant.'],easy:'Avec la bande moyenne, et descendez moins bas.'},
+fente:{name:'Fente arrière',kit:'Avec 1 slider',acc:'Un slider',icon:'slider1',period:4,reps:10,cues:['Inspirez, glissez la jambe en arrière','Expirez, ramenez-la sous vous'],
+steps:['Posez un slider au sol, hors du tapis : il doit pouvoir glisser.','Debout, posez la pointe d\'un pied sur le slider.','Glissez ce pied vers l\'arrière en pliant le genou de devant.','Ramenez le pied sous vous. À mi-temps, changez de jambe.'],easy:'Descendez moins bas, en vous tenant à une chaise.'},
+circles:{name:'Leg circles',kit:'Avec le tapis',acc:'Le tapis',icon:'tapis',period:4,reps:8,cues:['Dessinez un petit cercle','Gardez le bassin immobile'],
+steps:['Allongez-vous sur le dos.','Pliez une jambe, pied à plat sur le tapis.','Montez l\'autre jambe vers le plafond.','Dessinez de petits cercles avec le pied. À mi-temps, changez de jambe.'],easy:'Plus petits cercles, genou un peu plié.'},
+tuck:{name:'Genoux à la poitrine',kit:'Avec les 2 sliders',acc:'Les 2 sliders',icon:'sliders',period:3,reps:10,cues:['Expirez, ramenez les genoux','Inspirez, repoussez'],
+steps:['Prenez les 2 sliders. '+SOL,'Mettez la pointe de chaque pied sur un slider.','Mains sous les épaules, corps droit comme une planche.','Gardez le ventre serré : le dos ne doit pas creuser.'],easy:'Ramenez un genou à la fois.'},
+rollup:{name:'Roll up',kit:'Avec le tapis',acc:'Le tapis',icon:'tapis',period:7,reps:6,cues:['Expirez, enroulez-vous vers vos pieds','Inspirez, déroulez vers le tapis'],
+steps:['Allongez-vous sur le dos, jambes tendues, pointes de pieds vers vous.','Bras tendus au-dessus de la tête.','Montez les bras, puis enroulez le dos pour aller vers vos pieds.','Redescendez en déroulant le dos, petit à petit.'],easy:'Genoux pliés, mains derrière les cuisses pour vous aider.'},
+teaser:{name:'Teaser guidé',kit:'Avec le petit ballon',acc:'Le petit ballon',icon:'ballon',period:5,reps:6,cues:['Expirez, décollez les pieds','Inspirez, reposez les pieds'],
+steps:['Prenez le petit ballon.','Assise, genoux pliés, pieds à plat.','Tenez le ballon bras tendus devant vous.','Penchez-vous en arrière, dos droit, et décollez les pieds.'],easy:'Gardez les pieds au sol et penchez-vous moins.'},
+pike:{name:'Pike sur sliders',kit:'Avec les 2 sliders',acc:'Les 2 sliders',icon:'sliders',period:4,reps:8,cues:['Expirez, montez les fesses','Inspirez, revenez en planche'],
+steps:['Prenez les 2 sliders. '+SOL,'Pointe des pieds sur les sliders, mains sous les épaules.','Jambes tendues, montez les fesses vers le plafond.','Les pieds glissent vers les mains, puis revenez en planche.'],easy:'Faites plutôt « genoux à la poitrine ».'},
+rouleau:{name:'Retour au calme',kit:'Sur le rouleau',acc:'Le rouleau',icon:'rouleau',period:8,reps:6,cues:['Inspirez, ouvrez les bras','Expirez, relâchez tout'],
+steps:['Posez le rouleau en travers du tapis.','Allongez-vous : le rouleau sous le haut du dos, juste sous les omoplates. Les fesses restent au sol.','Genoux pliés, pieds à plat. Si votre nuque tire, soutenez votre tête avec les mains.','Ouvrez doucement les bras sur les côtés, sans forcer.'],easy:'Restez allongée sur le tapis, sans le rouleau.'}
 };
 const PH=[{n:'Les bases',from:1,to:7,c:'#3a2a22'},{n:'Le gainage',from:8,to:14,c:'#5c4031'},{n:'Le bas du corps',from:15,to:21,c:'#8a5e45'},{n:'Les enchaînements',from:22,to:30,c:'#C9A77E'}];
 const RANGE={bascule:[1,7],enroule:[1,7],hundred:[3,7],planche:[8,14],cercle:[8,14],sls:[9,14],deadbug:[11,14],
@@ -258,7 +258,7 @@ const mins=s=>Math.round(s/60);
 function renderHome(){const nd=nextDay(),b=buildDay(nd);
 $('doneN').textContent=DONE.length;$('pPct').textContent=Math.round(DONE.length/30*100)+' %';$('pbar').style.width=(DONE.length/30*100)+'%';
 const all=DONE.length===30;
-$('today').innerHTML=`<span class="k">${all?'Défi terminé, bravo':'Ta séance du jour'}</span>
+$('today').innerHTML=`<span class="k">${all?'Défi terminé, bravo':'Votre séance du jour'}</span>
 <h2 class="bc">Jour ${nd} · <em>${b.phase.n.replace(/^(Les|Le|La) /,'')}</em></h2>
 <div class="meta">${mins(b.total)} min · ${b.m.length} exercices · ${b.rounds} tours</div>
 <div class="chips">${b.m.map(id=>'<span>'+EX[id].name+'</span>').join('')}</div>
@@ -271,7 +271,7 @@ const row=(id,extra)=>`<li>${EX[id].name}<span>${extra}</span></li>`;
 $('sheet').innerHTML=`<div class="grab"></div><span class="k">Jour ${d} sur 30</span>
 <h2 class="bc">${b.phase.n.replace(/ (\S+)$/,' <em>$1</em>')}</h2>
 <div class="meta">${mins(b.total)} min au total · ${b.rounds} tours${d===30?' · la séance du jour 1, pour voir le chemin parcouru':''}</div>
-<div class="need"><b>Ce qu'il te faut</b><div class="chips">${needFor(b).map(x=>'<span>'+x[0].toUpperCase()+x.slice(1)+'</span>').join('')}</div></div>
+<div class="need"><b>Ce qu'il vous faut</b><div class="chips">${needFor(b).map(x=>'<span>'+x[0].toUpperCase()+x.slice(1)+'</span>').join('')}</div></div>
 <ul class="plan"><li class="sub">Échauffement</li>${row('resp','1 min')}
 <li class="sub">Le corps de la séance · ${b.rounds} tours</li>${b.m.map(id=>row(id,(EX[id].type==='hold'?Math.min(b.W,40):b.W)+' s × '+b.rounds)).join('')}
 <li class="sub">Retour au calme</li>${row('rouleau','1 min 30')}</ul>
@@ -302,8 +302,8 @@ $('dkFrame').classList.add('on');$('dkForm').hidden=true;$('dkHelp').hidden=true
 function placeDock(){const k=$('dock'),inPlayer=$('app').classList.contains('open');
 k.className='dock '+(inPlayer?(musSheet?'msheet':'hide'):TAB==='music'?'page':MUS?'mini':'hide');}
 $('dkForm').onsubmit=e=>{e.preventDefault();const v=$('dkUrl').value,r=toEmbed(v),msg=$('dkMsg');
-if(!v.trim()){msg.className='dk-msg err';msg.textContent='Colle d\'abord un lien.';return;}
-if(!r){msg.className='dk-msg err';msg.textContent=/spotify\.link|link\.deezer|deezer\.page/.test(v)?'Ce lien est un lien court : ouvre-le dans ton navigateur, puis copie l\'adresse complète.':'Ce lien n\'est pas reconnu. Il faut un lien de playlist, d\'album ou de titre Spotify, Deezer, Apple Music ou YouTube.';return;}
+if(!v.trim()){msg.className='dk-msg err';msg.textContent='Collez d\'abord un lien.';return;}
+if(!r){msg.className='dk-msg err';msg.textContent=/spotify\.link|link\.deezer|deezer\.page/.test(v)?'Ce lien est un lien court : ouvrez-le dans votre navigateur, puis copiez l\'adresse complète.':'Ce lien n\'est pas reconnu. Il faut un lien de playlist, d\'album ou de titre Spotify, Deezer, Apple Music ou YouTube.';return;}
 MUS=r;store.set('music',r);msg.textContent='';$('dkUrl').value='';mountMusic();placeDock();};
 $('dkRemove').onclick=()=>{MUS=null;store.set('music',null);mountMusic();placeDock();};
 $('dkShow').onclick=()=>setTab('music');
@@ -327,7 +327,7 @@ $('pzIc').innerHTML=PL.paused?'<path d="M4 2l16 11L4 24z" fill="#2b1710"/>':'<re
 $('quit').onclick=()=>{PL=null;$('app').classList.remove('open');musSheet=false;placeDock();};
 function finish(){const b=PL.b;if(!DONE.includes(b.d))DONE.push(b.d);store.set('done',DONE);
 $('endDay').textContent='Jour '+b.d+' · '+b.phase.n;
-$('endTxt').textContent=b.d<30?'Demain, jour '+(b.d+1)+'. Le plus dur, c\'est de commencer : c\'est fait.':'Tu as bouclé le défi. Demain, une nouvelle séance t\'attend.';
+$('endTxt').textContent=b.d<30?'Demain, jour '+(b.d+1)+'. Le plus dur, c\'est de commencer : c\'est fait.':'Vous avez bouclé le défi. Demain, reprenez une séance qui vous a plu.';
 $('sMin').textContent=Math.max(1,Math.round(PL.real/60));$('sEx').textContent=b.m.length+2;$('sDone').textContent=DONE.length;
 PL=null;$('app').classList.remove('open');musSheet=false;placeDock();$('end').classList.add('on');renderHome();}
 $('endBack').onclick=()=>$('end').classList.remove('on');
@@ -349,7 +349,7 @@ $('name').textContent=e.name;$('kit').textContent=e.kit;
 if(intro){
 if(lastStep!==PL.i){lastStep=PL.i;
 const prevWork=b.steps.slice(0,PL.i).reverse().find(x=>x.k==='work'),same=prevWork&&EX[prevWork.ex].acc===e.acc;
-$('pk').textContent=s.k==='prep'?'Prépare ton matériel':same?'Exercice suivant · même matériel':'Exercice suivant · reprends';
+$('pk').textContent=s.k==='prep'?'Préparez votre matériel':same?'Exercice suivant · même matériel':'Exercice suivant · reprenez';
 $('pname').textContent=s.k==='prep'?e.acc:e.name;
 $('picon').innerHTML=e.icon.startsWith('band')?bandIcon(e.icon.split(':')[1]):ICON[e.icon];
 const list=s.k==='prep'?e.steps:[e.steps[3]];$('psteps').className=s.k==='prep'?'':'one';
@@ -359,7 +359,7 @@ $('go').textContent=s.k==='prep'?'Je suis prête →':'C\'est parti →';}
 const lis=$('psteps').children,k=Math.min(lis.length,Math.floor(PL.t/1.5)+1);for(let i=0;i<lis.length;i++)lis[i].classList.toggle('on',i<k);
 const dur=s.k==='prep'?PREP:NEXT;
 if(MODE==='timer'){$('cd').textContent=Math.max(1,Math.ceil(dur-PL.t));$('cdl').textContent='Ça commence';$('cd').style.display='';}
-else{$('cd').style.display='none';$('cdl').textContent='Prends ton temps';}
+else{$('cd').style.display='none';$('cdl').textContent='Prenez votre temps';}
 const {r}=pose(s.ex,0);$('arw').innerHTML='';
 $('hl').setAttribute('cx',f1(r.at.x));$('hl').setAttribute('cy',f1(r.at.y));$('hl').setAttribute('opacity',f1(.55+.45*Math.sin(PL.real*4)));
 return;}
@@ -374,7 +374,7 @@ else{const n=Math.max(1,Math.floor(s.dur/e.period));$('reps').textContent=Math.m
 $('time').textContent=mmss(Math.ceil(s.dur-PL.t));$('tlbl').textContent='Restant';
 }else{
 $('reps').textContent=e.reps;$('repn').textContent=e.type==='hold'?'s':e.type==='beats'?'batt.':'répét.';
-$('time').textContent=mmss(PL.t);$('tlbl').textContent='À ton rythme';}
+$('time').textContent=mmss(PL.t);$('tlbl').textContent='À votre rythme';}
 }
 function tick(now){const dt=lastNow===null?0:Math.min(.1,(now-lastNow)/1000);lastNow=now;
 if(PL&&!PL.paused){PL.t+=dt;PL.at+=dt;PL.real+=dt;const s=PL.b.steps[PL.i];
@@ -390,14 +390,14 @@ const sw=(arr,key,fn)=>arr.map((v,i)=>`<button data-av="${key}" data-v="${i}" cl
 const ch=(arr,key)=>arr.map(v=>`<button data-av="${key}" data-v="${v[0]}" class="${a[key]===v[0]?'on':''}">${v[1]}</button>`).join('');
 $('sheet').innerHTML=`<div class="grab"></div>
 <div class="av-top"><svg class="av-prev" id="avPrev" viewBox="380 -470 200 480"><g></g></svg>
-<div><span class="k">${first?'Bienvenue':'Ma silhouette'}</span><h2 class="bc" style="font-size:40px;margin:8px 0 0">Elle te <em>ressemble</em></h2>
-<p>Choisis ta silhouette : c'est elle qui fera chaque exercice avec toi.</p></div></div>
-<div class="av-row"><b>Ta peau</b><div class="sw">${sw(SKINS,'skin',v=>v)}</div></div>
-<div class="av-row"><b>Tes cheveux</b><div class="ch">${ch(STYLES,'style')}</div></div>
+<div><span class="k">${first?'Bienvenue':'Ma silhouette'}</span><h2 class="bc" style="font-size:40px;margin:8px 0 0">Elle vous <em>ressemble</em></h2>
+<p>Choisissez votre silhouette : c'est elle qui fera chaque exercice avec vous.</p></div></div>
+<div class="av-row"><b>Votre peau</b><div class="sw">${sw(SKINS,'skin',v=>v)}</div></div>
+<div class="av-row"><b>Vos cheveux</b><div class="ch">${ch(STYLES,'style')}</div></div>
 <div class="av-row" id="avHairCol"><b>Leur couleur</b><div class="sw">${sw(HAIRS,'hair',v=>v[0])}</div></div>
-<div class="av-row"><b>Ta morphologie</b><div class="ch">${ch(SHAPES,'shape')}</div></div>
+<div class="av-row"><b>Votre morphologie</b><div class="ch">${ch(SHAPES,'shape')}</div></div>
 <button class="btn" id="avOk">C'est moi →</button>
-<p class="safe" style="text-align:center">Tu pourras la changer quand tu veux.</p>`;
+<p class="safe" style="text-align:center">Vous pourrez la changer quand vous voulez.</p>`;
 $('avHairCol').style.display=a.style==='foulard'?'none':'';
 $('sheet').classList.add('on');$('veil').classList.add('on');drawMini();}
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(b){const k=b.dataset.av;AV[k]=(k==='skin'||k==='hair')?+b.dataset.v:b.dataset.v;

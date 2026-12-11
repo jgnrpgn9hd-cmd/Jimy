@@ -32,7 +32,7 @@
         "intro": {
           "type": "text",
           "settings": {
-            "text": "<p>Des conseils simples pour pratiquer le Pilates chez toi, à ton rythme, sans te blesser.</p>",
+            "text": "<p>Des conseils simples pour pratiquer le Pilates chez vous, à votre rythme, en toute sécurité.</p>",
             "width": "fit-content",
             "max_width": "narrow",
             "alignment": "center",
