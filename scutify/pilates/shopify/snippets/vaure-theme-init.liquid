@@ -1,6 +1,6 @@
 {%- comment -%}
   VAURE — identité « pro » (direction validée : clair/sombre + une seule couleur chaude, façon CAVATTI, règles d'Enora).
-  Palette 70/20/10 : blanc #F8F4EE + noir profond #174E5C (70 %), cacao #3D6F76 = la couleur du kit (20 %), bronze #B08657 (10 %, petits détails).
+  Palette 70/20/10 : blanc #FFFFFF + noir profond #174E5C (70 %), cacao #3D6F76 = la couleur du kit (20 %), bronze #3FA3A9 (10 %, petits détails).
   2 polices sans empattements (Enora : pas de police « Chanel » pour du sport) : Inter Tight (titres, logo) + Inter (textes).
   Chargé sur toutes les pages : couleurs du thème, titres, boutons, en-tête, pages, journal, panier.
 {%- endcomment -%}
@@ -21,26 +21,26 @@ html .color-scheme-3,html .color-scheme-4{--color-background:rgb(240 233 224 / 1
   #MainContent h1,#MainContent .h1,#MainContent h2,#MainContent .h2,#MainContent h3,#MainContent .h3{font-family:'Inter Tight',Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;font-style:normal}
   #MainContent .rte h2,#MainContent .rte h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.02em}
   #MainContent .rte{line-height:1.7}
-  #MainContent .rte a{color:#7A5A3A;text-underline-offset:3px}
-  #MainContent .rte blockquote{border-left:2px solid #B08657;padding-left:18px;font-style:normal}
+  #MainContent .rte a{color:#2E7F84;text-underline-offset:3px}
+  #MainContent .rte blockquote{border-left:2px solid #3FA3A9;padding-left:18px;font-style:normal}
   /* boutons du thème : nets, fins */
   html body .button,html body button.button,html body .shopify-payment-button__button--unbranded,html body .product-form__submit{border-radius:999px!important;font-family:Inter,sans-serif!important;font-weight:600!important;letter-spacing:.04em}
   /* en-tête : blanc pur, trait fin, liens en petites capitales espacées */
-  html body .header__row{background:#F8F4EE!important;border-bottom:1px solid #E7DFD4!important}
+  html body .header__row{background:#FFFFFF!important;border-bottom:1px solid #D6ECED!important}
   html body .header .menu-list__link,html body .header a.menu-list__link{font-family:Inter,sans-serif;font-size:12px!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase}
   /* pied de page : sombre, élégant */
   html body footer,html body .footer{font-family:Inter,sans-serif}
 /* anciens blocs de l'ancienne ouverture : toujours masqués */
 html:root:root body .vp .hero,html:root:root body .vp .kit{display:none!important}
 /* ===== VAURE « pro » : blanc neige, noir, bleu glacier ; 2 polices sans empattements (règles d'Enora) ===== */
-:root{--vk:#174E5C;--vt:#174E5C;--vm:#6E6862;--vl:#E7DFD4;--vb:#8A6440;--vbl:#F0E9E0;--vw:#F8F4EE}
+:root{--vk:#174E5C;--vt:#174E5C;--vm:#3D6F76;--vl:#D6ECED;--vb:#3FA3A9;--vbl:#EEF8F8;--vw:#FFFFFF}
 html:root:root body{--font-heading--family:'Inter Tight',Inter,system-ui,sans-serif;--font-heading--weight:600}
 /* fonds : blanc / gris glacier en alternance, un seul bloc noir (la puissance) en fin */
-html:root:root body .van{background:#EAD9C4!important;color:#3D6F76!important}html:root:root body .van a{color:#2B1E17!important}
+html:root:root body .van{background:#E8F6F6!important;color:#3D6F76!important}html:root:root body .van a{color:#174E5C!important}
 html:root:root body .vbe,html:root:root body .vof,html:root:root body .vto,html:root:root body .vjo,html:root:root body .vp .faq,html:root:root body .vauj{background:var(--vw)!important}
-html:root:root body .vc,html:root:root body .vch,html:root:root body .vse,html:root:root body .vnv,html:root:root body .vp .pain,html:root:root body section.vap,html:root:root body .vp .prog,html:root:root body .vfo{background:#F0E9E0!important;color:var(--vt)!important}
+html:root:root body .vc,html:root:root body .vch,html:root:root body .vse,html:root:root body .vnv,html:root:root body .vp .pain,html:root:root body section.vap,html:root:root body .vp .prog,html:root:root body .vfo{background:#EEF8F8!important;color:var(--vt)!important}
 html:root:root body .vp .wait{background:var(--vk)!important}
-html:root:root body .vfo{background:#3D6F76!important;color:#F3F1EC!important}html:root:root body .vfo *{color:inherit!important}html:root:root body .vfo blockquote b{color:inherit!important;font-weight:inherit!important}
+html:root:root body .vfo{background:#3D6F76!important;color:#FFFFFF!important}html:root:root body .vfo *{color:inherit!important}html:root:root body .vfo blockquote b{color:inherit!important;font-weight:inherit!important}
 html:root:root body .vch .ridge path{fill:var(--vw)!important}
 /* titres : Inter Tight, nets, sans italique décoratif */
 
@@ -76,7 +76,7 @@ html:root:root body .vp .step .d,html:root:root body .vp .prog .kicker{color:var
 /* boutique multi-produits : le kit n'est montré qu'une fois (coffret) ; la rangée « pièce par pièce » fait doublon avec la collection */
 html:root:root body .vc,html:root:root body .vc .vc-pc,html:root:root body .vof,html:root:root body section.pain .fact.good{display:none!important}
 /* « Le constat » et la FAQ sont déplacés hors de leur bloc d'origine par script : règles autonomes (et la grille Horizon .grid neutralisée) */
-html:root:root body section.pain{padding:clamp(70px,9vw,120px) 0;background:#F0E9E0}
+html:root:root body section.pain{padding:clamp(70px,9vw,120px) 0;background:#EEF8F8}
 html:root:root body section.pain>.in,html:root:root body section.faq>.in{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
 html:root:root body section.pain>.vg2,html:root:root body section.faq>.vg2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px 72px;align-items:end}
 html:root:root body section.faq>.vg2{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:start}
@@ -84,11 +84,11 @@ html:root:root body section.pain>.vg2>.vnext,html:root:root body section.faq>.vg
 html:root:root body section.pain h2{font:600 clamp(32px,4.2vw,56px)/1.05 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important;margin:22px 0 0}
 html:root:root body section.pain h2 em{font-style:normal!important;color:inherit!important}
 html:root:root body section.pain .facts{display:grid;gap:26px}
-html:root:root body section.pain .fact{border-top:1px solid #E7DFD4;padding-top:18px}
+html:root:root body section.pain .fact{border-top:1px solid #D6ECED;padding-top:18px}
 html:root:root body section.pain .fact .n{font:600 48px/1 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.03em;margin:0}
-html:root:root body section.pain .fact .n small{font:400 17px Inter,sans-serif;color:#6E6862;margin-left:8px;letter-spacing:0}
-html:root:root body section.pain .fact p{color:#6E6862;margin:8px 0 0;font-size:15px}
-html:root:root body section.pain .fact.good .n span{background:linear-gradient(transparent 84%,#C9A77E 84%)}
+html:root:root body section.pain .fact .n small{font:400 17px Inter,sans-serif;color:#3D6F76;margin-left:8px;letter-spacing:0}
+html:root:root body section.pain .fact p{color:#3D6F76;margin:8px 0 0;font-size:15px}
+html:root:root body section.pain .fact.good .n span{background:linear-gradient(transparent 84%,#85CED1 84%)}
 html:root:root body section.faq .side{position:sticky;top:120px}
 html:root:root body section.faq h2{font:600 clamp(30px,4vw,50px)/1.05 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important}
 html:root:root body section.faq summary{font:600 19px/1.3 'Inter Tight',Inter,sans-serif!important}
@@ -108,19 +108,19 @@ html:root:root body .vmq{display:none!important}
 html:root:root body .vp .prog,html:root:root body .vauj,html:root:root body .vp .compare{display:none!important}
 
 /* « sympa et confiance » (30/11) : fonds crème et sable, blocs clairs au lieu de noirs, boutons chocolat arrondis */
-html:root:root body .vbq{background:#FBF6EF!important}
+html:root:root body .vbq{background:#FFFFFF!important}
 html:root:root body .vbq .ph{border-radius:22px!important}
-html:root:root body .vcn{background:#F6EEE3!important}
+html:root:root body .vcn{background:#EEF8F8!important}
 html:root:root body .vcn .hd{border-bottom:0!important;letter-spacing:.12em!important}
 html:root:root body .vcn .big,html:root:root body .vcn .wide{border-radius:24px}
-html:root:root body .vfo{background:#EAD9C4!important;color:#2B1E17!important}
-html:root:root body .vp .wait{background:#F1E4D3!important;color:#2B1E17!important}
-html:root:root body .vp .wait *{color:#2B1E17}
-html:root:root body .vp .wait input{background:#fff!important;color:#2B1E17!important;border:1px solid #dccbb6!important;border-radius:999px!important}
+html:root:root body .vfo{background:#E8F6F6!important;color:#174E5C!important}
+html:root:root body .vp .wait{background:#EEF8F8!important;color:#174E5C!important}
+html:root:root body .vp .wait *{color:#174E5C}
+html:root:root body .vp .wait input{background:#fff!important;color:#174E5C!important;border:1px solid #D6ECED!important;border-radius:999px!important}
 html:root:root body .vp .wait .btn,html:root:root body .vp .wait button{background:#3D6F76!important;color:#fff!important;border-radius:999px!important}
 html:root:root body .vnext a.p,html:root:root body .vqa a.p,html:root:root body .vp .btn,html:root:root body .vfo a.p{background:#3D6F76!important;color:#fff!important;border-radius:999px!important}
-html:root:root body .vbe li,html:root:root body .vch li{border-radius:22px!important;border-color:#EADCCB!important}
-html:root:root body section.pain{background:#F6EEE3!important}
+html:root:root body .vbe li,html:root:root body .vch li{border-radius:22px!important;border-color:#D6ECED!important}
+html:root:root body section.pain{background:#EEF8F8!important}
 html:root:root body .vcta{background:rgba(58,40,32,.95)!important}
 
 /* la marque d'abord : on retire le bloc « prix du studio » (trop vendeur) */
@@ -145,12 +145,12 @@ html:root:root body .vto figure::before,html:root:root body .vc-pc .ph::after,ht
 html:root:root body [class] p.k,html:root:root body [class] span.k,html:root:root body .kicker,html:root:root body .vhs .n{display:none!important}
 /* 4. fond blanc, plus de crème partout */
 html:root:root body,html:root:root body .header__row,html:root:root body .vbq,html:root:root body .vcn,html:root:root body .vbe,html:root:root body .vch,html:root:root body .vjo,html:root:root body .vp .faq,html:root:root body .vhs,html:root:root body .vp,html:root:root body .vp .wait,html:root:root body .vfo,html:root:root body .vgt{background:#FFFFFF!important}
-html:root:root body .van{background:#FFFFFF!important;border-bottom:1px solid #ECE6DE}
-html:root:root body .vfo,html:root:root body .vp .wait{border-top:1px solid #ECE6DE}
+html:root:root body .van{background:#FFFFFF!important;border-bottom:1px solid #D6ECED}
+html:root:root body .vfo,html:root:root body .vp .wait{border-top:1px solid #D6ECED}
 /* 7 + 13. pas de cartes ni de bordures colorées */
 html:root:root body .vbe li,html:root:root body .vch li,html:root:root body .vjo li,html:root:root body .vbq .ph{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 html:root:root body .vbe li,html:root:root body .vch li{padding-left:0!important;padding-right:0!important}
-html:root:root body .vjo li a{border-top:1px solid #E7DFD4!important}
+html:root:root body .vjo li a{border-top:1px solid #D6ECED!important}
 html:root:root body .vp .faq .safe{background:transparent!important;border:0!important;padding-left:0!important}
 html:root:root body .vp .faq .safe svg{display:none!important}
 /* 1. pas de flèches sur les boutons */

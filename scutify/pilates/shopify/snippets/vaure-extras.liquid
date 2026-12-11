@@ -46,7 +46,7 @@
   .vaure-flottants{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;transition:bottom .35s ease}
   /* Les boutons flottants passent au-dessus de la barre d'achat collante */
   body:has(.vcta.on) .vaure-flottants{bottom:calc(84px + env(safe-area-inset-bottom))}
-  .vaure-rond{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 12px;border-radius:6px;border:1px solid rgb(43 23 16/.15);background:#FFFFFF;color:#174E5C;box-shadow:0 4px 16px rgb(0 0 0/.12);cursor:pointer;text-decoration:none;font:500 .8125rem/1 var(--font-body--family,inherit);transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+  .vaure-rond{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 12px;border-radius:999px;border:1px solid #D6ECED;background:#FFFFFF;color:#174E5C;box-shadow:0 4px 16px rgb(0 0 0/.12);cursor:pointer;text-decoration:none;font:500 .8125rem/1 var(--font-body--family,inherit);transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
   .vaure-rond:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgb(0 0 0/.16)}
   .vaure-rond:focus-visible{outline:2px solid #2E7F84;outline-offset:2px}
   .vaure-contact{background:#174E5C;color:#FFFFFF;border-color:#174E5C}
@@ -68,7 +68,7 @@
 
   .vaure-maj{margin-top:32px;font-size:.8125rem;opacity:.65}
 
-  .vaure-copier{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 14px;border-radius:4px;border:1px solid rgb(43 23 16/.25);background:transparent;color:inherit;cursor:pointer;font:500 .8125rem/1 var(--font-body--family,inherit)}
+  .vaure-copier{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 14px;border-radius:4px;border:1px solid rgb(23 78 92/.25);background:transparent;color:inherit;cursor:pointer;font:500 .8125rem/1 var(--font-body--family,inherit)}
   .vaure-copier:hover{border-color:currentColor}
 
   .vaure-mdp{position:relative;display:block}
@@ -91,8 +91,8 @@
   }
 
   /* FAQ dépliable */
-  .vaure-faq{border-top:1px solid rgb(43 23 16/.15)}
-  .vaure-faq details{border-bottom:1px solid rgb(43 23 16/.15)}
+  .vaure-faq{border-top:1px solid rgb(23 78 92/.15)}
+  .vaure-faq details{border-bottom:1px solid rgb(23 78 92/.15)}
   .vaure-faq summary{list-style:none;cursor:pointer;padding:16px 32px 16px 0;position:relative;font-weight:500}
   .vaure-faq summary::-webkit-details-marker{display:none}
   .vaure-faq summary::after{content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.25rem;font-weight:300;transition:transform .2s ease}
