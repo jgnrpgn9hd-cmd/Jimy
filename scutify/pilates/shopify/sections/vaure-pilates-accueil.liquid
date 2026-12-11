@@ -280,6 +280,13 @@
   .vfr .band .cap{max-width:none;margin-top:14px;font:300 15px/1.5 'Hanken Grotesk',sans-serif;color:var(--c2)}
   @media (max-width:989px){.vfr .hero .vi.ph{min-height:420px;margin:0 clamp(16px,2.6vw,40px)!important;border-radius:20px}.vfr .st2 li:nth-child(2){border-right:0}}
   @media (max-width:560px){.vfr .st2{grid-template-columns:1fr 1fr;gap:14px}.vfr .st2 li{border-bottom:0;padding:0}.vfr .st2 .im{margin-bottom:10px}.vfr .band img{height:300px}}
+  /* vidéo du studio vide à côté du constat (12/12) */
+  .vfr .pb2{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center}
+  .vfr .pb2 .vd{border-radius:24px;overflow:hidden;aspect-ratio:9/14;max-height:620px;background:#3D3F42}
+  .vfr .pb2 .vd video{width:100%;height:100%;object-fit:cover;display:block}
+  .vfr .pb2 .n{font-size:clamp(80px,10vw,150px);margin-bottom:14px}
+  @media (max-width:989px){.vfr .pb2{grid-template-columns:1fr}.vfr .pb2 .vd{aspect-ratio:4/3;max-height:none}}
+  @media (prefers-reduced-motion:reduce){.vfr .pb2 .vd video{display:none}.vfr .pb2 .vd{background:url("{{ 'vaure-studio-vide-image.jpg' | asset_url }}") center/cover}}
 </style>
 
 <div class="vfr" id="vp-accueil">
@@ -306,10 +313,11 @@
 
     {%- comment -%} 3. Le constat (chiffre sourcé) {%- endcomment -%}
     <section class="blk pb2" aria-label="Le constat">
-      <div class="n fv">20&nbsp;%</div>
+      <div class="vd fv"><video src="{{ 'vaure-studio-vide.mp4' | asset_url }}" poster="{{ 'vaure-studio-vide-image.jpg' | asset_url }}" autoplay muted loop playsinline preload="metadata" aria-hidden="true" width="540" height="960"></video></div>
       <div class="fv" style="--d:.08s">
+        <div class="n">20&nbsp;%</div>
         <h2>des femmes seulement font le renforcement musculaire recommandé.</h2>
-        <p>Le studio coûte 25 à 35 € la séance, les horaires ne collent pas toujours, et les accessoires achetés un par un finissent au fond d'un placard. L'idée de VAURE est simple&nbsp;: tout le matériel au même endroit, prêt à sortir.</p>
+        <p>Le studio coûte 25 à 35&nbsp;€ la séance, les horaires ne collent pas toujours, et les accessoires achetés un par un finissent au fond d'un placard. L'idée de VAURE est simple&nbsp;: tout le matériel au même endroit, chez toi, prêt à sortir.</p>
         <p class="src">Source&nbsp;: Santé publique France, Baromètre 2021.</p>
       </div>
     </section>
