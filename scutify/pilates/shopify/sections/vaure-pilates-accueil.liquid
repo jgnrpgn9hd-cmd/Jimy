@@ -13,12 +13,12 @@
   assign i_brique = 'vaure-kit-brique.webp' | asset_url
   assign i_sliders = 'vaure-kit-sliders.webp' | asset_url
   assign i_rouleau = 'vaure-kit-rouleau.webp' | asset_url
-  assign p_squat = 'vaure-squat-bande.webp' | asset_url
-  assign p_assise = 'vaure-apaisement-tapis.webp' | asset_url
-  assign p_pont = 'vaure-pont-salon.webp' | asset_url
-  assign p_sliders = 'vaure-sliders-genoux.webp' | asset_url
-  assign p_rouleau = 'vaure-rouleau-dos.webp' | asset_url
-  assign p_planche = 'vaure-planche-foulard.webp' | asset_url
+  assign p_squat = 'vaure-photo-squat-bande.webp' | asset_url
+  assign p_assise = 'vaure-photo-apaisement-tapis.webp' | asset_url
+  assign p_pont = 'vaure-photo-pont-salon.webp' | asset_url
+  assign p_sliders = 'vaure-photo-sliders-genoux.webp' | asset_url
+  assign p_rouleau = 'vaure-photo-rouleau-dos.webp' | asset_url
+  assign p_gainage = 'vaure-photo-gainage-lateral.webp' | asset_url
 -%}
 <style>
   .vfr{--c:#174E5C;--c2:#3D6F76;--ch:#174E5C;--aq:#85CED1;--aqd:#2E7F84;--cr:#FFFFFF;--sa:#EEF8F8;--sa2:#E8F6F6;--ln:#D6ECED;--w:#fff;
@@ -276,10 +276,10 @@
   .vfr .st2 li{border-right:0;margin-right:0;padding:0 8px 0 0}
   .vfr .st2{gap:18px}
   .vfr .band .bi{border-radius:24px;overflow:hidden}
-  .vfr .band img{display:block;width:100%;height:min(70vh,640px);object-fit:cover;object-position:50% 55%;max-width:none!important}
+  .vfr .band img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 45%;max-width:none!important}
   .vfr .band .cap{max-width:none;margin-top:14px;font:300 15px/1.5 'Hanken Grotesk',sans-serif;color:var(--c2)}
   @media (max-width:989px){.vfr .hero .vi.ph{min-height:420px;margin:0 clamp(16px,2.6vw,40px)!important;border-radius:20px}.vfr .st2 li:nth-child(2){border-right:0}}
-  @media (max-width:560px){.vfr .st2{grid-template-columns:1fr 1fr;gap:14px}.vfr .st2 li{border-bottom:0;padding:0}.vfr .st2 .im{margin-bottom:10px}.vfr .band img{height:300px}}
+  @media (max-width:560px){.vfr .st2{grid-template-columns:1fr 1fr;gap:14px}.vfr .st2 li{border-bottom:0;padding:0}.vfr .st2 .im{margin-bottom:10px}.vfr .band img{aspect-ratio:4/3}}
   /* vidéo du studio vide à côté du constat (12/12) */
   .vfr .pb2{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center}
   .vfr .pb2 .vd{border-radius:24px;overflow:hidden;aspect-ratio:9/14;max-height:620px;background:#3D3F42}
@@ -353,7 +353,7 @@
     </section>
 
     {%- comment -%} 5 bis. Grande photo {%- endcomment -%}
-    <div class="blk band fv"><div class="bi"><img src="{{ p_planche }}" alt="Une femme fait la planche sur un tapis, le ballon, la brique et le cercle posés à côté" loading="lazy" width="1100" height="733"></div><p class="cap">Le kit reste dans le salon&nbsp;: c'est plus facile de s'y mettre quand tout est là.</p></div>
+    <div class="blk band fv"><div class="bi"><img src="{{ p_gainage }}" alt="Une femme en gainage latéral sur un tapis, un bras tendu vers le haut" loading="lazy" width="1600" height="1067"></div><p class="cap">Gainage, équilibre, posture&nbsp;: le Pilates au sol fait travailler tout le centre du corps.</p></div>
 
     {%- comment -%} 6. Léo {%- endcomment -%}
     <section class="blk leo2" aria-label="Pourquoi VAURE">
