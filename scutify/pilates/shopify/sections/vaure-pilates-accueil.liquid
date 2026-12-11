@@ -315,19 +315,90 @@
   .vfr .faq details p{animation:vfrO .45s cubic-bezier(.2,.7,.2,1)}
   @keyframes vfrO{from{opacity:0;transform:translateY(-6px)}}
   @media (prefers-reduced-motion:reduce){.vfr .band .bi img{transform:none}.vfr .faq details p{animation:none}}
+
+  /* ===== Ouverture « fond » : arche photo + pièces du kit ===== */
+  .vfr .hero.hx{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(16px,3vw,48px);width:auto;margin:6px clamp(8px,1vw,14px) 0!important;min-height:min(calc(100svh - 110px),820px);border-radius:32px;overflow:hidden;isolation:isolate;background:#F3FAFA}
+  .vfr .hx-fd{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(90% 120% at 100% 0%,#CBEBEC 0,rgba(203,235,236,0) 60%),radial-gradient(70% 90% at 0% 100%,#E2F3F3 0,rgba(226,243,243,0) 70%),#F5FBFB}
+  .vfr .hx-fd:after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .3 0 0 0 0 .36 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .vfr .hx-fd i{position:absolute;border-radius:50%;filter:blur(60px);will-change:transform}
+  .vfr .hx-fd .o1{width:46vw;height:46vw;right:-8vw;top:-14vw;background:#9ED8DA;opacity:.55;animation:hxd1 18s ease-in-out infinite alternate}
+  .vfr .hx-fd .o2{width:30vw;height:30vw;left:-8vw;bottom:-12vw;background:#D6ECED;opacity:.9;animation:hxd2 22s ease-in-out infinite alternate}
+  .vfr .hx-fd .o3{width:22vw;height:22vw;left:38%;top:55%;background:#BFE4E5;opacity:.45;animation:hxd1 26s ease-in-out infinite alternate-reverse}
+  @keyframes hxd1{to{transform:translate3d(-6vw,5vw,0) scale(1.12)}}
+  @keyframes hxd2{to{transform:translate3d(5vw,-4vw,0) scale(1.08)}}
+  .vfr .hero.hx .tx{padding:clamp(28px,5vw,80px) 0 clamp(28px,5vw,80px) clamp(24px,5vw,88px)!important;position:relative;z-index:2}
+  html:root:root:root:root body #MainContent .vfr .hx h1{font-size:clamp(46px,6.6vw,104px)!important;line-height:.95!important;letter-spacing:-.045em!important;font-weight:500!important;margin-bottom:24px}
+  .vfr .hx h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+  .vfr .hx h1 .w>span{display:inline-block}
+  .vfr .hero.hx p{font-size:clamp(16px,1.3vw,18.5px);max-width:470px}
+  .vfr .hx-vis{position:relative;height:100%;min-height:clamp(460px,70vh,720px);display:grid;place-items:center}
+  .vfr .hx-arch{position:relative;z-index:1;width:min(78%,440px);aspect-ratio:4/5.3;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(23,78,92,.45),0 0 0 8px rgba(255,255,255,.55)}
+  .vfr .hx-arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;max-width:none!important}
+  .vfr .hx-ring{position:absolute;width:min(92%,560px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(23,78,92,.16);top:50%;left:50%;transform:translate(-50%,-50%)}
+  .vfr .hx-ring:before{content:"";position:absolute;inset:9%;border-radius:50%;border:1px dashed rgba(23,78,92,.12)}
+  .vfr .hx-o{position:absolute;z-index:2;will-change:transform}
+  .vfr .hx-o img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 22px rgba(23,78,92,.28)) drop-shadow(0 4px 6px rgba(23,78,92,.18));animation:hxfl 7s ease-in-out infinite alternate}
+  .vfr .hx-ballon{width:clamp(96px,10vw,150px);left:0;bottom:24%}
+  .vfr .hx-cercle{width:clamp(130px,14vw,210px);right:0;top:9%}
+  .vfr .hx-cercle img{transform:rotate(-14deg);animation-duration:8.5s;animation-delay:-3s}
+  .vfr .hx-brique{width:clamp(90px,9.5vw,140px);right:6%;bottom:8%}
+  .vfr .hx-brique img{animation-duration:6.2s;animation-delay:-1.5s}
+  @keyframes hxfl{from{translate:0 -7px}to{translate:0 9px}}
+  .vfr .hx-tag{position:absolute;z-index:3;left:2%;top:14%;background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:14px 18px 13px;box-shadow:0 18px 40px -18px rgba(23,78,92,.35);font-family:'Instrument Sans',sans-serif;color:var(--c)}
+  .vfr .hx-tag small{display:block;font-size:12.5px;color:var(--c2)}
+  .vfr .hx-tag b{display:block;font-size:30px;line-height:1.05;font-weight:600;letter-spacing:-.03em}
+  .vfr .hx-tag span{display:block;font-size:12.5px;color:var(--c2)}
+  /* entrée */
+  .vfr.js .hx h1 .w>span{transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.2,1)}
+  .vfr.js .hx.go h1 .w>span{transform:none}
+  .vfr.js .hx .hx-up{opacity:0;transform:translateY(18px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.75,.2,1) var(--d,0s)}
+  .vfr.js .hx.go .hx-up{opacity:1;transform:none}
+  .vfr.js .hx .hx-arch img{clip-path:inset(100% 0 0 0);transform:scale(1.18);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1) .1s,transform 2.4s cubic-bezier(.2,.7,.2,1) .1s}
+  .vfr.js .hx.go .hx-arch img{clip-path:inset(0 0 0 0);transform:none}
+  .vfr.js .hx .hx-o,.vfr.js .hx .hx-tag,.vfr.js .hx .hx-ring{opacity:0;scale:.7;transition:opacity .8s ease,scale 1.1s cubic-bezier(.3,1.5,.4,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .vfr.js .hx .hx-ring{scale:.85;transition-delay:.2s}
+  .vfr.js .hx .hx-ballon{transition-delay:.75s}.vfr.js .hx .hx-cercle{transition-delay:.9s}.vfr.js .hx .hx-brique{transition-delay:1.05s}.vfr.js .hx .hx-tag{transition-delay:1.2s}
+  .vfr.js .hx.go .hx-o,.vfr.js .hx.go .hx-tag,.vfr.js .hx.go .hx-ring{opacity:1;scale:1}
+  .vfr .hx h1 .w:nth-child(2)>span{transition-delay:.06s}
+  @media (max-width:989px){
+    .vfr .hero.hx{grid-template-columns:1fr;margin:4px 8px 0!important;border-radius:26px;min-height:0;gap:0}
+    .vfr .hx-vis{order:-1;min-height:0;height:auto;padding:26px 0 6px}
+    .vfr .hx-arch{width:min(64%,320px)}
+    .vfr .hx-ring{width:min(88%,400px)}
+    .vfr .hx-ballon{width:92px;left:3%;bottom:6%}
+    .vfr .hx-cercle{width:112px;right:-2%;top:6%}
+    .vfr .hx-brique{width:74px;right:5%;bottom:2%}
+    .vfr .hx-tag{left:3%;top:8%;padding:10px 13px;border-radius:16px}
+    .vfr .hx-tag b{font-size:22px}.vfr .hx-tag small,.vfr .hx-tag span{font-size:11px}
+    .vfr .hx-tag span{display:none}
+    .vfr .hero.hx .tx{padding:10px 20px 26px!important}
+    html:root:root:root:root body #MainContent .vfr .hx h1{font-size:clamp(38px,10.4vw,56px)!important;margin-bottom:14px}
+    .vfr .hero.hx p{font-size:15.5px}
+    .vfr .hx .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+    .vfr .hero.hx .meta{margin-top:16px;font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){.vfr .hx-fd i,.vfr .hx-o img{animation:none}}
 </style>
 
 <div class="vfr" id="vp-accueil">
   <div class="wrap">
     {%- comment -%} 1. Ouverture {%- endcomment -%}
-    <section class="hero" aria-label="Ouverture">
+    <section class="hero hx" aria-label="Ouverture">
+      <div class="hx-fd" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
       <div class="tx">
-        <h1 class="fv">Votre cours de Pilates, <em>à la maison.</em></h1>
-        <p class="fv" style="--d:.1s">Petit ballon, cercle, 3 bandes en tissu, brique, 2 sliders et rouleau&nbsp;: tout le matériel d'un cours au sol, dans une seule couleur chocolat.</p>
-        <div class="acts fv" style="--d:.18s">{% render 'vaure-ajout-panier', texte: 'Commander · 49,90 €', sans_fleche: true %}<a class="lk" href="#vp-boutique">Voir ce qu'il y a dedans</a></div>
-        <p class="meta fv" style="--d:.26s">Sans abonnement · Livraison suivie · Retours sous 30 jours</p>
+        <h1><span class="w"><span>Votre</span></span> <span class="w"><span>cours</span></span> <span class="w"><span>de</span></span> <span class="w"><span>Pilates,</span></span> <em><span class="w"><span>à</span></span> <span class="w"><span>la</span></span> <span class="w"><span>maison.</span></span></em></h1>
+        <p class="hx-up" style="--d:.55s">Petit ballon, cercle, 3 bandes en tissu, brique, 2 sliders et rouleau&nbsp;: tout le matériel d'un cours au sol, dans une seule couleur chocolat.</p>
+        <div class="acts hx-up" style="--d:.65s">{% render 'vaure-ajout-panier', texte: 'Commander · 49,90 €', sans_fleche: true %}<a class="lk" href="#vp-boutique">Voir ce qu'il y a dedans</a></div>
+        <p class="meta hx-up" style="--d:.75s">Sans abonnement · Livraison suivie · Retours sous 30 jours</p>
       </div>
-      <div class="vi ph fv" style="--d:.08s"><img src="{{ p_squat }}" alt="Une femme fait un squat avec une bande en tissu du kit, dans son salon" width="1100" height="1173" fetchpriority="high"></div>
+      <div class="hx-vis" aria-hidden="false">
+        <div class="hx-ring" aria-hidden="true"></div>
+        <div class="hx-arch"><img src="{{ p_squat }}" alt="Une femme fait un squat avec une bande en tissu du kit, dans son salon" width="1100" height="1173" fetchpriority="high"></div>
+        <div class="hx-o hx-ballon" data-p="1.4"><img src="{{ i_ballon }}" alt="" width="788" height="800"></div>
+        <div class="hx-o hx-cercle" data-p="-1"><img src="{{ i_cercle }}" alt="" width="800" height="449"></div>
+        <div class="hx-o hx-brique" data-p=".8"><img src="{{ i_brique }}" alt="" width="800" height="630"></div>
+        <div class="hx-tag"><small>Le kit VAURE</small><b>49,90&nbsp;€</b><span>Livré chez vous, avec suivi</span></div>
+      </div>
     </section>
 
     {%- comment -%} 2. Engagements qui défilent {%- endcomment -%}
@@ -441,6 +512,14 @@
   var r = document.getElementById('vp-accueil'); if (!r) return;
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   r.classList.add('js');
+  /* ouverture : les mots montent, l'arche se dévoile, les pièces arrivent */
+  var hx = r.querySelector('.hx');
+  if (hx) { requestAnimationFrame(function () { setTimeout(function () { hx.classList.add('go'); }, 60); });
+    [].forEach.call(hx.querySelectorAll('h1 .w>span'), function (w, k) { w.style.transitionDelay = (0.08 + k * 0.06) + 's'; });
+    if (matchMedia('(pointer:fine)').matches) { var os = hx.querySelectorAll('[data-p]'), mx = 0, my = 0, tic = false;
+      hx.addEventListener('pointermove', function (e) { var b = hx.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width - .5; my = (e.clientY - b.top) / b.height - .5;
+        if (!tic) { tic = true; requestAnimationFrame(function () { tic = false; [].forEach.call(os, function (o) { var p = +o.getAttribute('data-p'); o.style.transform = 'translate3d(' + (mx * p * 26).toFixed(1) + 'px,' + (my * p * 20).toFixed(1) + 'px,0)'; }); }); } });
+      hx.addEventListener('pointerleave', function () { [].forEach.call(os, function (o) { o.style.transform = ''; }); }); } }
   [].forEach.call(r.querySelectorAll('[data-compte]'), function (c) { c.textContent = '0'; });
   var vu = false;
   var io = new IntersectionObserver(function (en) {
