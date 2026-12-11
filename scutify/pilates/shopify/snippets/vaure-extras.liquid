@@ -46,25 +46,25 @@
   .vaure-flottants{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;transition:bottom .35s ease}
   /* Les boutons flottants passent au-dessus de la barre d'achat collante */
   body:has(.vcta.on) .vaure-flottants{bottom:calc(84px + env(safe-area-inset-bottom))}
-  .vaure-rond{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 12px;border-radius:6px;border:1px solid rgb(43 23 16/.15);background:#FBF7F2;color:#2B1710;box-shadow:0 4px 16px rgb(0 0 0/.12);cursor:pointer;text-decoration:none;font:500 .8125rem/1 var(--font-body--family,inherit);transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+  .vaure-rond{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 12px;border-radius:6px;border:1px solid rgb(43 23 16/.15);background:#FFFFFF;color:#174E5C;box-shadow:0 4px 16px rgb(0 0 0/.12);cursor:pointer;text-decoration:none;font:500 .8125rem/1 var(--font-body--family,inherit);transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
   .vaure-rond:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgb(0 0 0/.16)}
-  .vaure-rond:focus-visible{outline:2px solid #552B1D;outline-offset:2px}
-  .vaure-contact{background:#2B1710;color:#FBF7F2;border-color:#2B1710}
+  .vaure-rond:focus-visible{outline:2px solid #2E7F84;outline-offset:2px}
+  .vaure-contact{background:#174E5C;color:#FFFFFF;border-color:#174E5C}
   .vaure-contact__txt{display:none}
   @media (min-width:750px){.vaure-contact__txt{display:inline}}
 
   .vaure-lecture{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none}
-  .vaure-lecture span{display:block;height:100%;width:100%;background:#552B1D;transform-origin:0 50%;transform:scaleX(0)}
+  .vaure-lecture span{display:block;height:100%;width:100%;background:#2E7F84;transform-origin:0 50%;transform:scaleX(0)}
 
-  .vaure-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;max-width:min(92vw,460px);padding:14px 18px;border-radius:6px;background:#2B1710;color:#FBF7F2;font:400 .9375rem/1.45 var(--font-body--family,inherit);box-shadow:0 8px 28px rgb(0 0 0/.25)}
+  .vaure-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;max-width:min(92vw,460px);padding:14px 18px;border-radius:6px;background:#174E5C;color:#FFFFFF;font:400 .9375rem/1.45 var(--font-body--family,inherit);box-shadow:0 8px 28px rgb(0 0 0/.25)}
   .vaure-toast--erreur{background:#7A2E22}
 
-  .vaure-dialog{border:0;border-radius:6px;padding:24px;max-width:min(92vw,380px);background:#FBF7F2;color:#2B1710;box-shadow:0 12px 40px rgb(0 0 0/.25)}
+  .vaure-dialog{border:0;border-radius:6px;padding:24px;max-width:min(92vw,380px);background:#FFFFFF;color:#174E5C;box-shadow:0 12px 40px rgb(0 0 0/.25)}
   .vaure-dialog::backdrop{background:rgb(0 0 0/.4)}
   .vaure-dialog__titre{margin:0 0 18px;font:400 1.25rem/1.3 'Fraunces',Georgia,serif}
   .vaure-dialog__btns{display:flex;gap:10px;justify-content:flex-end}
   .vaure-dialog__btns button{padding:12px 18px;border-radius:4px;cursor:pointer;font:500 .875rem/1 var(--font-body--family,inherit);border:1px solid currentColor;background:transparent;color:inherit}
-  .vaure-dialog__oui{background:#2B1710!important;color:#FBF7F2!important}
+  .vaure-dialog__oui{background:#174E5C!important;color:#FFFFFF!important}
 
   .vaure-maj{margin-top:32px;font-size:.8125rem;opacity:.65}
 
