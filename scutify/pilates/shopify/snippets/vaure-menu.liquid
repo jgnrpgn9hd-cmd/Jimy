@@ -15,15 +15,15 @@
   html:root:root body header .vmn .mega-menu__list{display:block!important;grid-column:1!important;grid-row:1!important;margin:0!important;max-width:520px;width:auto!important}
   html:root:root body header .vmn .vmn-c{grid-column:2!important;grid-row:1!important}
   html:root:root body header .vmn .mega-menu__column{display:flex;flex-direction:column;gap:2px}
-  html:root:root body header .vmn .mega-menu__link{display:inline-flex!important;align-items:center;gap:12px;padding:8px 0!important;font:500 26px/1.15 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.025em!important;text-transform:none!important;color:#174E5C!important;text-decoration:none!important;white-space:normal!important;transition:color .2s,transform .3s cubic-bezier(.2,.7,.2,1)}
+  html:root:root body header .vmn .mega-menu__link{display:inline-flex!important;align-items:center;gap:12px;padding:8px 0!important;font:500 26px/1.15 'Instrument Sans',sans-serif!important;letter-spacing:-.025em!important;text-transform:none!important;color:#174E5C!important;text-decoration:none!important;white-space:normal!important;transition:color .2s,transform .3s cubic-bezier(.2,.7,.2,1)}
   html:root:root body header .vmn .mega-menu__link:hover,html:root:root body header .vmn .mega-menu__link:focus-visible{color:#174E5C!important;transform:translateX(6px)}
   .vmn-c{display:flex;flex-direction:column;justify-content:flex-end;min-height:250px;padding:24px;background:#E8F6F6;color:#174E5C!important;text-decoration:none!important;position:relative;overflow:hidden;transition:background .3s}
   .vmn-c:hover{background:#D2ECED}
   .vmn-c img{position:absolute;right:14px;top:16px;width:50%;max-width:none!important;height:auto;filter:drop-shadow(0 12px 14px rgba(42,24,16,.18))}
   .vmn-c img+img{right:auto;left:20px;top:18px;width:26%}
-  .vmn-c small{display:block;font:500 12px/1 Inter,sans-serif!important;letter-spacing:.06em;color:#3D6F76;margin-bottom:10px;position:relative}
-  .vmn-c b{display:block;font:500 22px/1.2 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.02em;position:relative;white-space:normal}
-  .vmn-c span{display:inline-block;margin-top:12px;font:500 14px/1 Inter,sans-serif!important;border-bottom:1px solid currentColor;padding-bottom:3px;position:relative}
+  .vmn-c small{display:block;font:500 12px/1 'Instrument Sans',sans-serif!important;letter-spacing:.06em;color:#3D6F76;margin-bottom:10px;position:relative}
+  .vmn-c b{display:block;font:500 22px/1.2 'Instrument Sans',sans-serif!important;letter-spacing:-.02em;position:relative;white-space:normal}
+  .vmn-c span{display:inline-block;margin-top:12px;font:500 14px/1 'Instrument Sans',sans-serif!important;border-bottom:1px solid currentColor;padding-bottom:3px;position:relative}
   .vmn>*{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
   [data-active] .vmn>*,.menu-list__list-item:hover .vmn>*,.menu-list__list-item:focus-within .vmn>*{opacity:1;transform:none}
   [data-active] .vmn>*+*,.menu-list__list-item:hover .vmn>*+*{transition-delay:.07s}
@@ -34,10 +34,10 @@
   html:root:root body .menu-drawer__navigation{padding-top:8px!important}
   html:root:root body .menu-drawer__list-item--flat{border-bottom:1px solid #D6ECED;padding:18px 0 16px!important;margin:0!important}
   html:root:root body .menu-drawer__menu-item--mainlist{padding:0 0 8px!important;min-height:0!important}
-  html:root:root body .menu-drawer__menu-item--mainlist .menu-drawer__menu-item-text{font:500 26px/1.1 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.025em!important;text-transform:none!important;color:#174E5C!important}
+  html:root:root body .menu-drawer__menu-item--mainlist .menu-drawer__menu-item-text{font:500 26px/1.1 'Instrument Sans',sans-serif!important;letter-spacing:-.025em!important;text-transform:none!important;color:#174E5C!important}
   html:root:root body .menu-drawer__menu--childlist{padding:0!important;margin:0!important}
   html:root:root body .menu-drawer__menu-item--child{padding:6px 0!important;min-height:0!important}
-  html:root:root body .menu-drawer__menu-item--child .menu-drawer__menu-item-text{font:400 16px/1.35 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#3D6F76!important}
+  html:root:root body .menu-drawer__menu-item--child .menu-drawer__menu-item-text{font:400 16px/1.35 'Instrument Sans',sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#3D6F76!important}
   html:root:root body .menu-drawer__list-item{border:0!important}
   /* rien ne flotte par-dessus le menu ouvert */
   html:has(.menu-drawer-container[open]) :is(.vaure-flottants,.vcta,.vzp),html:has(header details[open] .menu-drawer) :is(.vaure-flottants,.vcta,.vzp){display:none!important}
@@ -57,7 +57,7 @@
   html:root:root body header .vmn .mega-menu__column:hover .mega-menu__link{opacity:.32}
   html:root:root body header .vmn .mega-menu__column:hover .mega-menu__link:hover{opacity:1}
   html:root:root body header .vmn .mega-menu__link{transition:color .2s,opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)!important}
-  html:root:root body header .vmn .mega-menu__link::after{content:"→";font:400 20px/1 Inter,sans-serif;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+  html:root:root body header .vmn .mega-menu__link::after{content:"→";font:400 20px/1 'Instrument Sans',sans-serif;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
   html:root:root body header .vmn .mega-menu__link:hover::after{opacity:1;transform:none}
   /* carte : l'image respire au survol, le lien s'étire */
   .vmn-c img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -71,9 +71,9 @@
   /* téléphone : carte du kit en bas du menu */
   .vmd{display:block;margin:26px 0 10px;padding:20px;background:#E8F6F6;color:#174E5C!important;text-decoration:none!important;position:relative;overflow:hidden;min-height:150px}
   .vmd img{position:absolute;right:-8px;top:10px;width:46%;height:auto;filter:drop-shadow(0 10px 12px rgba(42,24,16,.18))}
-  .vmd small{display:block;font:500 12px/1 Inter,sans-serif;letter-spacing:.06em;color:#3D6F76;margin-bottom:8px}
-  .vmd b{display:block;font:500 22px/1.15 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;max-width:52%}
-  .vmd span{display:inline-flex;margin-top:16px;padding:12px 18px;background:#174E5C;color:#fff;font:500 13px/1 Inter,sans-serif}
+  .vmd small{display:block;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.06em;color:#3D6F76;margin-bottom:8px}
+  .vmd b{display:block;font:500 22px/1.15 'Instrument Sans',sans-serif;letter-spacing:-.02em;max-width:52%}
+  .vmd span{display:inline-flex;margin-top:16px;padding:12px 18px;background:#174E5C;color:#fff;font:500 13px/1 'Instrument Sans',sans-serif}
   @media (prefers-reduced-motion:reduce){html:root:root body header .vmn .mega-menu__column>div{opacity:1!important;transform:none!important}.vmn-c svg{stroke-dashoffset:0!important}}
   /* en-tête en pilule qui flotte (construction type grande marque) */
   html:root:root body .header-section .header__underlay-closed{background:transparent!important}

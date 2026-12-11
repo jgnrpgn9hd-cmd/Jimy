@@ -41,15 +41,15 @@
   /* trait sous les sections et barre de lecture : du taupe à l'aqua */
   html body .vzs::after{background:linear-gradient(90deg,var(--vk-taupe),var(--vk-aqua))!important}
   /* UNE seule famille sur tout le site (09/12 : « ça change souvent de police ») :
-     Inter Tight pour les titres et les grands chiffres, Inter pour tout le reste.
+     Instrument Sans partout (une seule police, 12/12).
      Titres en minuscules normales (plus de majuscules forcées). */
-  html:root:root:root body #MainContent :is(p,li,span,a,small,b,strong,em,i,td,th,label,input,select,textarea,button,summary,div,dd,dt,figcaption,cite){font-family:Inter,system-ui,sans-serif!important}
-  html:root:root:root body #MainContent :is(h1,h2,h3,h4,blockquote,.kp,.vch li b){font-family:'Inter Tight',Inter,system-ui,sans-serif!important;font-style:normal!important}
+  html:root:root:root body #MainContent :is(p,li,span,a,small,b,strong,em,i,td,th,label,input,select,textarea,button,summary,div,dd,dt,figcaption,cite){font-family:'Instrument Sans',system-ui,sans-serif!important}
+  html:root:root:root body #MainContent :is(h1,h2,h3,h4,blockquote,.kp,.vch li b){font-family:'Instrument Sans',system-ui,sans-serif!important;font-style:normal!important}
   html:root:root:root body #MainContent :is(h1,h2,h3,h4,blockquote) :is(span,b,em,i,strong){font-family:inherit!important;font-style:normal!important}
   html:root:root:root body #MainContent :is(h1,h2,h3){text-transform:none!important}
   html:root:root:root body #MainContent h2{font-weight:500!important;letter-spacing:-.025em!important}
   html:root:root:root body #MainContent .vcv h1{text-transform:none!important;letter-spacing:-.035em!important;font-weight:500!important}
-  html:root:root:root body footer :is(p,li,span,a,h2,h3,small){font-family:Inter,system-ui,sans-serif!important}
+  html:root:root:root body footer :is(p,li,span,a,h2,h3,small){font-family:'Instrument Sans',system-ui,sans-serif!important}
   /* boutons en pilule partout (même forme que l'accueil) */
   html:root:root:root body #MainContent :is(a.kb,.bt a.p1,.bt a.p2,.vnext a,.vp .btn,.vp .wait button,.vcv .bt a,.vbq a.btn,.vbq button,.vbq .soon a,.vpn .b a,.vpp .vpp-btn,a.button,button.button,.vfo a.kb){border-radius:999px!important;text-transform:none!important;letter-spacing:0!important}
 </style>

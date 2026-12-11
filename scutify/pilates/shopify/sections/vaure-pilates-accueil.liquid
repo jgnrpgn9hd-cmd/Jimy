@@ -1,7 +1,7 @@
 {% comment %}
   Accueil VAURE construit comme une grande marque (mécanique inspirée de sites de marque DTC, aucun texte ni visuel copié).
-  Ordre : ouverture → garanties qui défilent → le problème (chiffre sourcé) → le kit (#vp-boutique) → une pièce, un geste
-  → 4 étapes → Léo → commander (#vp-commander, ancre #vp-attente gardée) → questions → journal.
+  Ordre : ouverture → engagements qui défilent → le constat (chiffre sourcé) → ce qu'il y a dans la boîte (#vp-boutique)
+  → comment ça se passe → Léo → commander (#vp-commander, ancre #vp-attente gardée) → questions → journal.
   Uniquement des faits vrais : pas d'avis, pas de logos presse, pas de chiffres clients.
 {% endcomment %}
 {%- liquid
@@ -16,14 +16,14 @@
 -%}
 <style>
   .vfr{--c:#174E5C;--c2:#3D6F76;--ch:#174E5C;--aq:#85CED1;--aqd:#2E7F84;--cr:#FFFFFF;--sa:#EEF8F8;--sa2:#E8F6F6;--ln:#D6ECED;--w:#fff;
-    background:var(--cr);color:var(--c);font-family:Inter,system-ui,sans-serif;padding:0 0 24px;overflow:hidden}
+    background:var(--cr);color:var(--c);font-family:'Instrument Sans',system-ui,sans-serif;padding:0 0 24px;overflow:hidden}
   .vfr *{box-sizing:border-box}
   .vfr .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,2.6vw,40px)}
   .vfr .blk{margin-top:clamp(56px,7vw,104px)}
   /* étiquette, titres, textes : le même gabarit partout */
-  .vfr .tag{display:inline-block;font:500 11.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ch);background:rgba(133,206,209,.32);padding:7px 11px;border-radius:999px;margin:0 0 18px}
+  .vfr .tag{display:inline-block;font:500 11.5px/1 'Instrument Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ch);background:rgba(133,206,209,.32);padding:7px 11px;border-radius:999px;margin:0 0 18px}
   .vfr .tag.l{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
-  html:root:root:root body #MainContent .vfr h1,html:root:root:root body #MainContent .vfr h2{font-family:'Inter Tight',Inter,sans-serif!important;font-weight:600!important;text-transform:none!important;color:var(--c);margin:0 0 18px;text-wrap:balance}
+  html:root:root:root body #MainContent .vfr h1,html:root:root:root body #MainContent .vfr h2{font-family:'Instrument Sans',sans-serif!important;font-weight:600!important;text-transform:none!important;color:var(--c);margin:0 0 18px;text-wrap:balance}
   html:root:root:root body #MainContent .vfr h1{font-size:clamp(44px,6.4vw,92px)!important;line-height:.98!important;letter-spacing:-.045em!important}
   html:root:root:root body #MainContent .vfr h2{font-size:clamp(30px,3.6vw,50px)!important;line-height:1.04!important;letter-spacing:-.035em!important}
   html:root:root:root:root body #MainContent .vfr h1 em,html:root:root:root:root body #MainContent .vfr h2 em{font-style:normal!important;color:#2E7F84!important;-webkit-text-fill-color:#2E7F84!important}
@@ -36,7 +36,7 @@
   .vfr ul.ck li:before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--aqd) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.5L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
   .vfr .dk ul.ck li{color:#fff}
   /* boutons ronds avec flèche */
-  .vfr .bt{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 26px;border-radius:999px;background:var(--ch);color:#fff!important;text-decoration:none!important;font:600 15px/1 Inter,sans-serif;transition:background .3s,transform .3s}
+  .vfr .bt{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 26px;border-radius:999px;background:var(--ch);color:#fff!important;text-decoration:none!important;font:600 15px/1 'Instrument Sans',sans-serif;transition:background .3s,transform .3s}
   .vfr .bt i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ch);font-style:normal;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
   .vfr .bt:hover{background:var(--c)}
   .vfr .bt:hover i{transform:translateX(4px)}
@@ -64,14 +64,14 @@
   .vfr .hero .vi:before{width:60%;height:60%;left:-12%;top:-10%;background:#E8F6F6}
   .vfr .hero .vi:after{width:50%;height:50%;right:-10%;bottom:-12%;background:#5FB8BC;animation-delay:-6s}
   .vfr .hero .vi .vkc{position:relative;z-index:1;width:min(100%,520px)}
-  .vfr .hero .px{position:absolute;z-index:2;left:22px;bottom:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:16px;padding:12px 16px;font:500 13px/1.3 Inter,sans-serif;color:var(--c)}
-  .vfr .hero .px b{display:block;font:600 22px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+  .vfr .hero .px{position:absolute;z-index:2;left:22px;bottom:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:16px;padding:12px 16px;font:500 13px/1.3 'Instrument Sans',sans-serif;color:var(--c)}
+  .vfr .hero .px b{display:block;font:600 22px/1.1 'Instrument Sans',sans-serif;letter-spacing:-.02em}
   @keyframes vfrB{to{transform:translate(8%,10%) scale(1.12)}}
   /* 2. garanties qui défilent */
   .vfr .mq{margin-top:clamp(20px,3vw,36px);border-radius:999px;background:rgba(133,206,209,.28);overflow:hidden;padding:15px 0}
   .vfr .mq .tr{display:flex;width:max-content;animation:vfrM 38s linear infinite}
   .vfr .mq:hover .tr{animation-play-state:paused}
-  .vfr .mq span{display:inline-flex;align-items:center;gap:10px;padding:0 26px;font:600 12.5px/1 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--c);white-space:nowrap;border-right:1px solid rgba(23,78,92,.18)}
+  .vfr .mq span{display:inline-flex;align-items:center;gap:10px;padding:0 26px;font:600 12.5px/1 'Instrument Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--c);white-space:nowrap;border-right:1px solid rgba(23,78,92,.18)}
   .vfr .mq span:before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid var(--aqd);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.2L11.5 5.8' fill='none' stroke='%23174E5C' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
   @keyframes vfrM{to{transform:translateX(-50%)}}
   /* 3. le problème */
@@ -80,12 +80,12 @@
   .vfr .pb .vi .duo img{position:absolute;max-width:none!important;height:auto;filter:drop-shadow(0 26px 30px rgba(23,78,92,.22))}
   .vfr .pb .vi .duo img:nth-child(1){width:86%;left:0;top:6%}
   .vfr .pb .vi .duo img:nth-child(2){width:44%;right:0;bottom:4%}
-  .vfr .pb .big{font:600 clamp(64px,8vw,112px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.05em;color:var(--aqd);margin:0 0 6px}
+  .vfr .pb .big{font:600 clamp(64px,8vw,112px)/1 'Instrument Sans',sans-serif;letter-spacing:-.05em;color:var(--aqd);margin:0 0 6px}
   /* 4. le kit */
   .vfr .kit{background:var(--sa)}
   .vfr .kit .vi{background:var(--aq);order:-1}
   .vfr .kit .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin:0 0 22px}
-  .vfr .kit .price b{font:600 40px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;color:var(--c)}
+  .vfr .kit .price b{font:600 40px/1 'Instrument Sans',sans-serif;letter-spacing:-.03em;color:var(--c)}
   .vfr .kit .price span{font-size:14px;color:var(--c2)}
   .vfr .kit .acts{display:flex;gap:12px;flex-wrap:wrap}
   /* 5. une pièce, un geste */
@@ -98,7 +98,7 @@
   .vfr .pcs .pc .im{aspect-ratio:1.25;display:grid;place-items:center;background:#E8F6F6;border-radius:14px;overflow:hidden}
   .vfr .pcs .pc img{width:78%;height:78%;object-fit:contain;max-width:none!important;filter:drop-shadow(0 10px 12px rgba(23,78,92,.2));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
   .vfr .pcs .pc:hover img{transform:scale(1.07) rotate(-3deg)}
-  .vfr .pcs .pc b{font:600 15.5px/1.2 'Inter Tight',Inter,sans-serif;color:var(--c)}
+  .vfr .pcs .pc b{font:600 15.5px/1.2 'Instrument Sans',sans-serif;color:var(--c)}
   .vfr .pcs .pc small{font-size:13px;line-height:1.4;color:var(--c2)}
   /* 6. étapes */
   .vfr .sth{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px;flex-wrap:wrap}
@@ -114,14 +114,14 @@
   .vfr .st p b{font-weight:600}
   /* 7. Léo */
   .vfr .leo .vi{background:var(--ch);color:#fff;align-content:center;justify-items:start;padding:clamp(32px,5vw,72px)}
-  .vfr .leo blockquote{margin:0;font:500 clamp(26px,2.8vw,40px)/1.18 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em;color:#fff;max-width:520px}
-  .vfr .leo blockquote span{display:block;margin-top:22px;font:500 13px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--aq)}
+  .vfr .leo blockquote{margin:0;font:500 clamp(26px,2.8vw,40px)/1.18 'Instrument Sans',sans-serif;letter-spacing:-.025em;color:#fff;max-width:520px}
+  .vfr .leo blockquote span{display:block;margin-top:22px;font:500 13px/1 'Instrument Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--aq)}
   .vfr .leo .vi img{position:absolute;right:-30px;bottom:-30px;width:46%;max-width:none!important;opacity:.95;filter:drop-shadow(0 20px 26px rgba(0,0,0,.35))}
   /* 8. commander */
   .vfr .wt{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;background:var(--sa2);border-radius:28px;padding:clamp(28px,4vw,56px);gap:24px;position:relative;overflow:hidden}
   .vfr .wt ul.ck{margin-bottom:22px}
   .vfr .wt .row{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px;max-width:520px;box-shadow:0 10px 30px -18px rgba(23,78,92,.4)}
-  .vfr .wt input[type=email]{flex:1;min-width:0;border:0;background:transparent;padding:0 18px;font:400 15.5px Inter,sans-serif;color:var(--c);outline:none}
+  .vfr .wt input[type=email]{flex:1;min-width:0;border:0;background:transparent;padding:0 18px;font:400 15.5px 'Instrument Sans',sans-serif;color:var(--c);outline:none}
   .vfr .wt button{border:0;cursor:pointer}
   .vfr .wt .msg{margin-top:12px;font-size:14px}
   .vfr .wt .vi{position:relative;height:100%;min-height:260px}
@@ -132,7 +132,7 @@
   /* 9. questions */
   .vfr .faq{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,80px);align-items:start}
   .vfr .faq details{border-bottom:1px solid rgba(23,78,92,.16)}
-  .vfr .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:600 17px/1.35 'Inter Tight',Inter,sans-serif;color:var(--c)}
+  .vfr .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:600 17px/1.35 'Instrument Sans',sans-serif;color:var(--c)}
   .vfr .faq summary::-webkit-details-marker{display:none}
   .vfr .faq summary:after{content:"";flex:none;width:10px;height:10px;margin-top:5px;border-right:1.6px solid var(--c);border-bottom:1.6px solid var(--c);transform:rotate(45deg);transition:transform .35s}
   .vfr .faq details[open] summary:after{transform:rotate(-135deg);margin-top:9px}
@@ -147,7 +147,7 @@
   .vfr .jr a:hover .im img{transform:scale(1.06) rotate(-3deg)}
   .vfr .jr .t{padding:20px 22px 24px}
   .vfr .jr small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c2)}
-  .vfr .jr b{display:block;margin-top:10px;font:600 20px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+  .vfr .jr b{display:block;margin-top:10px;font:600 20px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.02em}
   .vfr .jr span{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;border-bottom:1px solid currentColor}
   .vfr .safe{margin-top:22px;font-size:13px;line-height:1.55;color:var(--c2);max-width:620px}
 
@@ -177,7 +177,7 @@
   .vfr .jr .im{background:var(--sa2)}
   .vfr .bt:hover{background:var(--aqd)}
   .vfr .bt.o{border-color:var(--c)}
-  html:root:root:root body #MainContent .vfr button.bt{border:0!important;box-shadow:none!important;outline-offset:3px;border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font:600 15px/1 Inter,sans-serif!important;background:var(--ch)!important;padding:8px 8px 8px 22px!important;min-height:0!important}
+  html:root:root:root body #MainContent .vfr button.bt{border:0!important;box-shadow:none!important;outline-offset:3px;border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font:500 15.5px/1 'Instrument Sans',sans-serif!important;background:var(--ch)!important;padding:17px 28px!important;min-height:0!important}
   html:root:root:root body #MainContent .vfr .wt input[type=email]{border:0!important;box-shadow:none!important;background:transparent!important}
   /* apparition */
   .vfr.js .fv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -204,163 +204,172 @@
     .vfr .wt .bt{justify-content:space-between}
   }
   @media (prefers-reduced-motion:reduce){.vfr .mq .tr,.vfr .hero .vi:before,.vfr .hero .vi:after{animation:none}.vfr.js .fv{opacity:1;transform:none}}
+  /* ===== version « moins IA » (12/12) : une police, peu d'effets, chaque image une fois ===== */
+  html:root:root:root body #MainContent .vfr h1,html:root:root:root body #MainContent .vfr h2{font-family:'Instrument Sans',sans-serif!important;font-weight:500!important}
+  html:root:root:root body #MainContent .vfr h1{font-size:clamp(42px,5.6vw,80px)!important;line-height:1.02!important;letter-spacing:-.03em!important}
+  html:root:root:root body #MainContent .vfr h2{font-size:clamp(28px,3vw,42px)!important;line-height:1.1!important;letter-spacing:-.02em!important}
+  .vfr,.vfr p,.vfr small,.vfr b,.vfr summary,.vfr a{font-family:'Instrument Sans',sans-serif}
+  .vfr p{font-size:17px;color:var(--c2)}
+  .vfr .bt{padding:17px 28px!important;gap:0;font:500 15.5px/1 'Instrument Sans',sans-serif!important}
+  .vfr .bt i{display:none}
+  .vfr .acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:10px}
+  .vfr .lk{color:var(--c);font-weight:500;font-size:15.5px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+  .vfr .lk:hover{color:var(--aqd)}
+  .vfr .hero .meta{display:block;font-size:14px;color:var(--c2);margin-top:26px}
+  .vfr .hero .vi{background:var(--sa2)}
+  .vfr .mq{padding:13px 0}
+  .vfr .mq span{font:500 13px/1 'Instrument Sans',sans-serif;letter-spacing:0;text-transform:none;border-right:0;padding:0 18px}
+  .vfr .mq span:before{content:"·";width:auto;height:auto;border:0;background:none;color:var(--aqd);margin-right:18px;font-size:18px}
+  .vfr .pb2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:start;padding:clamp(8px,2vw,24px) 0}
+  .vfr .pb2 .n{font:500 clamp(90px,13vw,190px)/.85 'Instrument Sans',sans-serif;letter-spacing:-.05em;color:var(--aqd)}
+  .vfr .pb2 p{max-width:600px}
+  .vfr .src{font-style:normal;font-size:13px}
+  .vfr .kit2 .tx{justify-content:center}
+  .vfr .kit2 .note{font-size:14px;margin-top:18px}
+  .vfr .kit2 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin:8px 0 22px}
+  .vfr .kit2 .price b{font:500 38px/1 'Instrument Sans',sans-serif;letter-spacing:-.02em;color:var(--c)}
+  .vfr .kit2 .price span{font-size:14px;color:var(--c2)}
+  .vfr .kit2 .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:clamp(16px,2.4vw,32px);background:var(--sa);align-content:center}
+  .vfr .kit2 .pc{background:#fff;border-radius:16px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px}
+  .vfr .kit2 .pc .im{aspect-ratio:1.2;display:grid;place-items:center;background:var(--sa2);border-radius:10px;margin-bottom:8px;overflow:hidden}
+  .vfr .kit2 .pc img{width:72%;height:72%;object-fit:contain;max-width:none!important}
+  .vfr .kit2 .pc b{font-weight:500;font-size:15px;color:var(--c)}
+  .vfr .kit2 .pc small{font-size:13px;color:var(--c2)}
+  .vfr .st2{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ln)}
+  .vfr .st2 li{padding:26px 24px 8px 0;border-right:1px solid var(--ln);margin-right:24px}
+  .vfr .st2 li:last-child{border-right:0;margin-right:0}
+  .vfr .st2 span{display:block;font-size:13px;color:var(--aqd);margin-bottom:28px}
+  .vfr .st2 b{display:block;font-weight:500;font-size:19px;color:var(--c);margin-bottom:8px}
+  .vfr .st2 p{font-size:15px;margin:0}
+  .vfr .leo2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);border-top:1px solid var(--ln);padding-top:clamp(32px,4vw,56px)}
+  .vfr .leo2 p{max-width:620px}
+  .vfr .leo2 .sig{font-size:15px;color:var(--c);margin-top:22px}
+  .vfr .leo2 .sig a{color:var(--c);text-decoration:underline;text-underline-offset:3px}
+  .vfr .buy{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--sa2);border-radius:24px;padding:clamp(28px,4vw,52px)}
+  .vfr .buy h2{margin-bottom:8px!important}
+  .vfr .buy p{margin:0}
+  .vfr .sth{align-items:baseline}
+  .vfr .jr a:hover,.vfr .st:hover{transform:none}
+  .vfr .jr .t{padding:18px 20px 22px}
+  .vfr .jr b{font-weight:500;font-size:18px}
+  @media (max-width:989px){
+    .vfr .pb2,.vfr .leo2{grid-template-columns:1fr}
+    .vfr .st2{grid-template-columns:1fr 1fr}
+    .vfr .st2 li:nth-child(2){border-right:0;margin-right:0}
+    .vfr .kit2 .pg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:560px){.vfr .st2{grid-template-columns:1fr}.vfr .st2 li{border-right:0;margin-right:0;border-bottom:1px solid var(--ln);padding:20px 0}.vfr .st2 span{margin-bottom:10px}}
 </style>
 
 <div class="vfr" id="vp-accueil">
-  {%- comment -%} 1. Ouverture {%- endcomment -%}
   <div class="wrap">
+    {%- comment -%} 1. Ouverture {%- endcomment -%}
     <section class="hero" aria-label="Ouverture">
       <div class="tx">
-        <span class="tag fv">Pilates à la maison</span>
-        <h1 class="fv" style="--d:.08s">Tout le Pilates. <em>Un seul kit.</em></h1>
-        <p class="fv" style="--d:.16s">Le matériel d'un cours de Pilates au sol, pour le prix de deux séances en studio. Respire, aligne-toi, renforce-toi : chez toi, quand tu veux.</p>
-        <div class="fv acts" style="--d:.24s;display:flex;gap:12px;flex-wrap:wrap">{% render 'vaure-ajout-panier', texte: 'Je commande mon kit' %}<a class="bt o" href="#vp-boutique">Découvrir le kit</a></div>
-        <div class="meta fv" style="--d:.32s"><span>49,90 € une seule fois</span><span>Sans abonnement</span><span>Retours sous 30 jours</span></div>
+        <h1 class="fv">Ton cours de Pilates, <em>à la maison.</em></h1>
+        <p class="fv" style="--d:.1s">Petit ballon, cercle, 3 bandes en tissu, brique, 2 sliders et rouleau : tout le matériel d'un cours au sol, dans une seule couleur chocolat.</p>
+        <div class="acts fv" style="--d:.18s">{% render 'vaure-ajout-panier', texte: 'Commander · 49,90 €', sans_fleche: true %}<a class="lk" href="#vp-boutique">Voir ce qu'il y a dedans</a></div>
+        <p class="meta fv" style="--d:.26s">Sans abonnement · Livraison suivie · Retours sous 30 jours</p>
       </div>
-      <div class="vi fv" style="--d:.1s">
-        {% render 'vaure-kit-composition' %}
-        <div class="px"><b>49,90 €</b>Le kit complet, couleur chocolat</div>
-      </div>
+      <div class="vi fv" style="--d:.08s">{% render 'vaure-kit-composition' %}</div>
     </section>
 
-    {%- comment -%} 2. Garanties qui défilent {%- endcomment -%}
+    {%- comment -%} 2. Engagements qui défilent {%- endcomment -%}
     <div class="mq" aria-label="Nos engagements">
       <div class="tr">
         {%- for k in (1..2) -%}
-          <span>Une seule couleur chocolat</span><span>Un seul prix, sans abonnement</span><span>Retours sous 30 jours</span><span>Paiement sécurisé</span><span>Livraison suivie</span><span>Réponse sous 24 h ouvrées</span><span>Pas de faux avis, pas de fausse promo</span>
+          <span>Livraison suivie</span><span>Paiement sécurisé</span><span>Retours sous 30 jours</span><span>Sans abonnement</span><span>Réponse sous 24 h ouvrées</span><span>Une seule couleur, chocolat</span>
         {%- endfor -%}
       </div>
     </div>
 
-    {%- comment -%} 3. Le problème {%- endcomment -%}
-    <section class="blk card split pb" aria-label="Le problème">
-      <div class="tx">
-        <span class="tag fv">Le problème, ce n'est pas toi</span>
-        <div class="big fv" style="--d:.06s" aria-hidden="true">20 %</div>
-        <h2 class="fv" style="--d:.1s">des femmes seulement font le renforcement musculaire <em>recommandé.</em></h2>
-        <p class="fv" style="--d:.16s">Le studio coûte 25 à 35 € la séance, les horaires ne collent pas avec les journées chargées, et les accessoires achetés au hasard finissent au fond d'un placard. Ce n'est pas une question de volonté, c'est une question d'organisation.</p>
-        <p class="src fv" style="--d:.2s">Santé publique France, Baromètre de Santé publique France 2021.</p>
-        <div class="fv" style="--d:.26s;margin-top:18px"><a class="bt" href="#vp-boutique">Je découvre le kit <i>→</i></a></div>
-      </div>
-      <div class="vi fv">
-        <div class="duo"><img src="{{ i_cercle }}" alt="" loading="lazy" width="600" height="600"><img src="{{ i_ballon }}" alt="" loading="lazy" width="600" height="600"></div>
+    {%- comment -%} 3. Le constat (chiffre sourcé) {%- endcomment -%}
+    <section class="blk pb2" aria-label="Le constat">
+      <div class="n fv">20&nbsp;%</div>
+      <div class="fv" style="--d:.08s">
+        <h2>des femmes seulement font le renforcement musculaire recommandé.</h2>
+        <p>Le studio coûte 25 à 35 € la séance, les horaires ne collent pas toujours, et les accessoires achetés un par un finissent au fond d'un placard. L'idée de VAURE est simple : tout le matériel au même endroit, prêt à sortir.</p>
+        <p class="src">Source : Santé publique France, Baromètre 2021.</p>
       </div>
     </section>
 
-    {%- comment -%} 4. Le kit {%- endcomment -%}
-    <section class="blk card split kit" id="vp-boutique" aria-label="Le kit VAURE">
+    {%- comment -%} 4. Le kit : ce qu'il y a dans la boîte {%- endcomment -%}
+    <section class="blk card split kit2" id="vp-boutique" aria-label="Le kit VAURE">
       <div class="tx">
-        <span class="tag fv">Simple, beau, complet</span>
-        <h2 class="fv" style="--d:.06s">Le kit VAURE, <em>c'est quoi&nbsp;?</em></h2>
-        <p class="fv" style="--d:.12s">Les accessoires d'un cours de Pilates au sol : un petit ballon, un cercle, 3 bandes en tissu, une brique, 2 sliders et un rouleau. Tout est assorti, dans une seule couleur chocolat.</p>
-        <ul class="ck fv" style="--d:.18s">
-          <li>De quoi travailler tout le corps : abdos, cuisses, fessiers, bras et dos.</li>
-          <li>Assez beau pour rester dans le salon.</li>
-          <li>Tout se range dans une boîte.</li>
-        </ul>
-        <div class="price fv" style="--d:.22s"><b>49,90&nbsp;€</b><span>une seule fois, sans abonnement</span></div>
-        <div class="acts fv" style="--d:.26s">{% render 'vaure-ajout-panier' %}<a class="bt o" href="/products/kit-pilates-vaure">Voir le détail</a></div>
-      </div>
-      <div class="vi fv">{% render 'vaure-kit-composition' %}</div>
-    </section>
-
-    {%- comment -%} 5. Une pièce, un geste {%- endcomment -%}
-    <div class="pcsw blk">
-    <section class="card split pcs" aria-label="Les pièces du kit">
-      <div class="tx">
-        <span class="tag fv">Chaque pièce a son rôle</span>
-        <h2 class="fv" style="--d:.06s">Une pièce, <em>un geste.</em></h2>
-        <p class="fv" style="--d:.12s">Pas d'accessoire gadget : chaque pièce sert un mouvement précis du Pilates au sol. Tu n'as rien d'autre à acheter, à part un tapis si tu n'en as pas.</p>
-        <div class="fv" style="--d:.18s;margin-top:14px"><a class="bt" href="/blogs/journal/accessoires-pilates">À quoi sert chaque accessoire <i>→</i></a></div>
+        <h2 class="fv">Ce qu'il y a dans la boîte</h2>
+        <p class="fv" style="--d:.08s">Tous les accessoires, dans la même teinte chocolat. De quoi travailler les abdos, les cuisses, les fessiers, les bras et le dos, sur un simple tapis.</p>
+        <div class="price fv" style="--d:.14s"><b>49,90&nbsp;€</b><span>une seule fois, sans abonnement</span></div>
+        <div class="acts fv" style="--d:.2s">{% render 'vaure-ajout-panier', sans_fleche: true %}<a class="lk" href="/products/kit-pilates-vaure">Voir le détail</a></div>
+        <p class="note fv" style="--d:.24s">Le tapis n'est pas inclus : celui que tu as déjà fera très bien l'affaire.</p>
       </div>
       <div class="pg">
-        <div class="pc fv"><div class="im"><img src="{{ i_ballon }}" alt="" loading="lazy"></div><b>Le petit ballon</b><small>Abdos et intérieur des cuisses.</small></div>
-        <div class="pc fv" style="--d:.06s"><div class="im"><img src="{{ i_cercle }}" alt="" loading="lazy"></div><b>Le cercle</b><small>Bras, cuisses et gainage.</small></div>
-        <div class="pc fv" style="--d:.12s"><div class="im"><img src="{{ i_taupe }}" alt="" loading="lazy"></div><b>Les 3 bandes</b><small>Fessiers et cuisses.</small></div>
-        <div class="pc fv" style="--d:.18s"><div class="im"><img src="{{ i_brique }}" alt="" loading="lazy"></div><b>La brique</b><small>Bien se placer, s'aider dans les étirements.</small></div>
-        <div class="pc fv" style="--d:.24s"><div class="im"><img src="{{ i_sliders }}" alt="" loading="lazy"></div><b>Les 2 sliders</b><small>Glisser au sol, travailler le gainage.</small></div>
-        <div class="pc fv" style="--d:.3s"><div class="im"><img src="{{ i_rouleau }}" alt="" loading="lazy"></div><b>Le rouleau</b><small>S'étirer et relâcher le dos.</small></div>
+        <div class="pc fv"><div class="im"><img src="{{ i_ballon }}" alt="Le petit ballon" loading="lazy"></div><b>Le petit ballon</b><small>Abdos et intérieur des cuisses</small></div>
+        <div class="pc fv" style="--d:.05s"><div class="im"><img src="{{ i_cercle }}" alt="Le cercle" loading="lazy"></div><b>Le cercle</b><small>Bras, cuisses, gainage</small></div>
+        <div class="pc fv" style="--d:.1s"><div class="im"><img src="{{ i_taupe }}" alt="Les bandes en tissu" loading="lazy"></div><b>3 bandes en tissu</b><small>Fessiers et cuisses</small></div>
+        <div class="pc fv" style="--d:.15s"><div class="im"><img src="{{ i_brique }}" alt="La brique" loading="lazy"></div><b>La brique</b><small>Se placer, s'étirer</small></div>
+        <div class="pc fv" style="--d:.2s"><div class="im"><img src="{{ i_sliders }}" alt="Les sliders" loading="lazy"></div><b>2 sliders</b><small>Glisser, gainer</small></div>
+        <div class="pc fv" style="--d:.25s"><div class="im"><img src="{{ i_rouleau }}" alt="Le rouleau" loading="lazy"></div><b>Le rouleau</b><small>Relâcher le dos</small></div>
       </div>
     </section>
-    </div>
 
-    {%- comment -%} 6. Les étapes {%- endcomment -%}
+    {%- comment -%} 5. Comment ça se passe {%- endcomment -%}
     <section class="blk" aria-label="Comment ça se passe">
-      <div class="sth">
-        <h2 class="fv">Ton kit. Ton tapis. <em>C'est parti&nbsp;!</em></h2>
-        <a class="bt o fv" href="#vp-boutique">Découvrir le kit</a>
-      </div>
-      <div class="steps">
-        <div class="st fv"><div class="im"><img src="{{ i_rouleau }}" alt="" loading="lazy"></div><small>Étape n°1</small><p><b>Déroule un tapis</b> dans un coin du salon</p></div>
-        <div class="st fv" style="--d:.08s"><div class="im"><img src="{{ i_ballon }}" alt="" loading="lazy"></div><small>Étape n°2</small><p><b>Choisis 2 ou 3 pièces</b> du kit</p></div>
-        <div class="st fv" style="--d:.16s"><div class="im"><img src="{{ i_cercle }}" alt="" loading="lazy"></div><small>Étape n°3</small><p><b>Bouge 15 minutes</b>, à ton rythme</p></div>
-        <div class="st fv" style="--d:.24s"><div class="im"><img src="{{ i_brique }}" alt="" loading="lazy"></div><small>Étape n°4</small><p><b>Range tout</b> dans sa boîte</p></div>
+      <h2 class="fv">Comment ça se passe</h2>
+      <ol class="st2">
+        <li class="fv"><span>01</span><b>Déroule ton tapis</b><p>Un coin du salon suffit, pas besoin de plus de place.</p></li>
+        <li class="fv" style="--d:.06s"><span>02</span><b>Prends 2 ou 3 pièces</b><p>Le ballon et le cercle pour commencer, par exemple.</p></li>
+        <li class="fv" style="--d:.12s"><span>03</span><b>Bouge 15 minutes</b><p>À ton rythme, le matin ou le soir, quand ça t'arrange.</p></li>
+        <li class="fv" style="--d:.18s"><span>04</span><b>Range tout</b><p>Tout retourne dans sa boîte, le salon reste rangé.</p></li>
+      </ol>
+    </section>
+
+    {%- comment -%} 6. Léo {%- endcomment -%}
+    <section class="blk leo2" aria-label="Pourquoi VAURE">
+      <h2 class="fv">Pourquoi j'ai créé VAURE</h2>
+      <div class="fv" style="--d:.08s">
+        <p>Je fais de la muscu depuis des années. Ce que ça m'a appris, c'est que les résultats viennent de la régularité, pas d'une grosse séance de temps en temps.</p>
+        <p>Le Pilates, c'est pareil. Mais entre le prix du studio et le matériel à chercher pièce par pièce, beaucoup abandonnent avant d'avoir commencé. J'ai voulu un kit complet, joli, qu'on a envie de laisser dans le salon et donc d'utiliser.</p>
+        <p class="sig">Léo, fondateur de VAURE · <a href="/pages/notre-histoire">Lire notre histoire</a></p>
       </div>
     </section>
 
-    {%- comment -%} 7. Léo {%- endcomment -%}
-    <section class="blk card split leo" aria-label="Notre histoire">
-      <div class="tx">
-        <span class="tag fv">Une histoire simple</span>
-        <h2 class="fv" style="--d:.06s">Bonjour, <em>moi c'est Léo.</em></h2>
-        <p class="fv" style="--d:.12s">Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps, c'est la régularité. J'ai créé VAURE pour rendre le Pilates simple à la maison : le bon matériel, beau, prêt à servir.</p>
-        <ul class="ck fv" style="--d:.18s">
-          <li>Un seul prix, sans abonnement.</li>
-          <li>Pas de faux avis, pas de fausse promo.</li>
-          <li>Une réponse sous 24 h ouvrées.</li>
-        </ul>
-        <div class="fv" style="--d:.24s"><a class="bt" href="/pages/notre-histoire">Découvrir notre histoire <i>→</i></a></div>
-      </div>
-      <div class="vi fv">
-        <blockquote>« Ce qui change vraiment les choses, c'est la régularité. »<span>Léo, fondateur de VAURE</span></blockquote>
-        <img src="{{ i_ballon }}" alt="" loading="lazy">
-      </div>
-    </section>
-
-    {%- comment -%} 8. Commander {%- endcomment -%}
-    <section class="blk wt" id="vp-commander" aria-label="Commander le kit">
+    {%- comment -%} 7. Commander {%- endcomment -%}
+    <section class="blk buy" id="vp-commander" aria-label="Commander le kit">
       <div>
         <span id="vp-attente" aria-hidden="true"></span>
-        <span class="tag fv">Prête à commencer&nbsp;?</span>
-        <h2 class="fv" style="--d:.06s">Ton rituel Pilates <em>commence ici.</em></h2>
-        <ul class="ck fv" style="--d:.12s">
-          <li>Le kit complet, couleur chocolat : 49,90&nbsp;€, une seule fois.</li>
-          <li>Livraison suivie, paiement sécurisé.</li>
-          <li>30 jours après réception pour changer d'avis.</li>
-        </ul>
-        <div class="fv" style="--d:.18s;display:flex;gap:12px;flex-wrap:wrap">{% render 'vaure-ajout-panier', texte: 'Ajouter le kit au panier' %}<a class="bt o" href="/products/kit-pilates-vaure">Voir le détail</a></div>
+        <h2 class="fv">Le kit VAURE, 49,90&nbsp;€</h2>
+        <p class="fv" style="--d:.06s">Livraison suivie, paiement sécurisé, et 30 jours après réception pour changer d'avis.</p>
       </div>
-      <div class="vi fv" aria-hidden="true"><img src="{{ i_cercle }}" alt="" loading="lazy"><img src="{{ i_brique }}" alt="" loading="lazy"><img src="{{ i_sliders }}" alt="" loading="lazy"></div>
+      <div class="fv" style="--d:.12s">{% render 'vaure-ajout-panier', texte: 'Ajouter au panier', sans_fleche: true %}</div>
     </section>
 
-    {%- comment -%} 9. Questions {%- endcomment -%}
+    {%- comment -%} 8. Questions {%- endcomment -%}
     <section class="blk faq" aria-label="Questions fréquentes">
       <div>
-        <span class="tag fv">Questions fréquentes</span>
-        <h2 class="fv" style="--d:.06s">Tu hésites encore&nbsp;? <em>Voici les réponses.</em></h2>
+        <h2 class="fv">Questions fréquentes</h2>
         <a class="more fv" href="/pages/questions-frequentes">Toutes les questions</a>
       </div>
       <div>
-        <details class="fv"><summary>Je suis débutante, c'est pour moi&nbsp;?</summary><p>Oui. Les accessoires du kit servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi, à ton rythme.</p></details>
-        <details class="fv"><summary>Le tapis est inclus&nbsp;?</summary><p>Non, le tapis n'est pas dans le kit. Un tapis de sol que tu as déjà, ou une serviette épaisse, suffit pour commencer.</p></details>
+        <details class="fv"><summary>Je débute, c'est pour moi&nbsp;?</summary><p>Oui. Les accessoires servent aux mouvements de base du Pilates au sol, ceux qu'on apprend en premier.</p></details>
+        <details class="fv"><summary>Le tapis est inclus&nbsp;?</summary><p>Non. Un tapis de sol que tu as déjà, ou une serviette épaisse, suffit pour commencer.</p></details>
         <details class="fv"><summary>J'ai un petit appartement, j'ai la place&nbsp;?</summary><p>La place d'un tapis suffit. Après la séance, tout se range dans une boîte.</p></details>
-        <details class="fv"><summary>Est-ce que ça remplace un cours en studio&nbsp;?</summary><p>Non, ce n'est pas le but. VAURE te permet de pratiquer chez toi entre deux cours, ou quand le studio n'est pas possible.</p></details>
+        <details class="fv"><summary>Ça remplace un cours en studio&nbsp;?</summary><p>Non, ce n'est pas le but. VAURE sert à pratiquer chez toi entre deux cours, ou quand le studio n'est pas possible.</p></details>
         <details class="fv"><summary>Et si le kit ne me convient pas&nbsp;?</summary><p>Tu as 30 jours après réception pour changer d'avis. Les délais de livraison sont indiqués avant la commande.</p></details>
-        <details class="fv"><summary>Je peux l'offrir&nbsp;?</summary><p>Oui, c'est une belle idée cadeau pour une amie qui aime le Pilates ou qui veut s'y mettre. Tu peux le faire livrer directement chez la personne : il suffit d'indiquer son adresse au moment de la commande.</p></details>
-        <details class="fv"><summary>Il y a des précautions à prendre&nbsp;?</summary><p>Commence toujours par quelques minutes d'échauffement. En cas de grossesse, de douleur ou de problème de dos, demande l'avis d'un professionnel de santé avant de commencer.</p></details>
+        <details class="fv"><summary>Je peux l'offrir&nbsp;?</summary><p>Oui. Tu peux le faire livrer directement chez la personne : il suffit d'indiquer son adresse au moment de la commande.</p></details>
+        <details class="fv"><summary>Il y a des précautions à prendre&nbsp;?</summary><p>Commence par quelques minutes d'échauffement. En cas de grossesse, de douleur ou de problème de dos, demande l'avis d'un professionnel de santé avant de commencer.</p></details>
       </div>
     </section>
 
-    {%- comment -%} 10. Journal {%- endcomment -%}
+    {%- comment -%} 9. Journal {%- endcomment -%}
     <section class="blk" aria-label="Le journal">
       <div class="sth">
-        <div><span class="tag fv">Le journal</span><h2 class="fv" style="--d:.06s">Comprendre <em>avant de bouger.</em></h2></div>
-        <a class="bt o fv" href="/blogs/journal">Tous les articles</a>
+        <h2 class="fv">Le journal</h2>
+        <a class="lk fv" href="/blogs/journal">Tous les articles</a>
       </div>
       <div class="jr">
-        <a class="fv" href="/blogs/journal/debuter-pilates-maison"><div class="im"><img src="{{ i_brique }}" alt="" loading="lazy"></div><div class="t"><small>Bien commencer</small><b>Débuter le Pilates à la maison : le guide simple</b><span>Lire l'article</span></div></a>
-        <a class="fv" style="--d:.08s" href="/blogs/journal/accessoires-pilates"><div class="im"><img src="{{ i_cercle }}" alt="" loading="lazy"></div><div class="t"><small>Le matériel</small><b>Les accessoires du Pilates, et à quoi ils servent</b><span>Lire l'article</span></div></a>
-        <a class="fv" style="--d:.16s" href="/blogs/journal/15-minutes-par-jour"><div class="im"><img src="{{ i_sliders }}" alt="" loading="lazy"></div><div class="t"><small>La régularité</small><b>Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps</b><span>Lire l'article</span></div></a>
+        <a class="fv" href="/blogs/journal/debuter-pilates-maison"><div class="im"><img src="{{ i_brique }}" alt="" loading="lazy"></div><div class="t"><small>Bien commencer</small><b>Débuter le Pilates à la maison : le guide simple</b></div></a>
+        <a class="fv" style="--d:.08s" href="/blogs/journal/accessoires-pilates"><div class="im"><img src="{{ i_cercle }}" alt="" loading="lazy"></div><div class="t"><small>Le matériel</small><b>Les accessoires du Pilates, et à quoi ils servent</b></div></a>
+        <a class="fv" style="--d:.16s" href="/blogs/journal/15-minutes-par-jour"><div class="im"><img src="{{ i_sliders }}" alt="" loading="lazy"></div><div class="t"><small>La régularité</small><b>Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps</b></div></a>
       </div>
       <p class="safe">VAURE parle de posture, de tonus et de bien-être, jamais de promesse médicale.</p>
     </section>

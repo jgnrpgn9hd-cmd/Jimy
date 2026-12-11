@@ -1,40 +1,40 @@
 {%- comment -%}
   VAURE — identité « pro » (direction validée : clair/sombre + une seule couleur chaude, façon CAVATTI, règles d'Enora).
   Palette 70/20/10 : blanc #FFFFFF + noir profond #174E5C (70 %), cacao #3D6F76 = la couleur du kit (20 %), bronze #3FA3A9 (10 %, petits détails).
-  2 polices sans empattements (Enora : pas de police « Chanel » pour du sport) : Inter Tight (titres, logo) + Inter (textes).
+  2 polices sans empattements (Enora : pas de police « Chanel » pour du sport) : Instrument Sans partout depuis le 12/12 (avant : Inter Tight + Inter) (textes).
   Chargé sur toutes les pages : couleurs du thème, titres, boutons, en-tête, pages, journal, panier.
 {%- endcomment -%}
 <script>
   (function () { try { localStorage.removeItem('vaureTheme'); } catch (e) {} document.documentElement.removeAttribute('data-vaure-theme'); })();
 </script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 1000%22 role=%22img%22 aria-label=%22VAURE%22%3E%3Crect width=%221000%22 height=%221000%22 rx=%22220.0%22 fill=%22%231E1712%22/%3E%3Cg fill=%22%23FFFFFF%22%3E%3Crect x=%22389.6%22 y=%22270.0%22 width=%22257.6%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22467.9%22 width=%22180.3%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22665.8%22 width=%22257.6%22 height=%2264.2%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 1000%22 role=%22img%22 aria-label=%22VAURE%22%3E%3Crect width=%221000%22 height=%221000%22 rx=%22220.0%22 fill=%22%23174E5C%22/%3E%3Cg fill=%22%23FFFFFF%22%3E%3Crect x=%22389.6%22 y=%22270.0%22 width=%22257.6%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22467.9%22 width=%22180.3%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22665.8%22 width=%22257.6%22 height=%2264.2%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
-html:root,html .color-scheme-1{--color-background:rgb(248 244 238 / 1.0);--color-background-rgb:248 244 238;--color-foreground:rgb(30 23 18 / 1.0);--color-foreground-rgb:30 23 18;--color-foreground-heading:rgb(30 23 18 / 1.0);--color-foreground-heading-rgb:30 23 18;--color-primary:rgb(122 90 58 / 1.0);--color-primary-rgb:122 90 58;--color-primary-hover:rgb(30 23 18 / 1.0);--color-primary-hover-rgb:30 23 18;--color-border:rgb(231 223 212 / 1.0);--color-border-rgb:231 223 212;--color-primary-button-background:rgb(30 23 18 / 1.0);--color-primary-button-text:rgb(248 244 238 / 1.0);--color-primary-button-border:rgb(30 23 18 / 1.0);--color-primary-button-hover-background:rgb(58 40 32 / 1.0);--color-primary-button-hover-text:rgb(248 244 238 / 1.0);--color-primary-button-hover-border:rgb(58 40 32 / 1.0);--color-secondary-button-text:rgb(30 23 18 / 1.0);--color-secondary-button-border:rgb(30 23 18 / 1.0);--color-secondary-button-hover-background:rgb(30 23 18 / 1.0);--color-secondary-button-hover-text:rgb(248 244 238 / 1.0);--color-secondary-button-hover-border:rgb(30 23 18 / 1.0);--color-input-text:rgb(30 23 18 / 1.0);--color-input-text-rgb:30 23 18;--color-input-border:rgb(220 216 210 / 1.0);--color-variant-border:rgb(231 223 212 / 1.0);--color-variant-text:rgb(30 23 18 / 1.0);--color-variant-text-rgb:30 23 18;--color-input-background:rgb(255 255 255 / 1.0)}
-html .color-scheme-2,html .color-scheme-5{--color-background:rgb(30 23 18 / 1.0);--color-background-rgb:30 23 18;--color-foreground:rgb(243 241 236 / 1.0);--color-foreground-rgb:243 241 236;--color-foreground-heading:rgb(243 241 236 / 1.0);--color-foreground-heading-rgb:243 241 236;--color-primary:rgb(201 167 126 / 1.0);--color-primary-rgb:201 167 126;--color-primary-hover:rgb(243 241 236 / 1.0);--color-primary-hover-rgb:243 241 236;--color-border:rgb(52 48 44 / 1.0);--color-border-rgb:52 48 44;--color-primary-button-background:rgb(248 244 238 / 1.0);--color-primary-button-text:rgb(30 23 18 / 1.0);--color-primary-button-border:rgb(248 244 238 / 1.0);--color-primary-button-hover-background:rgb(201 167 126 / 1.0);--color-primary-button-hover-text:rgb(30 23 18 / 1.0);--color-primary-button-hover-border:rgb(201 167 126 / 1.0);--color-secondary-button-text:rgb(243 241 236 / 1.0);--color-secondary-button-border:rgb(243 241 236 / 1.0);--color-secondary-button-hover-background:rgb(243 241 236 / 1.0);--color-secondary-button-hover-text:rgb(30 23 18 / 1.0);--color-secondary-button-hover-border:rgb(243 241 236 / 1.0);--color-input-text:rgb(30 23 18 / 1.0);--color-input-text-rgb:30 23 18;--color-input-border:rgb(220 216 210 / 1.0);--color-variant-border:rgb(52 48 44 / 1.0);--color-variant-text:rgb(243 241 236 / 1.0);--color-variant-text-rgb:243 241 236;--color-input-background:rgb(32 29 26 / 1.0)}
-html .color-scheme-3,html .color-scheme-4{--color-background:rgb(240 233 224 / 1.0);--color-background-rgb:240 233 224;--color-foreground:rgb(30 23 18 / 1.0);--color-foreground-rgb:30 23 18;--color-foreground-heading:rgb(30 23 18 / 1.0);--color-foreground-heading-rgb:30 23 18;--color-primary:rgb(122 90 58 / 1.0);--color-primary-rgb:122 90 58;--color-primary-hover:rgb(30 23 18 / 1.0);--color-primary-hover-rgb:30 23 18;--color-border:rgb(231 223 212 / 1.0);--color-border-rgb:231 223 212;--color-primary-button-background:rgb(30 23 18 / 1.0);--color-primary-button-text:rgb(248 244 238 / 1.0);--color-primary-button-border:rgb(30 23 18 / 1.0);--color-primary-button-hover-background:rgb(58 40 32 / 1.0);--color-primary-button-hover-text:rgb(248 244 238 / 1.0);--color-primary-button-hover-border:rgb(58 40 32 / 1.0);--color-secondary-button-text:rgb(30 23 18 / 1.0);--color-secondary-button-border:rgb(30 23 18 / 1.0);--color-secondary-button-hover-background:rgb(30 23 18 / 1.0);--color-secondary-button-hover-text:rgb(240 233 224 / 1.0);--color-secondary-button-hover-border:rgb(30 23 18 / 1.0);--color-input-text:rgb(30 23 18 / 1.0);--color-input-text-rgb:30 23 18;--color-input-border:rgb(220 216 210 / 1.0);--color-variant-border:rgb(231 223 212 / 1.0);--color-variant-text:rgb(30 23 18 / 1.0);--color-variant-text-rgb:30 23 18;--color-input-background:rgb(255 255 255 / 1.0)}
-  html:root{--font-heading--family:'Inter Tight',Inter,system-ui,sans-serif;--font-heading--weight:600;--font-heading--style:normal;
-    --font-body--family:Inter,system-ui,sans-serif;--font-subheading--family:Inter,system-ui,sans-serif;--font-accent--family:Inter,system-ui,sans-serif}
-  html body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  #MainContent h1,#MainContent .h1,#MainContent h2,#MainContent .h2,#MainContent h3,#MainContent .h3{font-family:'Inter Tight',Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;font-style:normal}
-  #MainContent .rte h2,#MainContent .rte h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.02em}
+html:root,html .color-scheme-1{--color-background:rgb(255 255 255 / 1.0);--color-background-rgb:248 244 238;--color-foreground:rgb(23 78 92 / 1.0);--color-foreground-rgb:30 23 18;--color-foreground-heading:rgb(23 78 92 / 1.0);--color-foreground-heading-rgb:30 23 18;--color-primary:rgb(46 127 132 / 1.0);--color-primary-rgb:122 90 58;--color-primary-hover:rgb(23 78 92 / 1.0);--color-primary-hover-rgb:30 23 18;--color-border:rgb(214 236 237 / 1.0);--color-border-rgb:231 223 212;--color-primary-button-background:rgb(23 78 92 / 1.0);--color-primary-button-text:rgb(255 255 255 / 1.0);--color-primary-button-border:rgb(23 78 92 / 1.0);--color-primary-button-hover-background:rgb(61 111 118 / 1.0);--color-primary-button-hover-text:rgb(255 255 255 / 1.0);--color-primary-button-hover-border:rgb(61 111 118 / 1.0);--color-secondary-button-text:rgb(23 78 92 / 1.0);--color-secondary-button-border:rgb(23 78 92 / 1.0);--color-secondary-button-hover-background:rgb(23 78 92 / 1.0);--color-secondary-button-hover-text:rgb(255 255 255 / 1.0);--color-secondary-button-hover-border:rgb(23 78 92 / 1.0);--color-input-text:rgb(23 78 92 / 1.0);--color-input-text-rgb:30 23 18;--color-input-border:rgb(214 236 237 / 1.0);--color-variant-border:rgb(214 236 237 / 1.0);--color-variant-text:rgb(23 78 92 / 1.0);--color-variant-text-rgb:30 23 18;--color-input-background:rgb(255 255 255 / 1.0)}
+html .color-scheme-2,html .color-scheme-5{--color-background:rgb(23 78 92 / 1.0);--color-background-rgb:30 23 18;--color-foreground:rgb(255 255 255 / 1.0);--color-foreground-rgb:243 241 236;--color-foreground-heading:rgb(255 255 255 / 1.0);--color-foreground-heading-rgb:243 241 236;--color-primary:rgb(133 206 209 / 1.0);--color-primary-rgb:201 167 126;--color-primary-hover:rgb(255 255 255 / 1.0);--color-primary-hover-rgb:243 241 236;--color-border:rgb(61 111 118 / 1.0);--color-border-rgb:52 48 44;--color-primary-button-background:rgb(255 255 255 / 1.0);--color-primary-button-text:rgb(23 78 92 / 1.0);--color-primary-button-border:rgb(255 255 255 / 1.0);--color-primary-button-hover-background:rgb(133 206 209 / 1.0);--color-primary-button-hover-text:rgb(23 78 92 / 1.0);--color-primary-button-hover-border:rgb(133 206 209 / 1.0);--color-secondary-button-text:rgb(255 255 255 / 1.0);--color-secondary-button-border:rgb(255 255 255 / 1.0);--color-secondary-button-hover-background:rgb(255 255 255 / 1.0);--color-secondary-button-hover-text:rgb(23 78 92 / 1.0);--color-secondary-button-hover-border:rgb(255 255 255 / 1.0);--color-input-text:rgb(23 78 92 / 1.0);--color-input-text-rgb:30 23 18;--color-input-border:rgb(214 236 237 / 1.0);--color-variant-border:rgb(61 111 118 / 1.0);--color-variant-text:rgb(255 255 255 / 1.0);--color-variant-text-rgb:243 241 236;--color-input-background:rgb(23 78 92 / 1.0)}
+html .color-scheme-3,html .color-scheme-4{--color-background:rgb(255 255 255 / 1.0);--color-background-rgb:240 233 224;--color-foreground:rgb(23 78 92 / 1.0);--color-foreground-rgb:30 23 18;--color-foreground-heading:rgb(23 78 92 / 1.0);--color-foreground-heading-rgb:30 23 18;--color-primary:rgb(46 127 132 / 1.0);--color-primary-rgb:122 90 58;--color-primary-hover:rgb(23 78 92 / 1.0);--color-primary-hover-rgb:30 23 18;--color-border:rgb(214 236 237 / 1.0);--color-border-rgb:231 223 212;--color-primary-button-background:rgb(23 78 92 / 1.0);--color-primary-button-text:rgb(255 255 255 / 1.0);--color-primary-button-border:rgb(23 78 92 / 1.0);--color-primary-button-hover-background:rgb(61 111 118 / 1.0);--color-primary-button-hover-text:rgb(255 255 255 / 1.0);--color-primary-button-hover-border:rgb(61 111 118 / 1.0);--color-secondary-button-text:rgb(23 78 92 / 1.0);--color-secondary-button-border:rgb(23 78 92 / 1.0);--color-secondary-button-hover-background:rgb(23 78 92 / 1.0);--color-secondary-button-hover-text:rgb(255 255 255 / 1.0);--color-secondary-button-hover-border:rgb(23 78 92 / 1.0);--color-input-text:rgb(23 78 92 / 1.0);--color-input-text-rgb:30 23 18;--color-input-border:rgb(214 236 237 / 1.0);--color-variant-border:rgb(214 236 237 / 1.0);--color-variant-text:rgb(23 78 92 / 1.0);--color-variant-text-rgb:30 23 18;--color-input-background:rgb(255 255 255 / 1.0)}
+  html:root{--font-heading--family:'Instrument Sans',system-ui,sans-serif;--font-heading--weight:600;--font-heading--style:normal;
+    --font-body--family:'Instrument Sans',system-ui,sans-serif;--font-subheading--family:'Instrument Sans',system-ui,sans-serif;--font-accent--family:'Instrument Sans',system-ui,sans-serif}
+  html body{font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  #MainContent h1,#MainContent .h1,#MainContent h2,#MainContent .h2,#MainContent h3,#MainContent .h3{font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;font-style:normal}
+  #MainContent .rte h2,#MainContent .rte h3{font-family:'Instrument Sans',sans-serif;font-weight:600;letter-spacing:-.02em}
   #MainContent .rte{line-height:1.7}
   #MainContent .rte a{color:#2E7F84;text-underline-offset:3px}
   #MainContent .rte blockquote{border-left:2px solid #3FA3A9;padding-left:18px;font-style:normal}
   /* boutons du thème : nets, fins */
-  html body .button,html body button.button,html body .shopify-payment-button__button--unbranded,html body .product-form__submit{border-radius:999px!important;font-family:Inter,sans-serif!important;font-weight:600!important;letter-spacing:.04em}
+  html body .button,html body button.button,html body .shopify-payment-button__button--unbranded,html body .product-form__submit{border-radius:999px!important;font-family:'Instrument Sans',sans-serif!important;font-weight:600!important;letter-spacing:.04em}
   /* en-tête : blanc pur, trait fin, liens en petites capitales espacées */
   html body .header__row{background:#FFFFFF!important;border-bottom:1px solid #D6ECED!important}
-  html body .header .menu-list__link,html body .header a.menu-list__link{font-family:Inter,sans-serif;font-size:12px!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase}
+  html body .header .menu-list__link,html body .header a.menu-list__link{font-family:'Instrument Sans',sans-serif;font-size:12px!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase}
   /* pied de page : sombre, élégant */
-  html body footer,html body .footer{font-family:Inter,sans-serif}
+  html body footer,html body .footer{font-family:'Instrument Sans',sans-serif}
 /* anciens blocs de l'ancienne ouverture : toujours masqués */
 html:root:root body .vp .hero,html:root:root body .vp .kit{display:none!important}
 /* ===== VAURE « pro » : blanc neige, noir, bleu glacier ; 2 polices sans empattements (règles d'Enora) ===== */
 :root{--vk:#174E5C;--vt:#174E5C;--vm:#3D6F76;--vl:#D6ECED;--vb:#3FA3A9;--vbl:#EEF8F8;--vw:#FFFFFF}
-html:root:root body{--font-heading--family:'Inter Tight',Inter,system-ui,sans-serif;--font-heading--weight:600}
+html:root:root body{--font-heading--family:'Instrument Sans',system-ui,sans-serif;--font-heading--weight:600}
 /* fonds : blanc / gris glacier en alternance, un seul bloc noir (la puissance) en fin */
 html:root:root body .van{background:#E8F6F6!important;color:#3D6F76!important}html:root:root body .van a{color:#174E5C!important}
 html:root:root body .vbe,html:root:root body .vof,html:root:root body .vto,html:root:root body .vjo,html:root:root body .vp .faq,html:root:root body .vauj{background:var(--vw)!important}
@@ -42,27 +42,27 @@ html:root:root body .vc,html:root:root body .vch,html:root:root body .vse,html:r
 html:root:root body .vp .wait{background:var(--vk)!important}
 html:root:root body .vfo{background:#3D6F76!important;color:#FFFFFF!important}html:root:root body .vfo *{color:inherit!important}html:root:root body .vfo blockquote b{color:inherit!important;font-weight:inherit!important}
 html:root:root body .vch .ridge path{fill:var(--vw)!important}
-/* titres : Inter Tight, nets, sans italique décoratif */
+/* titres : Instrument Sans, nets, sans italique décoratif */
 
-html:root:root body h1,html:root:root body h2,html:root:root body h3,html:root:root body .vfo blockquote,html:root:root body .vch li b,html:root:root body .vbe li b,html:root:root body .vjo li b,html:root:root body .vpp h1,html:root:root body .vpp h2,html:root:root body .vpp h3{font-family:'Inter Tight',Inter,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:-.03em!important}
+html:root:root body h1,html:root:root body h2,html:root:root body h3,html:root:root body .vfo blockquote,html:root:root body .vch li b,html:root:root body .vbe li b,html:root:root body .vjo li b,html:root:root body .vpp h1,html:root:root body .vpp h2,html:root:root body .vpp h3{font-family:'Instrument Sans',system-ui,sans-serif!important;font-style:normal!important;letter-spacing:-.03em!important}
 html:root:root body h1,html:root:root body h2{font-weight:600!important}
 html:root:root body h3,html:root:root body .vbe li b,html:root:root body .vjo li b{font-weight:600!important}
 html:root:root body .vfo blockquote{font-weight:500!important;font-style:normal!important}
 html:root:root body h1 em,html:root:root body h2 em,html:root:root body h3 em,html:root:root body h2 .f,html:root:root body .vfo blockquote b{font-style:normal!important;font-weight:inherit!important;color:inherit!important}
 html:root:root body .vp .wait h2 em{color:inherit!important}
 
-html:root:root body .vbe li i.sens{font-family:Inter,sans-serif!important;font-style:normal!important;font-weight:500!important;color:var(--vb)!important}
-html:root:root body .vto figcaption span{font-family:'Inter Tight',Inter,sans-serif!important;font-weight:600!important;font-size:15px!important;transform:none!important}
-html:root:root body .vauj .d,html:root:root body .vbe li::before{font-family:'Inter Tight',Inter,sans-serif!important;font-weight:600!important;color:var(--vb)!important;font-size:18px!important}
+html:root:root body .vbe li i.sens{font-family:'Instrument Sans',sans-serif!important;font-style:normal!important;font-weight:500!important;color:var(--vb)!important}
+html:root:root body .vto figcaption span{font-family:'Instrument Sans',sans-serif!important;font-weight:600!important;font-size:15px!important;transform:none!important}
+html:root:root body .vauj .d,html:root:root body .vbe li::before{font-family:'Instrument Sans',sans-serif!important;font-weight:600!important;color:var(--vb)!important;font-size:18px!important}
 /* textes */
 html:root:root body .vc p,html:root:root body .vof p,html:root:root body .vse p,html:root:root body .vnv p,html:root:root body .vjo li small,html:root:root body .vch li small,html:root:root body .vp .pain p,html:root:root body .vauj .s span{color:var(--vm)!important}
 html:root:root body [class] .k,html:root:root body .vp .kicker{color:var(--vm)!important}
 html:root:root body [class] .k::before,html:root:root body .vp .kicker::before{background:var(--vb)!important}
 html:root:root body .vch li b,html:root:root body .vp .pain .n{color:var(--vt)!important}
 /* boutons : noir plein, fins */
-html:root:root body .vnext a.p,html:root:root body .vqa a.p,html:root:root body .vauj a,html:root:root body .vof .cta,html:root:root body .vse .go,html:root:root body .vnv .res a.p,html:root:root body .vc-btn,html:root:root body .vp .btn,html:root:root body .vap .btn,html:root:root body .vpp-btn{background:var(--vk)!important;color:#fff!important;border-radius:999px!important;font-family:Inter,sans-serif!important;font-weight:600!important}
+html:root:root body .vnext a.p,html:root:root body .vqa a.p,html:root:root body .vauj a,html:root:root body .vof .cta,html:root:root body .vse .go,html:root:root body .vnv .res a.p,html:root:root body .vc-btn,html:root:root body .vp .btn,html:root:root body .vap .btn,html:root:root body .vpp-btn{background:var(--vk)!important;color:#fff!important;border-radius:999px!important;font-family:'Instrument Sans',sans-serif!important;font-weight:600!important}
 html:root:root body .vp .wait .btn,html:root:root body .vcta a{background:#fff!important;color:var(--vk)!important;border-radius:999px!important}
-html:root:root body .vcta{background:rgba(22,20,18,.94)!important;border-radius:999px!important}
+html:root:root body .vcta{background:rgba(23,78,92,.94)!important;border-radius:999px!important}
 html:root:root body .vq li{border-color:var(--vl)!important;background:#fff!important;border-radius:999px!important}
 html:root:root body .vq li.pr{background:var(--vb)!important;border-color:var(--vb)!important;color:#fff!important}
 /* cartes, lignes */
@@ -81,22 +81,22 @@ html:root:root body section.pain>.in,html:root:root body section.faq>.in{max-wid
 html:root:root body section.pain>.vg2,html:root:root body section.faq>.vg2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px 72px;align-items:end}
 html:root:root body section.faq>.vg2{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:start}
 html:root:root body section.pain>.vg2>.vnext,html:root:root body section.faq>.vg2>.vnext{grid-column:1/-1}
-html:root:root body section.pain h2{font:600 clamp(32px,4.2vw,56px)/1.05 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important;margin:22px 0 0}
+html:root:root body section.pain h2{font:600 clamp(32px,4.2vw,56px)/1.05 'Instrument Sans',sans-serif!important;letter-spacing:-.035em!important;margin:22px 0 0}
 html:root:root body section.pain h2 em{font-style:normal!important;color:inherit!important}
 html:root:root body section.pain .facts{display:grid;gap:26px}
 html:root:root body section.pain .fact{border-top:1px solid #D6ECED;padding-top:18px}
-html:root:root body section.pain .fact .n{font:600 48px/1 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.03em;margin:0}
-html:root:root body section.pain .fact .n small{font:400 17px Inter,sans-serif;color:#3D6F76;margin-left:8px;letter-spacing:0}
+html:root:root body section.pain .fact .n{font:600 48px/1 'Instrument Sans',sans-serif!important;letter-spacing:-.03em;margin:0}
+html:root:root body section.pain .fact .n small{font:400 17px 'Instrument Sans',sans-serif;color:#3D6F76;margin-left:8px;letter-spacing:0}
 html:root:root body section.pain .fact p{color:#3D6F76;margin:8px 0 0;font-size:15px}
 html:root:root body section.pain .fact.good .n span{background:linear-gradient(transparent 84%,#85CED1 84%)}
 html:root:root body section.faq .side{position:sticky;top:120px}
-html:root:root body section.faq h2{font:600 clamp(30px,4vw,50px)/1.05 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.035em!important}
-html:root:root body section.faq summary{font:600 19px/1.3 'Inter Tight',Inter,sans-serif!important}
+html:root:root body section.faq h2{font:600 clamp(30px,4vw,50px)/1.05 'Instrument Sans',sans-serif!important;letter-spacing:-.035em!important}
+html:root:root body section.faq summary{font:600 19px/1.3 'Instrument Sans',sans-serif!important}
 @media (max-width:900px){html:root:root body section.faq .side{position:static}html:root:root body section.pain>.vg2,html:root:root body section.faq>.vg2{grid-template-columns:minmax(0,1fr)}}
 /* cocooning : photos et cartes arrondies, ombres douces, petites montées au survol */
 html:root:root body .vto .ph,html:root:root body .vto figure,html:root:root body .vbe li,html:root:root body .vch li,html:root:root body .vc .ph,html:root:root body .vc figure,html:root:root body .vse .card,html:root:root body .vnv .card,html:root:root body .vjo li{border-radius:18px!important;overflow:hidden}
 html:root:root body .vbe li,html:root:root body .vto figure{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease!important}
-html:root:root body .vbe li:hover,html:root:root body .vto figure:hover{transform:translateY(-4px);box-shadow:0 24px 48px -22px rgba(58,40,32,.45)!important}
+html:root:root body .vbe li:hover,html:root:root body .vto figure:hover{transform:translateY(-4px);box-shadow:0 24px 48px -22px rgba(61,111,118,.45)!important}
 
 /* version « normale » : titres d'une seule couleur, sans effet, petits libellés sans trait décoratif */
 html:root:root body h1,html:root:root body h2{font-weight:600!important;letter-spacing:-.03em!important}
@@ -121,13 +121,13 @@ html:root:root body .vp .wait .btn,html:root:root body .vp .wait button{backgrou
 html:root:root body .vnext a.p,html:root:root body .vqa a.p,html:root:root body .vp .btn,html:root:root body .vfo a.p{background:#3D6F76!important;color:#fff!important;border-radius:999px!important}
 html:root:root body .vbe li,html:root:root body .vch li{border-radius:22px!important;border-color:#D6ECED!important}
 html:root:root body section.pain{background:#EEF8F8!important}
-html:root:root body .vcta{background:rgba(58,40,32,.95)!important}
+html:root:root body .vcta{background:rgba(61,111,118,.95)!important}
 
 /* la marque d'abord : on retire le bloc « prix du studio » (trop vendeur) */
 html:root:root body section.pain{display:none!important}
 
 /* « tout dans le style du logo » (30/11) : titres en capitales espacées, repères = les 3 traits du logo, boutons droits */
-html:root:root body #MainContent h2,html:root:root body .vcn h3,html:root:root body .vbq h2,html:root:root body .vbe h2,html:root:root body .vch h2,html:root:root body .vjo h2{font-family:'Inter Tight',Inter,sans-serif!important;font-weight:500!important;text-transform:uppercase!important;letter-spacing:.08em!important;font-size:clamp(24px,2.6vw,38px)!important;line-height:1.15!important}
+html:root:root body #MainContent h2,html:root:root body .vcn h3,html:root:root body .vbq h2,html:root:root body .vbe h2,html:root:root body .vch h2,html:root:root body .vjo h2{font-family:'Instrument Sans',sans-serif!important;font-weight:500!important;text-transform:uppercase!important;letter-spacing:.08em!important;font-size:clamp(24px,2.6vw,38px)!important;line-height:1.15!important}
 html:root:root body .vcv h1{font-weight:500!important;text-transform:uppercase!important;letter-spacing:.06em!important;font-size:clamp(34px,4.4vw,62px)!important;line-height:1.08!important}
 html:root:root body [class] p.k,html:root:root body [class] span.k,html:root:root body .kicker,html:root:root body .vcn .hd span:first-child{display:inline-flex!important;align-items:center;gap:12px}
 html:root:root body [class] p.k::before,html:root:root body [class] span.k::before,html:root:root body .kicker::before,html:root:root body .vcn .hd span:first-child::before{content:""!important;display:inline-block!important;width:15px!important;height:12px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 40'%3E%3Crect y='0' width='50' height='7' fill='%231E1712'/%3E%3Crect y='16.5' width='36' height='7' fill='%231E1712'/%3E%3Crect y='33' width='50' height='7' fill='%231E1712'/%3E%3C/svg%3E") center/contain no-repeat!important;flex:none}

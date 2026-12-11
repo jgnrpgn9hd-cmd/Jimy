@@ -36,9 +36,9 @@
   .vph .o2{width:clamp(56px,6vw,90px);right:26%;top:56%;--t:7s}
   .vph .o3{width:clamp(130px,15vw,230px);right:-2%;top:70%;--t:11s}
   .vph .in{position:relative;max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-  .vph .k{font:500 11px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:0 0 18px;display:flex;align-items:center;gap:12px;opacity:0;animation:vphU .8s .1s cubic-bezier(.2,.7,.2,1) forwards}
+  .vph .k{font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:0 0 18px;display:flex;align-items:center;gap:12px;opacity:0;animation:vphU .8s .1s cubic-bezier(.2,.7,.2,1) forwards}
   .vph .k::before{content:"";width:28px;height:1px;background:#174E5C}
-  html:root:root body .vph h1{font:500 clamp(40px,6.4vw,92px)/1.02 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.03em!important;text-transform:none!important;margin:0!important;max-width:14ch;color:#174E5C!important;text-align:left!important}
+  html:root:root body .vph h1{font:500 clamp(40px,6.4vw,92px)/1.02 'Instrument Sans',sans-serif!important;letter-spacing:-.03em!important;text-transform:none!important;margin:0!important;max-width:14ch;color:#174E5C!important;text-align:left!important}
   .vph h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin:0 .22em -.06em 0}
   .vph h1 .w>span{display:inline-block;transform:translateY(105%) rotate(5deg);animation:vphW 1s cubic-bezier(.2,.75,.15,1) forwards;animation-delay:calc(.2s + var(--i) * .08s)}
   @keyframes vphW{to{transform:none}}
@@ -57,11 +57,11 @@
   html:root:root body #MainContent a.button:not(.button-secondary),html:root:root body #MainContent button.button:not(.button-secondary){background:#174E5C!important;border-color:#174E5C!important;color:#fff!important;transition:background .3s,transform .3s!important}
   html:root:root body #MainContent a.button:not(.button-secondary):hover,html:root:root body #MainContent button.button:not(.button-secondary):hover{background:#2E7F84!important;transform:translateY(-2px)}
   /* ---------- textes des pages ---------- */
-  html:root:root body #MainContent .rte{color:#3D6F76;font-family:Inter,sans-serif}
+  html:root:root body #MainContent .rte{color:#3D6F76;font-family:'Instrument Sans',sans-serif}
   html:root:root body #MainContent .rte p,html:root:root body #MainContent .rte li{font-size:17px!important;line-height:1.75!important;max-width:68ch}
   html:root:root body #MainContent .rte{counter-reset:vph}
-  html:root:root body #MainContent .rte h2{counter-increment:vph;font:500 clamp(22px,2.4vw,30px)/1.15 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.015em!important;text-transform:none!important;color:#174E5C!important;margin:56px 0 14px!important;padding-top:22px;border-top:1px solid #D6ECED;position:relative}
-  html:root:root body #MainContent .rte h2::before{content:none!important;display:block;font:500 11px/1 Inter,sans-serif;letter-spacing:.3em;color:#3D6F76;margin-bottom:12px}
+  html:root:root body #MainContent .rte h2{counter-increment:vph;font:500 clamp(22px,2.4vw,30px)/1.15 'Instrument Sans',sans-serif!important;letter-spacing:-.015em!important;text-transform:none!important;color:#174E5C!important;margin:56px 0 14px!important;padding-top:22px;border-top:1px solid #D6ECED;position:relative}
+  html:root:root body #MainContent .rte h2::before{content:none!important;display:block;font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.3em;color:#3D6F76;margin-bottom:12px}
   html:root:root body #MainContent .rte h2::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:56px;background:#85CED1;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1) .2s}
   html:root:root body #MainContent .rte h2.vzh-on::after{transform:scaleX(1)}
   html:root:root body #MainContent .rte a{color:#174E5C!important;text-decoration:none!important;background:linear-gradient(#85CED1,#85CED1) 0 100%/100% 2px no-repeat;transition:background-size .35s ease,color .3s}
@@ -83,14 +83,14 @@
   html:root:root body #MainContent .blog-post-card:hover::before{transform:scaleX(1)}
   html:root:root body #MainContent .blog-post-card:hover{box-shadow:0 24px 40px -28px rgba(91,46,28,.45)}
   html:root:root body #MainContent .blog-post-card a{color:#174E5C!important;text-decoration:none!important}
-  html:root:root body #MainContent .blog-post-card h4,html:root:root body #MainContent .blog-post-card .h4,html:root:root body #MainContent .blog-post-card h3{font:500 clamp(20px,1.8vw,26px)/1.2 'Inter Tight',Inter,sans-serif!important;color:#174E5C!important;letter-spacing:0!important}
+  html:root:root body #MainContent .blog-post-card h4,html:root:root body #MainContent .blog-post-card .h4,html:root:root body #MainContent .blog-post-card h3{font:500 clamp(20px,1.8vw,26px)/1.2 'Instrument Sans',sans-serif!important;color:#174E5C!important;letter-spacing:0!important}
   html:root:root body #MainContent .blog-post-card p{color:#3D6F76!important}
   html:root:root body #MainContent .blog-post-card a[href*="/blogs/"]:last-of-type{color:#174E5C!important}
 
   /* ---------- formulaire de contact ---------- */
   html:root:root body #MainContent form input:not([type=checkbox]):not([type=radio]):not([type=submit]),html:root:root body #MainContent form textarea{border:1px solid #D6ECED!important;border-radius:4px!important;background:#fff!important;transition:border-color .3s,box-shadow .3s}
   html:root:root body #MainContent form input:focus,html:root:root body #MainContent form textarea:focus{border-color:#5FB8BC!important;box-shadow:0 0 0 4px rgba(133,206,209,.35)!important;outline:none!important}
-  html:root:root body #MainContent form button[type=submit],html:root:root body #MainContent form input[type=submit]{background:#174E5C!important;color:#fff!important;border:0!important;border-radius:0!important;min-height:52px;padding:0 32px!important;font:600 12px Inter,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;transition:background .3s,transform .3s}
+  html:root:root body #MainContent form button[type=submit],html:root:root body #MainContent form input[type=submit]{background:#174E5C!important;color:#fff!important;border:0!important;border-radius:0!important;min-height:52px;padding:0 32px!important;font:600 12px 'Instrument Sans',sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;transition:background .3s,transform .3s}
   html:root:root body #MainContent form button[type=submit]:hover{background:#2E7F84!important;transform:translateY(-2px)}
 
   /* ---------- boutique vide : le kit arrive ---------- */
@@ -98,14 +98,14 @@
   .vks .bx{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;background:#FFFFFF;border:1px solid #D6ECED;border-radius:4px;padding:clamp(28px,5vw,64px);position:relative;overflow:hidden}
   .vks .bx::before{content:"";position:absolute;width:55%;aspect-ratio:1;right:-14%;top:-40%;border-radius:50%;background:radial-gradient(circle,rgba(133,206,209,.6),rgba(133,206,209,0) 70%);animation:vzH 9s ease-in-out infinite alternate;pointer-events:none}
   .vks .bx>*{position:relative}
-  .vks h2{font:500 clamp(28px,3.6vw,48px)/1.05 'Inter Tight',Inter,sans-serif;text-transform:none;letter-spacing:-.025em;margin:0;color:#174E5C}
-  .vks .p{font:500 clamp(34px,4vw,52px)/1 'Inter Tight',Inter,sans-serif;color:#174E5C;margin:18px 0 0}
-  .vks p.t{font:400 17px/1.65 Inter,sans-serif;color:#3D6F76;margin:16px 0 0;max-width:44ch}
+  .vks h2{font:500 clamp(28px,3.6vw,48px)/1.05 'Instrument Sans',sans-serif;text-transform:none;letter-spacing:-.025em;margin:0;color:#174E5C}
+  .vks .p{font:500 clamp(34px,4vw,52px)/1 'Instrument Sans',sans-serif;color:#174E5C;margin:18px 0 0}
+  .vks p.t{font:400 17px/1.65 'Instrument Sans',sans-serif;color:#3D6F76;margin:16px 0 0;max-width:44ch}
   .vks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
-  .vks li{font:400 15px/1.4 Inter,sans-serif;color:#174E5C;padding:14px 0;border-top:1px solid #D6ECED;display:flex;gap:10px;align-items:center}
+  .vks li{font:400 15px/1.4 'Instrument Sans',sans-serif;color:#174E5C;padding:14px 0;border-top:1px solid #D6ECED;display:flex;gap:10px;align-items:center}
   .vks li::before{content:"";width:8px;height:8px;border-radius:50%;background:#174E5C;flex:none}
   .vks .bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .vks .bt a{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .3s,background .3s}
+  .vks .bt a{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font:600 12px 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .3s,background .3s}
   .vks .bt a.p1{background:#174E5C;color:#fff}.vks .bt a.p1:hover{background:#2E7F84;transform:translateY(-2px)}
   .vks .bt a.p2{border:1px solid #174E5C;color:#174E5C}.vks .bt a.p2:hover{background:#174E5C;color:#fff}
   @media (max-width:860px){.vks .bx{grid-template-columns:1fr}.vks ul{grid-template-columns:1fr}}
