@@ -1,7 +1,7 @@
 {% comment %}
   Accueil VAURE construit comme une grande marque (mécanique inspirée de sites de marque DTC, aucun texte ni visuel copié).
   Ordre : ouverture → garanties qui défilent → le problème (chiffre sourcé) → le kit (#vp-boutique) → une pièce, un geste
-  → 4 étapes → Léo → liste d'attente (#vp-attente) → questions → journal.
+  → 4 étapes → Léo → commander (#vp-commander, ancre #vp-attente gardée) → questions → journal.
   Uniquement des faits vrais : pas d'avis, pas de logos presse, pas de chiffres clients.
 {% endcomment %}
 {%- liquid
@@ -44,6 +44,7 @@
   .vfr .bt.w i{background:var(--ch);color:#fff}
   .vfr .bt.o{background:transparent;color:var(--c)!important;border:1px solid rgba(23,78,92,.35);padding:15px 24px}
   .vfr .bt.o:hover{background:var(--c);color:#fff!important}
+  .vfr .bt.o{min-height:54px}
   /* cartes */
   .vfr .card{border-radius:28px;overflow:hidden;background:var(--sa)}
   .vfr .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:560px}
@@ -116,7 +117,7 @@
   .vfr .leo blockquote{margin:0;font:500 clamp(26px,2.8vw,40px)/1.18 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em;color:#fff;max-width:520px}
   .vfr .leo blockquote span{display:block;margin-top:22px;font:500 13px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--aq)}
   .vfr .leo .vi img{position:absolute;right:-30px;bottom:-30px;width:46%;max-width:none!important;opacity:.95;filter:drop-shadow(0 20px 26px rgba(0,0,0,.35))}
-  /* 8. liste d'attente */
+  /* 8. commander */
   .vfr .wt{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;background:var(--sa2);border-radius:28px;padding:clamp(28px,4vw,56px);gap:24px;position:relative;overflow:hidden}
   .vfr .wt ul.ck{margin-bottom:22px}
   .vfr .wt .row{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px;max-width:520px;box-shadow:0 10px 30px -18px rgba(23,78,92,.4)}
@@ -176,7 +177,7 @@
   .vfr .jr .im{background:var(--sa2)}
   .vfr .bt:hover{background:var(--aqd)}
   .vfr .bt.o{border-color:var(--c)}
-  html:root:root:root body #MainContent .vfr .wt button.bt{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font:600 15px/1 Inter,sans-serif!important;background:var(--ch)!important;padding:8px 8px 8px 22px!important;min-height:0!important}
+  html:root:root:root body #MainContent .vfr button.bt{border:0!important;box-shadow:none!important;outline-offset:3px;border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font:600 15px/1 Inter,sans-serif!important;background:var(--ch)!important;padding:8px 8px 8px 22px!important;min-height:0!important}
   html:root:root:root body #MainContent .vfr .wt input[type=email]{border:0!important;box-shadow:none!important;background:transparent!important}
   /* apparition */
   .vfr.js .fv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -213,7 +214,7 @@
         <span class="tag fv">Pilates à la maison</span>
         <h1 class="fv" style="--d:.08s">Tout le Pilates. <em>Un seul kit.</em></h1>
         <p class="fv" style="--d:.16s">Le matériel d'un cours de Pilates au sol, pour le prix de deux séances en studio. Respire, aligne-toi, renforce-toi : chez toi, quand tu veux.</p>
-        <div class="fv" style="--d:.24s"><a class="bt" href="#vp-boutique">Découvrir le kit <i>→</i></a></div>
+        <div class="fv acts" style="--d:.24s;display:flex;gap:12px;flex-wrap:wrap">{% render 'vaure-ajout-panier', texte: 'Je commande mon kit' %}<a class="bt o" href="#vp-boutique">Découvrir le kit</a></div>
         <div class="meta fv" style="--d:.32s"><span>49,90 € une seule fois</span><span>Sans abonnement</span><span>Retours sous 30 jours</span></div>
       </div>
       <div class="vi fv" style="--d:.1s">
@@ -258,7 +259,7 @@
           <li>Tout se range dans une boîte.</li>
         </ul>
         <div class="price fv" style="--d:.22s"><b>49,90&nbsp;€</b><span>une seule fois, sans abonnement</span></div>
-        <div class="acts fv" style="--d:.26s"><a class="bt" href="#vp-attente">Être prévenue du lancement <i>→</i></a></div>
+        <div class="acts fv" style="--d:.26s">{% render 'vaure-ajout-panier' %}<a class="bt o" href="/products/kit-pilates-vaure">Voir le détail</a></div>
       </div>
       <div class="vi fv">{% render 'vaure-kit-composition' %}</div>
     </section>
@@ -316,27 +317,18 @@
       </div>
     </section>
 
-    {%- comment -%} 8. Liste d'attente {%- endcomment -%}
-    <section class="blk wt" id="vp-attente" aria-label="Être prévenue du lancement">
+    {%- comment -%} 8. Commander {%- endcomment -%}
+    <section class="blk wt" id="vp-commander" aria-label="Commander le kit">
       <div>
-        <span class="tag fv">Bientôt disponible</span>
-        <h2 class="fv" style="--d:.06s">Sois prévenue <em>du lancement.</em></h2>
+        <span id="vp-attente" aria-hidden="true"></span>
+        <span class="tag fv">Prête à commencer&nbsp;?</span>
+        <h2 class="fv" style="--d:.06s">Ton rituel Pilates <em>commence ici.</em></h2>
         <ul class="ck fv" style="--d:.12s">
-          <li>Le kit VAURE arrive bientôt.</li>
-          <li>Laisse ton e-mail : tu seras prévenue en premier.</li>
+          <li>Le kit complet, couleur chocolat : 49,90&nbsp;€, une seule fois.</li>
+          <li>Livraison suivie, paiement sécurisé.</li>
+          <li>30 jours après réception pour changer d'avis.</li>
         </ul>
-        <div class="fv" style="--d:.18s">
-          {%- form 'customer', id: 'vp-waitlist' -%}
-            <input type="hidden" name="contact[tags]" value="liste-attente-vaure-pilates">
-            <label for="vp-email" style="position:absolute;left:-9999px">Ton adresse e-mail</label>
-            <div class="row">
-              <input id="vp-email" type="email" name="contact[email]" placeholder="Ton adresse e-mail" required autocomplete="email">
-              <button class="bt" type="submit">Je m'inscris <i>→</i></button>
-            </div>
-            {%- if form.posted_successfully? -%}<p class="msg">C'est noté, tu seras prévenue en premier.</p>{%- endif -%}
-            {%- if form.errors -%}<p class="msg">Vérifie ton adresse e-mail et réessaie.</p>{%- endif -%}
-          {%- endform -%}
-        </div>
+        <div class="fv" style="--d:.18s;display:flex;gap:12px;flex-wrap:wrap">{% render 'vaure-ajout-panier', texte: 'Ajouter le kit au panier' %}<a class="bt o" href="/products/kit-pilates-vaure">Voir le détail</a></div>
       </div>
       <div class="vi fv" aria-hidden="true"><img src="{{ i_cercle }}" alt="" loading="lazy"><img src="{{ i_brique }}" alt="" loading="lazy"><img src="{{ i_sliders }}" alt="" loading="lazy"></div>
     </section>
@@ -354,7 +346,7 @@
         <details class="fv"><summary>J'ai un petit appartement, j'ai la place&nbsp;?</summary><p>La place d'un tapis suffit. Après la séance, tout se range dans une boîte.</p></details>
         <details class="fv"><summary>Est-ce que ça remplace un cours en studio&nbsp;?</summary><p>Non, ce n'est pas le but. VAURE te permet de pratiquer chez toi entre deux cours, ou quand le studio n'est pas possible.</p></details>
         <details class="fv"><summary>Et si le kit ne me convient pas&nbsp;?</summary><p>Tu as 30 jours après réception pour changer d'avis. Les délais de livraison sont indiqués avant la commande.</p></details>
-        <details class="fv"><summary>Je peux l'offrir&nbsp;?</summary><p>Oui, c'est une belle idée cadeau pour une amie qui aime le Pilates ou qui veut s'y mettre. Le kit arrive bientôt : inscris-toi plus haut pour être prévenue du lancement.</p></details>
+        <details class="fv"><summary>Je peux l'offrir&nbsp;?</summary><p>Oui, c'est une belle idée cadeau pour une amie qui aime le Pilates ou qui veut s'y mettre. Tu peux le faire livrer directement chez la personne : il suffit d'indiquer son adresse au moment de la commande.</p></details>
         <details class="fv"><summary>Il y a des précautions à prendre&nbsp;?</summary><p>Commence toujours par quelques minutes d'échauffement. En cas de grossesse, de douleur ou de problème de dos, demande l'avis d'un professionnel de santé avant de commencer.</p></details>
       </div>
     </section>

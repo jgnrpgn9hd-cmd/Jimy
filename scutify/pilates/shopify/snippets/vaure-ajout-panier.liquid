@@ -1,0 +1,14 @@
+{%- comment -%}
+  Bouton « Ajouter au panier » du kit VAURE, utilisable partout (accueil, panier vide…).
+  Paramètres : classe (classe du bouton, défaut « bt »), texte (défaut « Ajouter au panier »).
+  Le produit doit être ACTIF dans Shopify pour que l'ajout marche (il est en brouillon tant que le kit n'est pas lancé).
+{%- endcomment -%}
+{%- liquid
+  assign kit = all_products['kit-pilates-vaure']
+  assign vid = kit.selected_or_first_available_variant.id | default: 58499531571582
+-%}
+<form method="post" action="{{ routes.cart_add_url }}" class="vap-form" style="display:inline-flex;margin:0">
+  <input type="hidden" name="id" value="{{ vid }}">
+  <input type="hidden" name="quantity" value="1">
+  <button type="submit" class="{{ classe | default: 'bt' }}" style="border:0;cursor:pointer">{{ texte | default: 'Ajouter au panier' }}{% unless sans_fleche %} <i>→</i>{% endunless %}</button>
+</form>
