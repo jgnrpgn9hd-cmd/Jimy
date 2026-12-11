@@ -1,0 +1,34 @@
+PHOTOS « EN SITUATION » POUR LE SITE VAURE (pilier 3 : projection client)
+==========================================================================
+
+Comment faire dans ChatGPT :
+1. Ouvre une nouvelle conversation.
+2. Joins l'image 00_kit_complet.png (ou une photo des vraies pièces) pour que les accessoires soient fidèles.
+3. Colle UN prompt à la fois. Demande le format indiqué.
+4. Envoie-moi chaque image : je la recadre et je la place sur le site.
+
+Règles pour toutes les photos :
+- Lumière naturelle du matin, fenêtre sur le côté, rendu photo réel (pas de rendu 3D, pas de peau lisse « IA »).
+- Décor : salon blanc et bleu très clair, un peu de bois clair, une plante. Rien de luxueux.
+- Une femme de 28 à 38 ans, tenue de sport simple (beige, blanc ou gris), cheveux attachés.
+- Les accessoires sont exactement ceux de l'image jointe, couleur chocolat. Aucun logo, aucun texte.
+- Pas de tapis de marque : un tapis uni gris clair.
+
+---------------------------------------------------------------------------
+PROMPT 1 – OUVERTURE DU SITE (format paysage 16:9)
+Photo réaliste prise au grand angle dans un salon lumineux aux murs blancs et bleu très clair. Une femme d'environ 30 ans, en tenue de sport beige, est allongée sur le dos sur un tapis gris clair, genoux pliés, et serre le cercle de Pilates couleur chocolat entre ses cuisses. Elle sourit légèrement, les yeux fermés, calme. Autour d'elle, posés au sol : le petit ballon, la brique et les trois bandes en tissu (crème, taupe, chocolat). Lumière du matin par une grande fenêtre. Grain photo léger, couleurs naturelles. Laisse de l'espace vide à gauche pour du texte.
+
+PROMPT 2 – « UNE PIÈCE, UN GESTE » (format carré)
+Gros plan réaliste : une femme en position de planche sur un tapis gris clair, les deux pieds posés sur les deux sliders ronds couleur chocolat. On voit le bas de son corps et ses mains au sol. Parquet clair, mur blanc. Lumière naturelle douce.
+
+PROMPT 3 – ÉTAPE « BOUGE 15 MINUTES » (format portrait 4:5)
+Photo réaliste d'une femme assise sur un tapis gris clair dans son salon, le petit ballon chocolat calé dans le bas du dos, en train de faire un mouvement d'abdos lent. Une tasse de thé et un téléphone posés sur une table basse en bois clair au second plan. Ambiance calme du soir, lampe chaude.
+
+PROMPT 4 – ÉTAPE « RANGE TOUT » (format portrait 4:5)
+Photo réaliste : les mains d'une femme rangent les accessoires couleur chocolat (cercle, ballon, bandes, brique, sliders, rouleau) dans une boîte en carton kraft ouverte, posée au pied d'un canapé blanc. Lumière naturelle. On ne voit pas son visage.
+
+PROMPT 5 – BLOC LÉO / HISTOIRE (format paysage)
+Photo réaliste d'un salon lumineux, vide, murs blancs et bleu très clair : un tapis gris clair roulé contre le mur, et à côté, bien rangés, le cercle, le ballon, la brique et le rouleau couleur chocolat. Une plante verte, un rayon de soleil au sol. Aucune personne.
+
+PROMPT 6 – ANGLE CADEAU (format carré)
+Photo réaliste vue du dessus : une boîte en carton kraft ouverte sur une table en bois clair, avec à l'intérieur les accessoires de Pilates couleur chocolat bien rangés, un ruban bleu clair dénoué à côté et une petite carte blanche vierge. Lumière douce. Aucun logo, aucun texte sur la carte.
