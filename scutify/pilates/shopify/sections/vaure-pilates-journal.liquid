@@ -1,0 +1,141 @@
+{%- comment -%}
+  Page « Le journal » (liste des articles), créée le 12/12.
+  Ouverture → premier article en grand → autres articles en cartes → encart kit.
+  Image : celle de l'article si elle existe, sinon une photo du thème (à remplacer par les photos que l'utilisateur va envoyer).
+{%- endcomment -%}
+{%- liquid
+  assign f1 = 'vaure-photo-allongee-blanc.webp' | asset_url
+  assign f2 = 'vaure-photo-kit-salon.webp' | asset_url
+  assign f3 = 'vaure-photo-tapis-roules.webp' | asset_url
+-%}
+<style>
+  .vjr{--c:#174E5C;--c2:#3D6F76;--ac:#5E9EA3;--ln:#DCEBEC;--bg2:#F3F8F8;color:var(--c);font-family:'Instrument Sans',system-ui,sans-serif;background:#fff;padding-bottom:clamp(56px,7vw,110px);overflow:clip}
+  .vjr *{box-sizing:border-box}
+  .vjr .in{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,44px)}
+  html:root:root:root body #MainContent .vjr :is(h1,h2,h3){font-family:'Instrument Sans',sans-serif!important;text-transform:none!important;color:var(--c)!important;margin:0!important;text-wrap:balance;font-weight:600!important}
+  html:root:root:root body #MainContent .vjr h1{font-size:clamp(56px,10vw,150px)!important;line-height:.9!important;letter-spacing:-.055em!important}
+  html:root:root:root body #MainContent .vjr h1 em{font-style:normal;color:var(--ac)}
+  html:root:root:root body #MainContent .vjr h2{font-size:clamp(28px,3.4vw,48px)!important;line-height:1.02!important;letter-spacing:-.035em!important}
+  html:root:root:root body #MainContent .vjr h3{font-size:clamp(20px,1.7vw,24px)!important;line-height:1.15!important;letter-spacing:-.02em!important;font-weight:500!important}
+  .vjr-hd{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end;padding:clamp(28px,5vw,72px) 0 clamp(32px,4vw,56px);border-bottom:1px solid var(--ln)}
+  .vjr-hd p{margin:0;font-size:17px;line-height:1.6;color:var(--c2);max-width:400px}
+  .vjr .tg{display:inline-block;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+  .vjr a{color:inherit;text-decoration:none}
+  .vjr .im{overflow:hidden;border-radius:20px;background:var(--bg2);position:relative}
+  .vjr .im img{width:100%;height:100%;object-fit:cover;display:block;max-width:none!important;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .vjr a:hover .im img{transform:scale(1.04)}
+  .vjr .rd{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 'Instrument Sans',sans-serif;color:var(--c);border-bottom:1px solid currentColor;padding-bottom:4px}
+  .vjr .rd i{font-style:normal;transition:transform .35s}
+  .vjr a:hover .rd i{transform:translateX(4px)}
+  .vjr .mt{font-size:13.5px;color:var(--c2);margin:0}
+  /* premier article */
+  .vjr-one{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(40px,5vw,72px) 0}
+  .vjr-one .im{aspect-ratio:4/4.3;max-height:720px}
+  .vjr-one .tx{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+  .vjr-one .tx p.ex{margin:0;font-size:17px;line-height:1.65;color:var(--c2);max-width:46ch}
+  /* les autres */
+  .vjr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.8vw,28px);padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--ln)}
+  .vjr-grid a{display:flex;flex-direction:column;gap:14px}
+  .vjr-grid .im{aspect-ratio:4/4.6}
+  .vjr-grid.n2{grid-template-columns:1fr 1fr}.vjr-grid.n2 .im{aspect-ratio:4/3.4}
+  .vjr-grid p.ex{margin:0;font-size:15px;line-height:1.6;color:var(--c2)}
+  .vjr-pg{display:flex;justify-content:center;gap:18px;margin-top:48px;font-size:15px}
+  /* encart kit */
+  .vjr-kit{margin-top:clamp(64px,8vw,120px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:26px;overflow:hidden;background:var(--c);color:#fff}
+  .vjr-kit .im{border-radius:0;aspect-ratio:auto;min-height:340px}
+  .vjr-kit .tx{padding:clamp(28px,4.5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:20px;align-items:flex-start}
+  html:root:root:root body #MainContent .vjr .vjr-kit h2{color:#fff!important}
+  .vjr-kit p{margin:0;font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.82);max-width:40ch}
+  html:root:root body .vjr .vjr-kit .bt{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:999px;background:#fff!important;color:var(--c)!important;font:500 16px 'Instrument Sans',sans-serif!important;text-transform:none!important;letter-spacing:0!important;transition:transform .3s}
+  html:root:root body .vjr .vjr-kit .bt:hover{transform:translateY(-2px)}
+  .vjr.js .fv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
+  .vjr.js .fv.on{opacity:1;transform:none}
+  @media (max-width:989px){.vjr-hd,.vjr-one,.vjr-kit{grid-template-columns:1fr}.vjr-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.vjr-grid{grid-template-columns:1fr}.vjr-grid .im{aspect-ratio:4/3.4}}
+  @media (prefers-reduced-motion:reduce){.vjr.js .fv{opacity:1;transform:none;transition:none}}
+</style>
+
+<div class="vjr" id="vjr">
+  <div class="in">
+    <header class="vjr-hd">
+      <h1 class="fv">Le <em>journal.</em></h1>
+      <p class="fv" style="--d:.1s">Des conseils simples pour pratiquer le Pilates chez vous&nbsp;: bien commencer, comprendre le matériel, tenir sur la durée.</p>
+    </header>
+
+    {%- assign ouvert = false -%}
+    {%- paginate blog.articles by 13 -%}
+      {%- for a in blog.articles -%}
+        {%- liquid
+          assign m = forloop.index0 | modulo: 3
+          if m == 0
+            assign fb = f1
+          elsif m == 1
+            assign fb = f2
+          else
+            assign fb = f3
+          endif
+          assign mots = a.content | strip_html | split: ' ' | size
+          assign minutes = mots | divided_by: 200 | at_least: 1
+        -%}
+        {%- capture img -%}{%- if a.image -%}{{ a.image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: a.image.alt | default: a.title, sizes: '(min-width: 990px) 50vw, 100vw' }}{%- else -%}<img src="{{ fb }}" alt="" loading="lazy">{%- endif -%}{%- endcapture -%}
+        {%- if forloop.first and paginate.current_page == 1 -%}
+          <a class="vjr-one" href="{{ a.url }}">
+            <div class="im fv">{{ img }}</div>
+            <div class="tx fv" style="--d:.1s">
+              <span class="tg">{% if a.tags.size > 0 %}{{ a.tags.first }}{% else %}À lire en premier{% endif %}</span>
+              <h2>{{ a.title }}</h2>
+              <p class="ex">{% if a.excerpt != blank %}{{ a.excerpt | strip_html | truncate: 220 }}{% else %}{{ a.content | strip_html | truncate: 220 }}{% endif %}</p>
+              <p class="mt">{{ minutes }} min de lecture</p>
+              <span class="rd">Lire l'article <i>→</i></span>
+            </div>
+          </a>
+          {%- if forloop.length > 1 -%}<div class="vjr-grid{% if forloop.length == 3 %} n2{% endif %}">{%- assign ouvert = true -%}{%- endif -%}
+        {%- else -%}
+          {%- if forloop.first -%}<div class="vjr-grid">{%- assign ouvert = true -%}{%- endif -%}
+          <a href="{{ a.url }}" class="fv" style="--d:{{ forloop.index0 | modulo: 3 | times: 0.08 }}s">
+            <div class="im">{{ img }}</div>
+            <span class="tg">{% if a.tags.size > 0 %}{{ a.tags.first }}{% else %}{{ minutes }} min de lecture{% endif %}</span>
+            <h3>{{ a.title }}</h3>
+            <p class="ex">{% if a.excerpt != blank %}{{ a.excerpt | strip_html | truncate: 140 }}{% else %}{{ a.content | strip_html | truncate: 140 }}{% endif %}</p>
+          </a>
+        {%- endif -%}
+        {%- if forloop.last and ouvert -%}</div>{%- endif -%}
+      {%- else -%}
+        <p class="mt" style="padding:48px 0">Les premiers articles arrivent bientôt.</p>
+      {%- endfor -%}
+      {%- if paginate.pages > 1 -%}
+        <nav class="vjr-pg" aria-label="Pages">{%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">← Articles plus récents</a>{%- endif -%}{%- if paginate.next -%}<a href="{{ paginate.next.url }}">Articles plus anciens →</a>{%- endif -%}</nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+
+    <aside class="vjr-kit fv" aria-label="Le kit VAURE">
+      <div class="im"><img src="{{ f2 }}" alt="Le kit VAURE posé sur un parquet" loading="lazy"></div>
+      <div class="tx">
+        <span class="tg" style="color:#A9D6D8">Le kit VAURE</span>
+        <h2>Tout le matériel pour passer de la lecture à la pratique.</h2>
+        <p>Petit ballon, cercle, bandes, brique, sliders et rouleau, dans une seule couleur chocolat. Tapis non inclus.</p>
+        <a class="bt" href="/products/kit-pilates-vaure">Découvrir le kit</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var r = document.getElementById('vjr'); if (!r) return;
+    r.classList.add('js');
+    var fv = r.querySelectorAll('.fv');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+      fv.forEach(function (e) { io.observe(e); });
+    } else { fv.forEach(function (e) { e.classList.add('on'); }); }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "VAURE – journal",
+  "settings": [],
+  "presets": [{ "name": "VAURE – journal" }]
+}
+{% endschema %}

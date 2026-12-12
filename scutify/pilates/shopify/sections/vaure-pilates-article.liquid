@@ -1,0 +1,116 @@
+{%- comment -%}
+  Page d'un article du journal VAURE (créée le 12/12).
+  Retour au journal → titre → image → texte mis en forme (colonne de lecture) → encart kit → deux autres articles.
+{%- endcomment -%}
+{%- liquid
+  assign p_kit = 'vaure-photo-kit-salon.webp' | asset_url
+  assign f1 = 'vaure-photo-allongee-blanc.webp' | asset_url
+  assign f3 = 'vaure-photo-tapis-roules.webp' | asset_url
+  assign mots = article.content | strip_html | split: ' ' | size
+  assign minutes = mots | divided_by: 200 | at_least: 1
+-%}
+<style>
+  .var{--c:#174E5C;--c2:#3D6F76;--ac:#5E9EA3;--ln:#DCEBEC;--bg2:#F3F8F8;color:var(--c);font-family:'Instrument Sans',system-ui,sans-serif;background:#fff;padding-bottom:clamp(56px,7vw,110px);overflow:clip}
+  .var *{box-sizing:border-box}
+  .var .in{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,44px)}
+  .var a{color:inherit}
+  html:root:root:root body #MainContent .var :is(h1,h2,h3){font-family:'Instrument Sans',sans-serif!important;text-transform:none!important;color:var(--c)!important;text-wrap:balance;font-weight:600!important}
+  html:root:root:root body #MainContent .var h1{font-size:clamp(40px,6vw,88px)!important;line-height:.98!important;letter-spacing:-.045em!important;margin:0!important;max-width:16ch}
+  .var-top{padding:clamp(24px,4vw,56px) 0 clamp(28px,4vw,48px)}
+  .var-bk{display:inline-flex;gap:8px;font-size:14.5px;text-decoration:none;color:var(--c2);margin-bottom:clamp(28px,4vw,56px)}
+  .var-bk:hover{color:var(--c)}
+  .var-mt{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;font-size:14px;color:var(--c2)}
+  .var-mt .tg{font:500 12px/1.6 'Instrument Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+  .var-im{border-radius:24px;overflow:hidden;aspect-ratio:16/8;background:var(--bg2)}
+  .var-im img{width:100%;height:100%;object-fit:cover;display:block;max-width:none!important}
+  /* texte de l'article */
+  .var-tx{max-width:700px;margin:clamp(40px,5vw,80px) auto 0;font-size:18px;line-height:1.75;color:#2C5560}
+  .var-tx>*:first-child{margin-top:0}
+  .var-tx p{margin:0 0 1.2em}
+  .var-tx>p:first-child{font-size:21px;line-height:1.6;color:var(--c)}
+  html:root:root:root body #MainContent .var .var-tx h2{font-size:clamp(26px,2.6vw,34px)!important;line-height:1.1!important;letter-spacing:-.03em!important;margin:2em 0 .6em!important}
+  html:root:root:root body #MainContent .var .var-tx h3{font-size:21px!important;line-height:1.25!important;font-weight:500!important;margin:1.6em 0 .5em!important}
+  .var-tx ul,.var-tx ol{margin:0 0 1.4em;padding-left:1.2em}
+  .var-tx li{margin:0 0 .5em;padding-left:.2em}
+  .var-tx li::marker{color:var(--ac)}
+  .var-tx a{color:var(--c);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ac)}
+  .var-tx blockquote{margin:1.8em 0;padding:4px 0 4px 24px;border-left:2px solid var(--ac);font-size:22px;line-height:1.5;color:var(--c)}
+  .var-tx img{border-radius:18px;margin:1.4em 0;max-width:100%;height:auto}
+  .var-tx strong,.var-tx b{color:var(--c);font-weight:500}
+  /* encart kit */
+  .var-kit{max-width:900px;margin:clamp(56px,7vw,96px) auto 0;display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(16px,2vw,24px);border-radius:24px;background:var(--bg2);text-decoration:none}
+  .var-kit .im{border-radius:16px;overflow:hidden;aspect-ratio:4/4.4}
+  .var-kit .im img{width:100%;height:100%;object-fit:cover;display:block;max-width:none!important;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  .var-kit:hover .im img{transform:scale(1.04)}
+  .var-kit small{display:block;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+  .var-kit b{display:block;font:600 clamp(22px,2.2vw,30px)/1.1 'Instrument Sans',sans-serif;letter-spacing:-.03em;color:var(--c)}
+  .var-kit p{margin:12px 0 18px;font-size:15.5px;line-height:1.6;color:var(--c2)}
+  .var-kit .bt{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--c);color:#fff;font:500 15px 'Instrument Sans',sans-serif}
+  /* à lire aussi */
+  .var-more{margin-top:clamp(64px,8vw,120px);padding-top:clamp(32px,4vw,56px);border-top:1px solid var(--ln)}
+  html:root:root:root body #MainContent .var .var-more h2{font-size:clamp(28px,3vw,42px)!important;letter-spacing:-.035em!important;line-height:1!important;margin:0 0 clamp(24px,3vw,40px)!important}
+  .var-more .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,28px)}
+  .var-more a{display:flex;flex-direction:column;gap:14px;text-decoration:none}
+  .var-more .im{border-radius:18px;overflow:hidden;aspect-ratio:4/3.4;background:var(--bg2)}
+  .var-more .im img{width:100%;height:100%;object-fit:cover;display:block;max-width:none!important;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  .var-more a:hover .im img{transform:scale(1.04)}
+  .var-more b{font:500 20px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.02em;color:var(--c)}
+  @media (max-width:760px){.var-kit{grid-template-columns:1fr}.var-more .g{grid-template-columns:1fr}.var-im{aspect-ratio:4/3.4}.var-tx{font-size:17px}}
+</style>
+
+<article class="var">
+  <div class="in">
+    <div class="var-top">
+      <a class="var-bk" href="{{ blog.url }}">← Le journal</a>
+      <h1>{{ article.title }}</h1>
+      <div class="var-mt">
+        {%- if article.tags.size > 0 -%}<span class="tg">{{ article.tags.first }}</span>{%- endif -%}
+        <span>{{ minutes }} min de lecture</span>
+        <span>{{ article.published_at | date: format: 'date' }}</span>
+      </div>
+    </div>
+    <div class="var-im">
+      {%- if article.image -%}
+        {{ article.image | image_url: width: 2000 | image_tag: loading: 'eager', alt: article.image.alt | default: article.title, sizes: '100vw' }}
+      {%- else -%}
+        <img src="{{ f1 }}" alt="" style="object-position:50% 85%">
+      {%- endif -%}
+    </div>
+
+    <div class="var-tx">{{ article.content }}</div>
+
+    <a class="var-kit" href="/products/kit-pilates-vaure">
+      <div class="im"><img src="{{ p_kit }}" alt="Le kit VAURE posé sur un parquet" loading="lazy"></div>
+      <div>
+        <small>Le kit VAURE</small>
+        <b>Tout le matériel pour essayer chez vous.</b>
+        <p>Petit ballon, cercle, bandes, brique, sliders et rouleau, dans une seule couleur chocolat. Tapis non inclus.</p>
+        <span class="bt">Découvrir le kit →</span>
+      </div>
+    </a>
+
+    {%- assign autres = 0 -%}
+    {%- capture liste -%}
+      {%- for a in blog.articles -%}
+        {%- if a.id != article.id and autres < 3 -%}
+          {%- assign autres = autres | plus: 1 -%}
+          <a href="{{ a.url }}">
+            <div class="im">{%- if a.image -%}{{ a.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: a.title }}{%- else -%}<img src="{% if autres == 1 %}{{ f3 }}{% elsif autres == 2 %}{{ p_kit }}{% else %}{{ f1 }}{% endif %}" alt="" loading="lazy">{%- endif -%}</div>
+            <b>{{ a.title }}</b>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if autres > 0 -%}
+      <section class="var-more"><h2>À lire aussi</h2><div class="g">{{ liste }}</div></section>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "VAURE – article",
+  "settings": [],
+  "presets": [{ "name": "VAURE – article" }]
+}
+{% endschema %}

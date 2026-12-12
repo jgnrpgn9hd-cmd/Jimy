@@ -1,186 +1,416 @@
 {%- comment -%}
-  Fiche produit du kit VAURE — réécrite le 08/12 sur l'offre actuelle :
-  kit chocolat (ballon, cercle, 3 bandes, brique, 2 sliders, rouleau), 49,90 €, pas de tapis, pas de défi, pas de programme, pas d'appli.
-  Pas de photo pour l'instant : un panneau aqua où les accessoires se dessinent au trait.
-  Pour montrer les vraies photos du produit : cocher « Montrer les photos du produit » dans les réglages de la section.
+  Fiche produit du kit VAURE (refaite le 12/12).
+  Galerie (photo du kit + pièces détourées + photo d'ambiance) → achat → pièces une par une → ce que ça change
+  → studio ou maison → photo d'ambiance → questions. Barre d'achat collante quand le bouton sort de l'écran.
   Seulement des faits vrais : pas de faux avis, pas de prix barré, pas de compte à rebours, pas de promesse médicale.
+  Le nombre total de pièces n'est jamais écrit (à confirmer avec le fournisseur). Tapis non inclus, dit deux fois.
+  Les photos viennent des fichiers du thème ; si « Utiliser les photos du produit » est coché, la galerie prend les médias Shopify.
 {%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign p_kit = 'vaure-photo-kit-salon.webp' | asset_url
+  assign p_allongee = 'vaure-photo-allongee-blanc.webp' | asset_url
+  assign i_ballon = 'vaure-kit-ballon.webp' | asset_url
+  assign i_cercle = 'vaure-kit-cercle.webp' | asset_url
+  assign i_creme = 'vaure-kit-bande-creme.webp' | asset_url
+  assign i_taupe = 'vaure-kit-bande-taupe.webp' | asset_url
+  assign i_choco = 'vaure-kit-bande-chocolat.webp' | asset_url
+  assign i_brique = 'vaure-kit-brique.webp' | asset_url
+  assign i_sliders = 'vaure-kit-sliders.webp' | asset_url
+  assign i_rouleau = 'vaure-kit-rouleau.webp' | asset_url
+-%}
 <style>
-  .vpp{color:#174E5C;font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#fff}
-  .vpp .in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-  .vpp-top{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) clamp(16px,4vw,48px) clamp(56px,8vw,110px)}
-  /* panneau visuel */
-  .vpp-vis{position:sticky;top:110px;aspect-ratio:4/5;border-radius:4px;overflow:hidden;isolation:isolate;background:#85CED1}
-  .vpp-vis .vb{position:absolute;border-radius:50%;filter:blur(50px);z-index:-1;pointer-events:none}
-  .vpp-vis .b1{width:70%;height:70%;left:-20%;top:-20%;background:#E8F6F6;opacity:.85;animation:vppA 14s ease-in-out infinite alternate}
-  .vpp-vis .b2{width:60%;height:60%;right:-20%;bottom:-20%;background:#5FB8BC;opacity:.55;animation:vppB 17s ease-in-out infinite alternate}
-  @keyframes vppA{50%{transform:translate(40%,20%) scale(1.2)}to{transform:translate(15%,40%)}}
-  @keyframes vppB{50%{transform:translate(-40%,-15%) scale(1.25)}to{transform:translate(-10%,-35%)}}
-  html:root:root body .vpp-vis .vkc{position:absolute!important;inset:6% 8% 10%!important;width:auto!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important}
-  .vpp-vis svg.kit{position:absolute;inset:8%;width:84%;height:84%;fill:none;stroke:#174E5C;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-  .vpp-vis svg.kit *{stroke-dasharray:1;stroke-dashoffset:1;animation:vppD 2.2s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(.2s + var(--k,0) * .18s)}
-  @keyframes vppD{to{stroke-dashoffset:0}}
-  .vpp-vis svg.kit g.f{animation:vppF var(--t,8s) ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-  @keyframes vppF{from{transform:translateY(-6px) rotate(-3deg)}to{transform:translateY(6px) rotate(3deg)}}
-  .vpp-vis .cap{position:absolute;left:20px;bottom:18px;font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#174E5C;opacity:.7}
-  .vpp-vis.ph{background:#FFFFFF}
-  .vpp-vis.ph img{width:100%;height:100%;object-fit:cover;display:block}
-  /* infos */
-  .vpp-info .k{display:block;font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#3D6F76;margin:8px 0 18px}
-  html:root:root body #MainContent .vpp h1{font:500 clamp(36px,4.6vw,64px)/1.02 'Instrument Sans',sans-serif!important;letter-spacing:.015em!important;text-transform:uppercase!important;margin:0!important;color:#174E5C!important}
-  .vpp h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin:0 .22em -.06em 0}
-  .vpp h1 .w>span{display:inline-block;transform:translateY(105%) rotate(5deg);animation:vppW 1s cubic-bezier(.2,.75,.15,1) forwards;animation-delay:calc(.15s + var(--i) * .08s)}
-  @keyframes vppW{to{transform:none}}
-  .vpp-price{font:500 clamp(32px,3.4vw,44px)/1 'Instrument Sans',sans-serif;color:#174E5C;margin:22px 0 0}
-  .vpp-price small{display:block;font:400 13px/1.4 'Instrument Sans',sans-serif;color:#3D6F76;margin-top:8px;letter-spacing:0}
-  .vpp-lead{font:400 18px/1.65 'Instrument Sans',sans-serif;color:#3D6F76;margin:22px 0 0;max-width:44ch}
-  .vpp-list{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
-  .vpp-list li{font:400 15px/1.4 'Instrument Sans',sans-serif;padding:13px 0;border-top:1px solid #D6ECED;display:flex;gap:10px;align-items:center}
-  .vpp-list li::before{content:"";width:8px;height:8px;border-radius:50%;background:#174E5C;flex:none}
-  .vpp-buy{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
-  .vpp-qty{display:flex;align-items:center;border:1px solid #D6ECED;height:56px}
-  .vpp-qty button{width:44px;height:100%;background:none;border:0;font-size:20px;color:#174E5C;cursor:pointer}
-  .vpp-qty input{width:40px;border:0;text-align:center;font:500 16px 'Instrument Sans',sans-serif;background:none;-moz-appearance:textfield}
+  .vpp{--c:#174E5C;--c2:#3D6F76;--ac:#5E9EA3;--ln:#DCEBEC;--bg2:#F3F8F8;color:var(--c);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#fff;overflow:clip}
+  .vpp *{box-sizing:border-box}
+  .vpp .in{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,44px)}
+  html:root:root:root body #MainContent .vpp :is(h1,h2,h3){font-family:'Instrument Sans',sans-serif!important;text-transform:none!important;color:var(--c)!important;margin:0!important;text-wrap:balance}
+  html:root:root:root body #MainContent .vpp h1{font-size:clamp(36px,4vw,58px)!important;font-weight:600!important;line-height:1!important;letter-spacing:-.04em!important}
+  html:root:root:root body #MainContent .vpp h2{font-size:clamp(32px,4.4vw,64px)!important;font-weight:600!important;line-height:1!important;letter-spacing:-.04em!important}
+  html:root:root:root body #MainContent .vpp h2 em,html:root:root:root body #MainContent .vpp h1 em{font-style:normal;color:var(--ac)}
+  html:root:root:root body #MainContent .vpp h3{font-size:20px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:-.01em!important}
+  .vpp .ey{display:block;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c2);margin:0 0 16px}
+
+  /* haut de fiche */
+  .vpp-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4.5vw,80px);align-items:start;padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(64px,8vw,120px)}
+  .vpp-gal{position:sticky;top:100px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px}
+  .vpp-th{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+  .vpp-th button{width:76px;height:92px;border:1px solid var(--ln);border-radius:12px;background:#fff;padding:6px;cursor:pointer;overflow:hidden;transition:border-color .3s,transform .3s}
+  .vpp-th button:hover{transform:translateY(-2px)}
+  .vpp-th button[aria-current="true"]{border-color:var(--c)}
+  .vpp-th img{width:100%;height:100%;object-fit:contain;display:block}
+  .vpp-th .ph img{object-fit:cover;border-radius:7px}
+  .vpp-main{position:relative;aspect-ratio:1122/1402;border-radius:22px;overflow:hidden;background:var(--bg2)}
+  .vpp-main figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s ease}
+  .vpp-main figure.on{opacity:1}
+  .vpp-main figure>img{width:100%;height:100%;object-fit:cover;display:block;max-width:none!important}
+  .vpp-main figure.cut{display:flex;align-items:center;justify-content:center;padding:14%}
+  .vpp-main figure.cut>img{width:auto;height:auto;max-width:100%!important;max-height:100%;object-fit:contain}
+  .vpp-main figure.cut.bd{gap:7%}
+  .vpp-main figure.cut.bd img{max-height:80%;max-width:26%!important}
+  .vpp-main figcaption{position:absolute;left:18px;bottom:16px;font:500 12.5px/1 'Instrument Sans',sans-serif;color:var(--c);background:rgba(255,255,255,.88);padding:8px 12px;border-radius:999px}
+  .vpp-main .nv{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--c);font-size:18px;cursor:pointer;display:none}
+  .vpp-main .nv.p{left:12px}.vpp-main .nv.n{right:12px}
+
+  .vpp-info{padding-top:clamp(0px,1vw,16px)}
+  .vpp-lead{font-size:17.5px;line-height:1.6;color:var(--c2);margin:20px 0 0;max-width:46ch}
+  .vpp-price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:28px 0 0;padding-top:24px;border-top:1px solid var(--ln)}
+  .vpp-price b{font:500 clamp(36px,3.4vw,46px)/1 'Instrument Sans',sans-serif;letter-spacing:-.035em;color:var(--c)}
+  .vpp-price span{font-size:14.5px;color:var(--c2)}
+  .vpp-box{margin:26px 0 0}
+  .vpp-box small{display:block;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c2);margin-bottom:12px}
+  .vpp-box ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .vpp-box li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--ln);border-radius:12px;font-size:14px;line-height:1.25;color:var(--c)}
+  .vpp-box li i{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+  .vpp-box li i img{max-width:100%!important;max-height:100%;width:auto;height:auto;object-fit:contain}
+  .vpp-box li b{font-weight:500;color:var(--ac);margin-right:3px}
+  .vpp-buy{display:flex;gap:10px;margin-top:24px}
+  .vpp-qty{display:flex;align-items:center;border:1px solid var(--ln);border-radius:999px;height:58px;flex:none}
+  .vpp-qty button{width:44px;height:100%;background:none;border:0;font-size:19px;color:var(--c);cursor:pointer}
+  .vpp-qty input{width:30px;border:0;text-align:center;font:500 16px 'Instrument Sans',sans-serif;color:var(--c);background:none;-moz-appearance:textfield;padding:0}
   .vpp-qty input::-webkit-inner-spin-button{-webkit-appearance:none}
-  html:root:root body .vpp .vpp-btn{flex:1;min-width:220px;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:#174E5C!important;color:#fff!important;border:0!important;border-radius:0!important;font:600 12px 'Instrument Sans',sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;text-decoration:none!important;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-  html:root:root body .vpp .vpp-btn::before{content:"";position:absolute;inset:0;background:#2E7F84;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-  html:root:root body .vpp .vpp-btn:hover{transform:translateY(-2px)}
-  html:root:root body .vpp .vpp-btn:hover::before{transform:scaleX(1)}
-  .vpp .vpp-btn span{position:relative}
-  .vpp-note{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font:500 13px/1.4 'Instrument Sans',sans-serif;color:#3D6F76}
-  .vpp-note li{display:flex;align-items:center;gap:8px}
-  .vpp-note li::before{content:"";width:14px;height:8px;border-left:2px solid #5FB8BC;border-bottom:2px solid #5FB8BC;transform:rotate(-45deg) translateY(-2px)}
-  .vpp-desc{margin-top:26px;font:400 16px/1.7 'Instrument Sans',sans-serif;color:#3D6F76}
+  html:root:root body .vpp .vpp-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;background:var(--c)!important;color:#fff!important;border:0!important;border-radius:999px!important;font:500 16px 'Instrument Sans',sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;cursor:pointer;transition:background .3s,transform .3s}
+  html:root:root body .vpp .vpp-btn:hover{background:#0F3B46!important;transform:translateY(-1px)}
+  .vpp-mat{margin:14px 0 0;font-size:14px;color:var(--c2)}
+  .vpp-mat b{font-weight:500;color:var(--c)}
+  .vpp-ok{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 0;padding:0;list-style:none}
+  .vpp-ok li{background:var(--bg2);border-radius:12px;padding:14px 12px;font-size:13.5px;line-height:1.35;color:var(--c)}
+  .vpp-ok li b{display:block;font-weight:500;margin-bottom:2px}
+  .vpp-acc{margin-top:28px;border-top:1px solid var(--ln)}
+  .vpp-acc details{border-bottom:1px solid var(--ln)}
+  .vpp-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font:500 16px/1.3 'Instrument Sans',sans-serif;color:var(--c)}
+  .vpp-acc summary::-webkit-details-marker{display:none}
+  .vpp-acc summary::after,.vpp-faq summary::after{content:"";width:11px;height:11px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .35s;flex:none}
+  .vpp-acc details[open] summary::after,.vpp-faq details[open] summary::after{transform:rotate(225deg)}
+  .vpp-acc .bd{padding:0 0 20px;font-size:15px;line-height:1.65;color:var(--c2)}
+  .vpp-acc .bd p{margin:0 0 10px}
+  .vpp-acc dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}
+  .vpp-acc dt{font-weight:500;color:var(--c);font-size:14.5px}
+  .vpp-acc dd{margin:0;font-size:14.5px}
+  .vpp-acc a,.vpp-faq a{color:var(--c);text-underline-offset:3px}
+
   /* sections */
-  .vpp-sec{padding:clamp(64px,9vw,120px) 0}
-  .vpp-sec.alt{background:#FFFFFF}
-  .vpp-sec.cr{background:#E8F6F6}
-  html:root:root body #MainContent .vpp h2{font:500 clamp(28px,3.8vw,52px)/1.05 'Instrument Sans',sans-serif!important;letter-spacing:.01em!important;text-transform:uppercase!important;margin:0 0 clamp(32px,4vw,52px)!important;max-width:18ch;color:#174E5C!important}
-  /* contenu du kit */
-  .vpp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .vpp-grid li{background:#fff;border:1px solid #D6ECED;border-radius:4px;padding:24px 22px 26px;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
-  .vpp-grid li::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:#85CED1;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-  .vpp-grid li:hover{transform:translateY(-6px);box-shadow:0 24px 40px -28px rgba(91,46,28,.45)}
-  .vpp-grid li:hover::before{transform:scaleX(1)}
-  .vpp-grid svg{width:84px;height:60px;fill:none;stroke:#174E5C;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:20px;overflow:visible}
-  .vpp-grid li:hover svg{animation:vppJ .9s cubic-bezier(.2,.7,.2,1)}
-  @keyframes vppJ{40%{transform:translateY(-6px) rotate(-4deg)}}
-  .vpp-grid .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .vpp-grid b{font:500 20px/1.2 'Instrument Sans',sans-serif;color:#174E5C}
-  .vpp-grid small{font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;color:#3D6F76;white-space:nowrap}
-  .vpp-grid p{font:400 15px/1.55 'Instrument Sans',sans-serif;color:#3D6F76;margin:10px 0 0}
+  .vpp-sec{padding:clamp(72px,9vw,140px) 0}
+  .vpp-sec.tt{padding-top:0}
+  .vpp-hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end;margin-bottom:clamp(32px,4vw,60px)}
+  .vpp-hd p{margin:0;font-size:17px;line-height:1.6;color:var(--c2);max-width:440px}
+
+  /* pièces */
+  .vpp-pcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+  .vpp-pcs li{background:var(--bg2);border-radius:22px;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column}
+  .vpp-pcs .im{height:clamp(160px,17vw,240px);display:flex;align-items:center;justify-content:center;gap:8%;margin-bottom:22px}
+  .vpp-pcs .im img{max-height:100%;max-width:78%!important;width:auto;height:auto;object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .vpp-pcs .im.bd img{max-width:24%!important;max-height:92%}
+  .vpp-pcs li:hover .im img{transform:translateY(-8px) rotate(-2deg)}
+  .vpp-pcs .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .vpp-pcs .hd span{font:500 12.5px/1 'Instrument Sans',sans-serif;color:var(--ac);white-space:nowrap}
+  .vpp-pcs p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--c2)}
+  .vpp-pcs small{display:block;margin-top:auto;padding-top:16px;font-size:13px;color:var(--c2);opacity:.85}
+
   /* ce que ça change */
-  .vpp-ben{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-  .vpp-ben li{border-top:1px solid #174E5C;padding-top:20px}
-  .vpp-ben i{display:block;font:500 11px/1 'Instrument Sans',sans-serif;font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:#3D6F76}
-  .vpp-ben b{display:block;font:500 20px/1.3 'Instrument Sans',sans-serif;margin-top:14px;color:#174E5C}
+  .vpp-why{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
+  .vpp-why li{display:grid;grid-template-columns:minmax(120px,.5fr) minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(22px,2.6vw,36px) 0;border-bottom:1px solid var(--ln)}
+  .vpp-why i{font:500 12px/1 'Instrument Sans',sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+  .vpp-why b{font:500 clamp(22px,2.4vw,34px)/1.15 'Instrument Sans',sans-serif!important;letter-spacing:-.025em;color:var(--c)}
+  .vpp-why span{font-size:15px;line-height:1.55;color:var(--c2)}
+
+  /* studio ou maison */
+  .vpp-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.4vw,20px)}
+  .vpp-cmp>div{border-radius:22px;padding:clamp(22px,3vw,44px)}
+  .vpp-cmp .a{background:var(--bg2)}
+  .vpp-cmp .b{background:var(--c);color:#fff}
+  .vpp-cmp h3{margin-bottom:20px!important}
+  html:root:root:root body #MainContent .vpp .vpp-cmp .b h3{color:#fff!important}
+  .vpp-cmp ul{list-style:none;margin:0;padding:0}
+  .vpp-cmp li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid rgba(23,78,92,.14);font-size:15.5px}
+  .vpp-cmp .b li{border-top-color:rgba(255,255,255,.2);color:#fff}
+  .vpp-cmp li span{opacity:.75}
+  .vpp-cmp li b{font-weight:500;text-align:right}
+  .vpp-cmp .b .big{font:500 clamp(40px,4.4vw,64px)/1 'Instrument Sans',sans-serif;letter-spacing:-.04em;margin:0 0 6px;color:#fff}
+
+  /* photo d'ambiance */
+  .vpp-amb{position:relative;border-radius:26px;overflow:hidden;height:clamp(420px,60vw,720px)}
+  .vpp-amb img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;object-position:50% 80%;max-width:none!important;will-change:transform}
+  .vpp-amb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,40,46,0) 45%,rgba(15,40,46,.55))}
+  .vpp-amb p{position:absolute;left:clamp(20px,3vw,48px);right:clamp(20px,3vw,48px);bottom:clamp(22px,3vw,44px);z-index:1;margin:0;font:500 clamp(26px,3.4vw,50px)/1.05 'Instrument Sans',sans-serif!important;letter-spacing:-.035em;color:#fff;max-width:16ch}
+
   /* questions */
-  .vpp-faq{max-width:820px}
-  .vpp-faq details{border-bottom:1px solid #D6ECED}
-  .vpp-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:500 18px/1.35 'Instrument Sans',sans-serif;color:#174E5C;transition:color .3s,padding-left .35s cubic-bezier(.2,.7,.2,1)}
+  .vpp-qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,90px);align-items:start}
+  .vpp-faq{border-top:1px solid var(--ln)}
+  .vpp-faq details{border-bottom:1px solid var(--ln)}
+  .vpp-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:500 18px/1.35 'Instrument Sans',sans-serif;color:var(--c)}
   .vpp-faq summary::-webkit-details-marker{display:none}
-  .vpp-faq summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;transition:transform .35s}
-  .vpp-faq details[open] summary::after{transform:rotate(45deg)}
-  .vpp-faq summary:hover{color:#174E5C;padding-left:8px}
-  .vpp-faq p{font:400 16px/1.7 'Instrument Sans',sans-serif;color:#3D6F76;margin:0 0 22px;max-width:62ch}
-  .vpp-faq a{color:#174E5C}
-  .vpp-safe{max-width:820px;margin-top:36px;padding:22px 24px;background:#fff;border-left:3px solid #85CED1;font:400 15px/1.65 'Instrument Sans',sans-serif;color:#3D6F76}
-  @media (max-width:980px){.vpp-top{grid-template-columns:1fr}.vpp-vis{position:relative;top:0;aspect-ratio:1}.vpp-grid{grid-template-columns:1fr 1fr}.vpp-ben{grid-template-columns:1fr 1fr}}
-  @media (max-width:560px){.vpp-grid,.vpp-ben,.vpp-list{grid-template-columns:1fr}}
-  @media (prefers-reduced-motion:reduce){.vpp-vis .vb,.vpp-vis svg.kit g.f{animation:none!important}.vpp-vis svg.kit *{animation:none!important;stroke-dashoffset:0!important}.vpp h1 .w>span{animation:none!important;transform:none!important}.vpp-grid li:hover svg{animation:none}}
+  .vpp-faq p{font-size:16px;line-height:1.7;color:var(--c2);margin:0 0 22px;max-width:62ch}
+  .vpp-safe{margin-top:28px;padding:20px 22px;background:var(--bg2);border-radius:16px;font-size:14.5px;line-height:1.65;color:var(--c2)}
+  .vpp-safe b{color:var(--c);font-weight:500}
+
+  /* barre d'achat collante */
+  .vpp-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--ln);transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .vpp-bar.on{transform:none}
+  .vpp-bar .in{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+  .vpp-bar img{width:46px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+  .vpp-bar .t{flex:1;min-width:0;font:500 15px/1.25 'Instrument Sans',sans-serif;color:var(--c)}
+  .vpp-bar .t small{display:block;font-size:13px;color:var(--c2);font-weight:400}
+  html:root:root body .vpp .vpp-bar .vpp-btn{flex:none;min-height:48px;padding:0 24px;font-size:15px!important}
+
+  /* apparition */
+  .vpp.js .fv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
+  .vpp.js .fv.on{opacity:1;transform:none}
+
+  @media (max-width:989px){
+    .vpp-top{grid-template-columns:1fr}
+    .vpp-gal{position:relative;top:0;grid-template-columns:1fr}
+    .vpp-th{order:2;flex-direction:row;overflow-x:auto;scrollbar-width:none}
+    .vpp-th::-webkit-scrollbar{display:none}
+    .vpp-th button{width:64px;height:76px;flex:none}
+    .vpp-main{aspect-ratio:4/4.6}
+    .vpp-main .nv{display:block}
+    .vpp-hd,.vpp-qa{grid-template-columns:1fr}
+    .vpp-pcs{grid-template-columns:1fr 1fr}
+    .vpp-why li{grid-template-columns:1fr;gap:10px}
+  }
+  @media (max-width:640px){
+    .vpp-pcs,.vpp-cmp{grid-template-columns:1fr}
+    .vpp-box ul{grid-template-columns:1fr 1fr}
+    .vpp-ok{grid-template-columns:1fr}
+    .vpp-ok li{display:flex;gap:6px;flex-wrap:wrap}
+    .vpp-bar .t small{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.vpp.js .fv{opacity:1;transform:none;transition:none}.vpp-main figure{transition:none}.vpp-amb img{transform:none!important}}
 </style>
 
-{%- assign v = product.selected_or_first_available_variant -%}
-<div class="vpp">
-  <div class="vpp-top">
-    {%- if section.settings.photos and product.media.size > 0 -%}
-      <div class="vpp-vis ph">{{ product.featured_media | image_url: width: 1400 | image_tag: loading: 'eager', alt: product.featured_media.alt | default: product.title, sizes: '(min-width: 980px) 55vw, 100vw' }}</div>
-    {%- else -%}
-      <div class="vpp-vis" >
-        <i class="vb b1"></i><i class="vb b2"></i>
-        {% render 'vaure-kit-composition' %}
-        <span class="cap">Respirer · S'aligner · Se renforcer</span>
-      </div>
-    {%- endif -%}
+<div class="vpp" id="vpp">
+  <div class="in vpp-top">
+    {%- comment -%} Galerie {%- endcomment -%}
+    <div class="vpp-gal" data-gal>
+      {%- if section.settings.photos and product.media.size > 0 -%}
+        <ul class="vpp-th">
+          {%- for m in product.media limit: 8 -%}
+            <li><button type="button" class="ph" data-g="{{ forloop.index0 }}" aria-label="Photo {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ m | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button></li>
+          {%- endfor -%}
+        </ul>
+        <div class="vpp-main">
+          {%- for m in product.media limit: 8 -%}
+            <figure class="{% if forloop.first %}on{% endif %}">{{ m | image_url: width: 1500 | image_tag: loading: 'eager', alt: m.alt | default: product.title, sizes: '(min-width: 990px) 55vw, 100vw' }}</figure>
+          {%- endfor -%}
+          <button type="button" class="nv p" aria-label="Photo précédente">←</button><button type="button" class="nv n" aria-label="Photo suivante">→</button>
+        </div>
+      {%- else -%}
+        <ul class="vpp-th">
+          <li><button type="button" class="ph" data-g="0" aria-label="Le kit complet" aria-current="true"><img src="{{ p_kit }}" alt="" width="76" height="92"></button></li>
+          <li><button type="button" data-g="1" aria-label="Le petit ballon"><img src="{{ i_ballon }}" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-g="2" aria-label="Le cercle"><img src="{{ i_cercle }}" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-g="3" aria-label="Les bandes"><img src="{{ i_taupe }}" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-g="4" aria-label="La brique"><img src="{{ i_brique }}" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-g="5" aria-label="Les sliders"><img src="{{ i_sliders }}" alt="" loading="lazy"></button></li>
+          <li><button type="button" data-g="6" aria-label="Le rouleau"><img src="{{ i_rouleau }}" alt="" loading="lazy"></button></li>
+          <li><button type="button" class="ph" data-g="7" aria-label="En séance"><img src="{{ p_allongee }}" alt="" loading="lazy"></button></li>
+        </ul>
+        <div class="vpp-main">
+          <figure class="on"><img src="{{ p_kit }}" alt="Le kit VAURE posé sur un parquet : petit ballon, cercle, brique, trois bandes en tissu, deux sliders et rouleau" width="1122" height="1402" fetchpriority="high"><figcaption>Le kit au complet</figcaption></figure>
+          <figure class="cut"><img src="{{ i_ballon }}" alt="Le petit ballon chocolat" loading="lazy"><figcaption>Le petit ballon · 25 cm</figcaption></figure>
+          <figure class="cut"><img src="{{ i_cercle }}" alt="Le cercle de Pilates chocolat" loading="lazy"><figcaption>Le cercle · 38 cm</figcaption></figure>
+          <figure class="cut bd"><img src="{{ i_choco }}" alt="Bande en tissu chocolat" loading="lazy"><img src="{{ i_taupe }}" alt="Bande en tissu taupe" loading="lazy"><img src="{{ i_creme }}" alt="Bande en tissu crème" loading="lazy"><figcaption>Les 3 bandes en tissu</figcaption></figure>
+          <figure class="cut"><img src="{{ i_brique }}" alt="La brique crème" loading="lazy"><figcaption>La brique · 22,8 × 15,2 × 7,2 cm</figcaption></figure>
+          <figure class="cut"><img src="{{ i_sliders }}" alt="Les deux sliders chocolat" loading="lazy"><figcaption>Les sliders · la paire</figcaption></figure>
+          <figure class="cut"><img src="{{ i_rouleau }}" alt="Le rouleau chocolat" loading="lazy"><figcaption>Le rouleau</figcaption></figure>
+          <figure><img src="{{ p_allongee }}" alt="Une femme allongée au sol en tenue de sport blanche, genoux pliés" loading="lazy" style="object-position:50% 85%"><figcaption>Quinze minutes, chez vous</figcaption></figure>
+          <button type="button" class="nv p" aria-label="Photo précédente">←</button><button type="button" class="nv n" aria-label="Photo suivante">→</button>
+        </div>
+      {%- endif -%}
+    </div>
 
+    {%- comment -%} Infos et achat {%- endcomment -%}
     <div class="vpp-info">
-      <span class="k">Le kit VAURE</span>
-      <h1 class="vpp-t">{{ product.title }}</h1>
-      <p class="vpp-price">{{ v.price | money }}<small>Une seule fois, pas d'abonnement.</small></p>
-      <p class="vpp-lead">Plus que des accessoires, un rituel : respirer, s'aligner, se renforcer, chez vous, dans une seule couleur chocolat qui reste belle dans votre salon.</p>
-      <ul class="vpp-list">
-        <li>Un petit ballon</li><li>Un cercle de Pilates</li><li>3 bandes en tissu</li><li>Une brique</li><li>2 sliders</li><li>Un rouleau</li>
-      </ul>
+      <span class="ey">Kit de Pilates au sol</span>
+      <h1>{{ product.title }}</h1>
+      <p class="vpp-lead">Tout le matériel d'un cours de Pilates au sol, réuni dans un seul kit couleur chocolat. Vous déroulez votre tapis, vous sortez le kit, et votre séance commence. Chez vous, à l'heure qui vous va.</p>
+
+      <div class="vpp-price"><b>{{ v.price | money }}</b><span>Payé une seule fois. Pas d'abonnement.</span></div>
+
+      <div class="vpp-box">
+        <small>Dans la boîte</small>
+        <ul>
+          <li><i><img src="{{ i_ballon }}" alt="" loading="lazy"></i><span><b>1</b>petit ballon</span></li>
+          <li><i><img src="{{ i_cercle }}" alt="" loading="lazy"></i><span><b>1</b>cercle</span></li>
+          <li><i><img src="{{ i_taupe }}" alt="" loading="lazy"></i><span><b>3</b>bandes en tissu</span></li>
+          <li><i><img src="{{ i_brique }}" alt="" loading="lazy"></i><span><b>1</b>brique</span></li>
+          <li><i><img src="{{ i_sliders }}" alt="" loading="lazy"></i><span><b>2</b>sliders</span></li>
+          <li><i><img src="{{ i_rouleau }}" alt="" loading="lazy"></i><span><b>1</b>rouleau</span></li>
+        </ul>
+      </div>
+
       {%- if v.available -%}
         {%- form 'product', product, class: 'vpp-form' -%}
           <input type="hidden" name="id" value="{{ v.id }}">
-          <div class="vpp-buy">
+          <div class="vpp-buy" data-buy>
             <div class="vpp-qty"><button type="button" aria-label="Moins" data-q="-1">−</button><input type="number" name="quantity" value="1" min="1" aria-label="Quantité"><button type="button" aria-label="Plus" data-q="1">+</button></div>
-            <button class="vpp-btn" type="submit" name="add"><span>Ajouter au panier · {{ v.price | money }}</span></button>
+            <button class="vpp-btn" type="submit" name="add">Ajouter au panier · {{ v.price | money }}</button>
           </div>
         {%- endform -%}
       {%- else -%}
-        <div class="vpp-buy"><a class="vpp-btn" href="/pages/nous-contacter"><span>Momentanément indisponible · nous écrire</span></a></div>
+        <div class="vpp-buy" data-buy><a class="vpp-btn" href="/pages/nous-contacter">Momentanément indisponible · nous écrire</a></div>
       {%- endif -%}
-      <ul class="vpp-note"><li>Paiement sécurisé</li><li>30 jours pour changer d'avis</li><li>Livraison suivie</li></ul>
-      {%- if product.description != blank -%}<div class="vpp-desc">{{ product.description }}</div>{%- endif -%}
+      <p class="vpp-mat"><b>Tapis non inclus.</b> Le tapis que vous avez déjà fait très bien l'affaire.</p>
+
+      <ul class="vpp-ok">
+        <li><b>Paiement sécurisé</b>Données protégées</li>
+        <li><b>Livraison suivie</b>Date affichée avant de payer</li>
+        <li><b>30 jours</b>pour changer d'avis</li>
+      </ul>
+
+      <div class="vpp-acc">
+        <details open><summary>Le kit en détail</summary><div class="bd">
+          <dl>
+            <dt>Petit ballon</dt><dd>25 cm, livré avec son tube de gonflage</dd>
+            <dt>Cercle</dt><dd>38 cm, deux poignées</dd>
+            <dt>Bandes en tissu</dt><dd>3 tensions différentes : chocolat, taupe, crème</dd>
+            <dt>Brique</dt><dd>22,8 × 15,2 × 7,2 cm, 180 g</dd>
+            <dt>Sliders</dt><dd>La paire</dd>
+            <dt>Rouleau</dt><dd>Pour finir la séance</dd>
+          </dl>
+        </div></details>
+        {%- if product.description != blank -%}<details><summary>Description</summary><div class="bd">{{ product.description }}</div></details>{%- endif -%}
+        <details><summary>Livraison et retours</summary><div class="bd"><p>La date de livraison estimée pour votre adresse s'affiche avant le paiement. Le colis est suivi.</p><p>Vous avez 30 jours après réception pour changer d'avis. Tout est expliqué sur les pages <a href="/pages/livraison">Livraison</a> et <a href="/pages/retours">Retours</a>.</p></div></details>
+        <details><summary>Matières et entretien</summary><div class="bd"><p>Les conseils pour garder votre kit beau longtemps sont sur la page <a href="/pages/matieres-et-entretien">Matières et entretien</a>.</p></div></details>
+      </div>
     </div>
   </div>
 
-  <section class="vpp-sec alt">
+  {%- comment -%} Les pièces une par une {%- endcomment -%}
+  <section class="vpp-sec tt">
     <div class="in">
-      <h2>Les pièces de votre rituel.</h2>
-      <ul class="vpp-grid">
-        <li><svg viewBox="0 0 84 60" aria-hidden="true"><ellipse cx="42" cy="30" rx="30" ry="22"/><rect x="6" y="24" width="10" height="13" rx="5"/><rect x="68" y="24" width="10" height="13" rx="5"/></svg><div class="hd"><b>Le cercle</b><small>38 cm</small></div><p>Vous le serrez, il résiste. Bras, intérieur des cuisses.</p></li>
-        <li><svg viewBox="0 0 84 60" aria-hidden="true"><circle cx="42" cy="30" r="24"/><path d="M24 22c12 5 24 5 36 0M24 38c12-5 24-5 36 0"/></svg><div class="hd"><b>Le petit ballon</b><small>25 cm</small></div><p>Un peu d'instabilité pour faire travailler les muscles profonds.</p></li>
-        <li><svg viewBox="0 0 84 60" aria-hidden="true"><path d="M8 24c12-16 22-16 34 0s22 16 34 0"/><path d="M8 36c12-16 22-16 34 0s22 16 34 0"/></svg><div class="hd"><b>Les 3 bandes</b><small>tissu</small></div><p>Douce, moyenne, forte. Fessiers et cuisses, sans rouler sur la peau.</p></li>
-        <li><svg viewBox="0 0 84 60" aria-hidden="true"><path d="M16 22l22-10h38l-22 10z"/><path d="M16 22v28h38V22M54 50l22-10V12"/></svg><div class="hd"><b>La brique</b><small>crème</small></div><p>Pour bien vous placer, surtout quand vous débutez.</p></li>
-        <li><svg viewBox="0 0 84 60" aria-hidden="true"><rect x="10" y="14" width="64" height="14" rx="7"/><rect x="10" y="34" width="64" height="14" rx="7"/></svg><div class="hd"><b>Les sliders</b><small>la paire</small></div><p>Ils glissent au sol pour des mouvements lents et contrôlés.</p></li>
-        <li><svg viewBox="0 0 84 60" aria-hidden="true"><rect x="12" y="10" width="60" height="40" rx="6"/><path d="M12 22l60-8M12 34l60-8M12 46l60-8"/></svg><div class="hd"><b>Le rouleau</b><small>30 cm</small></div><p>En fin de séance, pour relâcher le haut du dos.</p></li>
+      <div class="vpp-hd"><h2 class="fv">Chaque pièce <em>a son rôle.</em></h2><p class="fv" style="--d:.08s">Rien en trop, rien qui manque. Ce sont les accessoires qu'on vous prête en studio, assortis et rangés chez vous.</p></div>
+      <ul class="vpp-pcs">
+        <li class="fv"><div class="im"><img src="{{ i_ballon }}" alt="Le petit ballon" loading="lazy"></div><div class="hd"><h3>Le petit ballon</h3><span>25 cm</span></div><p>Glissé sous le bassin ou entre les genoux, il vous oblige à trouver votre équilibre. Le centre du corps travaille sans que vous y pensiez.</p><small>Livré avec son tube de gonflage</small></li>
+        <li class="fv" style="--d:.06s"><div class="im"><img src="{{ i_cercle }}" alt="Le cercle de Pilates" loading="lazy"></div><div class="hd"><h3>Le cercle</h3><span>38 cm</span></div><p>Vous le serrez, il résiste. Entre les mains pour les bras, entre les cuisses pour l'intérieur des jambes.</p><small>Deux poignées</small></li>
+        <li class="fv" style="--d:.12s"><div class="im bd"><img src="{{ i_choco }}" alt="" loading="lazy"><img src="{{ i_taupe }}" alt="" loading="lazy"><img src="{{ i_creme }}" alt="" loading="lazy"></div><div class="hd"><h3>Les 3 bandes</h3><span>tissu</span></div><p>Trois tensions pour avancer à votre rythme. En tissu, elles restent en place et ne roulent pas sur la peau.</p><small>Chocolat, taupe, crème</small></li>
+        <li class="fv"><div class="im"><img src="{{ i_brique }}" alt="La brique" loading="lazy"></div><div class="hd"><h3>La brique</h3><span>180 g</span></div><p>Elle rapproche le sol de vous. Idéale quand vous débutez, pour tenir une posture sans forcer.</p><small>22,8 × 15,2 × 7,2 cm</small></li>
+        <li class="fv" style="--d:.06s"><div class="im"><img src="{{ i_sliders }}" alt="Les sliders" loading="lazy"></div><div class="hd"><h3>Les sliders</h3><span>la paire</span></div><p>Sous les mains ou sous les pieds, ils glissent au sol. Les mouvements deviennent lents, contrôlés, et beaucoup plus intenses.</p><small>Vendus par deux</small></li>
+        <li class="fv" style="--d:.12s"><div class="im"><img src="{{ i_rouleau }}" alt="Le rouleau" loading="lazy"></div><div class="hd"><h3>Le rouleau</h3><span>fin de séance</span></div><p>Le moment que vous attendrez : vous vous allongez dessus et le haut du dos se relâche.</p><small>Pour finir en douceur</small></li>
       </ul>
     </div>
   </section>
 
-  <section class="vpp-sec">
+  {%- comment -%} Ce que ça change {%- endcomment -%}
+  <section class="vpp-sec tt">
     <div class="in">
-      <h2>Ce que ça change.</h2>
-      <ul class="vpp-ben">
-        <li><i>Soulagée</i><b>Tout le matériel d'un cours de Pilates chez vous, pour le prix de deux séances.</b></li>
-        <li><i>Libre</i><b>Vous vous entraînez quand vous voulez, même à 22 h en pyjama.</b></li>
-        <li><i>Fière</i><b>Un kit tout assorti, couleur chocolat, qui reste joli dans votre salon.</b></li>
-        <li><i>En confiance</i><b>Vous apprenez les bases chez vous, tranquillement, sans personne pour vous regarder.</b></li>
-      </ul>
+      <div class="vpp-hd"><h2 class="fv">Ce qui change <em>chez vous.</em></h2></div>
+      <ol class="vpp-why">
+        <li class="fv"><i>Soulagée</i><b>Le matériel du studio, pour moins cher que deux séances.</b><span>49,90 € une seule fois. En studio, une séance coûte souvent 25 à 35 €.</span></li>
+        <li class="fv"><i>Libre</i><b>22 h, en pyjama ? C'est l'heure parfaite.</b><span>Pas de créneau à réserver, pas de trajet. Le kit vous attend dans le placard.</span></li>
+        <li class="fv"><i>Fière</i><b>Enfin du matériel qu'on a envie de laisser dans le salon.</b><span>Toutes les pièces sont assorties, dans une seule couleur chocolat.</span></li>
+        <li class="fv"><i>En confiance</i><b>Personne ne vous regarde. Vous essayez, vous recommencez.</b><span>La brique et le ballon vous aident à bien vous placer, à votre rythme.</span></li>
+      </ol>
     </div>
   </section>
 
-  <section class="vpp-sec cr">
+  {%- comment -%} Studio ou maison {%- endcomment -%}
+  <section class="vpp-sec tt">
     <div class="in">
-      <h2>Avant de commander.</h2>
-      <div class="vpp-faq">
-        <details><summary>Je suis débutante, c'est pour moi ?</summary><p>Oui. Les accessoires servent justement à vous aider : la brique pour bien vous placer, les bandes douces pour commencer en douceur.</p></details>
-        <details><summary>Le tapis est inclus ?</summary><p>Non, le tapis n'est pas dans le kit. Un tapis de sol que vous avez déjà, ou une surface stable et douce, suffit.</p></details>
-        <details><summary>J'ai un petit appartement, j'ai la place ?</summary><p>La place d'un tapis suffit pour faire une séance, et tout le kit se range facilement.</p></details>
-        <details><summary>Quand vais-je recevoir mon kit ?</summary><p>La date estimée pour votre adresse est affichée avant le paiement. Tous les détails sont sur la page <a href="/pages/livraison">Livraison</a>.</p></details>
-        <details><summary>Et s'il ne me convient pas ?</summary><p>Vous avez 30 jours après réception pour changer d'avis. Voir <a href="/pages/retours">Retours et remboursements</a>.</p></details>
+      <div class="vpp-hd"><h2 class="fv">Le studio, <em>ou votre salon.</em></h2><p class="fv" style="--d:.08s">Le studio a ses bons côtés. Mais pour pratiquer souvent, c'est chez vous que tout devient simple.</p></div>
+      <div class="vpp-cmp">
+        <div class="a fv"><h3>Un cours en studio</h3><ul><li><span>Prix</span><b>25 à 35 € la séance</b></li><li><span>Horaires</span><b>Un créneau à réserver</b></li><li><span>Trajet</span><b>Aller et retour</b></li><li><span>Matériel</span><b>Prêté sur place</b></li></ul></div>
+        <div class="b fv" style="--d:.08s"><p class="big">{{ v.price | money }}</p><h3>Le kit VAURE, une seule fois</h3><ul><li><span>Horaires</span><b>Quand vous voulez</b></li><li><span>Trajet</span><b>Aucun</b></li><li><span>Matériel</span><b>Le vôtre, toujours à portée</b></li></ul></div>
       </div>
-      <div class="vpp-safe"><b>Votre sécurité d'abord.</b> Commencez toujours par quelques minutes d'échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer. VAURE parle de tonus, de posture et de bien-être, jamais de promesse médicale.</div>
     </div>
   </section>
+
+  {%- comment -%} Questions {%- endcomment -%}
+  <section class="vpp-sec tt">
+    <div class="in vpp-qa">
+      <div><h2 class="fv">Avant de <em>commander.</em></h2></div>
+      <div class="fv" style="--d:.08s">
+        <div class="vpp-faq">
+          <details><summary>Je débute, c'est fait pour moi&nbsp;?</summary><p>Oui. Les accessoires sont justement là pour vous aider : la brique pour bien vous placer, la bande la plus douce pour commencer sans forcer.</p></details>
+          <details><summary>Le tapis est-il inclus&nbsp;?</summary><p>Non, le tapis n'est pas dans le kit. Le tapis que vous avez déjà suffit, ou une surface stable et un peu moelleuse.</p></details>
+          <details><summary>J'ai un petit appartement, ça rentre&nbsp;?</summary><p>La place d'un tapis suffit pour faire une séance, et tout le kit se range dans un placard.</p></details>
+          <details><summary>Quand vais-je recevoir mon kit&nbsp;?</summary><p>La date estimée pour votre adresse s'affiche avant le paiement. Tous les détails sont sur la page <a href="/pages/livraison">Livraison</a>.</p></details>
+          <details><summary>Et s'il ne me convient pas&nbsp;?</summary><p>Vous avez 30 jours après réception pour changer d'avis. Voir <a href="/pages/retours">Retours et remboursements</a>.</p></details>
+          <details><summary>Une autre question&nbsp;?</summary><p>Écrivez-nous depuis la page <a href="/pages/nous-contacter">Nous contacter</a>, Léo vous répond.</p></details>
+        </div>
+        <div class="vpp-safe"><b>Votre sécurité d'abord.</b> Commencez toujours par quelques minutes d'échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Barre d'achat collante {%- endcomment -%}
+  {%- if v.available -%}
+    <div class="vpp-bar" data-bar aria-hidden="true">
+      <div class="in">
+        <img src="{{ p_kit }}" alt="" loading="lazy">
+        <div class="t">{{ product.title }}<small>Tapis non inclus · 30 jours pour changer d'avis</small></div>
+        {%- form 'product', product -%}
+          <input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="quantity" value="1">
+          <button class="vpp-btn" type="submit" name="add" tabindex="-1">Ajouter · {{ v.price | money }}</button>
+        {%- endform -%}
+      </div>
+    </div>
+  {%- endif -%}
 </div>
 
 <script>
   (function () {
-    document.querySelectorAll('.vpp-qty').forEach(function (q) {
+    var r = document.getElementById('vpp'); if (!r) return;
+    r.classList.add('js');
+    var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // quantité
+    r.querySelectorAll('.vpp-qty').forEach(function (q) {
       var i = q.querySelector('input');
       q.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { i.value = Math.max(1, (+i.value || 1) + (+b.dataset.q)); }); });
     });
-    var h = document.querySelector('.vpp-t');
-    if (h && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var t = h.textContent.replace(/\s+/g, ' ').trim();
-      h.setAttribute('aria-label', t);
-      h.innerHTML = t.split(' ').map(function (w, i) {
-        return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }) + '</span></span>';
-      }).join('');
+
+    // galerie
+    var g = r.querySelector('[data-gal]');
+    if (g) {
+      var th = g.querySelectorAll('.vpp-th button'), fg = g.querySelectorAll('.vpp-main figure'), cur = 0;
+      function voir(k) {
+        cur = (k + fg.length) % fg.length;
+        fg.forEach(function (f, j) { f.classList.toggle('on', j === cur); });
+        th.forEach(function (b, j) { b.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
+      }
+      th.forEach(function (b, j) { b.addEventListener('click', function () { voir(j); }); });
+      var p = g.querySelector('.nv.p'), n = g.querySelector('.nv.n');
+      if (p) p.addEventListener('click', function () { voir(cur - 1); });
+      if (n) n.addEventListener('click', function () { voir(cur + 1); });
+      var m = g.querySelector('.vpp-main'), x0 = null;
+      if (m) {
+        m.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        m.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) voir(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+      }
+    }
+
+    // apparition
+    var fv = r.querySelectorAll('.fv');
+    if ('IntersectionObserver' in window && !calme) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+      fv.forEach(function (e) { io.observe(e); });
+    } else { fv.forEach(function (e) { e.classList.add('on'); }); }
+
+    // barre d'achat : visible quand le bouton principal est sorti de l'écran par le haut
+    var bar = r.querySelector('[data-bar]'), buy = r.querySelector('[data-buy]');
+    // la barre est déplacée dans <body> : un parent avec transform la bloquerait sinon dans la section
+    if (bar) { var w = document.createElement('div'); w.className = 'vpp'; w.appendChild(bar); document.body.appendChild(w); }
+    if (bar && buy && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        var e = es[0], on = !e.isIntersecting && e.boundingClientRect.top < 0;
+        bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+        var b = bar.querySelector('button'); if (b) b.tabIndex = on ? 0 : -1;
+      }).observe(buy);
+    }
+
+    // léger mouvement de la photo d'ambiance
+    var px = r.querySelector('[data-px]');
+    if (px && !calme) {
+      var tk = false;
+      window.addEventListener('scroll', function () {
+        if (tk) return; tk = true;
+        requestAnimationFrame(function () {
+          var b = px.parentNode.getBoundingClientRect(), h = window.innerHeight;
+          if (b.bottom > 0 && b.top < h) { var k = (h - b.top) / (h + b.height); px.style.transform = 'translateY(' + (-k * 12) + '%)'; }
+          tk = false;
+        });
+      }, { passive: true });
     }
   })();
 </script>
@@ -189,7 +419,7 @@
 {
   "name": "VAURE – fiche produit",
   "settings": [
-    { "type": "checkbox", "id": "photos", "label": "Montrer les photos du produit (sinon : dessins au trait)", "default": false }
+    { "type": "checkbox", "id": "photos", "label": "Utiliser les photos du produit Shopify (sinon : photos du thème)", "default": false }
   ],
   "presets": [{ "name": "VAURE – fiche produit" }]
 }
