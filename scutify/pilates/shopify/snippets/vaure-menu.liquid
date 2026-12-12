@@ -39,6 +39,9 @@
   html:root:root body .menu-drawer__menu-item--child{padding:6px 0!important;min-height:0!important}
   html:root:root body .menu-drawer__menu-item--child .menu-drawer__menu-item-text{font:400 16px/1.35 'Instrument Sans',sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#3D6F76!important}
   html:root:root body .menu-drawer__list-item{border:0!important}
+  /* l'en-tête en pilule a un flou d'arrière-plan, qui enfermait le menu du téléphone dans la pilule : on l'enlève quand le menu est ouvert */
+  html:has(.menu-drawer-container[open]) body header-component .header__row--top .header__columns,html:has(header details[open] .menu-drawer) body header-component .header__row--top .header__columns{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}
+  html:root:root body .menu-drawer{width:100vw!important;max-width:100vw!important}
   /* rien ne flotte par-dessus le menu ouvert */
   html:has(.menu-drawer-container[open]) :is(.vaure-flottants,.vcta,.vzp),html:has(header details[open] .menu-drawer) :is(.vaure-flottants,.vcta,.vzp){display:none!important}
 
@@ -69,11 +72,11 @@
   html:root:root body header [data-active] .vmn-c svg,html:root:root body header .menu-list__list-item:hover .vmn-c svg,html:root:root body header .menu-list__list-item:focus-within .vmn-c svg{stroke-dashoffset:0}
   .vmn-c:hover svg{stroke:#174E5C}
   /* téléphone : carte du kit en bas du menu */
-  .vmd{display:block;margin:26px 0 10px;padding:20px;background:#E8F6F6;color:#174E5C!important;text-decoration:none!important;position:relative;overflow:hidden;min-height:150px}
-  .vmd img{position:absolute;right:-8px;top:10px;width:46%;height:auto;filter:drop-shadow(0 10px 12px rgba(42,24,16,.18))}
+  .vmd{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin:26px 18px 12px;min-height:0;overflow:visible;position:relative;padding:12px;background:#F3F8F8;border-radius:20px;color:#174E5C!important;text-decoration:none!important}
+  .vmd img{position:static;filter:none;width:96px;height:116px;object-fit:cover;border-radius:12px;display:block;max-width:none!important}
   .vmd small{display:block;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.06em;color:#3D6F76;margin-bottom:8px}
-  .vmd b{display:block;font:500 22px/1.15 'Instrument Sans',sans-serif;letter-spacing:-.02em;max-width:52%}
-  .vmd span{display:inline-flex;margin-top:16px;padding:12px 18px;background:#174E5C;color:#fff;font:500 13px/1 'Instrument Sans',sans-serif}
+  .vmd b{display:block;max-width:none;font:500 19px/1.2 'Instrument Sans',sans-serif;letter-spacing:-.02em}
+  .vmd span{display:inline-flex;margin-top:12px;padding:11px 18px;border-radius:999px;background:#174E5C;color:#fff;font:500 14px/1 'Instrument Sans',sans-serif}
   @media (prefers-reduced-motion:reduce){html:root:root body header .vmn .mega-menu__column>div{opacity:1!important;transform:none!important}.vmn-c svg{stroke-dashoffset:0!important}}
   /* en-tête en pilule qui flotte (construction type grande marque) */
   html:root:root body .header-section .header__underlay-closed{background:transparent!important}
@@ -84,9 +87,9 @@
 </style>
 <script>
   (function () {
-    var K = '{{ "vaure-kit-ballon.webp" | asset_url }}', C = '{{ "vaure-kit-cercle.webp" | asset_url }}';
+    var K = '{{ "vaure-kit-ballon.webp" | asset_url }}', C = '{{ "vaure-kit-cercle.webp" | asset_url }}', P = '{{ "vaure-photo-kit-salon.webp" | asset_url }}';
     var D = {
-      'La boutique': ['/#vp-boutique', 'Le kit VAURE', '49,90 €, une seule fois.', 'Voir le kit', true],
+      'La boutique': ['/products/kit-pilates-vaure', 'Le kit VAURE', '49,90 €, une seule fois.', 'Voir le kit', true],
       'Le journal': ['/blogs/journal/debuter-pilates-maison', 'À lire en premier', 'Débuter le Pilates à la maison.', 'Lire l\'article', 0, 'w'],
       'La maison VAURE': ['/pages/notre-histoire', 'Notre histoire', '« Ce qui change vraiment les choses, c\'est la régularité. » Léo', 'Lire l\'histoire', 0, 'c'],
       'Aide': ['/pages/nous-contacter', 'Une question ?', 'Nous vous répondons sous 24 h ouvrées.', 'Nous écrire', 0, 'b']
@@ -111,8 +114,8 @@
     /* téléphone : carte du kit en bas du menu */
     function drawer() {
       var n = document.querySelector('.menu-drawer__navigation'); if (!n || n.querySelector('.vmd')) return;
-      var a = document.createElement('a'); a.className = 'vmd'; a.href = '/#vp-boutique';
-      a.innerHTML = '<img src="' + C + '" alt="" loading="lazy"><small>Le kit VAURE</small><b>Votre studio, chez vous. 49,90 €</b><span>Voir le kit</span>';
+      var a = document.createElement('a'); a.className = 'vmd'; a.href = '/products/kit-pilates-vaure';
+      a.innerHTML = '<img src="' + P + '" alt="" loading="lazy"><div><small>Le kit VAURE</small><b>Votre studio, chez vous. 49,90 €</b><span>Voir le kit</span></div>';
       n.appendChild(a);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drawer); else drawer();
