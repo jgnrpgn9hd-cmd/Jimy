@@ -369,6 +369,34 @@
   .vfr.js .ed .ed-ph{clip-path:inset(0 0 100% 0 round 20px);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) .15s}
   .vfr.js .ed.go .ed-ph{clip-path:inset(0 0 0 0 round 20px)}
   @media (max-width:989px){.vfr .ed-top{grid-template-columns:1fr}.vfr .ed-ph{aspect-ratio:4/4.4}.vfr .ed-txt{padding-bottom:0}}
+  /* bénéfices */
+  .vfr .bn{background:#F2F8F8;border-radius:24px;padding:clamp(28px,4.5vw,64px) clamp(20px,3.5vw,56px)}
+  .vfr .bn-h{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+  .vfr .bn-h h2{margin:0!important}
+  .vfr .bn-h p{margin:0;max-width:380px;color:var(--c2)}
+  .vfr .bn-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #CFE6E7}
+  .vfr .bn-g li{margin:0;padding:22px clamp(14px,1.8vw,28px) 6px;border-left:1px solid #CFE6E7;display:flex;flex-direction:column;position:relative}
+  .vfr .bn-g li:first-child{border-left:0;padding-left:0}
+  .vfr .bn-g li:after{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--c);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+  .vfr .bn-g li:hover:after{width:100%}
+  .vfr .bn-g i{font:500 12px/1 'Instrument Sans',sans-serif;font-style:normal;color:#7FA9AD;margin-bottom:clamp(28px,4vw,56px)}
+  .vfr .bn-g b{font:500 clamp(28px,2.6vw,40px)/1 'Instrument Sans',sans-serif!important;letter-spacing:-.035em;color:var(--aqd);margin-bottom:16px}
+  .vfr .bn-g p{font-size:clamp(16px,1.2vw,18px)!important;color:var(--c)!important;margin:0 0 14px;line-height:1.45}
+  .vfr .bn-g small{margin-top:auto;font-size:13.5px;color:var(--c2);line-height:1.45}
+  @media (max-width:989px){
+    .vfr .bn{border-radius:20px}
+    .vfr .bn-h{grid-template-columns:1fr}
+    .vfr .bn-g{grid-template-columns:1fr 1fr}
+    .vfr .bn-g li:nth-child(3){border-left:0;padding-left:0}
+    .vfr .bn-g li:nth-child(n+3){border-top:1px solid #CFE6E7;margin-top:8px}
+    .vfr .bn-g i{margin-bottom:22px}
+  }
+  @media (max-width:560px){
+    .vfr .bn-g{grid-template-columns:1fr}
+    .vfr .bn-g li{border-left:0!important;padding:20px 0 14px!important;border-top:1px solid #CFE6E7;margin-top:0!important}
+    .vfr .bn-g li:first-child{border-top:0}
+    .vfr .bn-g i{margin-bottom:14px}
+  }
 </style>
 
 <div class="vfr" id="vp-accueil">
@@ -411,6 +439,20 @@
         <p>Le studio coûte 25 à 35&nbsp;€ la séance, les horaires ne collent pas toujours, et les accessoires achetés un par un finissent au fond d'un placard. L'idée de VAURE est simple&nbsp;: tout le matériel au même endroit, chez vous, prêt à sortir.</p>
         <p class="src">Source&nbsp;: Santé publique France, Baromètre 2021.</p>
       </div>
+    </section>
+
+    {%- comment -%} 3 bis. Les bénéfices {%- endcomment -%}
+    <section class="blk bn" aria-label="Ce que le kit change">
+      <div class="bn-h">
+        <h2 class="fv">Ce que ça change <em>pour vous.</em></h2>
+        <p class="fv" style="--d:.08s">Le Pilates que vous aimez, sans le prix, sans les horaires et sans le regard des autres.</p>
+      </div>
+      <ol class="bn-g">
+        <li class="fv"><i>01</i><b>Soulagée</b><p>Tout le matériel d'un cours de Pilates chez vous, pour moins que le prix de deux séances en studio.</p><small>49,90&nbsp;€ une seule fois. Une séance en studio&nbsp;: 25 à 35&nbsp;€.</small></li>
+        <li class="fv" style="--d:.08s"><i>02</i><b>Libre</b><p>Votre Pilates quand vous voulez, même à 22&nbsp;h en pyjama.</p><small>Le kit reste chez vous, prêt à servir, et se range dans un placard.</small></li>
+        <li class="fv" style="--d:.16s"><i>03</i><b>Fière</b><p>Pour une fois, vos accessoires de sport vont avec votre salon.</p><small>Toutes les pièces sont assorties, dans une seule couleur chocolat.</small></li>
+        <li class="fv" style="--d:.24s"><i>04</i><b>En confiance</b><p>Vous apprenez les bases chez vous, tranquillement&nbsp;: personne ne vous regarde.</p><small>La brique et le ballon aident à bien vous placer, à votre rythme.</small></li>
+      </ol>
     </section>
 
     {%- comment -%} 4. Le kit&nbsp;: ce qu'il y a dans la boîte {%- endcomment -%}
