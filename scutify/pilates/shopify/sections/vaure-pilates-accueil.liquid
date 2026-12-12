@@ -13,12 +13,6 @@
   assign i_brique = 'vaure-kit-brique.webp' | asset_url
   assign i_sliders = 'vaure-kit-sliders.webp' | asset_url
   assign i_rouleau = 'vaure-kit-rouleau.webp' | asset_url
-  assign p_squat = 'vaure-photo-squat-bande.webp' | asset_url
-  assign p_assise = 'vaure-photo-apaisement-tapis.webp' | asset_url
-  assign p_pont = 'vaure-photo-pont-salon.webp' | asset_url
-  assign p_sliders = 'vaure-photo-sliders-genoux.webp' | asset_url
-  assign p_rouleau = 'vaure-photo-rouleau-dos.webp' | asset_url
-  assign p_gainage = 'vaure-photo-gainage-lateral.webp' | asset_url
   assign p_allongee = 'vaure-photo-allongee-blanc.webp' | asset_url
   assign p_dos = 'vaure-photo-dos-studio.webp' | asset_url
 -%}
@@ -397,6 +391,16 @@
     .vfr .bn-g li:first-child{border-top:0}
     .vfr .bn-g i{margin-bottom:14px}
   }
+  /* étapes sans photos de mises en scène */
+  .vfr .st3{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,72px);align-items:center;margin-top:28px}
+  .vfr .st3 .sp{border-radius:20px;overflow:hidden;aspect-ratio:4/4.6}
+  .vfr .st3 .sp img{width:100%;height:100%;object-fit:cover;max-width:none!important;display:block}
+  .vfr .stx{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
+  .vfr .stx li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:clamp(20px,2.4vw,32px) 0;border-bottom:1px solid var(--ln);margin:0}
+  .vfr .stx span{font:500 13px/1.9 'Instrument Sans',sans-serif;color:#7FA9AD}
+  .vfr .stx b{display:block;font:500 clamp(22px,2vw,30px)/1.1 'Instrument Sans',sans-serif!important;letter-spacing:-.025em;color:var(--c);margin-bottom:8px}
+  .vfr .stx p{margin:0;font-size:16px;color:var(--c2)}
+  @media (max-width:989px){.vfr .st3{grid-template-columns:1fr}.vfr .st3 .sp{aspect-ratio:4/3.2}.vfr .stx li{grid-template-columns:44px minmax(0,1fr)}}
 </style>
 
 <div class="vfr" id="vp-accueil">
@@ -477,12 +481,15 @@
     {%- comment -%} 5. Comment ça se passe {%- endcomment -%}
     <section class="blk" aria-label="Comment ça se passe">
       <h2 class="fv">Comment ça se passe</h2>
-      <ol class="st2">
-        <li class="fv"><div class="im"><img src="{{ 'vaure-photo-tapis-roules.webp' | asset_url }}" alt="Des tapis de sport couleur chocolat, roulés contre un mur" loading="lazy" width="1100" height="1375"></div><span>01</span><b>Déroulez votre tapis</b><p>Un coin du salon suffit, pas besoin de plus de place.</p></li>
-        <li class="fv" style="--d:.06s"><div class="im"><img src="{{ p_pont }}" alt="Une femme fait un pont avec une bande, le ballon, le cercle et la brique à côté d'elle" loading="lazy" width="1199" height="1312"></div><span>02</span><b>Prenez 2 ou 3 pièces</b><p>Une bande et le ballon pour commencer, par exemple.</p></li>
-        <li class="fv" style="--d:.12s"><div class="im"><img src="{{ p_sliders }}" alt="Une femme fait des montées de genoux avec les sliders" loading="lazy" width="1100" height="733"></div><span>03</span><b>Bougez 15 minutes</b><p>À votre rythme, le matin ou le soir, quand cela vous arrange.</p></li>
-        <li class="fv" style="--d:.18s"><div class="im"><img src="{{ p_rouleau }}" alt="Une femme allongée, le rouleau sous le dos" loading="lazy" width="900" height="1125"></div><span>04</span><b>Terminez en douceur</b><p>Le rouleau sous le dos pour relâcher, puis tout se range dans la boîte.</p></li>
-      </ol>
+      <div class="st3">
+        <div class="sp fv"><img src="{{ 'vaure-photo-tapis-roules.webp' | asset_url }}" alt="Des tapis de sport couleur chocolat, roulés contre un mur" loading="lazy" width="1100" height="1375"></div>
+        <ol class="stx">
+          <li class="fv"><span>01</span><div><b>Déroulez votre tapis</b><p>Un coin du salon suffit, pas besoin de plus de place.</p></div></li>
+          <li class="fv" style="--d:.06s"><span>02</span><div><b>Prenez 2 ou 3 pièces</b><p>Une bande et le ballon pour commencer, par exemple.</p></div></li>
+          <li class="fv" style="--d:.12s"><span>03</span><div><b>Bougez 15 minutes</b><p>À votre rythme, le matin ou le soir, quand cela vous arrange.</p></div></li>
+          <li class="fv" style="--d:.18s"><span>04</span><div><b>Terminez en douceur</b><p>Le rouleau sous le dos pour relâcher, puis tout se range dans la boîte.</p></div></li>
+        </ol>
+      </div>
     </section>
 
     {%- comment -%} 5 bis. Grande photo {%- endcomment -%}
