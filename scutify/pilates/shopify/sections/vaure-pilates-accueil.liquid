@@ -18,7 +18,7 @@
 -%}
 <style>
   .vfr{--c:#174E5C;--c2:#3D6F76;--ch:#174E5C;--aq:#85CED1;--aqd:#2E7F84;--cr:#FFFFFF;--sa:#EEF8F8;--sa2:#E8F6F6;--ln:#D6ECED;--w:#fff;
-    background:var(--cr);color:var(--c);font-family:'Instrument Sans',system-ui,sans-serif;padding:0 0 24px;overflow:hidden}
+    background:var(--cr);color:var(--c);font-family:'Instrument Sans',system-ui,sans-serif;padding:0 0 24px;overflow:clip}
   .vfr *{box-sizing:border-box}
   .vfr .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,2.6vw,40px)}
   .vfr .blk{margin-top:clamp(56px,7vw,104px)}
@@ -401,6 +401,61 @@
   .vfr .stx b{display:block;font:500 clamp(22px,2vw,30px)/1.1 'Instrument Sans',sans-serif!important;letter-spacing:-.025em;color:var(--c);margin-bottom:8px}
   .vfr .stx p{margin:0;font-size:16px;color:var(--c2)}
   @media (max-width:989px){.vfr .st3{grid-template-columns:1fr}.vfr .st3 .sp{aspect-ratio:4/3.2}.vfr .stx li{grid-template-columns:44px minmax(0,1fr)}}
+  /* ===== Le kit, pièce par pièce ===== */
+  .vfr .kx-h{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end;margin-bottom:clamp(24px,3vw,44px)}
+  .vfr .kx-h h2{margin:0!important}.vfr .kx-h p{margin:0;max-width:400px;color:var(--c2)}
+  .vfr .kx-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start}
+  .vfr .kx-stage{position:sticky;top:96px;height:min(calc(100vh - 128px),660px);min-height:440px;border-radius:24px;background:#EEF7F7;overflow:hidden}
+  .vfr .kx-big{position:absolute;left:-.04em;bottom:-.2em;font:500 clamp(180px,26vw,380px)/1 'Instrument Sans',sans-serif;letter-spacing:-.06em;color:#DDEFF0;pointer-events:none}
+  .vfr .kx-big b{font-weight:500;display:inline-block;transition:transform .6s cubic-bezier(.2,.75,.2,1),opacity .4s}
+  .vfr .kx-big b.sw{transform:translateY(18%);opacity:0;transition:none}
+  .vfr .kx-im{position:absolute;inset:8% 10% 16%;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(40px) scale(.9) rotate(-4deg);transition:opacity .5s ease,transform .9s cubic-bezier(.2,.75,.2,1)}
+  .vfr .kx-im.on{opacity:1;transform:none}
+  .vfr .kx-im img{max-width:78%!important;max-height:86%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 30px 28px rgba(23,78,92,.18))}
+  .vfr .kx-im.kx-ballon img{max-width:62%!important}.vfr .kx-im.kx-rouleau img{max-height:80%}
+  .vfr .kx-stage .bd,.vfr .kx-mi .bd{display:flex;gap:8%;height:84%;align-items:flex-end;justify-content:center}
+  .vfr .kx-stage .bd img,.vfr .kx-mi .bd img{height:100%;max-height:none;max-width:none!important}
+  .vfr .kx-stage .bd img:nth-child(1){transform:rotate(-6deg)}.vfr .kx-stage .bd img:nth-child(3){transform:rotate(6deg)}
+  .vfr .kx-ft{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:baseline;font:500 15px/1 'Instrument Sans',sans-serif;color:var(--c)}
+  .vfr .kx-ct{color:#7FA9AD;font-size:13px}.vfr .kx-ct b{color:var(--c);font-weight:500}
+  .vfr .kx-bar{position:absolute;left:24px;right:24px;bottom:12px;height:2px;background:#D6ECED;border-radius:2px;overflow:hidden}
+  .vfr .kx-bar i{display:block;height:100%;width:16.66%;background:var(--c);transition:width .6s cubic-bezier(.2,.75,.2,1)}
+  .vfr .kx-l{list-style:none;margin:0;padding:0}
+  .vfr .kx-l li{min-height:min(62vh,560px);display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--ln);padding:28px 0;margin:0;opacity:.28;transition:opacity .5s ease}
+  .vfr .kx-l li.on{opacity:1}
+  .vfr .kx-l li:last-child{border-bottom:1px solid var(--ln)}
+  .vfr .kx-l span{font:500 13px/1 'Instrument Sans',sans-serif;color:#7FA9AD;margin-bottom:14px}
+  .vfr .kx-l h3{font:500 clamp(30px,3.2vw,48px)/1.02 'Instrument Sans',sans-serif!important;letter-spacing:-.04em;color:var(--c)!important;margin:0 0 14px!important;text-transform:none!important}
+  .vfr .kx-l p{font-size:clamp(16px,1.25vw,18px);max-width:440px;margin:0 0 16px;color:var(--c2)}
+  .vfr .kx-l small{font-size:13.5px;color:var(--aqd)}
+  .vfr .kx-mi{display:none}
+  .vfr .kx-buy{margin-top:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;background:#F2F8F8;border-radius:24px;padding:clamp(22px,3vw,40px)}
+  .vfr .kx-buy>div:first-child{display:flex;gap:20px;align-items:center;flex:1 1 420px}
+  .vfr .kx-buy b{font:500 clamp(40px,4.4vw,64px)/1 'Instrument Sans',sans-serif;letter-spacing:-.04em;color:var(--c);white-space:nowrap}
+  .vfr .kx-buy span{font-size:14.5px;color:var(--c2);max-width:440px}
+  .vfr .kx-buy .acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  @media (max-width:989px){
+    .vfr .kx-h,.vfr .kx-w{grid-template-columns:1fr}
+    .vfr .kx-stage{display:none}
+    .vfr .kx-l li{min-height:0;opacity:1;padding:22px 0 26px}
+    .vfr .kx-mi{display:flex;align-items:center;justify-content:center;height:230px;background:#EEF7F7;border-radius:18px;margin-bottom:18px}
+    .vfr .kx-mi img{max-height:74%;max-width:64%!important;width:auto;height:auto}
+    .vfr .kx-mi .bd{height:74%}
+    .vfr .kx-buy>div:first-child{flex-direction:column;align-items:flex-start;gap:10px}
+  }
+  /* ===== Texte géant qui glisse au défilement ===== */
+  .vfr .kt{overflow:hidden;margin:clamp(40px,6vw,96px) calc(50% - 50vw) clamp(24px,4vw,56px);padding:6px 0}
+  .vfr .kt-r{display:flex;gap:.35em;white-space:nowrap;font:500 clamp(64px,11vw,180px)/1 'Instrument Sans',sans-serif;letter-spacing:-.05em;color:var(--c);will-change:transform}
+  .vfr .kt-r .o{color:#A9D6D8}
+  .vfr .kt-r i{font-style:normal;color:#85CED1}
+  /* ===== Plus de mouvement ===== */
+  .vfr .stx li{position:relative;border-bottom-color:transparent}
+  .vfr .stx li:after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--ln);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.75,.2,1) var(--d,0s)}
+  .vfr.js .stx li.fv:after{transform:scaleX(0)}.vfr.js .stx li.fv.on:after{transform:none}
+  .vfr .stx li b{transition:transform .5s cubic-bezier(.2,.75,.2,1)}.vfr .stx li:hover b{transform:translateX(8px)}
+  .vfr .ed-ph img{will-change:transform}
+  .vfr .ed-shelf li{transition:background .4s}.vfr .ed-shelf li:hover{background:#F2F8F8}
+  @media (prefers-reduced-motion:reduce){.vfr .kx-im,.vfr .kx-big b{transition:none}}
 </style>
 
 <div class="vfr" id="vp-accueil">
@@ -460,21 +515,27 @@
     </section>
 
     {%- comment -%} 4. Le kit&nbsp;: ce qu'il y a dans la boîte {%- endcomment -%}
-    <section class="blk card split kit2" id="vp-boutique" aria-label="Le kit VAURE">
-      <div class="tx">
-        <h2 class="fv">Ce qu'il y a dans la boîte</h2>
-        <p class="fv" style="--d:.08s">Tous les accessoires, dans la même teinte chocolat. De quoi travailler les abdos, les cuisses, les fessiers, les bras et le dos, sur un simple tapis.</p>
-        <div class="price fv" style="--d:.14s"><b>49,90&nbsp;€</b><span>une seule fois, sans abonnement</span></div>
-        <div class="acts fv" style="--d:.2s">{% render 'vaure-ajout-panier', sans_fleche: true %}<a class="lk" href="/products/kit-pilates-vaure">Voir le détail</a></div>
-        <p class="note fv" style="--d:.24s">Le tapis n'est pas inclus&nbsp;: celui que vous avez déjà fera très bien l'affaire.</p>
+    <section class="blk kx" id="vp-boutique" aria-label="Le kit VAURE">
+      <div class="kx-h"><h2 class="fv">Le kit, <em>pièce par pièce.</em></h2><p class="fv" style="--d:.08s">Six pièces, une seule couleur chocolat. Tout le matériel d'un cours de Pilates au sol, dans une seule boîte.</p></div>
+      <div class="kx-w">
+        <div class="kx-stage" aria-hidden="true">
+          <div class="kx-big"><b>01</b></div>
+          <div class="kx-im kx-ballon on"><img src="{{ i_ballon }}" alt="" width="788" height="800"></div><div class="kx-im kx-cercle"><img src="{{ i_cercle }}" alt="" width="800" height="449"></div><div class="kx-im kx-bandes"><span class="bd"><img src="{{ i_choco }}" alt="" width="111" height="469"><img src="{{ i_taupe }}" alt="" width="111" height="469"><img src="{{ i_creme }}" alt="" width="112" height="468"></span></div><div class="kx-im kx-brique"><img src="{{ i_brique }}" alt="" width="800" height="630"></div><div class="kx-im kx-sliders"><img src="{{ i_sliders }}" alt="" width="502" height="255"></div><div class="kx-im kx-rouleau"><img src="{{ i_rouleau }}" alt="" width="283" height="419"></div>
+          <div class="kx-ft"><span class="kx-nm">Le petit ballon</span><span class="kx-ct"><b>01</b> / 06</span></div>
+          <div class="kx-bar"><i></i></div>
+        </div>
+        <ol class="kx-l">
+          <li data-i="0" class="on"><div class="kx-mi kx-ballon"><img src="{{ i_ballon }}" alt="" width="788" height="800"></div><span>01</span><h3>Le petit ballon</h3><p>Glissé sous le bassin, entre les genoux ou derrière le dos&nbsp;: un peu d'instabilité, et les muscles profonds travaillent.</p><small>25&nbsp;cm · livré avec son tube de gonflage</small></li>
+          <li data-i="1"><div class="kx-mi kx-cercle"><img src="{{ i_cercle }}" alt="" width="800" height="449"></div><span>02</span><h3>Le cercle</h3><p>Vous le serrez, il résiste. Entre les mains ou entre les cuisses, il fait travailler les bras, la poitrine et l'intérieur des cuisses.</p><small>38&nbsp;cm · deux poignées</small></li>
+          <li data-i="2"><div class="kx-mi kx-bandes"><span class="bd"><img src="{{ i_choco }}" alt="" width="111" height="469"><img src="{{ i_taupe }}" alt="" width="111" height="469"><img src="{{ i_creme }}" alt="" width="112" height="468"></span></div><span>03</span><h3>3 bandes en tissu</h3><p>Trois tensions, de la plus douce à la plus forte, pour les fessiers et les cuisses. En tissu, elles ne roulent pas sur la peau.</p><small>3 tensions différentes</small></li>
+          <li data-i="3"><div class="kx-mi kx-brique"><img src="{{ i_brique }}" alt="" width="800" height="630"></div><span>04</span><h3>La brique</h3><p>Elle vous aide à bien vous placer&nbsp;: sous la tête, sous le bassin, ou dans les mains quand le sol est trop loin.</p><small>22,8 × 15,2 × 7,2&nbsp;cm · 180&nbsp;g</small></li>
+          <li data-i="4"><div class="kx-mi kx-sliders"><img src="{{ i_sliders }}" alt="" width="502" height="255"></div><span>05</span><h3>2 sliders</h3><p>Sous les mains ou les pieds, ils glissent lentement au sol&nbsp;: le gainage et les jambes travaillent sans à-coups.</p><small>La paire</small></li>
+          <li data-i="5"><div class="kx-mi kx-rouleau"><img src="{{ i_rouleau }}" alt="" width="283" height="419"></div><span>06</span><h3>Le rouleau</h3><p>En fin de séance, sous le haut du dos, pour relâcher les tensions et revenir au calme.</p><small>Pour finir la séance</small></li>
+        </ol>
       </div>
-      <div class="pg">
-        <div class="pc fv"><div class="im"><img src="{{ i_ballon }}" alt="Le petit ballon" loading="lazy"></div><b>Le petit ballon</b><small>Abdos et intérieur des cuisses</small></div>
-        <div class="pc fv" style="--d:.05s"><div class="im"><img src="{{ i_cercle }}" alt="Le cercle" loading="lazy"></div><b>Le cercle</b><small>Bras, cuisses, gainage</small></div>
-        <div class="pc fv" style="--d:.1s"><div class="im"><img src="{{ i_taupe }}" alt="Les bandes en tissu" loading="lazy"></div><b>3 bandes en tissu</b><small>Fessiers et cuisses</small></div>
-        <div class="pc fv" style="--d:.15s"><div class="im"><img src="{{ i_brique }}" alt="La brique" loading="lazy"></div><b>La brique</b><small>Se placer, s'étirer</small></div>
-        <div class="pc fv" style="--d:.2s"><div class="im"><img src="{{ i_sliders }}" alt="Les sliders" loading="lazy"></div><b>2 sliders</b><small>Glisser, gainer</small></div>
-        <div class="pc fv" style="--d:.25s"><div class="im"><img src="{{ i_rouleau }}" alt="Le rouleau" loading="lazy"></div><b>Le rouleau</b><small>Relâcher le dos</small></div>
+      <div class="kx-buy fv">
+        <div><b>49,90&nbsp;€</b><span>Les six pièces, une seule fois, sans abonnement. Le tapis n'est pas inclus&nbsp;: celui que vous avez déjà fera très bien l'affaire.</span></div>
+        <div class="acts">{% render 'vaure-ajout-panier', sans_fleche: true %}<a class="lk" href="/products/kit-pilates-vaure">Voir le détail</a></div>
       </div>
     </section>
 
@@ -491,6 +552,8 @@
         </ol>
       </div>
     </section>
+
+    <div class="kt" aria-hidden="true"><div class="kt-r">{%- for k in (1..2) -%}<span>Ballon</span><i>·</i><span class="o">Cercle</span><i>·</i><span>Bandes</span><i>·</i><span class="o">Brique</span><i>·</i><span>Sliders</span><i>·</i><span class="o">Rouleau</span><i>·</i>{%- endfor -%}</div></div>
 
     {%- comment -%} 5 bis. Grande photo {%- endcomment -%}
     <div class="blk band fv"><div class="bi"><img src="{{ p_dos }}" alt="Gros plan d'une posture de Pilates, hanches levées, dans un studio" loading="lazy" width="1800" height="1273"></div><p class="cap">Gainage, équilibre, posture&nbsp;: le Pilates au sol fait travailler tout le centre du corps.</p></div>
@@ -557,6 +620,20 @@
   var ed = r.querySelector('.ed');
   if (ed) { [].forEach.call(ed.querySelectorAll('.ed-shelf li'), function (li, k) { li.style.transitionDelay = (0.55 + k * 0.08) + 's'; });
     requestAnimationFrame(function () { setTimeout(function () { ed.classList.add('go'); }, 60); }); }
+  /* le kit pièce par pièce : la pièce affichée suit le texte lu */
+  var kx = r.querySelector('.kx');
+  if (kx) { var lis = kx.querySelectorAll('.kx-l li'), ims = kx.querySelectorAll('.kx-stage .kx-im'), bg = kx.querySelector('.kx-big b'), ct = kx.querySelector('.kx-ct b'), nm = kx.querySelector('.kx-nm'), bar = kx.querySelector('.kx-bar i'), cur = 0;
+    function voir(i) { if (i === cur) return; cur = i; var n = ('0' + (i + 1)).slice(-2);
+      [].forEach.call(lis, function (l, k) { l.classList.toggle('on', k === i); }); [].forEach.call(ims, function (m, k) { m.classList.toggle('on', k === i); });
+      bg.classList.add('sw'); bg.textContent = n; void bg.offsetWidth; bg.classList.remove('sw'); ct.textContent = n; nm.textContent = lis[i].querySelector('h3').textContent; bar.style.width = ((i + 1) / lis.length * 100) + '%'; }
+    var kio = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) voir(+x.target.getAttribute('data-i')); }); }, { rootMargin: '-45% 0px -45% 0px' });
+    [].forEach.call(lis, function (l) { kio.observe(l); }); }
+  /* texte géant et photo d'ouverture qui bougent avec le défilement */
+  var kt = r.querySelector('.kt-r'), ktb = r.querySelector('.kt'), ph = r.querySelector('.ed-ph img'), tk = false;
+  function bouge() { tk = false; var h = innerHeight;
+    if (kt) { var b = ktb.getBoundingClientRect(); if (b.bottom > 0 && b.top < h) kt.style.transform = 'translate3d(' + (-(1 - (b.top + b.height) / (h + b.height)) * 30).toFixed(2) + '%,0,0)'; }
+    if (ph && scrollY > 0 && scrollY < h) { ph.style.transition = 'transform .15s linear'; ph.style.transform = 'translate3d(0,' + (scrollY * 0.08).toFixed(1) + 'px,0) scale(1.06)'; } }
+  addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(bouge); } }, { passive: true }); bouge();
   [].forEach.call(r.querySelectorAll('[data-compte]'), function (c) { c.textContent = '0'; });
   var vu = false;
   var io = new IntersectionObserver(function (en) {
