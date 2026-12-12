@@ -19,6 +19,8 @@
   assign p_sliders = 'vaure-photo-sliders-genoux.webp' | asset_url
   assign p_rouleau = 'vaure-photo-rouleau-dos.webp' | asset_url
   assign p_gainage = 'vaure-photo-gainage-lateral.webp' | asset_url
+  assign p_allongee = 'vaure-photo-allongee-blanc.webp' | asset_url
+  assign p_dos = 'vaure-photo-dos-studio.webp' | asset_url
 -%}
 <style>
   .vfr{--c:#174E5C;--c2:#3D6F76;--ch:#174E5C;--aq:#85CED1;--aqd:#2E7F84;--cr:#FFFFFF;--sa:#EEF8F8;--sa2:#E8F6F6;--ln:#D6ECED;--w:#fff;
@@ -355,6 +357,18 @@
     .vfr .ed-shelf li:first-child{padding-left:16px;flex-basis:calc(40% + 16px)}
     .vfr .ed-shelf .im{height:120px}
   }
+  /* ouverture avec photo */
+  .vfr .ed-top{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+  .vfr .ed-txt{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(8px,2vw,32px)}
+  html:root:root:root:root body #MainContent .vfr .ed h1{font-size:clamp(52px,7.2vw,118px)!important;margin:0 0 clamp(20px,2.4vw,36px)!important}
+  .vfr .ed-txt p{font-size:clamp(16px,1.25vw,18px);max-width:420px;margin:0 0 24px;color:var(--c2)}
+  .vfr .ed-ph{border-radius:20px;overflow:hidden;aspect-ratio:4/4.6;background:#D3D0DB;position:relative}
+  .vfr .ed-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 88%;max-width:none!important}
+  .vfr.js .ed .ed-ph img{transform:scale(1.08);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+  .vfr.js .ed.go .ed-ph img{transform:none}
+  .vfr.js .ed .ed-ph{clip-path:inset(0 0 100% 0 round 20px);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) .15s}
+  .vfr.js .ed.go .ed-ph{clip-path:inset(0 0 0 0 round 20px)}
+  @media (max-width:989px){.vfr .ed-top{grid-template-columns:1fr}.vfr .ed-ph{aspect-ratio:4/4.4}.vfr .ed-txt{padding-bottom:0}}
 </style>
 
 <div class="vfr" id="vp-accueil">
@@ -362,11 +376,12 @@
     {%- comment -%} 1. Ouverture {%- endcomment -%}
     <section class="hero ed" aria-label="Ouverture">
       <div class="ed-top">
-        <h1><span class="l"><span>Votre cours</span></span><span class="l"><span>de Pilates,</span></span><span class="l"><span><em>à la maison.</em></span></span></h1>
-        <div class="ed-side">
+        <div class="ed-txt">
+          <h1><span class="l"><span>Votre cours</span></span><span class="l"><span>de Pilates,</span></span><span class="l"><span><em>à la maison.</em></span></span></h1>
           <p class="ed-up" style="--d:.45s">Tout le matériel d'un cours au sol, réuni dans un seul kit, dans une seule couleur chocolat. Sans abonnement, sans horaires.</p>
           <div class="acts ed-up" style="--d:.55s">{% render 'vaure-ajout-panier', texte: 'Commander le kit', sans_fleche: true %}<a class="lk" href="#vp-boutique">Voir le détail</a></div>
         </div>
+        <div class="ed-ph"><img src="{{ p_allongee }}" alt="Une femme allongée au sol en tenue de sport blanche, genoux pliés" width="1200" height="1800" fetchpriority="high"></div>
       </div>
       <ul class="ed-shelf" aria-label="Dans le kit">
         <li><div class="im"><img src="{{ i_ballon }}" alt="" width="788" height="800" fetchpriority="high"></div><div class="lb"><i>01</i>Petit ballon</div></li>
@@ -429,7 +444,7 @@
     </section>
 
     {%- comment -%} 5 bis. Grande photo {%- endcomment -%}
-    <div class="blk band fv"><div class="bi"><img src="{{ p_gainage }}" alt="Une femme en gainage latéral sur un tapis, un bras tendu vers le haut" loading="lazy" width="1600" height="1067"></div><p class="cap">Gainage, équilibre, posture&nbsp;: le Pilates au sol fait travailler tout le centre du corps.</p></div>
+    <div class="blk band fv"><div class="bi"><img src="{{ p_dos }}" alt="Gros plan d'une posture de Pilates, hanches levées, dans un studio" loading="lazy" width="1800" height="1273"></div><p class="cap">Gainage, équilibre, posture&nbsp;: le Pilates au sol fait travailler tout le centre du corps.</p></div>
 
     {%- comment -%} 6. Léo {%- endcomment -%}
     <section class="blk leo2" aria-label="Pourquoi VAURE">
