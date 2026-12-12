@@ -12,7 +12,7 @@ Joindre aussi la photo du kit **corrigée** (avec les poids de chevilles, voir `
 ## Prompt (en anglais, à copier tel quel)
 
 ```
-Use the attached photo as the exact reference for the Pilates objects: same chocolate brown ball, same chocolate ring with two padded handles, same cream foam block, same three fabric bands (chocolate, taupe, cream), same two chocolate sliders, same chocolate ankle weights (soft segmented fabric pouches, not a roller). Do not redesign them.
+Use the attached photo as the exact reference for the Pilates objects: same chocolate brown ball, same chocolate ring with two padded handles, same cream foam block, same three fabric bands (chocolate, taupe, cream), same two chocolate sliders, same pair of chocolate ankle weights (soft segmented fabric pouches, not a roller). Do not redesign them.
 
 Real photograph, wide horizontal shot, taken with a full-frame camera and a 35 mm lens at f/2.8, camera at about 1.2 metres high. A bright, calm Parisian apartment living room on a weekday morning: tall window with sheer white curtains on the left, soft low sunlight coming through and drawing long warm light patches on a light oak herringbone parquet floor, white walls with simple moulding.
 

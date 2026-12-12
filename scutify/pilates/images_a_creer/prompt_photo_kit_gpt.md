@@ -17,7 +17,7 @@ The set contains exactly:
 - 3 flat fabric resistance bands: one dark chocolate, one taupe, one cream, woven fabric texture
 - 1 cream foam yoga block, 22.8 x 15.2 x 7.2 cm
 - 2 chocolate brown sliders
-- chocolate brown soft fabric ankle weights (wrapped segmented pouches with a strap), exactly as in the reference — NOT a foam roller, NOT a cylinder
+- 2 chocolate brown soft fabric ankle weights, a pair (wrapped segmented pouches with a strap), exactly as in the reference — NOT a foam roller, NOT a cylinder
 
 Real product photograph, shot from directly above (90° top-down flat lay) with a full-frame camera and a 50 mm lens at f/8, on a tripod. The objects are laid out loosely but tidily on a pale natural oak wooden floor, with realistic gaps between them, not perfectly aligned. True relative scale between all objects (the ball is clearly smaller than the ring, the block is the size of a large book).
 
@@ -41,7 +41,7 @@ The set contains exactly:
 - 3 flat fabric resistance bands (dark chocolate, taupe, cream), loosely stacked
 - 1 cream foam yoga block, 22.8 x 15.2 x 7.2 cm
 - 2 chocolate brown sliders
-- chocolate brown soft fabric ankle weights (wrapped segmented pouches with a strap), exactly as in the reference — NOT a foam roller, NOT a cylinder
+- 2 chocolate brown soft fabric ankle weights, a pair (wrapped segmented pouches with a strap), exactly as in the reference — NOT a foam roller, NOT a cylinder
 
 Real lifestyle product photograph taken with a full-frame camera, 35 mm lens at f/4, camera at about 1 metre high, looking down at 40 degrees at the objects grouped together on a light oak parquet floor, in a bright, simple French apartment living room (white wall, a corner of a white sofa softly out of focus in the background). The ring leans against the block, the ball sits next to it, the bands, sliders and ankle weights lie in front. Realistic, consistent perspective and true scale for every object: all objects sit on the same floor plane and obey the same vanishing point.
 
@@ -56,9 +56,9 @@ No people, no text, no logo, no packaging, no yoga mat. 4:5 vertical format.
 
 ## À vérifier avant de publier
 
-- **Compter les pièces** sur l'image : 1 ballon, 1 cercle, 3 bandes, 1 brique, 2 sliders, les poids de chevilles. Pas de tapis, pas de 2e ballon, pas de rouleau en mousse.
+- **Compter les pièces** sur l'image : 1 ballon, 1 cercle, 3 bandes, 1 brique, 2 sliders, 2 poids de chevilles. Pas de tapis, pas de 2e ballon, pas de rouleau en mousse.
 - **Les proportions** : le ballon doit être nettement plus petit que le cercle.
-- **Les poids de chevilles** : ce ne sont pas un rouleau. Vérifier sur le produit reçu combien il y en a (un ou une paire) et leur poids.
+- **Les poids de chevilles** : ce ne sont pas un rouleau. C'est une paire (2). Vérifier leur poids à la réception.
 - **Les sliders** : la fiche dit 18 × 18 cm (donc ronds ou carrés), la photo les montre allongés. Vérifier lesquels vous recevez.
 - **Ce qu'on montre doit être exactement ce qu'on vend** : une image générée doit rester fidèle au vrai produit. Dès que le kit est reçu, une vraie photo au téléphone, près d'une fenêtre, vaudra mieux.
 
@@ -69,5 +69,5 @@ No people, no text, no logo, no packaging, no yoga mat. 4:5 vertical format.
 Joindre `photo_kit_salon_gpt.png` ET `reference_kit_pour_gpt.png`, puis coller :
 
 ```
-Keep this photo exactly identical: same room, same light, same camera angle, same ball, ring, block, bands and sliders, same positions. Only change one thing: remove the chocolate cylinder roller in the bottom right corner and replace it, at the same place, with the chocolate soft fabric ankle weights shown in the second reference image (segmented padded pouches with a strap, lying flat on the floor). Same chocolate fabric texture as the sliders. Realistic shadow, true scale. Nothing else changes.
+Keep this photo exactly identical: same room, same light, same camera angle, same ball, ring, block, bands and sliders, same positions. Only change one thing: remove the chocolate cylinder roller in the bottom right corner and replace it, at the same place, with the pair of chocolate soft fabric ankle weights shown in the second reference image (segmented padded pouches with a strap, lying flat on the floor). Same chocolate fabric texture as the sliders. Realistic shadow, true scale. Nothing else changes.
 ```
