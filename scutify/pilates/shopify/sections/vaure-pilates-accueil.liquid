@@ -403,6 +403,7 @@
   .vfr .stx p{margin:0;font-size:16px;color:var(--c2)}
   @media (max-width:989px){.vfr .st3{grid-template-columns:1fr}.vfr .st3 .sp{aspect-ratio:4/3.2}.vfr .stx li{grid-template-columns:44px minmax(0,1fr)}}
   /* ===== Le kit, pièce par pièce ===== */
+  .vfr .vvh .vvz .in{padding:0}
   .vfr .kx-h{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end;margin-bottom:clamp(24px,3vw,44px)}
   .vfr .kx-ph{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;margin-bottom:clamp(40px,5vw,80px)}
   .vfr .kx-pi{border-radius:24px;overflow:hidden;aspect-ratio:1122/1402;background:#EDE6DD}
@@ -517,6 +518,9 @@
     </section>
 
     {%- comment -%} 4. Le kit&nbsp;: ce qu'il y a dans la boîte {%- endcomment -%}
+    {%- comment -%} Vision : phrase, chiffres, calculateur {%- endcomment -%}
+    <div class="vvh">{% render 'vaure-vision' %}</div>
+
     <section class="blk kx" id="vp-boutique" aria-label="Le kit VAURE">
       <div class="kx-h"><h2 class="fv">Le kit, <em>pièce par pièce.</em></h2><p class="fv" style="--d:.08s">Six pièces, une seule couleur chocolat. Tout le matériel d'un cours de Pilates au sol, dans une seule boîte.</p></div>
       <div class="kx-w">

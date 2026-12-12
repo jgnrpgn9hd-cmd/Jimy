@@ -1,0 +1,180 @@
+{%- comment -%}
+  Blocs « vision » (12/12), utilisés sur l'accueil et la fiche produit :
+  1. une phrase qui s'allume mot à mot au défilement (ce que le kit change dans la journée, pas de promesse sur le corps) ;
+  2. des chiffres qui comptent quand ils apparaissent (uniquement des faits vrais : prix, durée, calcul) ;
+  3. un calculateur : ce que coûte le studio sur un an, réglé par la cliente elle-même.
+  Paramètres : sans_phrase (true pour ne pas afficher la phrase).
+  Le calcul : séances par semaine × 52 × prix choisi (25, 30 ou 35 €, la fourchette d'une séance en studio).
+{%- endcomment -%}
+<style>
+  .vvz{--c:#174E5C;--c2:#3D6F76;--ac:#5E9EA3;--ln:#DCEBEC;--bg2:#F3F8F8;color:var(--c);font-family:'Instrument Sans',system-ui,sans-serif}
+  .vvz *{box-sizing:border-box}
+  .vvz .in{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,44px)}
+  /* 1. phrase */
+  .vvz-ph{padding:clamp(80px,11vw,170px) 0}
+  .vvz-ph small{display:block;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:28px}
+  html:root:root:root body #MainContent .vvz .vvz-ph p{margin:0;font:600 clamp(32px,5.2vw,78px)/1.04 'Instrument Sans',sans-serif!important;letter-spacing:-.045em;color:var(--c);max-width:20ch}
+  html:root:root:root body #MainContent .vvz .vvz-ph p span{font-family:'Instrument Sans',sans-serif!important;font-weight:600!important}
+  .vvz-ph p .w{color:var(--c);transition:color .35s ease}
+  .vvz.js .vvz-ph p .w{color:#D3E3E5}
+  .vvz.js .vvz-ph p .w.on{color:var(--c)}
+  .vvz.js .vvz-ph p .w.ac.on{color:var(--ac)}
+  /* 2. chiffres */
+  .vvz-nb{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+  .vvz-nb li{padding:clamp(26px,3.4vw,52px) clamp(14px,2vw,32px);border-left:1px solid var(--ln);display:flex;flex-direction:column;gap:14px}
+  .vvz-nb li:first-child{border-left:0;padding-left:0}
+  .vvz-nb b{font:600 clamp(48px,6.4vw,104px)/.9 'Instrument Sans',sans-serif;letter-spacing:-.06em;color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .vvz-nb b sup,.vvz-nb b small{font-size:.42em;letter-spacing:-.02em;vertical-align:top;margin-left:4px;color:var(--ac)}
+  .vvz-nb b small{vertical-align:baseline}
+  html:root:root:root body #MainContent .vvz .vvz-nb b :is(span,small){font-family:'Instrument Sans',sans-serif!important;font-weight:600!important}
+  html:root:root:root body #MainContent .vvz .vvz-nb b small{font-weight:500!important}
+  .vvz-nb li>span{font-size:15.5px;line-height:1.45;color:var(--c2);max-width:24ch}
+  .vvz-nb .bar{height:3px;background:var(--ln);border-radius:3px;overflow:hidden;margin-top:auto}
+  .vvz-nb .bar i{display:block;height:100%;width:0;background:var(--ac);transition:width 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+  .vvz-nb li.on .bar i{width:var(--p)}
+  /* 3. calculateur */
+  .vvz-cal{margin-top:clamp(56px,7vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-radius:28px;overflow:hidden;background:var(--c);color:#fff}
+  .vvz-cal .l{padding:clamp(26px,4vw,64px);display:flex;flex-direction:column;gap:28px}
+  .vvz-cal .r{padding:clamp(26px,4vw,64px);background:#0F3B46;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .vvz-cal small.k{font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A9D6D8}
+  .vvz-cal h3{margin:0;font:600 clamp(28px,3.2vw,46px)/1.02 'Instrument Sans',sans-serif!important;letter-spacing:-.04em;color:#fff!important;text-transform:none!important}
+  html:root:root:root body #MainContent .vvz .vvz-cal h3{color:#fff!important}
+  html:root:root:root body #MainContent .vvz .vvz-cal small.k{color:#A9D6D8!important;font-family:'Instrument Sans',sans-serif!important;font-weight:500!important}
+  .vvz-cal label{display:block;font-size:15px;color:rgba(255,255,255,.8);margin-bottom:12px}
+  .vvz-cal label b{color:#fff;font-weight:500}
+  .vvz-cal input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:linear-gradient(90deg,#A9D6D8 var(--f,33%),rgba(255,255,255,.2) var(--f,33%));outline:none;margin:6px 0}
+  .vvz-cal input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+  .vvz-cal input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;cursor:pointer}
+  .vvz-cal .px{display:flex;gap:8px;flex-wrap:wrap}
+  .vvz-cal .px button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:500 15px 'Instrument Sans',sans-serif;cursor:pointer;transition:background .25s,color .25s}
+  .vvz-cal .px button[aria-pressed="true"]{background:#fff;color:var(--c);border-color:#fff}
+  .vvz-cal .r p{margin:0;font-size:16px;color:rgba(255,255,255,.78)}
+  .vvz-cal .big{font:600 clamp(56px,7.4vw,120px)/.9 'Instrument Sans',sans-serif;letter-spacing:-.06em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .vvz-cal .vs{margin-top:18px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .vvz-cal .vs b{font:500 clamp(26px,2.6vw,36px)/1 'Instrument Sans',sans-serif;letter-spacing:-.03em;color:#A9D6D8}
+  .vvz-cal .fn{font-size:12.5px;color:rgba(255,255,255,.55);margin-top:14px}
+  .vvz.js .fv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
+  .vvz.js .fv.on{opacity:1;transform:none}
+  @media (max-width:989px){.vvz-nb{grid-template-columns:1fr 1fr}.vvz-nb li:nth-child(3){border-left:0;padding-left:0}.vvz-nb li:nth-child(n+3){border-top:1px solid var(--ln)}.vvz-cal{grid-template-columns:1fr}}
+  @media (max-width:520px){.vvz-nb li{padding-left:0;padding-right:10px}.vvz-nb li:nth-child(2n){padding-left:14px}}
+  @media (prefers-reduced-motion:reduce){.vvz.js .vvz-ph p .w{color:var(--c)}.vvz.js .fv{opacity:1;transform:none;transition:none}.vvz-nb .bar i{transition:none}}
+</style>
+
+<div class="vvz" data-vvz>
+  {%- unless sans_phrase -%}
+    <section class="vvz-ph" aria-label="Imaginez">
+      <div class="in">
+        <small>Imaginez, dans un mois</small>
+        <p data-mots>Vous ne cherchez plus de créneau. Le soir, vous déroulez votre tapis, le kit est là, et ces quinze minutes sont devenues <span class="ac">les vôtres.</span></p>
+      </div>
+    </section>
+  {%- endunless -%}
+
+  <div class="in">
+    <ul class="vvz-nb">
+      <li class="fv"><b><span data-n="15">15</span><small>min</small></b><span>pour une séance au sol. Assez court pour la faire vraiment.</span></li>
+      <li class="fv" style="--d:.08s"><b><span data-n="2">2</span><small>séances</small></b><span>de studio coûtent déjà plus cher que le kit entier.</span></li>
+      <li class="fv" style="--d:.16s"><b><span data-n="0">0</span><small>€</small></b><span>d'abonnement. Vous payez le kit une fois, il reste à vous.</span></li>
+      <li class="fv" style="--d:.24s"><b><span data-n="100">100</span><small>%</small></b><span>chez vous, à l'heure que vous choisissez, même à 22 h.</span></li>
+    </ul>
+
+    <div class="vvz-cal fv" data-cal>
+      <div class="l">
+        <small class="k">Faites le calcul</small>
+        <h3>Combien vous coûterait le studio sur un an&nbsp;?</h3>
+        <div>
+          <label for="vvz-s">Séances par semaine&nbsp;: <b data-sv>2</b></label>
+          <input id="vvz-s" type="range" min="1" max="4" step="1" value="2" data-s>
+        </div>
+        <div>
+          <label>Prix d'une séance en studio</label>
+          <div class="px" role="group" aria-label="Prix d'une séance"><button type="button" data-p="25" aria-pressed="false">25 €</button><button type="button" data-p="30" aria-pressed="true">30 €</button><button type="button" data-p="35" aria-pressed="false">35 €</button></div>
+        </div>
+      </div>
+      <div class="r" aria-live="polite">
+        <p>En studio, sur un an&nbsp;:</p>
+        <div class="big"><span data-tot>3 120</span>&nbsp;€</div>
+        <div class="vs"><p>Le kit VAURE, une seule fois</p><b>49,90 €</b></div>
+        <p class="fn">Calcul simple : séances par semaine × 52 semaines × prix choisi. Le kit ne remplace pas un professeur, il vous permet de pratiquer chez vous.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    document.querySelectorAll('[data-vvz]').forEach(function (r) {
+      if (r.dataset.ok) return; r.dataset.ok = 1;
+      var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      r.classList.add('js');
+      var fmt = function (n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+      function compte(el, a, b, ms) {
+        if (calme) { el.textContent = fmt(b); return; }
+        var t0 = null;
+        function f(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(a + (b - a) * e); if (k < 1) requestAnimationFrame(f); }
+        requestAnimationFrame(f);
+      }
+
+      // apparition + chiffres qui comptent
+      var fv = r.querySelectorAll('.fv');
+      if ('IntersectionObserver' in window && !calme) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('on'); io.unobserve(e.target);
+            var n = e.target.querySelector('[data-n]');
+            if (n) compte(n, 0, +n.dataset.n, 1400);
+          });
+        }, { rootMargin: '0px 0px -12% 0px' });
+        fv.forEach(function (e) { io.observe(e); });
+      } else { fv.forEach(function (e) { e.classList.add('on'); }); }
+
+      // phrase mot à mot
+      var ph = r.querySelector('[data-mots]');
+      if (ph && !calme) {
+        var html = '';
+        ph.childNodes.forEach(function (nd) {
+          var ac = nd.nodeType === 1, txt = nd.textContent;
+          txt.split(/(\s+)/).forEach(function (m) { html += /^\s+$/.test(m) || !m ? m : '<span class="w' + (ac ? ' ac' : '') + '">' + m + '</span>'; });
+        });
+        ph.innerHTML = html;
+        var ws = ph.querySelectorAll('.w'), tk = false;
+        function maj() {
+          var b = ph.getBoundingClientRect(), h = window.innerHeight;
+          var k = Math.max(0, Math.min(1, (h * 0.85 - b.top) / (b.height + h * 0.35)));
+          var n = Math.round(k * ws.length);
+          ws.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+          tk = false;
+        }
+        window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(maj); } }, { passive: true });
+        maj();
+      }
+
+      // calculateur
+      var cal = r.querySelector('[data-cal]');
+      if (cal) {
+        var s = cal.querySelector('[data-s]'), sv = cal.querySelector('[data-sv]'), tot = cal.querySelector('[data-tot]'), prix = 30, avant = 3120, vu = false;
+        function calc(anim) {
+          var v = +s.value, n = v * 52 * prix;
+          sv.textContent = v;
+          s.style.setProperty('--f', ((v - 1) / 3 * 100) + '%');
+          if (anim) compte(tot, avant, n, 700); else tot.textContent = fmt(n);
+          avant = n;
+        }
+        s.addEventListener('input', function () { calc(true); });
+        cal.querySelectorAll('[data-p]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            prix = +b.dataset.p;
+            cal.querySelectorAll('[data-p]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            calc(true);
+          });
+        });
+        calc(false);
+        if ('IntersectionObserver' in window && !calme) {
+          var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !vu) { vu = true; avant = 0; calc(true); io2.disconnect(); } }, { threshold: .4 });
+          io2.observe(cal);
+        }
+      }
+    });
+  })();
+</script>

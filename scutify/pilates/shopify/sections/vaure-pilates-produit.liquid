@@ -304,16 +304,8 @@
     </div>
   </section>
 
-  {%- comment -%} Studio ou maison {%- endcomment -%}
-  <section class="vpp-sec tt">
-    <div class="in">
-      <div class="vpp-hd"><h2 class="fv">Le studio, <em>ou votre salon.</em></h2><p class="fv" style="--d:.08s">Le studio a ses bons côtés. Mais pour pratiquer souvent, c'est chez vous que tout devient simple.</p></div>
-      <div class="vpp-cmp">
-        <div class="a fv"><h3>Un cours en studio</h3><ul><li><span>Prix</span><b>25 à 35 € la séance</b></li><li><span>Horaires</span><b>Un créneau à réserver</b></li><li><span>Trajet</span><b>Aller et retour</b></li><li><span>Matériel</span><b>Prêté sur place</b></li></ul></div>
-        <div class="b fv" style="--d:.08s"><p class="big">{{ v.price | money }}</p><h3>Le kit VAURE, une seule fois</h3><ul><li><span>Horaires</span><b>Quand vous voulez</b></li><li><span>Trajet</span><b>Aucun</b></li><li><span>Matériel</span><b>Le vôtre, toujours à portée</b></li></ul></div>
-      </div>
-    </div>
-  </section>
+  {%- comment -%} Vision : phrase, chiffres, calculateur (remplace l'ancien comparatif studio) {%- endcomment -%}
+  <div class="vpp-sec tt">{% render 'vaure-vision' %}</div>
 
   {%- comment -%} Questions {%- endcomment -%}
   <section class="vpp-sec tt">
