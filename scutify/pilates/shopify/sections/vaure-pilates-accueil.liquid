@@ -358,7 +358,7 @@
   html:root:root:root:root body #MainContent .vfr .ed h1{font-size:clamp(52px,7.2vw,118px)!important;margin:0 0 clamp(20px,2.4vw,36px)!important}
   .vfr .ed-txt p{font-size:clamp(16px,1.25vw,18px);max-width:420px;margin:0 0 24px;color:var(--c2)}
   .vfr .ed-ph{border-radius:20px;overflow:hidden;aspect-ratio:4/4.6;background:#D3D0DB;position:relative}
-  .vfr .ed-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;max-width:none!important}
+  .vfr .ed-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 88%;max-width:none!important}
   .vfr.js .ed .ed-ph img{transform:scale(1.08);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
   .vfr.js .ed.go .ed-ph img{transform:none}
   .vfr.js .ed .ed-ph{clip-path:inset(0 0 100% 0 round 20px);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) .15s}
@@ -404,6 +404,15 @@
   @media (max-width:989px){.vfr .st3{grid-template-columns:1fr}.vfr .st3 .sp{aspect-ratio:4/3.2}.vfr .stx li{grid-template-columns:44px minmax(0,1fr)}}
   /* ===== Le kit, pièce par pièce ===== */
   .vfr .kx-h{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end;margin-bottom:clamp(24px,3vw,44px)}
+  .vfr .kx-ph{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;margin-bottom:clamp(40px,5vw,80px)}
+  .vfr .kx-pi{border-radius:24px;overflow:hidden;aspect-ratio:1122/1402;background:#EDE6DD}
+  .vfr .kx-pi img{width:100%;height:100%;object-fit:cover;display:block;max-width:none!important}
+  .vfr .kx-pt small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--c2);margin-bottom:18px}
+  .vfr .kx-pt ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(23,78,92,.15)}
+  .vfr .kx-pt li{display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid rgba(23,78,92,.15);font:400 clamp(20px,1.9vw,28px)/1.2 'Instrument Sans',sans-serif;letter-spacing:-.02em;color:var(--c)}
+  .vfr .kx-pt li b{font-weight:500;min-width:1.4em;color:#5E9EA3}
+  .vfr .kx-pt p{margin:18px 0 0;font-size:14.5px;color:var(--c2)}
+  @media (max-width:749px){.vfr .kx-ph{grid-template-columns:1fr}}
   .vfr .kx-h h2{margin:0!important}.vfr .kx-h p{margin:0;max-width:400px;color:var(--c2)}
   .vfr .kx-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start}
   .vfr .kx-stage{position:sticky;top:96px;height:min(calc(100vh - 128px),660px);min-height:440px;border-radius:24px;background:#EEF7F7;overflow:hidden}
@@ -469,7 +478,7 @@
           <p class="ed-up" style="--d:.45s">Tout le matériel d'un cours au sol, réuni dans un seul kit, dans une seule couleur chocolat. Sans abonnement, sans horaires.</p>
           <div class="acts ed-up" style="--d:.55s">{% render 'vaure-ajout-panier', texte: 'Commander le kit', sans_fleche: true %}<a class="lk" href="#vp-boutique">Voir le détail</a></div>
         </div>
-        <div class="ed-ph"><img src="{{ p_kit }}" alt="Le kit VAURE posé sur un parquet : petit ballon, cercle, brique, trois bandes en tissu, deux sliders et rouleau, couleur chocolat et crème" width="1122" height="1402" fetchpriority="high"></div>
+        <div class="ed-ph"><img src="{{ p_allongee }}" alt="Une femme allongée au sol en tenue de sport blanche, genoux pliés" width="1200" height="1800" fetchpriority="high"></div>
       </div>
       <ul class="ed-shelf" aria-label="Dans le kit">
         <li><div class="im"><img src="{{ i_ballon }}" alt="" width="788" height="800" fetchpriority="high"></div><div class="lb"><i>01</i>Petit ballon</div></li>
@@ -518,6 +527,8 @@
     {%- comment -%} 4. Le kit&nbsp;: ce qu'il y a dans la boîte {%- endcomment -%}
     <section class="blk kx" id="vp-boutique" aria-label="Le kit VAURE">
       <div class="kx-h"><h2 class="fv">Le kit, <em>pièce par pièce.</em></h2><p class="fv" style="--d:.08s">Six pièces, une seule couleur chocolat. Tout le matériel d'un cours de Pilates au sol, dans une seule boîte.</p></div>
+      <div class="kx-ph fv"><div class="kx-pi"><img src="{{ p_kit }}" alt="Le kit VAURE posé sur un parquet : petit ballon, cercle, brique, trois bandes en tissu, deux sliders et rouleau" width="1122" height="1402" loading="lazy"></div>
+        <div class="kx-pt"><small>Dans la boîte</small><ul><li><b>1</b>petit ballon</li><li><b>1</b>cercle</li><li><b>3</b>bandes en tissu</li><li><b>1</b>brique</li><li><b>2</b>sliders</li><li><b>1</b>rouleau</li></ul><p>Le tapis n'est pas inclus&nbsp;: prenez celui que vous avez déjà.</p></div></div>
       <div class="kx-w">
         <div class="kx-stage" aria-hidden="true">
           <div class="kx-big"><b>01</b></div>
