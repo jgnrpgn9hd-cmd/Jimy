@@ -39,6 +39,25 @@
   html:root:root:root body #MainContent .vpc .pp-c.nv h3,html:root:root:root body #MainContent .vpc .pp-c.nv .pr,html:root:root:root body .vpc .pp-c.nv h3,html:root:root:root body .vpc .pp-c.nv .pr,.vpc .pp-c.nv p,.vpc .pp-c.nv small,.vpc .pp-c.nv .go{color:#fff!important}
   .vpc .pp-c .nw{align-self:flex-start;margin-bottom:12px;font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:#5E9EA3;color:#fff}
   @media (max-width:640px){.vpc .pp-l{grid-template-columns:1fr 1fr}.vpc .pp-l>li.big{grid-column:1/-1}.vpc .pp-l>li.big .im{aspect-ratio:16/10}}
+  /* ===== animations ===== */
+  .vpc.js .pp-h>*{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.75,.2,1)}
+  .vpc.js .pp-h>p{transition-delay:.12s}
+  .vpc.js.on .pp-h>*{opacity:1;transform:none}
+  .vpc.js .pp-l>li{opacity:0;transform:translateY(46px) scale(.96);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--i,0) * 90ms + .15s)}
+  .vpc.js.on .pp-l>li{opacity:1;transform:none}
+  .vpc .pp-c{transform-style:preserve-3d;will-change:transform}
+  .vpc .pp-c .im{position:relative;overflow:hidden;border-radius:14px}
+  .vpc .pp-c .im img{transition:transform .9s cubic-bezier(.2,.7,.2,1)!important}
+  .vpc a.pp-c:hover .im img,.vpc .pp-c:hover .im img{transform:scale(1.06)!important}
+  .vpc .pp-c.nv .im::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:vpcR 4.5s ease-in-out 1.2s infinite}
+  @keyframes vpcR{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+  .vpc .pp-c .nw{position:relative}
+  .vpc .pp-c .nw::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(94,158,163,.7);animation:vpcP 2.4s ease-out infinite}
+  @keyframes vpcP{0%{box-shadow:0 0 0 0 rgba(94,158,163,.7)}80%,100%{box-shadow:0 0 0 12px rgba(94,158,163,0)}}
+  .vpc .pp-c .tg{transition:background .3s,color .3s}
+  .vpc .pp-c:hover .tg{background:#174E5C;color:#fff}
+  .vpc .pp-c.nv:hover .tg{background:#5E9EA3}
+  @media (prefers-reduced-motion:reduce){.vpc.js .pp-h>*,.vpc.js .pp-l>li{opacity:1!important;transform:none!important;transition:none!important}.vpc .pp-c.nv .im::after,.vpc .pp-c .nw::before{animation:none}.vpc .pp-c{transform:none!important}}
 </style>
 <div class="vpc" id="{{ t_id }}">
   <div class="pp-h">
@@ -68,7 +87,7 @@
           {%- when 'la-planche-7-en-1' -%}<h3>La planche d'entraînement 7 en 1</h3><p>Des poignées à placer dans les encoches pour changer la position des mains. Une corde de résistance est fournie.</p><small>52 × 41 × 11,5&nbsp;cm · noir, rose ou violet</small>
         {%- endcase -%}
       {%- endcapture -%}
-      <li{% if h == 'la-planche-7-en-1' %} class="big"{% endif %}>
+      <li style="--i:{{ forloop.index0 }}"{% if h == 'la-planche-7-en-1' %} class="big"{% endif %}>
         {%- if pr.id -%}
           <a class="pp-c{% if h == 'la-planche-7-en-1' %} nv{% endif %}" href="{{ pr.url }}">{% if h == 'la-planche-7-en-1' %}<span class="nw">Nouveau</span>{% endif %}{{ visuel }}{{ texte }}<span class="ft"><span class="pr">{{ pr.price | money }}</span><span class="go">Voir</span></span></a>
         {%- else -%}
@@ -78,3 +97,26 @@
     {%- endfor -%}
   </ul>
 </div>
+
+<script>
+  (function () {
+    var r = document.getElementById('{{ t_id }}'); if (!r || r.dataset.ok) return; r.dataset.ok = 1;
+    var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calme || !('IntersectionObserver' in window)) return;
+    r.classList.add('js');
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { r.classList.add('on'); io.disconnect(); } }, { threshold: 0.15 });
+    io.observe(r);
+    setTimeout(function () { r.classList.add('on'); }, 4000); /* filet de sécurité */
+    /* légère inclinaison qui suit la souris (ordinateur seulement) */
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    r.querySelectorAll('.pp-c').forEach(function (c) {
+      var raf = 0;
+      c.addEventListener('mousemove', function (e) {
+        var b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () { c.style.transition = 'transform .12s ease-out,box-shadow .35s'; c.style.transform = 'perspective(900px) rotateX(' + (-y * 6).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg) translateY(-4px)'; });
+      });
+      c.addEventListener('mouseleave', function () { cancelAnimationFrame(raf); c.style.transition = 'transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .35s'; c.style.transform = ''; });
+    });
+  })();
+</script>

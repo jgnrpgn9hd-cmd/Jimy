@@ -1069,3 +1069,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Utilisés dans : `vaure-pieces` (cartes de la collection), fiche produit (photo principale, fond #FAFAFA ou noir pour la planche, image entière), accueil (« Chaque pièce a son rôle », vignettes du journal), panier vide (cercle à la place de la composition du kit).
 - Plus aucune mention « chocolat » pour les pièces sur les pages actives.
 - Photos 400 px à l'origine : un peu floues en grand, à remplacer par de vraies photos plus tard.
+
+### 13.12.2026 — Animations ajoutées (« Ajoute de l'animation »)
+- `vaure-pieces` : titre puis cartes qui montent l'une après l'autre au défilement (décalage 90 ms), inclinaison 3D légère qui suit la souris (ordinateur), zoom doux de la photo au survol, badge « Nouveau » qui pulse, reflet qui passe sur la carte de la planche, étiquette « Bientôt » qui se colore au survol. Filet de sécurité 4 s, tout coupé si « réduire les animations ».
+- Fiche produit : photo principale qui apparaît en se resserrant, infos et vignettes qui montent en cascade, reflet sur le bouton « Ajouter au panier », cartes de réassurance qui se soulèvent au survol.
+- Aperçu vidéo : `images_a_creer/apercu_animation_collection.mp4`.
