@@ -1150,3 +1150,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - vaure-photo-planche-salon → fiche planche, 4e image de la galerie (pas de pastille coloris).
 - 3e photo (vue du dessus) NON utilisée : marques tierces visibles (sandales Hermès, gobelet Stanley, MacBook, casque Apple) + étiquette d'avertissement jaune sur la planche.
 - Droits de ces photos à confirmer par l'utilisateur avant l'« envoie » si elles ne viennent pas de lui ou du fournisseur avec autorisation.
+
+## 2026-12-13 — Accueil : « Par où commencer ? » + mini-FAQ
+- Nouvelle section `.gd` (après la collection) : 3 cartes pour choisir (Les bases : cercle + brique ; Plus de résistance : bandes + ballon ; Tout en un : planche 119 €), uniquement des faits déjà validés.
+- Nouvelle section `.fq` (avant la newsletter) : 4 questions dépliables reprises de la FAQ Shopify + liens FAQ / Contact.
+- Espaces insécables (119 €, « ? », « : »). Tests allp.js OK.

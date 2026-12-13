@@ -160,7 +160,35 @@ h2 em,h1 em{font-style:italic}
 .ch p{font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);line-height:1.2;color:var(--choco);max-width:17em}
 .ch small{display:block;margin-top:14px;font-size:12px;color:var(--doux)}
 
+/* guide */
+.gd{padding:120px 0}
+.gd .tp{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+.gd h2{font-size:clamp(38px,4.4vw,64px)}
+.gd .tp p{color:var(--doux);max-width:26em}
+.gd .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gd .c{background:var(--creme);padding:34px 30px 30px;display:flex;flex-direction:column;color:var(--txt)}
+.gd .c .k{font-size:13px;color:var(--doux)}
+.gd .c h3{font-size:30px;margin:8px 0 12px;color:var(--choco)}
+.gd .c p{color:var(--doux);font-size:15px;margin:0 0 24px}
+.gd .c .im{display:flex;gap:10px;margin-top:auto;margin-bottom:22px}
+.gd .c .im img{width:84px;height:84px;object-fit:cover;background:#fff}
+.gd .c .lien{color:var(--choco);font-size:14px;border-bottom:1px solid var(--choco);align-self:flex-start;padding-bottom:3px}
+/* faq accueil */
+.fq{padding:110px 0;border-top:1px solid var(--beige)}
+.fq .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:80px}
+.fq h2{font-size:clamp(36px,4vw,56px);margin:10px 0 18px}
+.fq .in p{color:var(--doux)}
+.fq .in a{color:var(--choco);border-bottom:1px solid;font-size:14px}
+.fq details{border-bottom:1px solid var(--beige)}
+.fq details:first-child{border-top:1px solid var(--beige)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:var(--serif);font-size:22px;color:var(--choco)}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:after{content:"+";font-family:var(--sans);font-weight:300}
+.fq details[open] summary:after{content:"−"}
+.fq details p{color:var(--doux);font-size:15px;margin:0 0 22px;max-width:40em}
+@media (max-width:900px){.gd,.fq{padding:70px 0}.gd .g3{grid-template-columns:1fr}.fq .w{grid-template-columns:1fr;gap:30px}.fq summary{font-size:20px}}
 /* newsletter */
+
 .nl{background:var(--beige);padding:120px 0;text-align:center}
 .nl p{color:var(--doux);margin:18px auto 38px;max-width:30em}
 .nl form{display:flex;max-width:520px;margin:0 auto;border-bottom:1px solid var(--choco)}
@@ -301,6 +329,11 @@ h1,h2,h3{letter-spacing:0}
   </div>
 </div></section>
 
+<section class="gd"><div class="w">
+  <div class="tp rv"><div><span class="ey">Par où commencer&nbsp;?</span><h2>Choisir <em>sans se tromper.</em></h2></div><p>Trois points de départ, selon votre envie. Vous pourrez toujours compléter plus tard.</p></div>
+  <div class="g3"><a class="c rv" href="collection.html"><span class="k">Vous débutez</span><h3>Les bases.</h3><p>Le cercle et la brique accompagnent les mouvements du Pilates au sol. La brique sert d'appui quand un mouvement est encore difficile.</p><div class="im"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="" loading="lazy"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="" loading="lazy"></div><span class="lien">Voir le cercle et la brique</span></a><a class="c rv" href="collection.html"><span class="k">Vous voulez sentir le travail</span><h3>Plus de résistance.</h3><p>Les 3 bandes, de la plus légère à la plus forte, pour progresser petit à petit. Le petit ballon ajoute de l'instabilité.</p><div class="im"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="" loading="lazy"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div><span class="lien">Voir les bandes et le ballon</span></a><a class="c rv" href="produit.html"><span class="k">Vous voulez tout en un</span><h3>La planche 7 en 1.</h3><p>Une planche avec poignées et corde de résistance, pour varier les exercices sur la place d'un tapis. 119&nbsp;€.</p><div class="im"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt="" loading="lazy"></div><span class="lien">Découvrir la planche</span></a></div>
+</div></section>
+
 <section class="pl">
   <div class="ph rv"><img src="../shopify/assets/vaure-photo-planche-bougies.webp" alt="Planche 7 en 1 rose posée au sol, bougies allumées sur le rebord de la fenêtre"></div>
   <div class="tx rv">
@@ -312,7 +345,7 @@ h1,h2,h3{letter-spacing:0}
       <li>Inclus <span>Corde de résistance</span></li>
       <li>Coloris <span class="dots"><i style="background:#E7B9C3"></i><i style="background:#8E7CC3"></i><i style="background:#1d1d1f"></i></span></li>
     </ul>
-    <div class="px">119 €</div>
+    <div class="px">119&nbsp;€</div>
     <a class="btn" href="produit.html">Découvrir la planche <span class="ar">→</span></a>
   </div>
 </section>
@@ -325,6 +358,11 @@ h1,h2,h3{letter-spacing:0}
 <section class="ch"><div class="w rv">
   <div class="n">20 %</div>
   <div><p>des femmes font le renforcement musculaire recommandé, soit deux jours par semaine.</p><small>Santé publique France, Baromètre 2021 · OMS, lignes directrices 2020</small></div>
+</div></section>
+
+<section class="fq"><div class="w">
+  <div class="in rv"><span class="ey">Questions fréquentes</span><h2>Avant de <em>commander.</em></h2><p>Les réponses aux questions qu'on nous pose le plus. Une autre question&nbsp;? Une vraie personne vous répond.</p><p style="margin-top:22px"><a href="faq.html">Toutes les questions</a> &nbsp;·&nbsp; <a href="contact.html">Nous écrire</a></p></div>
+  <div class="rv"><details><summary>Comment sont vendus les accessoires&nbsp;?</summary><p>À l'unité&nbsp;: le cercle, les 3 bandes, la brique, le petit ballon et la planche 7 en 1. Vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu&nbsp;: celui que vous avez déjà suffit.</p></details><details><summary>Je suis débutante, c'est pour moi&nbsp;?</summary><p>Oui. Le cercle, la brique et le ballon servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi.</p></details><details><summary>J'ai un petit appartement, j'ai la place&nbsp;?</summary><p>Oui&nbsp;: la place d'un tapis suffit, et tout se range dans un placard.</p></details><details><summary>Et si un accessoire ne me convient pas&nbsp;?</summary><p>Vous avez 30 jours après réception pour le retourner, non utilisé, dans son emballage d'origine.</p></details></div>
 </div></section>
 
 <section class="nl"><div class="w rv">
