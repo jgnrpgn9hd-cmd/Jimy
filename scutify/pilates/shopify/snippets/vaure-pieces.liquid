@@ -2,7 +2,7 @@
   La collection VAURE, vendue à l'unité (décision du 13/12 : plus de kit, chaque pièce séparément).
   Chaque carte lit le vrai produit Shopify par son handle (all_products) :
   - produit trouvé : prix réel + lien vers sa fiche ;
-  - produit absent : étiquette « Bientôt », sans prix (on n'invente rien).
+  - produit absent : étiquette « Bientôt » ; prix affiché seulement s'il a été décidé (planche 119 € le 13/12), sinon rien.
   Handles prévus : le-cercle, les-3-bandes, la-brique, le-petit-ballon, la-planche-7-en-1.
   Paramètres : titre (texte du h2, sinon « La collection. »), intro, exclure (handle à ne pas montrer, sur sa propre fiche), id.
   Photos : celles du fournisseur (sourcing 02/03 et 07.12), textes chinois retirés, choisies en noir et gris.
@@ -55,6 +55,9 @@
     {%- for h in hs -%}
       {%- if h == exclure -%}{%- continue -%}{%- endif -%}
       {%- assign pr = all_products[h] -%}
+      {%- comment -%} Prix décidé par l'utilisateur, affiché tant que le produit Shopify n'existe pas encore {%- endcomment -%}
+      {%- assign prevu = 0 -%}
+      {%- if h == 'la-planche-7-en-1' -%}{%- assign prevu = 11900 -%}{%- endif -%}
       {%- capture visuel -%}
         {%- case h -%}
           {%- when 'le-cercle' -%}{%- assign ph = 'vaure-photo-piece-cercle.webp' -%}{%- assign alt = 'Le cercle de Pilates noir' -%}
@@ -75,9 +78,9 @@
       {%- endcapture -%}
       <li style="--i:{{ forloop.index0 }}"{% if h == 'la-planche-7-en-1' %} class="big"{% endif %}>
         {%- if pr.id -%}
-          <a class="pp-c{% if h == 'la-planche-7-en-1' %} nv{% endif %}" href="{{ pr.url }}">{% if h == 'la-planche-7-en-1' %}<span class="nw">Nouveau</span>{% endif %}{{ visuel }}{{ texte }}<span class="ft"><span class="pr">{{ pr.price | money }}</span><span class="go">Voir</span></span></a>
+          <a class="pp-c{% if h == 'la-planche-7-en-1' %} nv{% endif %}" href="{{ pr.url }}">{% if h == 'la-planche-7-en-1' %}<span class="nw">Nouveau</span>{% endif %}{{ visuel }}{{ texte }}<span class="ft"><span class="pr">{{ pr.price | money_without_trailing_zeros }}</span><span class="go">Voir</span></span></a>
         {%- else -%}
-          <div class="pp-c{% if h == 'la-planche-7-en-1' %} nv{% endif %}">{% if h == 'la-planche-7-en-1' %}<span class="nw">Nouveau</span>{% endif %}{{ visuel }}{{ texte }}<span class="ft"><span class="tg">Bientôt</span></span></div>
+          <div class="pp-c{% if h == 'la-planche-7-en-1' %} nv{% endif %}">{% if h == 'la-planche-7-en-1' %}<span class="nw">Nouveau</span>{% endif %}{{ visuel }}{{ texte }}<span class="ft">{% if prevu > 0 %}<span class="pr">{{ prevu | money_without_trailing_zeros }}</span>{% endif %}<span class="tg">Bientôt</span></span></div>
         {%- endif -%}
       </li>
     {%- endfor -%}
