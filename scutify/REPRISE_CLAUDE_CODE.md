@@ -1144,3 +1144,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Demande : section avis + 5 avis « obligés ». Section ajoutée (gen.py, `.av`, #avis) avec état vide « Soyez la première à donner votre avis » + formulaire (note, prénom, e-mail de commande, avis).
 - Les 5 avis n'ont PAS été inventés : aucun produit vendu, faux avis interdits (Code conso L121-2/L121-4, règle du projet). À remplir avec de vrais avis (testeuses réelles avec accord, ou app d'avis vérifiés Shopify / Judge.me après les premières commandes).
 - Sur demande explicite (« crée 5 avis que je supprimerai à la sortie du site ») : 5 avis d'EXEMPLE ajoutés dans la maquette (liste AVIS_EXEMPLE dans gen.py), avec un badge visible « Avis d'exemple · maquette, à retirer au lancement ». RÈGLE : ils ne doivent JAMAIS être envoyés sur Shopify ; au port du thème, la section avis part vide (état « Soyez la première… »).
+
+## 2026-12-13 — Photos planche rose en situation
+- vaure-photo-planche-bougies → accueil, bloc planche (.pl), à la place du détourage rose.
+- vaure-photo-planche-salon → fiche planche, 4e image de la galerie (pas de pastille coloris).
+- 3e photo (vue du dessus) NON utilisée : marques tierces visibles (sandales Hermès, gobelet Stanley, MacBook, casque Apple) + étiquette d'avertissement jaune sur la planche.
+- Droits de ces photos à confirmer par l'utilisateur avant l'« envoie » si elles ne viennent pas de lui ou du fournisseur avec autorisation.

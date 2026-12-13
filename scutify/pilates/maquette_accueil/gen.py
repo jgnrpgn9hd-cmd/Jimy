@@ -336,14 +336,14 @@ def fiche(p):
     autres = ''.join(card(q, cls='pc rv') for q in PRODUITS if q['h']!=p['h'])
     dl = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k,v in p['car'])
     if p['h']=='planche':
-        imgs=[('Rose','vaure-photo-piece-planche-rose.webp','#E7B9C3'),('Violet','vaure-photo-piece-planche-violet.webp','#8E7CC3'),('Noir','vaure-photo-piece-planche-noir.webp','#1d1d1f')]
+        imgs=[('Rose','vaure-photo-piece-planche-rose.webp','#E7B9C3'),('Violet','vaure-photo-piece-planche-violet.webp','#8E7CC3'),('Noir','vaure-photo-piece-planche-noir.webp','#1d1d1f'),('','vaure-photo-planche-salon.webp','')]
     else:
         imgs=[('',p['ph'],'')]
-    th = ''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" aria-label="{n or p["nom"]}"><img src="{A}{f}" alt=""></button>' for i,(n,f,c) in enumerate(imgs)) if len(imgs)>1 else ''
-    mn = ''.join(f'<img class="{"on" if i==0 else ""}" src="{A}{f}" alt="{p["nom"]} {n.lower()}">' for i,(n,f,c) in enumerate(imgs))
+    th = ''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" aria-label="{n or p["nom"]+' en situation'}"><img src="{A}{f}" alt=""></button>' for i,(n,f,c) in enumerate(imgs)) if len(imgs)>1 else ''
+    mn = ''.join(f'<img class="{"on" if i==0 else ""}" src="{A}{f}" alt="{p["nom"]} {n.lower() if n else 'posée sur un tapis, dans le salon'}">' for i,(n,f,c) in enumerate(imgs))
     sw = ''
     if len(imgs)>1:
-        sw = '<div class="lab">Coloris : <b id="cn">Rose</b></div><div class="sw">'+''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" data-n="{n}" style="background:{c}" aria-label="{n}"></button>' for i,(n,f,c) in enumerate(imgs))+'</div>'
+        sw = '<div class="lab">Coloris : <b id="cn">Rose</b></div><div class="sw">'+''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" data-n="{n}" style="background:{c}" aria-label="{n}"></button>' for i,(n,f,c) in enumerate(imgs) if c)+'</div>'
     if p['prix']:
         prix = f'<div class="px">{p["prix"]}</div><small>Payée une seule fois, pas d\'abonnement.</small>'
         ach = '<div class="ach" id="ach"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier <span class="ar">→</span></button></div>'
