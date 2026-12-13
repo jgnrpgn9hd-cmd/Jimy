@@ -33,7 +33,7 @@
     when 'la-planche-7-en-1'
       assign cut = 'vaure-photo-piece-planche.webp' | asset_url
       assign ey = "Planche d'entraînement"
-      assign lead = "Une planche avec des poignées à placer dans les encoches : vous changez la position des mains et vous variez les exercices. Une corde de résistance est fournie."
+      assign lead = "Une planche avec des poignées que l'on place dans les encoches, pour varier la position des mains et les exercices. Elle est livrée avec une corde de résistance."
   endcase
 -%}
 <style>
@@ -195,19 +195,9 @@
     .vpp-bar .t small{display:none}
   }
   @media (prefers-reduced-motion:reduce){.vpp.js .fv{opacity:1;transform:none;transition:none}.vpp-main figure{transition:none}.vpp-amb img{transform:none!important}}
-  /* ===== animations d'arrivée ===== */
-  .vpp-main figure.on img{animation:vppIn 1.2s cubic-bezier(.2,.75,.2,1) both}
-  @keyframes vppIn{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
-  .vpp-info>*{animation:vppUp .9s cubic-bezier(.2,.75,.2,1) both}
-  .vpp-info>*:nth-child(1){animation-delay:.05s}.vpp-info>*:nth-child(2){animation-delay:.12s}.vpp-info>*:nth-child(3){animation-delay:.2s}.vpp-info>*:nth-child(4){animation-delay:.28s}.vpp-info>*:nth-child(5){animation-delay:.36s}.vpp-info>*:nth-child(6){animation-delay:.44s}.vpp-info>*:nth-child(n+7){animation-delay:.52s}
-  @keyframes vppUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-  .vpp-th li{animation:vppUp .7s cubic-bezier(.2,.75,.2,1) both}.vpp-th li:nth-child(2){animation-delay:.1s}.vpp-th li:nth-child(3){animation-delay:.2s}
-  .vpp-btn{position:relative;overflow:hidden}
-  .vpp-btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .8s ease}
-  .vpp-btn:hover::after{left:120%}
-  .vpp-ok li{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
-  .vpp-ok li:hover{transform:translateY(-3px)}
-  @media (prefers-reduced-motion:reduce){.vpp-main figure.on img,.vpp-info>*,.vpp-th li{animation:none!important}.vpp-btn::after{display:none}}
+  .vpp-main figure.on img{animation:vppIn .7s ease both}
+  @keyframes vppIn{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.vpp-main figure.on img{animation:none!important}}
 </style>
 
 <div class="vpp" id="vpp">
@@ -294,7 +284,7 @@
 
   {%- comment -%} Les autres pièces {%- endcomment -%}
   <section class="vpp-sec tt">
-    <div class="in">{% render 'vaure-pieces', titre: 'Complétez <em>votre pratique.</em>', intro: "Chaque pièce se vend seule. Ajoutez celles qui vous manquent.", exclure: product.handle, id: 'vpp-autres' %}</div>
+    <div class="in">{% render 'vaure-pieces', titre: 'Complétez <em>votre pratique.</em>', intro: "Les autres accessoires de la collection.", exclure: product.handle, id: 'vpp-autres' %}</div>
   </section>
 
   {%- comment -%} Ce que ça change {%- endcomment -%}

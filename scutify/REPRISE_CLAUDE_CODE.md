@@ -1074,3 +1074,7 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - `vaure-pieces` : titre puis cartes qui montent l'une après l'autre au défilement (décalage 90 ms), inclinaison 3D légère qui suit la souris (ordinateur), zoom doux de la photo au survol, badge « Nouveau » qui pulse, reflet qui passe sur la carte de la planche, étiquette « Bientôt » qui se colore au survol. Filet de sécurité 4 s, tout coupé si « réduire les animations ».
 - Fiche produit : photo principale qui apparaît en se resserrant, infos et vignettes qui montent en cascade, reflet sur le bouton « Ajouter au panier », cartes de réassurance qui se soulèvent au survol.
 - Aperçu vidéo : `images_a_creer/apercu_animation_collection.mp4`.
+
+### 13.12.2026 — « Ça fait trop IA » : plus sobre, plus naturel
+- Animations gadget retirées : inclinaison 3D, badge qui pulse, reflets (carte planche + bouton d'achat), soulèvements au survol, cascade des infos produit. Reste : apparition simple des cartes au défilement (16 px, 0,6 s) et fondu de la photo produit.
+- Textes : fin des répétitions « chaque pièce se vend seule ». Ouverture : « Des accessoires de Pilates simples et beaux, pour pratiquer chez vous quand vous en avez envie. » Contradictions corrigées (constat + mot de Léo critiquaient les accessoires « achetés un par un »). Panier vide, menu, journal, article, vision reformulés plus simplement.
