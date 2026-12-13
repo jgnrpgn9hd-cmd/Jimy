@@ -124,6 +124,22 @@ EXTRA = '''
 .cp2 .rs .btn{width:100%;justify-content:center}
 .cp2 .rs ul{list-style:none;margin-top:22px;font-size:14px;color:var(--doux);display:grid;gap:6px}
 .cp2 .rs li:before{content:"—";margin-right:10px;color:var(--bois)}
+/* avis */
+.av{padding:110px 0;border-top:1px solid var(--beige)}
+.av .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:80px;align-items:start}
+.av h2{font-size:clamp(34px,3.6vw,52px);margin:10px 0 16px}
+.av .sc{display:flex;align-items:center;gap:14px;margin-top:8px;color:var(--doux);font-size:15px}
+.av .st5{letter-spacing:4px;font-size:20px;color:var(--beige)}
+.av .vide{background:var(--creme);padding:44px}
+.av .vide h3{font-size:28px;margin-bottom:10px}
+.av .vide p{color:var(--doux);font-size:15px;margin-bottom:22px}
+.av details summary{list-style:none;cursor:pointer;display:inline-flex}
+.av details summary::-webkit-details-marker{display:none}
+.av details[open] summary{margin-bottom:26px}
+.av .fm .not{display:flex;gap:6px}.av .fm .not button{font-size:24px;background:none;border:0;color:var(--beige);cursor:pointer;padding:0 2px}
+.av .fm .not button.on{color:var(--choco)}
+.av .ok{display:none;color:var(--choco);font-size:15px;margin-top:6px}
+@media (max-width:900px){.av{padding:70px 0}.av .w{grid-template-columns:1fr;gap:30px}.av .vide{padding:28px 22px}}
 /* contact */
 .ct2{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding-bottom:120px}
 .ct2 .ph{aspect-ratio:4/5;overflow:hidden}
@@ -347,6 +363,23 @@ def fiche(p):
   {'<div class="ph rv"><img src="'+A+EDPH[p['h']][0]+'" alt="'+EDPH[p['h']][1]+'"></div>' if p['h'] in EDPH else ''}
   <div class="rv"><span class="ey">Chez vous</span><h2>Quand vous voulez, <em>même à 22 h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
 </div></section>
+<section class="av" id="avis"><div class="w">
+  <div class="rv"><span class="ey">Avis clientes</span><h2>Vos avis <em>sur {p['nom'][0].lower()+p['nom'][1:]}.</em></h2>
+    <div class="sc"><span class="st5" aria-hidden="true">★★★★★</span><span>Aucun avis pour le moment</span></div></div>
+  <div class="vide rv"><h3>Soyez la première à donner votre avis.</h3>
+    <p>Chaque avis publié ici vient d'une cliente qui a commandé l'accessoire. Nous les affichons tous, les bons comme les moins bons, sans les modifier.</p>
+    <details><summary class="btn">Écrire un avis <span class="ar">→</span></summary>
+    <form class="fm" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+      <label>Votre note<span class="not">{''.join(f'<button type="button" data-n="{i}" aria-label="{i} sur 5">★</button>' for i in range(1,6))}</span></label>
+      <label>Votre prénom<input type="text" autocomplete="given-name"></label>
+      <label>Votre e-mail de commande<input type="email" autocomplete="email"></label>
+      <label>Votre avis<textarea></textarea></label>
+      <button class="btn" type="submit">Envoyer mon avis</button>
+      <p class="ok">Merci. Votre avis sera publié après vérification de votre commande.</p>
+    </form></details>
+  </div>
+</div></section>
+<script>document.querySelectorAll('.av .not button').forEach(function(b,_,a){{b.onclick=function(){{a.forEach(function(x){{x.classList.toggle('on',+x.dataset.n<=+b.dataset.n)}})}}}})</script>
 <section class="cp col"><div class="w">
   <div class="top rv"><div><span class="ey">Complétez votre pratique</span><h2>Les autres <em>essentiels.</em></h2></div><p>Chaque accessoire se vend seul.</p></div>
   <div class="grid">{autres}</div>

@@ -1139,3 +1139,7 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - 3 autres photos envoyées étaient déjà sur le site (repos-sol, fente-tapis, tapis-fauteuil) : pas de doublon.
 - Journal : cartes photo au lieu des grands chiffres, grille 2 colonnes. Chaque photo lifestyle reste utilisée une seule fois (vérifié). Tests allp.js : OK, aucune erreur, aucun débordement.
 - Maquette consultable : artefact privé « VAURE – maquette accueil ».
+
+## 2026-12-13 — Partie « Avis clientes » sur les 5 fiches
+- Demande : section avis + 5 avis « obligés ». Section ajoutée (gen.py, `.av`, #avis) avec état vide « Soyez la première à donner votre avis » + formulaire (note, prénom, e-mail de commande, avis).
+- Les 5 avis n'ont PAS été inventés : aucun produit vendu, faux avis interdits (Code conso L121-2/L121-4, règle du projet). À remplir avec de vrais avis (testeuses réelles avec accord, ou app d'avis vérifiés Shopify / Judge.me après les premières commandes).
