@@ -1063,3 +1063,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Preview local : `lq.py` (python-liquid) dans le scratchpad pour rendre la fiche produit par handle.
 - Non touché : le produit brouillon « Le kit VAURE » dans Shopify (consigne « ne mets aucun produit »), `vaure-seances.js`, `vaure-ajout-panier` (plus utilisé sur les pages actives).
 - Prix à l'unité : pas encore donnés par l'utilisateur.
+
+### 13.12.2026 — Photos des pièces remplacées par celles du fournisseur
+- Nouveaux assets `assets/vaure-photo-piece-{cercle,bandes,brique,ballon,planche}.webp` (800×800, carrés) tirés des PDF de sourcing : cercle noir, bandes noir/gris/gris clair, brique grise, petit ballon gris (étiquettes chinoises coupées), planche noire. Choix noir/gris pour un ensemble cohérent.
+- Utilisés dans : `vaure-pieces` (cartes de la collection), fiche produit (photo principale, fond #FAFAFA ou noir pour la planche, image entière), accueil (« Chaque pièce a son rôle », vignettes du journal), panier vide (cercle à la place de la composition du kit).
+- Plus aucune mention « chocolat » pour les pièces sur les pages actives.
+- Photos 400 px à l'origine : un peu floues en grand, à remplacer par de vraies photos plus tard.

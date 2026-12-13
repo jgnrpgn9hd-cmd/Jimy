@@ -5,7 +5,7 @@
   - produit absent : étiquette « Bientôt », sans prix (on n'invente rien).
   Handles prévus : le-cercle, les-3-bandes, la-brique, le-petit-ballon, la-planche-7-en-1.
   Paramètres : titre (texte du h2, sinon « La collection. »), intro, exclure (handle à ne pas montrer, sur sa propre fiche), id.
-  Planche : photo fournisseur provisoire, à remplacer.
+  Photos : celles du fournisseur (sourcing 02/03 et 07.12), textes chinois retirés, choisies en noir et gris.
 {%- endcomment -%}
 {%- liquid
   assign t_titre = titre | default: 'La collection.'
@@ -26,7 +26,7 @@
   .vpc .pp-c .im img{max-width:74%!important;max-height:80%;width:auto;height:auto;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   .vpc a.pp-c:hover .im img{transform:translateY(-6px) rotate(-2deg)}
   .vpc .pp-c .im.bd img{max-width:20%!important;max-height:90%}
-  .vpc .pp-c .im.ph{border-radius:14px;overflow:hidden;background:#111}
+  .vpc .pp-c .im.ph{border-radius:14px;overflow:hidden;background:#FAFAFA}
   .vpc .pp-c .im.ph img{max-width:100%!important;max-height:100%;width:100%;height:100%;object-fit:cover}
   html:root:root:root body #MainContent .vpc .pp-c h3,html:root:root:root body .vpc .pp-c h3{font:600 18px/1.2 'Instrument Sans',sans-serif!important;letter-spacing:-.01em!important;color:#174E5C!important;margin:0!important;text-transform:none!important}
   .vpc .pp-c p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#3D6F76}
@@ -52,12 +52,12 @@
       {%- assign pr = all_products[h] -%}
       {%- capture visuel -%}
         {%- case h -%}
-          {%- when 'le-cercle' -%}<div class="im"><img src="{{ 'vaure-kit-cercle.webp' | asset_url }}" alt="Le cercle de Pilates" loading="lazy" width="800" height="449"></div>
-          {%- when 'les-3-bandes' -%}<div class="im bd"><img src="{{ 'vaure-kit-bande-chocolat.webp' | asset_url }}" alt="" loading="lazy" width="111" height="469"><img src="{{ 'vaure-kit-bande-taupe.webp' | asset_url }}" alt="" loading="lazy" width="111" height="469"><img src="{{ 'vaure-kit-bande-creme.webp' | asset_url }}" alt="Les 3 bandes en tissu" loading="lazy" width="112" height="468"></div>
-          {%- when 'la-brique' -%}<div class="im"><img src="{{ 'vaure-kit-brique.webp' | asset_url }}" alt="La brique" loading="lazy" width="800" height="630"></div>
-          {%- when 'le-petit-ballon' -%}<div class="im"><img src="{{ 'vaure-kit-ballon.webp' | asset_url }}" alt="Le petit ballon" loading="lazy" width="788" height="800"></div>
-          {%- when 'la-planche-7-en-1' -%}<div class="im ph"><img src="{{ 'vaure-photo-planche-noire.webp' | asset_url }}" alt="La planche d'entraînement 7 en 1, noire, avec ses poignées" loading="lazy" width="400" height="356"></div>
-        {%- endcase -%}
+          {%- when 'le-cercle' -%}{%- assign ph = 'vaure-photo-piece-cercle.webp' -%}{%- assign alt = 'Le cercle de Pilates noir' -%}
+          {%- when 'les-3-bandes' -%}{%- assign ph = 'vaure-photo-piece-bandes.webp' -%}{%- assign alt = 'Les 3 bandes en tissu : noire, grise, gris clair' -%}
+          {%- when 'la-brique' -%}{%- assign ph = 'vaure-photo-piece-brique.webp' -%}{%- assign alt = 'La brique grise' -%}
+          {%- when 'le-petit-ballon' -%}{%- assign ph = 'vaure-photo-piece-ballon.webp' -%}{%- assign alt = 'Le petit ballon gris' -%}
+          {%- when 'la-planche-7-en-1' -%}{%- assign ph = 'vaure-photo-piece-planche.webp' -%}{%- assign alt = "La planche d'entraînement 7 en 1, noire, avec ses poignées" -%}
+        {%- endcase -%}<div class="im ph"><img src="{{ ph | asset_url }}" alt="{{ alt | escape }}" loading="lazy" width="800" height="800"></div>
       {%- endcapture -%}
       {%- capture texte -%}
         {%- case h -%}
