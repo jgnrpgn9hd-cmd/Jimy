@@ -26,3 +26,14 @@ Validité des prix : 15/12 (devis du 02), 17/12 (devis du 03), 18/12 (devis du 0
 - **Prix du kit actuel acheté pièce par pièce** (n° 2 + 3 + 4 + 5 + 6) : 22,02 + 17,92 + 14,72 + 12,68 + 13,61 = **80,95 €**, sans les poids de chevilles. Le site affiche le kit à 49,90 € : pièce par pièce, on perdrait de l'argent sur chaque vente. Il faut demander un **prix pour le kit complet expédié en un seul colis**.
 - **Couleur** : presque aucune pièce n'est proposée en chocolat (seulement « Marron » pour le rouleau n° 9 et l'anneau lesté n° 12). Le site est construit sur « une seule couleur chocolat » : à demander au sourcing, ou à revoir.
 - **Poids de chevilles** : pas de devis seul ; ils n'apparaissent que dans le kit n° 1.
+
+## Devis du 07.12.2026 (suite de la numérotation)
+
+| N° | Produit | Détails | Prix TTC livré |
+|---|---|---|---|
+| 16 | Planche d'entraînement 7 en 1 | 52 × 41 × 11,5 cm · rose, violet, noir · corde de résistance offerte | 74,61 € |
+| 17 | Bracelets lestés cheville / poignet | lot de 2 · 450 g chacun (900 g) · existe en **brun foncé** | 30,04 € |
+| 18 | Sac de transport pour tapis | noir | 17,27 € |
+| 19 | Bande élastique longue | 9 compartiments · 115 × 4 cm | 13,80 € |
+
+Choix du 13.12.2026 : vente du kit (2, 3, 4, 5) **et** de chaque pièce à l'unité, + la planche n° 16.

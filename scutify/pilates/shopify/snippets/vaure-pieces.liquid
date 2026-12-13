@@ -1,0 +1,41 @@
+{%- comment -%}
+  Les pièces vendues à l'unité (décision du 13/12 : le kit ET chaque pièce séparément).
+  Prix à l'unité pas encore fixés : étiquette « Bientôt ». Planche 7 en 1 : photo fournisseur provisoire, à remplacer.
+{%- endcomment -%}
+<style>
+  .vpc{margin-top:clamp(56px,7vw,100px);color:#174E5C}
+  html:root:root body .vpc .vpc-t{font:600 clamp(32px,4.4vw,58px)/1.02 'Instrument Sans',sans-serif!important;letter-spacing:-.035em;margin:0;color:#174E5C}
+  .vpc .vpc-t em{font-style:normal;color:#5E9EA3}
+  .vpc{margin-top:clamp(56px,7vw,100px)}
+  .vpc .pp-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,36px)}
+  .vpc .pp-h p{margin:0;max-width:44ch;font-size:16px;line-height:1.6;color:#3D6F76}
+  .vpc .pp-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+  .vpc .pp-l li{display:flex;flex-direction:column;background:#F2F8F8;border-radius:20px;padding:clamp(14px,1.6vw,22px);min-width:0}
+  .vpc .pp-l .im{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;gap:8%;margin-bottom:16px}
+  .vpc .pp-l .im img{max-width:74%!important;max-height:80%;width:auto;height:auto;object-fit:contain}
+  .vpc .pp-l .im.bd img{max-width:20%!important;max-height:90%}
+  .vpc .pp-l .im.ph{border-radius:14px;overflow:hidden;background:#111}
+  .vpc .pp-l .im.ph img{max-width:100%!important;max-height:100%;width:100%;height:100%;object-fit:cover}
+  html:root:root body .vpc .pp-l h3{font:600 18px/1.2 'Instrument Sans',sans-serif!important;letter-spacing:-.01em;color:#174E5C;margin:0}
+  .vpc .pp-l p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#3D6F76}
+  .vpc .pp-l small{display:block;margin-top:auto;padding-top:14px;font-size:12.5px;line-height:1.4;color:#3D6F76}
+  .vpc .pp-l .tg{align-self:flex-start;margin-top:12px;font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:#fff;color:#174E5C}
+  .vpc .pp-l li.nv{background:#174E5C}
+  html:root:root body .vpc .pp-l li.nv h3,.vpc .pp-l li.nv p,.vpc .pp-l li.nv small{color:#fff!important}
+  .vpc .pp-l li.nv .nw{align-self:flex-start;margin-bottom:12px;font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:#5E9EA3;color:#fff}
+  @media (max-width:1100px){.vpc .pp-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:640px){.vpc .pp-l{grid-template-columns:1fr 1fr}.vpc .pp-l li.nv{grid-column:1/-1}.vpc .pp-l li.nv .im{aspect-ratio:16/10}}
+</style>
+    <div class="vpc" id="vp-pieces">
+  <div class="pp-h">
+    <h2 class="vpc-t">Ou pièce <em>par pièce.</em></h2>
+    <p>Vous avez déjà une partie du matériel&nbsp;? Prenez seulement ce qui vous manque.</p>
+  </div>
+  <ul class="pp-l">
+    <li><div class="im"><img src="{{ 'vaure-kit-cercle.webp' | asset_url }}" alt="Le cercle de Pilates" loading="lazy" width="800" height="449"></div><h3>Le cercle</h3><p>Vous le serrez, il résiste&nbsp;: bras, poitrine et intérieur des cuisses.</p><small>38&nbsp;cm · deux poignées</small><span class="tg">Bientôt à l'unité</span></li>
+    <li><div class="im bd"><img src="{{ 'vaure-kit-bande-chocolat.webp' | asset_url }}" alt="" loading="lazy" width="111" height="469"><img src="{{ 'vaure-kit-bande-taupe.webp' | asset_url }}" alt="" loading="lazy" width="111" height="469"><img src="{{ 'vaure-kit-bande-creme.webp' | asset_url }}" alt="Les 3 bandes en tissu" loading="lazy" width="112" height="468"></div><h3>Les 3 bandes</h3><p>Trois tensions en tissu, pour les fessiers et les cuisses.</p><small>Lot de 3</small><span class="tg">Bientôt à l'unité</span></li>
+    <li><div class="im"><img src="{{ 'vaure-kit-brique.webp' | asset_url }}" alt="La brique" loading="lazy" width="800" height="630"></div><h3>La brique</h3><p>Elle rapproche le sol de vous pour bien vous placer.</p><small>22,8 × 15,2 × 7,2&nbsp;cm · 180&nbsp;g</small><span class="tg">Bientôt à l'unité</span></li>
+    <li><div class="im"><img src="{{ 'vaure-kit-ballon.webp' | asset_url }}" alt="Le petit ballon" loading="lazy" width="788" height="800"></div><h3>Le petit ballon</h3><p>Sous le bassin ou entre les genoux, il fait travailler l'équilibre.</p><small>25&nbsp;cm · avec son tube de gonflage</small><span class="tg">Bientôt à l'unité</span></li>
+    <li class="nv"><span class="nw">Nouveau</span><div class="im ph"><img src="{{ 'vaure-photo-planche-noire.webp' | asset_url }}" alt="La planche d'entraînement 7 en 1, noire, avec ses poignées" loading="lazy" width="400" height="356"></div><h3>La planche d'entraînement 7 en 1</h3><p>Des poignées à placer dans les encoches pour changer la position des mains. Une corde de résistance est fournie.</p><small>52 × 41 × 11,5&nbsp;cm · noir, rose ou violet</small><span class="tg">Bientôt</span></li>
+  </ul>
+</div>

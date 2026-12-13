@@ -1043,3 +1043,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Fichiers modifiés (en local seulement, rien envoyé sur Shopify) : accueil (kit pièce par pièce 4 pièces, « Quatre pièces », texte géant, carte journal), produit (galerie 6 photos, « Dans la boîte » 4 cases en 2 colonnes, cartes en 4 colonnes, détail du kit), panier, boutique, journal, article, défi (semaine 3 et 4 sans sliders), vaure-pages, meta-tags, vaure-kit-composition (2 images retirées, cadre carré).
 - Reste à adapter : la page séances (`assets/vaure-seances.js` : exercices avec sliders et rouleau), la photo du kit (`vaure-photo-kit-salon.webp` montre encore sliders + cylindre).
 - Alerte prix : 22,02 + 17,92 + 14,72 + 12,68 = 67,34 € TTC à l'unité, au-dessus du prix de vente 49,90 €. Couleurs du sourcing : pas de chocolat pour ces 4 produits.
+
+### 13.12.2026 — Vente à l'unité + planche d'entraînement 7 en 1
+- Décision utilisateur : on vend le kit ET chaque pièce séparément ; ajout de la planche d'entraînement 7 en 1 (sourcing 07.12, n° 16, 74,61 € TTC, 52×41×11,5 cm, rose/violet/noir, corde fournie).
+- Nouveau `snippets/vaure-pieces.liquid` (« Ou pièce par pièce. ») : cercle, 3 bandes, brique, petit ballon (« Bientôt à l'unité », pas de prix inventé) + planche (carte bleue « Nouveau », « Bientôt »). Rendu sur l'accueil sous le bloc d'achat du kit (#vp-pieces) et dans la section boutique (non utilisée par un template).
+- Nouvel asset `assets/vaure-photo-planche-noire.webp` : photo fournisseur 400 px, provisoire, à remplacer par une vraie photo.
+- Aucun produit Shopify créé, rien envoyé sur le site.
+- `sourcing_produits_numerotes.md` : n° 16 à 19 ajoutés (devis 07.12).
