@@ -171,6 +171,7 @@ EXTRA = '''
 .cpt .cmd .btn{width:100%;justify-content:center}
 .cpt ul{list-style:none;margin-top:26px;display:grid;gap:10px;color:var(--doux);font-size:15px}.cpt li:before{content:"—";margin-right:10px;color:var(--bois)}
 @media (max-width:900px){.cpt{grid-template-columns:1fr;gap:30px;padding-bottom:70px}.cpt .bx{padding:28px 22px}.cpt .cmd{padding:22px}.cpt .stp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bas .lgl{display:flex;gap:22px;flex-wrap:wrap}
 /* contact */
 .ct2{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding-bottom:120px}
 .ct2 .ph{aspect-ratio:4/5;overflow:hidden}
@@ -223,19 +224,19 @@ EXTRA = '''
 '''
 
 PRODUITS = [
-  dict(h='cercle', nom='Le cercle', ph='vaure-photo-piece-cercle.webp', d='38 cm · deux poignées', prix=None, type='acc',
+  dict(h='cercle', nom='Le cercle', ph='vaure-photo-piece-cercle.webp', d='38 cm, deux poignées', prix=None, type='acc',
        ey='Accessoire de Pilates au sol', lead="Un cercle avec une poignée de chaque côté, à serrer entre les mains, les genoux ou les chevilles.",
        car=[('Diamètre','38 cm'),('Poignées','2')]),
   dict(h='bandes', nom='Les 3 bandes', ph='vaure-photo-piece-bandes.webp', d='Légère, moyenne, forte', prix=None, type='acc',
        ey='Accessoire de Pilates au sol', lead="Trois bandes élastiques de résistances différentes. Vous commencez par la légère, puis vous passez à la suivante quand c'est le moment.",
        car=[('Contenu','Lot de 3'),('Résistances','Légère, moyenne, forte')]),
-  dict(h='brique', nom='La brique', ph='vaure-photo-piece-brique.webp', d='22,8 × 15,2 × 7,2 cm · 180 g', prix=None, type='acc',
+  dict(h='brique', nom='La brique', ph='vaure-photo-piece-brique.webp', d='22,8 × 15,2 × 7,2 cm, 180 g', prix=None, type='acc',
        ey='Accessoire de Pilates au sol', lead="Une brique légère pour vous caler et bien vous placer pendant les exercices, ou pour rendre un mouvement plus accessible.",
        car=[('Dimensions','22,8 × 15,2 × 7,2 cm'),('Poids','180 g')]),
-  dict(h='ballon', nom='Le petit ballon', ph='vaure-photo-piece-ballon.webp', d='25 cm · tube de gonflage inclus', prix=None, type='acc',
+  dict(h='ballon', nom='Le petit ballon', ph='vaure-photo-piece-ballon.webp', d='25 cm, tube de gonflage inclus', prix=None, type='acc',
        ey='Accessoire de Pilates au sol', lead="Un petit ballon à glisser sous le dos, entre les genoux ou sous les mains. Il est livré avec son tube de gonflage.",
        car=[('Diamètre','25 cm'),('Inclus','Tube de gonflage')]),
-  dict(h='planche', nom='La planche 7 en 1', ph='vaure-photo-piece-planche-rose.webp', d='52 × 41 × 11,5 cm · 3 coloris', prix='119 €', type='planche',
+  dict(h='planche', nom='La planche 7 en 1', ph='vaure-photo-piece-planche-rose.webp', d='52 × 41 × 11,5 cm, 3 coloris', prix='119 €', type='planche',
        ey="Planche d'entraînement · Nouveau", lead="Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.",
        car=[('Dimensions','52 × 41 × 11,5 cm'),('Inclus','Corde de résistance'),('Coloris','Rose, violet ou noir')]),
 ]
@@ -287,7 +288,7 @@ def header(on=''):
 <div class="mm" id="mm"><div class="vo2" data-close></div><div class="pn">
   <button class="x" data-close aria-label="Fermer">×</button>
   <nav><a href="collection.html">La collection</a><a href="histoire.html">Notre histoire</a><a href="journal.html">Le journal</a><a href="contact.html">Contact</a></nav>
-  <a class="card" href="produit.html"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><span>Nouveau · 119 €</span></div></a>
+  <a class="card" href="produit.html"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><span>Nouveau, 119 €</span></div></a>
   <div class="pt"><a href="compte.html">Mon compte</a><a href="panier.html">Panier</a><a href="recherche.html">Rechercher</a><a href="faq.html">FAQ</a></div>
 </div></div>
 <div class="pa" id="pa"><div class="vo2" data-close></div><div class="pn">
@@ -295,7 +296,7 @@ def header(on=''):
   <div class="ok" hidden>Ajouté à votre panier.</div>
   <div class="li"><div class="it" hidden><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><small>Coloris : <span class="pc2">Rose</span></small><div class="q2"><span>−</span><span class="qq">1</span><span>+</span></div></div><span>119 €</span></div>
   <p class="vide" style="color:var(--doux)">Votre panier est vide pour le moment.</p></div>
-  <footer><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier <span class="ar">→</span></a></footer>
+  <footer><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier</a></footer>
 </div></div>
 '''
 
@@ -307,7 +308,7 @@ FOOTER = '''
     <div><h4>Aide</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><h4>Suivre VAURE</h4><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
-  <div class="bas"><span>© 2026 VAURE</span><span>Mentions légales · CGV · Confidentialité · Cookies</span></div>
+  <div class="bas"><span>© 2026 VAURE</span><span class="lgl"><span>Mentions légales</span><span>CGV</span><span>Confidentialité</span><span>Cookies</span></span></div>
 </div></footer>
 '''
 
@@ -344,7 +345,7 @@ def card(p, tag=True, cls='pc rv'):
 cards = ''.join(card(p) for p in PRODUITS)
 page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus à l\'unité.',f'''
 <main>
-<section class="ph1"><div class="w rv"><span class="ey">Nos essentiels</span><h1>La <em>collection.</em></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
+<section class="ph1"><div class="w rv"><h1>La <em>collection.</em></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
 <div class="w">
   <div class="flt"><div class="chips"><button class="on" data-f="tout">Tout (5)</button><button data-f="acc">Petits accessoires (4)</button><button data-f="planche">Planche (1)</button></div>
   <select aria-label="Trier"><option>Trier : par défaut</option><option>Prix croissant</option><option>Prix décroissant</option><option>Nouveautés</option></select></div>
@@ -369,20 +370,20 @@ def fiche(p):
         sw = '<div class="lab">Coloris : <b id="cn">Rose</b></div><div class="sw">'+''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" data-n="{n}" style="background:{c}" aria-label="{n}"></button>' for i,(n,f,c) in enumerate(imgs) if c)+'</div>'
     if p['prix']:
         prix = f'<div class="px">{p["prix"]}</div><small>Payée une seule fois, pas d\'abonnement.</small>'
-        ach = '<div class="ach" id="ach"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier <span class="ar">→</span></button></div>'
+        ach = '<div class="ach" id="ach"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier</button></div>'
     else:
         prix = '<div class="px" style="font-size:24px;color:var(--doux)">Prix à venir</div><small>Bientôt disponible.</small>'
-        ach = '<div class="ach" id="ach" style="grid-template-columns:1fr"><a class="btn" href="contact.html" style="justify-content:center;background:var(--neige);color:var(--choco);border:1px solid var(--choco)">Me prévenir de sa sortie <span class="ar">→</span></a></div>'
+        ach = '<div class="ach" id="ach" style="grid-template-columns:1fr"><a class="btn" href="contact.html" style="justify-content:center;background:var(--neige);color:var(--choco);border:1px solid var(--choco)">Me prévenir de sa sortie</a></div>'
     conseil = "Posez la planche sur un sol plat et stable. Changez la position des poignées entre deux exercices, jamais pendant." if p['h']=='planche' else "Commencez toujours par un échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer."
     entretien = "Un chiffon humide suffit. Gardez le ballon loin des objets pointus et des sources de chaleur." if p['h']=='ballon' else "Un chiffon humide suffit."
-    bar = f'<div class="bar" id="bar"><img id="bi" src="{A}{imgs[0][1]}" alt=""><div><b>{p["nom"]}</b>{p["prix"] or "Prix à venir"}{" · <span id=bc>Rose</span>" if len(imgs)>1 else ""}</div>' + (f'<a class="btn" href="#" id="add2">Ajouter</a>' if p['prix'] else '<a class="btn" href="contact.html">Me prévenir</a>') + '</div>'
+    bar = f'<div class="bar" id="bar"><img id="bi" src="{A}{imgs[0][1]}" alt=""><div><b>{p["nom"]}</b>{p["prix"] or "Prix à venir"}{", <span id=bc>Rose</span>" if len(imgs)>1 else ""}</div>' + (f'<a class="btn" href="#" id="add2">Ajouter</a>' if p['prix'] else '<a class="btn" href="contact.html">Me prévenir</a>') + '</div>'
     body=f'''
 <main class="w">
   <div class="fil"><a href="index.html">Accueil</a> / <a href="collection.html">La collection</a> / {p["nom"]}</div>
   <div class="fp">
     <div class="ga">{'<div class="th">'+th+'</div>' if th else ''}<div class="mn"{' style="grid-column:1/-1"' if not th else ''}>{mn}</div></div>
     <div class="in">
-      <span class="ey">{p["ey"]}</span>
+      
       <h1>{p["nom"]}.</h1>
       {prix}
       <p class="lead">{p["lead"]}</p>
@@ -401,15 +402,15 @@ def fiche(p):
 </main>
 <section class="ed{'' if p['h'] in EDPH else ' ed0'}"><div class="w">
   {'<div class="ph rv"><img src="'+A+EDPH[p['h']][0]+'" alt="'+EDPH[p['h']][1]+'"></div>' if p['h'] in EDPH else ''}
-  <div class="rv"><span class="ey">Chez vous</span><h2>Quand vous voulez, <em>même à 22 h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
+  <div class="rv"><h2>Quand vous voulez, <em>même à 22 h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
 </div></section>
 <section class="av" id="avis"><div class="w">
-  <div class="rv"><span class="ey">Avis clientes</span><h2>Vos avis <em>sur {p['nom'][0].lower()+p['nom'][1:]}.</em></h2>
-    <div class="sc"><span class="st5" style="color:var(--choco)" aria-hidden="true">★★★★★</span><span>{str(round(sum(a[2] for a in AVIS_EXEMPLE)/len(AVIS_EXEMPLE),1)).replace('.',',')}/5 · {len(AVIS_EXEMPLE)} avis</span></div>
+  <div class="rv"><h2>Vos avis <em>sur {p['nom'][0].lower()+p['nom'][1:]}.</em></h2>
+    <div class="sc"><span class="st5" style="color:var(--choco)" aria-hidden="true">★★★★★</span><span>{str(round(sum(a[2] for a in AVIS_EXEMPLE)/len(AVIS_EXEMPLE),1)).replace('.',',')}/5, {len(AVIS_EXEMPLE)} avis</span></div>
     <p style="color:var(--doux);font-size:15px;margin-top:18px">Chaque avis publié ici vient d'une cliente qui a commandé l'accessoire. Nous les affichons tous, sans les modifier.</p>
-    <span class="ex">Avis d'exemple · maquette, à retirer au lancement</span></div>
+    <span class="ex">Avis d'exemple : maquette, à retirer au lancement</span></div>
   <div class="rv"><div class="ls">{''.join(f'<article class="rv1"><div class="h"><span class="n">{n}<small>{v}</small></span><span class="e" aria-label="{e} sur 5">{'★'*e}{'☆'*(5-e)}</span></div><h3>{t}</h3><p>{x}</p></article>' for n,v,e,t,x in AVIS_EXEMPLE)}</div>
-    <details class="ecr"><summary class="btn">Écrire un avis <span class="ar">→</span></summary>
+    <details class="ecr"><summary class="btn">Écrire un avis</summary>
     <form class="fm" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
       <label>Votre note<span class="not">{''.join(f'<button type="button" data-n="{i}" aria-label="{i} sur 5">★</button>' for i in range(1,6))}</span></label>
       <label>Votre prénom<input type="text" autocomplete="given-name"></label>
@@ -422,7 +423,7 @@ def fiche(p):
 </div></section>
 <script>document.querySelectorAll('.av .not button').forEach(function(b,_,a){{b.onclick=function(){{a.forEach(function(x){{x.classList.toggle('on',+x.dataset.n<=+b.dataset.n)}})}}}})</script>
 <section class="cp col"><div class="w">
-  <div class="top rv"><div><span class="ey">Complétez votre pratique</span><h2>Les autres <em>essentiels.</em></h2></div><p>Chaque accessoire se vend seul.</p></div>
+  <div class="top rv"><div><h2>Les autres <em>essentiels.</em></h2></div><p>Chaque accessoire se vend seul.</p></div>
   <div class="grid">{autres}</div>
 </div></section>
 {bar}
@@ -446,18 +447,18 @@ for p in PRODUITS: fiche(p)
 # ---------- histoire
 page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo, son fondateur.",f'''
 <main>
-<section class="ph1"><div class="w rv"><span class="ey">Notre histoire</span><h1>VAURE, le Pilates <em>chez soi.</em></h1></div></section>
+<section class="ph1"><div class="w rv"><h1>VAURE, le Pilates <em>chez soi.</em></h1></div></section>
 <div class="w hi">
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis"></div>
-    <div class="rv"><span class="ey">01</span><h2>La régularité <em>avant tout.</em></h2><p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p></div></div>
+    <div class="rv"><h2>La régularité <em>avant tout.</em></h2><p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p></div></div>
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
-    <div class="rv"><span class="ey">02</span><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
+    <div class="rv"><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
   <blockquote class="rv">« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote>
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-repos-sol.webp" alt="Femme allongée sur le côté, au repos sur le sol"></div>
-    <div class="rv"><span class="ey">03</span><h2>Pourquoi <em>VAURE.</em></h2><p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
+    <div class="rv"><h2>Pourquoi <em>VAURE.</em></h2><p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
     <ul class="pr2"><li>Pas de promesse miracle : on parle de tonus, de posture et de bien-être.</li><li>Pas de faux avis, pas de fausse promotion, pas de faux compte à rebours.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul>
     <p style="margin-top:22px;font-family:var(--serif);font-size:22px;color:var(--choco)">Léo, fondateur de VAURE</p></div></div>
-  <div class="rv" style="text-align:center"><h2>Et si on commençait <em>ensemble ?</em></h2><p style="margin:16px auto 30px;color:var(--doux)">Les accessoires d'un cours de Pilates au sol, vendus à l'unité.</p><a class="btn" href="collection.html">Voir la collection <span class="ar">→</span></a></div>
+  <div class="rv" style="text-align:center"><h2>Et si on commençait <em>ensemble ?</em></h2><p style="margin:16px auto 30px;color:var(--doux)">Les accessoires d'un cours de Pilates au sol, vendus à l'unité.</p><a class="btn" href="collection.html">Voir la collection</a></div>
 </div>
 </main>''', on='his')
 
@@ -469,16 +470,16 @@ u=ARTS[0]
 gr=''.join(f'<a class="ar2 rv" href="article.html"><div class="ph"><img src="{A}{i}" alt="" loading="lazy"></div><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for k,(h,t,r,i,m) in enumerate(ARTS[1:]))
 page('journal.html','Le journal','Des conseils simples pour pratiquer le Pilates chez vous.',f'''
 <main>
-<section class="ph1"><div class="w rv"><span class="ey">Le journal</span><h1>Lire, puis <em>pratiquer.</em></h1><p>Des conseils simples pour pratiquer le Pilates chez vous : bien commencer, comprendre le matériel, tenir sur la durée.</p></div></section>
+<section class="ph1"><div class="w rv"><h1>Lire, puis <em>pratiquer.</em></h1><p>Des conseils simples pour pratiquer le Pilates chez vous : bien commencer, comprendre le matériel, tenir sur la durée.</p></div></section>
 <div class="w jl">
-  <a class="une rv" href="article.html"><div class="ph"><img src="{A}{u[3]}" alt="Femme en étirement sur un tapis, lumière douce"></div><div><span class="mt">À lire en premier · {u[4]} min</span><h2>{u[1]}</h2><p>{u[2]}</p><span class="lien">Lire l'article</span></div></a>
+  <a class="une rv" href="article.html"><div class="ph"><img src="{A}{u[3]}" alt="Femme en étirement sur un tapis, lumière douce"></div><div><span class="mt">À lire en premier, {u[4]} min</span><h2>{u[1]}</h2><p>{u[2]}</p><span class="lien">Lire l'article</span></div></a>
   <div class="gr">{gr}</div>
 </div>
 </main>''', on='jou')
 
 page('article.html',u[1],u[2],f'''
 <main>
-<section class="ph1"><div class="w rv"><span class="ey">Le journal · {u[4]} min de lecture</span><h1 style="font-size:clamp(40px,5vw,68px);max-width:14em;margin:0 auto">Débuter le Pilates <em>à la maison.</em></h1><p>{u[2]}</p></div></section>
+<section class="ph1"><div class="w rv"><h1 style="font-size:clamp(40px,5vw,68px);max-width:14em;margin:0 auto">Débuter le Pilates <em>à la maison.</em></h1><p>{u[2]}</p></div></section>
 <div class="w art"><div class="cv rv"><img src="{A}vaure-photo-bande-tapis-vert.webp" alt="Bande élastique, casque et boisson posés sur un tapis au soleil"></div>
 <article class="tx2">
 <p>Le Pilates a une réputation : il faudrait être souple, déjà sportive, ou aller en studio. Ce n'est pas vrai. C'est justement une méthode faite pour commencer doucement.</p>
@@ -488,7 +489,7 @@ page('article.html',u[1],u[2],f'''
 <h2>4. Allez lentement</h2><p>En Pilates, on ne cherche pas la vitesse. Un mouvement lent et contrôlé fait davantage travailler qu'un mouvement rapide. Si c'est trop dur, prenez la version plus facile : c'est fait pour ça.</p>
 <h2>5. Cochez vos jours</h2><p>Notez chaque séance faite. Voir les jours cochés s'aligner donne envie de continuer. Vous en ratez une ? Vous reprenez le lendemain, sans culpabiliser.</p>
 <p><em>En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</em></p>
-<div class="enc"><div><b>La collection VAURE</b><p style="margin:4px 0 0;color:var(--doux);font-size:15px">Le cercle, les bandes, la brique, le petit ballon et la planche.</p></div><a class="btn" href="collection.html">Voir <span class="ar">→</span></a></div>
+<div class="enc"><div><b>La collection VAURE</b><p style="margin:4px 0 0;color:var(--doux);font-size:15px">Le cercle, les bandes, la brique, le petit ballon et la planche.</p></div><a class="btn" href="collection.html">Voir</a></div>
 </article></div>
 </main>''', on='jou')
 
@@ -498,33 +499,33 @@ page('panier.html','Panier','Votre panier VAURE.',f'''
 <section class="ph1" style="text-align:left;padding-bottom:40px"><h1>Votre <em>panier.</em></h1></section>
 <div class="cp2">
   <table><thead><tr><th>Article</th><th>Quantité</th><th style="text-align:right">Total</th></tr></thead><tbody>
-  <tr><td><div class="pr3"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><small>Coloris : Rose · 119 €</small></div></div></td>
+  <tr><td><div class="pr3"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><small>Coloris : Rose, 119 €</small></div></div></td>
   <td><div class="qt" style="width:120px;height:46px"><button type="button">−</button><span>1</span><button type="button">+</button></div></td><td style="text-align:right;color:var(--choco)">119 €</td></tr>
   </tbody></table>
   <aside class="rs"><div class="tt"><span>Sous-total</span><span>119 €</span></div><small>Livraison calculée à l'étape suivante, selon votre adresse.</small>
-  <a class="btn" href="#">Passer au paiement <span class="ar">→</span></a>
+  <a class="btn" href="#">Passer au paiement</a>
   <ul><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement en une fois, pas d'abonnement</li></ul></aside>
 </div>
 </main>
-<section class="cp col"><div class="w"><div class="top rv"><div><span class="ey">Vous aimerez aussi</span><h2>Les autres <em>essentiels.</em></h2></div></div>
+<section class="cp col"><div class="w"><div class="top rv"><div><h2>Les autres <em>essentiels.</em></h2></div></div>
 <div class="grid">{''.join(card(q) for q in PRODUITS[:4])}</div></div></section>''')
 
 # ---------- contact
 page('compte.html','Mon compte','Connectez-vous pour suivre vos commandes et vos colis.',f'''
 <main>
-<section class="ph1"><div class="w rv"><span class="ey">Mon compte</span><h1>Vos commandes, <em>en un coup d'œil.</em></h1><p>Connectez-vous pour retrouver vos commandes et suivre votre colis, sans mot de passe à retenir.</p></div></section>
+<section class="ph1"><div class="w rv"><h1>Vos commandes, <em>en un coup d'œil.</em></h1><p>Connectez-vous pour retrouver vos commandes et suivre votre colis, sans mot de passe à retenir.</p></div></section>
 <div class="w cpt">
-  <div class="bx rv"><span class="ey">Connexion</span><h2>Se connecter</h2><p>Avec votre compte Google, Apple, ou simplement votre e-mail.</p>
+  <div class="bx rv"><h2>Se connecter</h2><p>Avec votre compte Google, Apple, ou simplement votre e-mail.</p>
     <div class="so2"><button type="button"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg> Continuer avec Google</button><button type="button"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.4.8 2.2-1.3 3.1-2.5a10.6 10.6 0 0 0 1.4-2.9 4.4 4.4 0 0 1-2.6-4.1zM13.9 5c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.3-.6 3-1.5z"/></svg> Continuer avec Apple</button></div>
     <div class="ou">ou</div>
     <form class="fm" onsubmit="return false"><label>Votre e-mail<input type="email" autocomplete="email"></label><button class="btn" type="submit">Recevoir un code</button></form>
     <small>Vous recevez un code à 6 chiffres par e-mail. Pas de compte à créer : il est créé à votre première connexion.</small>
   </div>
-  <div class="rv"><span class="ex">Exemple · ce que vous verrez une fois connectée</span>
+  <div class="rv"><span class="ex">Exemple : ce que vous verrez une fois connectée</span>
     <div class="cmd"><div class="h"><b>Commande n° 1001</b><small>Passée le 12 janvier</small></div>
-      <div class="it"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b style="color:var(--choco)">La planche 7 en 1</b><br><small style="margin:0">Rose · quantité 1 · 119 €</small></div></div>
+      <div class="it"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b style="color:var(--choco)">La planche 7 en 1</b><br><small style="margin:0">Rose, quantité 1, 119 €</small></div></div>
       <div class="stp"><span class="on">Confirmée</span><span class="on">Expédiée</span><span class="on">En cours de livraison</span><span>Livrée</span></div>
-      <a class="btn" href="#">Suivre mon colis <span class="ar">→</span></a>
+      <a class="btn" href="#">Suivre mon colis</a>
     </div>
     <ul><li>Toutes vos commandes et leurs factures</li><li>Le suivi du colis dès l'expédition</li><li>Vos adresses enregistrées pour aller plus vite</li><li>Une demande de retour en quelques clics</li></ul>
   </div>
@@ -533,26 +534,26 @@ page('compte.html','Mon compte','Connectez-vous pour suivre vos commandes et vos
 
 page('contact.html','Contact','Une question avant ou après votre commande ? Écrivez-nous.',f'''
 <main>
-<section class="ph1"><div class="w rv"><span class="ey">Contact</span><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
+<section class="ph1"><div class="w rv"><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
 <div class="w ct2">
-  <div class="rv"><div class="ph cph"><img src="{A}vaure-photo-tapis-roule-brun.webp" alt="Tapis que l'on déroule avant la séance"></div><div class="ph0"><span class="ey">Notre engagement</span><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div></div>
+  <div class="rv"><div class="ph cph"><img src="{A}vaure-photo-tapis-roule-brun.webp" alt="Tapis que l'on déroule avant la séance"></div><div class="ph0"><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div></div>
   <div class="rv"><form class="fm" onsubmit="return false">
     <label>Votre prénom<input type="text" autocomplete="given-name"></label>
     <label>Votre e-mail<input type="email" autocomplete="email"></label>
     <label>Sujet<select><option>Une question sur un accessoire</option><option>Ma commande</option><option>Un retour</option><option>Autre</option></select></label>
     <label>Numéro de commande (si vous en avez un)<input type="text"></label>
     <label>Votre message<textarea></textarea></label>
-    <button class="btn">Envoyer <span class="ar">→</span></button>
+    <button class="btn">Envoyer</button>
   </form>
-  <div class="li2"><a href="faq.html">Questions fréquentes <span>→</span></a><a href="livraison.html">Livraison <span>→</span></a><a href="retours.html">Retours et remboursements <span>→</span></a></div></div>
+  <div class="li2"><a href="faq.html">Questions fréquentes</a><a href="livraison.html">Livraison</a><a href="retours.html">Retours et remboursements</a></div></div>
 </div>
 </main>''')
 
 # ---------- livraison / retours
 def txt(fn,ey,t1,t2,intro,inner):
-    page(fn,ey,intro,f'''<main><section class="ph1"><div class="w rv"><span class="ey">{ey}</span><h1>{t1} <em>{t2}</em></h1><p>{intro}</p></div></section>
+    page(fn,ey,intro,f'''<main><section class="ph1"><div class="w rv"><h1>{t1} <em>{t2}</em></h1><p>{intro}</p></div></section>
 <div class="w"><article class="tx2 rv">{inner}
-<div class="enc"><div><b>Une autre question ?</b></div><a class="btn" href="contact.html">Nous écrire <span class="ar">→</span></a></div></article></div></main>''')
+<div class="enc"><div><b>Une autre question ?</b></div><a class="btn" href="contact.html">Nous écrire</a></div></article></div></main>''')
 txt('livraison.html','Livraison','Livraison','suivie.',"Votre commande est livrée avec suivi, en un seul colis.",
 '''<h2>Délais</h2><p>Préparation : 1 à 3 jours ouvrés, puis transport. La date de livraison estimée pour votre adresse est indiquée avant le paiement, et votre numéro de suivi vous est envoyé par e-mail dès l'expédition.</p>
 <h2>Frais</h2><p>Les frais de livraison sont calculés selon votre adresse et affichés clairement avant la validation de la commande. Aucun frais caché.</p><p>Hors Union européenne, des droits de douane ou des taxes locales peuvent être demandés à la livraison par le transporteur.</p>
@@ -575,17 +576,17 @@ FAQ=[('Les accessoires',[
 ('Commande',[("Quels sont les délais de livraison ?",'La date estimée pour votre adresse est affichée avant le paiement. Tous les détails sont sur la page <a href="livraison.html">Livraison</a>.'),
  ("Et si un accessoire ne me convient pas ?",'Vous avez 30 jours après réception pour le retourner. Voir <a href="retours.html">Retours et remboursements</a>.')])]
 fq=''.join(f'<h2 class="rv">{g}</h2><div class="acc rv">'+''.join(f'<details><summary>{q}</summary><div class="ct">{r}</div></details>' for q,r in it)+'</div>' for g,it in FAQ)
-page('faq.html','Questions fréquentes','Les réponses aux questions les plus posées sur VAURE.',f'''<main><section class="ph1"><div class="w rv"><span class="ey">FAQ</span><h1>Questions <em>fréquentes.</em></h1></div></section>
-<div class="w"><div class="fq">{fq}<div class="tx2" style="padding:40px 0 0;max-width:none"><div class="enc"><div><b>Vous ne trouvez pas votre réponse ?</b></div><a class="btn" href="contact.html">Nous écrire <span class="ar">→</span></a></div></div></div></div></main>''')
+page('faq.html','Questions fréquentes','Les réponses aux questions les plus posées sur VAURE.',f'''<main><section class="ph1"><div class="w rv"><h1>Questions <em>fréquentes.</em></h1></div></section>
+<div class="w"><div class="fq">{fq}<div class="tx2" style="padding:40px 0 0;max-width:none"><div class="enc"><div><b>Vous ne trouvez pas votre réponse ?</b></div><a class="btn" href="contact.html">Nous écrire</a></div></div></div></div></main>''')
 
 # ---------- recherche
-page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section class="ph1"><div class="w rv"><span class="ey">Recherche</span><h1>Que <em>cherchez-vous ?</em></h1></div></section>
+page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section class="ph1"><div class="w rv"><h1>Que <em>cherchez-vous ?</em></h1></div></section>
 <div class="w"><form class="sr" onsubmit="return false"><input type="search" value="planche" aria-label="Rechercher"><button class="lien" style="background:none;border:0;color:var(--choco);cursor:pointer">Rechercher</button></form>
 <p style="text-align:center;color:var(--doux);margin-bottom:40px">1 résultat pour « planche »</p>
 <div class="cgrid" style="grid-template-columns:repeat(3,1fr)">{card(PRODUITS[4])}</div></div></main>''')
 
 # ---------- 404
-page('404.html','Page introuvable','Cette page n\'existe pas.',f'''<main class="e404"><div class="tx3 rv"><span class="n">404</span><h1>Cette page <em>n'existe pas.</em></h1><p>Le lien est peut-être ancien. La collection, elle, est toujours là.</p><a class="btn" href="collection.html" style="align-self:flex-start">Voir la collection <span class="ar">→</span></a></div>
+page('404.html','Page introuvable','Cette page n\'existe pas.',f'''<main class="e404"><div class="tx3 rv"><span class="n">404</span><h1>Cette page <em>n'existe pas.</em></h1><p>Le lien est peut-être ancien. La collection, elle, est toujours là.</p><a class="btn" href="collection.html" style="align-self:flex-start">Voir la collection</a></div>
 </main>''')
 # ---------- accueil : liens, menu mobile, panier latéral, pied de page communs
 s=open('index.html').read()

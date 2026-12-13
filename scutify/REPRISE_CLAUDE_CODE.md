@@ -1163,3 +1163,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Shopify : la boutique est déjà en « nouveaux comptes clients » (connexion sans mot de passe par code e-mail, liens de connexion visibles). Ces comptes gèrent nativement Google, Apple, Facebook et Shop ; à activer par l'utilisateur dans Admin > Paramètres > Comptes clients > Méthodes de connexion (pas faisable par l'API). La page « Commandes » du compte montre le statut et le lien de suivi dès que l'expédition a un numéro de suivi (ParcelPanel déjà installé : /apps/parcelpanel).
 - Maquette : icône « Mon compte » dans l'en-tête de toutes les pages + lien dans le menu mobile ; nouvelle page compte.html (connexion Google / Apple / e-mail + exemple de commande marqué « Exemple » avec étapes et bouton « Suivre mon colis »).
 - Au port (« envoie ») : l'icône pointe vers le compte Shopify (composant `<shopify-account>` ou routes.account_url) ; la page compte.html de la maquette n'est qu'une illustration (la vraie page est hébergée par Shopify, aux couleurs réglées dans l'éditeur Paiement et comptes).
+
+## 2026-12-13 — Passe « anti-site IA » (5 signaux : flèches, points, étiquettes, dégradé violet, emojis)
+- Flèches → retirées de tous les boutons et liens (0 restante).
+- Points « · » entre les mots → remplacés par des virgules / phrases ; liens légaux du pied de page espacés sans points (0 restant).
+- Petites étiquettes au-dessus des titres (.ey) → toutes retirées (27), y compris « L'expérience VAURE » ; numérotation 01–04 des bénéfices retirée.
+- Dégradé violet et emojis : aucun sur le site (vérifié).
+- RÈGLE pour la suite : pas de flèche dans les boutons, pas de « · », pas d'étiquette au-dessus des titres, pas d'emoji, pas de numérotation 01/02/03.
