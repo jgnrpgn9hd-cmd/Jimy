@@ -17,6 +17,7 @@
   assign cut = ''
   assign bandes = false
   assign plein = true
+  assign couleurs = ''
   case product.handle
     when 'le-cercle'
       assign cut = 'vaure-photo-piece-cercle.webp' | asset_url
@@ -31,7 +32,8 @@
       assign cut = 'vaure-photo-piece-ballon.webp' | asset_url
       assign lead = "Glissé sous le bassin, entre les genoux ou derrière le dos, il apporte un peu d'instabilité : les muscles profonds travaillent pour vous garder en place."
     when 'la-planche-7-en-1'
-      assign cut = 'vaure-photo-piece-planche.webp' | asset_url
+      assign cut = 'vaure-photo-piece-planche-rose.webp' | asset_url
+      assign couleurs = 'Rose,Violet,Noir' | split: ','
       assign ey = "Planche d'entraînement"
       assign lead = "Une planche avec des poignées que l'on place dans les encoches, pour varier la position des mains et les exercices. Elle est livrée avec une corde de résistance."
   endcase
@@ -195,6 +197,13 @@
     .vpp-bar .t small{display:none}
   }
   @media (prefers-reduced-motion:reduce){.vpp.js .fv{opacity:1;transform:none;transition:none}.vpp-main figure{transition:none}.vpp-amb img{transform:none!important}}
+  .vpp-col{margin:22px 0 0}
+  .vpp-col p{margin:0 0 10px;font-size:14.5px;color:var(--c2)}
+  .vpp-col p b{font-weight:500;color:var(--c)}
+  .vpp-col div{display:flex;gap:12px}
+  .vpp-col button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(23,78,92,.25);padding:0;cursor:pointer;box-shadow:inset 0 0 0 3px #fff;transition:outline-color .2s}
+  .vpp-col button[aria-checked=true]{outline:2px solid var(--c);outline-offset:2px}
+  .vpp-col .s-rose{background:#E7B9C3}.vpp-col .s-violet{background:#8E7CC3}.vpp-col .s-noir{background:#1d1d1f}
   .vpp-main figure.on img{animation:vppIn .7s ease both}
   @keyframes vppIn{from{opacity:0}to{opacity:1}}
   @media (prefers-reduced-motion:reduce){.vpp-main figure.on img{animation:none!important}}
@@ -218,11 +227,21 @@
         </div>
       {%- else -%}
         <ul class="vpp-th">
+          {%- if couleurs != blank -%}
+            {%- for c in couleurs -%}{%- assign cf = c | downcase | prepend: 'vaure-photo-piece-planche-' | append: '.webp' -%}
+              <li><button type="button" class="ph" data-g="{{ forloop.index0 }}" data-coul="{{ forloop.index0 }}" aria-label="{{ product.title | escape }}, {{ c | downcase }}"{% if forloop.first %} aria-current="true"{% endif %}><img src="{{ cf | asset_url }}" alt=""></button></li>
+            {%- endfor -%}
+          {%- else -%}
           <li><button type="button" class="{% if plein %}ph{% endif %}" data-g="0" aria-label="{{ product.title | escape }}" aria-current="true">{% if bandes %}<img src="{{ i_taupe }}" alt="">{% elsif cut != blank %}<img src="{{ cut }}" alt="">{% endif %}</button></li>
-          <li><button type="button" class="ph" data-g="1" aria-label="En séance"><img src="{{ p_allongee }}" alt="" loading="lazy"></button></li>
+          {%- endif -%}
+          <li><button type="button" class="ph" data-g="{% if couleurs != blank %}{{ couleurs.size }}{% else %}1{% endif %}" aria-label="En séance"><img src="{{ p_allongee }}" alt="" loading="lazy"></button></li>
         </ul>
         <div class="vpp-main">
-          {%- if bandes -%}
+          {%- if couleurs != blank -%}
+            {%- for c in couleurs -%}{%- assign cf = c | downcase | prepend: 'vaure-photo-piece-planche-' | append: '.webp' -%}
+              <figure class="{% if forloop.first %}on{% endif %}" style="background:#FAFAFA"><img src="{{ cf | asset_url }}" alt="{{ product.title | escape }}, coloris {{ c | downcase }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}><figcaption>Coloris {{ c | downcase }}</figcaption></figure>
+            {%- endfor -%}
+          {%- elsif bandes -%}
             <figure class="on cut bd"><img src="{{ i_choco }}" alt="Bande en tissu, tension forte"><img src="{{ i_taupe }}" alt="Bande en tissu, tension moyenne"><img src="{{ i_creme }}" alt="Bande en tissu, tension légère"><figcaption>{{ product.title }}</figcaption></figure>
           {%- elsif cut != blank -%}
             <figure class="on{% unless product.handle == 'la-planche-7-en-1' %} pc{% endunless %}" style="background:#FAFAFA"><img src="{{ cut }}" alt="{{ product.title | escape }}" fetchpriority="high"><figcaption>{{ product.title }}</figcaption></figure>
@@ -242,11 +261,22 @@
       {%- if lead != blank -%}<p class="vpp-lead">{{ lead }}</p>{%- elsif product.description != blank -%}<div class="vpp-lead">{{ product.description | strip_html | truncatewords: 45 }}</div>{%- endif -%}
 
       <div class="vpp-price"><b>{{ v.price | money }}</b><span>Payé une seule fois. Pas d'abonnement.</span></div>
+      {%- if couleurs != blank and product.has_only_default_variant -%}
+        <div class="vpp-col" data-col>
+          <p>Coloris&nbsp;: <b data-col-nom>{{ couleurs.first }}</b></p>
+          <div role="radiogroup" aria-label="Coloris">
+            {%- for c in couleurs -%}
+              <button type="button" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" data-c="{{ forloop.index0 }}" data-nom="{{ c }}" class="s-{{ c | downcase }}" aria-label="{{ c }}"></button>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
 
 
       {%- if v.available -%}
         {%- form 'product', product, class: 'vpp-form' -%}
           <input type="hidden" name="id" value="{{ v.id }}">
+          {%- if couleurs != blank and product.has_only_default_variant -%}<input type="hidden" name="properties[Coloris]" value="{{ couleurs.first }}" data-col-in>{%- endif -%}
           <div class="vpp-buy" data-buy>
             <div class="vpp-qty"><button type="button" aria-label="Moins" data-q="-1">−</button><input type="number" name="quantity" value="1" min="1" aria-label="Quantité"><button type="button" aria-label="Plus" data-q="1">+</button></div>
             <button class="vpp-btn" type="submit" name="add">Ajouter au panier · {{ v.price | money }}</button>
@@ -328,7 +358,7 @@
         {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}{%- elsif cut != blank -%}<img src="{{ cut }}" alt="" loading="lazy">{%- endif -%}
         <div class="t">{{ product.title }}<small>Paiement sécurisé · 30 jours pour changer d'avis</small></div>
         {%- form 'product', product -%}
-          <input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="quantity" value="1">{%- if couleurs != blank and product.has_only_default_variant -%}<input type="hidden" name="properties[Coloris]" value="{{ couleurs.first }}" data-col-in>{%- endif -%}
           <button class="vpp-btn" type="submit" name="add" tabindex="-1">Ajouter · {{ v.price | money }}</button>
         {%- endform -%}
       </div>
@@ -357,7 +387,19 @@
         fg.forEach(function (f, j) { f.classList.toggle('on', j === cur); });
         th.forEach(function (b, j) { b.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
       }
-      th.forEach(function (b, j) { b.addEventListener('click', function () { voir(j); }); });
+      th.forEach(function (b, j) { b.addEventListener('click', function () { voir(j); if (b.dataset.coul) choisir(+b.dataset.coul, true); }); });
+      // coloris : la pastille change la photo et part avec la commande
+      var col = r.querySelector('[data-col]');
+      function choisir(k, deja) {
+        if (!col) return;
+        var bs = col.querySelectorAll('button');
+        bs.forEach(function (x, j) { x.setAttribute('aria-checked', j === k ? 'true' : 'false'); });
+        var nom = bs[k].dataset.nom;
+        col.querySelector('[data-col-nom]').textContent = nom;
+        document.querySelectorAll('[data-col-in]').forEach(function (i) { i.value = nom; });
+        if (!deja) voir(k);
+      }
+      if (col) col.querySelectorAll('button').forEach(function (x, j) { x.addEventListener('click', function () { choisir(j); }); });
       var p = g.querySelector('.nv.p'), n = g.querySelector('.nv.n');
       if (p) p.addEventListener('click', function () { voir(cur - 1); });
       if (n) n.addEventListener('click', function () { voir(cur + 1); });

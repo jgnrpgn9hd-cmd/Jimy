@@ -35,6 +35,9 @@
   .vpc .pp-c .go{font:500 13px/1 'Instrument Sans',sans-serif;color:#174E5C;border-bottom:1px solid currentColor;padding-bottom:3px}
   .vpc .pp-c.nv{background:#174E5C}
   html:root:root:root body #MainContent .vpc .pp-c.nv h3,html:root:root:root body #MainContent .vpc .pp-c.nv .pr,html:root:root:root body .vpc .pp-c.nv h3,html:root:root:root body .vpc .pp-c.nv .pr,.vpc .pp-c.nv p,.vpc .pp-c.nv small,.vpc .pp-c.nv .go{color:#fff!important}
+  .vpc .pp-c .cl{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:#3D6F76}
+  .vpc .pp-c .cl i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.6)}
+  .vpc .pp-c.nv .cl{color:#fff}
   .vpc .pp-c .nw{align-self:flex-start;margin-bottom:12px;font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:#5E9EA3;color:#fff}
   @media (max-width:640px){.vpc .pp-l{grid-template-columns:1fr 1fr}.vpc .pp-l>li.big{grid-column:1/-1}.vpc .pp-l>li.big .im{aspect-ratio:16/10}}
   /* apparition simple au défilement, rien d'autre */
@@ -58,7 +61,7 @@
           {%- when 'les-3-bandes' -%}{%- assign ph = 'vaure-photo-piece-bandes.webp' -%}{%- assign alt = 'Les 3 bandes en tissu : noire, grise, gris clair' -%}
           {%- when 'la-brique' -%}{%- assign ph = 'vaure-photo-piece-brique.webp' -%}{%- assign alt = 'La brique grise' -%}
           {%- when 'le-petit-ballon' -%}{%- assign ph = 'vaure-photo-piece-ballon.webp' -%}{%- assign alt = 'Le petit ballon gris' -%}
-          {%- when 'la-planche-7-en-1' -%}{%- assign ph = 'vaure-photo-piece-planche.webp' -%}{%- assign alt = "La planche d'entraînement 7 en 1, rose, avec ses poignées" -%}
+          {%- when 'la-planche-7-en-1' -%}{%- assign ph = 'vaure-photo-piece-planche-rose.webp' -%}{%- assign alt = "La planche d'entraînement 7 en 1, rose, avec ses poignées" -%}
         {%- endcase -%}<div class="im ph"><img src="{{ ph | asset_url }}" alt="{{ alt | escape }}" loading="lazy" width="800" height="800"></div>
       {%- endcapture -%}
       {%- capture texte -%}
@@ -67,7 +70,7 @@
           {%- when 'les-3-bandes' -%}<h3>Les 3 bandes</h3><p>Trois tensions en tissu, pour les fessiers et les cuisses.</p><small>Lot de 3 · légère, moyenne, forte</small>
           {%- when 'la-brique' -%}<h3>La brique</h3><p>Elle rapproche le sol de vous pour bien vous placer.</p><small>22,8 × 15,2 × 7,2&nbsp;cm · 180&nbsp;g</small>
           {%- when 'le-petit-ballon' -%}<h3>Le petit ballon</h3><p>Sous le bassin ou entre les genoux, il fait travailler l'équilibre.</p><small>25&nbsp;cm · avec son tube de gonflage</small>
-          {%- when 'la-planche-7-en-1' -%}<h3>La planche d'entraînement 7 en 1</h3><p>Les poignées se placent dans les encoches pour varier la position des mains. Livrée avec une corde de résistance.</p><small>52 × 41 × 11,5&nbsp;cm · noir, rose ou violet</small>
+          {%- when 'la-planche-7-en-1' -%}<h3>La planche d'entraînement 7 en 1</h3><p>Les poignées se placent dans les encoches pour varier la position des mains. Livrée avec une corde de résistance.</p><small>52 × 41 × 11,5&nbsp;cm</small><span class="cl" aria-label="Trois coloris : rose, violet, noir"><i style="background:#E7B9C3"></i><i style="background:#8E7CC3"></i><i style="background:#1d1d1f"></i>3 coloris</span>
         {%- endcase -%}
       {%- endcapture -%}
       <li style="--i:{{ forloop.index0 }}"{% if h == 'la-planche-7-en-1' %} class="big"{% endif %}>
