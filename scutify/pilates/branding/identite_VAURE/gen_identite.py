@@ -289,14 +289,14 @@ pages.append(f'''<section class="pg">
 pages.append(f'''<section class="pg">
 <span class="k">{E} Applications · Colis et e-mail</span>
 <div class="ap2">
-<div class="box"><div class="bx3">{LOGO}</div></div>
+<div class="box" style="padding:0;overflow:hidden;position:relative"><img src="{A}vaure-photo-objets-marques.webp" alt="" style="position:absolute;inset:0"><span style="position:absolute;left:20px;bottom:18px;background:#fff;color:var(--bleu);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px">Marquage : logo gris ton sur ton</span></div>
 <div class="cr">
 <div class="carte">{E}<p>Merci d'avoir choisi VAURE. Respirez, prenez votre temps, et écrivez-nous si vous avez une question.</p><small>Léo, fondateur</small></div>
 <div class="etq">{E}<div><b>La brique</b><dl><dt>Dimensions</dt><dd>22,8 × 15,2 × 7,2 cm</dd><dt>Poids</dt><dd>180 g</dd></dl></div></div>
 </div>
 <div class="mail"><div class="hd">{LOGO}</div><div class="bd"><span class="k">{E} Votre commande</span><h3>C'est en route.</h3><p class="sm">Votre colis vient de partir. Voici votre numéro de suivi.</p><span class="bt">Suivre mon colis →</span></div></div>
 </div>
-<p class="sm" style="margin-top:24px">Boîte bleu VAURE avec le logo blanc, carte de remerciement, étiquette produit, e-mail d'expédition.</p>
+<p class="sm" style="margin-top:24px">Logo ton sur ton sur les objets (image d'intention), carte de remerciement, étiquette produit, e-mail d'expédition.</p>
 {num(10,"Colis et e-mail")}</section>''')
 
 html = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>VAURE · Identité visuelle</title>

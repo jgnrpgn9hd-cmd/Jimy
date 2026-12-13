@@ -366,7 +366,7 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
 
 # ---------- journal
 ARTS=[('debuter-pilates-maison','Débuter le Pilates à la maison : le guide simple',"Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.",'vaure-photo-allongee-blanc.webp',4),
-('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique, planche : le rôle de chacun, expliqué simplement.",'vaure-photo-piece-cercle.webp',5),
+('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique, planche : le rôle de chacun, expliqué simplement.",'vaure-photo-bande-tapis-vert.webp',5),
 ('15-minutes-par-jour',"Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps","La régularité compte plus que l'intensité. Ce que disent les recommandations, et comment tenir.",'vaure-photo-salon-soir.webp',4)]
 u=ARTS[0]
 gr=''.join(f'<a class="ar2 rv" href="article.html"><div class="ph"><img src="{A}{i}" alt=""></div><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for h,t,r,i,m in ARTS[1:])
@@ -417,7 +417,7 @@ page('contact.html','Contact','Une question avant ou après votre commande ? Éc
 <main>
 <section class="ph1"><div class="w rv"><span class="ey">Contact</span><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
 <div class="w ct2">
-  <div class="ph rv"><img src="{A}vaure-photo-allongee-blanc.webp" alt=""></div>
+  <div class="ph rv"><img src="{A}vaure-photo-bande-tapis-vert.webp" alt="Bande élastique, casque et boisson posés sur un tapis au soleil"></div>
   <div class="rv"><form class="fm" onsubmit="return false">
     <label>Votre prénom<input type="text" autocomplete="given-name"></label>
     <label>Votre e-mail<input type="email" autocomplete="email"></label>
