@@ -1230,3 +1230,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Les fiches produits détaillées (INFOS, section « À quoi il sert » + 3 exercices) sont gardées.
 - Vidéo du studio remise dans l'artefact. Tests allp.js : aucune erreur. Artefact version 17.
 - À retenir : l'utilisateur préfère cette page d'accueil ; ne plus la raccourcir sans demande claire.
+
+## Finitions accueil A (« faut que ça soit top »)
+- Audit de toutes les pages : 0 flèche, 0 point séparateur, 0 étiquette class="ey", 0 numérotation, 0 emoji, aucun lien cassé, aucune image sans texte alternatif ou manquante.
+- Retiré les 3 petites étiquettes au-dessus des titres dans « Choisir sans se tromper » (Vous débutez / Vous voulez sentir le travail / Vous voulez tout en un) : règle anti « site IA ».
+- Ouverture : léger voile sombre en haut de la vidéo + ombre douce sur les icônes (recherche, compte, panier lisibles). Téléphone : voile bas renforcé et ombre légère sur le titre et le texte (le titre passait sur la colonne claire de la vidéo). Pas de dégradé coloré, seulement le bleu VAURE assombri.
+- Tests allp.js : aucune erreur. Artefact version 18. Sauvegarde : scratchpad index.before_top.html.
