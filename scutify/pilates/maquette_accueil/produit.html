@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAURE – maquette fiche produit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
+  --txt:#1D3A42;--doux:#5B7378;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--neige);color:var(--txt);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.w{max-width:1320px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em;color:var(--choco)}
+h2{font-size:clamp(38px,4.6vw,64px)}
+h2 em,h1 em{font-style:italic}
+.ey{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--doux);margin-bottom:18px;display:block}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;padding:17px 30px;background:var(--choco);color:var(--neige);transition:background .3s}
+.btn:hover{background:#0f3a45}
+.btn .ar{transition:transform .3s}
+.btn:hover .ar{transform:translateX(4px)}
+.lien{font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px}
+
+/* en-tête */
+.hd{position:absolute;top:0;left:0;right:0;z-index:5;color:var(--neige)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;height:84px}
+.hd nav{display:flex;gap:34px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.logo{font-family:var(--serif);font-size:30px;letter-spacing:.32em;font-weight:500;padding-left:.32em}
+.ic{display:flex;gap:22px;align-items:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3}
+.burg{display:none}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;color:var(--neige)}
+.hero img{position:absolute;inset:0;animation:lent 14s ease-out both}
+@keyframes lent{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,38,45,.55),rgba(12,38,45,.05) 55%,rgba(12,38,45,.25))}
+.hero .tx{position:absolute;left:0;right:0;bottom:9vh;z-index:2}
+.hero h1{color:var(--neige);font-size:clamp(54px,8vw,120px);max-width:9em}
+.hero p{max-width:30em;margin:22px 0 34px;font-size:18px;opacity:.92}
+.hero .btn{background:var(--neige);color:var(--choco)}
+.hero .btn:hover{background:var(--creme)}
+
+/* bandeau */
+.bd{background:var(--beige);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--choco)}
+.bd .w{display:flex;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+
+/* essentiel */
+.ess{padding:140px 0}
+.ess .w{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.ess .ph{aspect-ratio:4/5;overflow:hidden}
+.ess p{font-size:18px;color:var(--txt);max-width:28em;margin:26px 0}
+.ess p+p{margin-top:0}
+
+/* collection */
+.col{padding:120px 0 140px;background:var(--creme)}
+.col .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px}
+.col .top p{max-width:24em;color:var(--doux)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.pc .im{aspect-ratio:1/1;background:#FAFAFA;overflow:hidden;position:relative}
+.pc .im img{object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .im img{transform:scale(1.045)}
+.pc .im .vo{position:absolute;left:0;right:0;bottom:0;background:var(--choco);color:var(--neige);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:13px;transform:translateY(100%);transition:transform .4s}
+.pc:hover .vo{transform:none}
+.pc h3{font-size:24px;margin-top:18px}
+.pc .d{font-size:14px;color:var(--doux);margin-top:4px}
+.pc .pr{font-size:15px;margin-top:10px;color:var(--choco);font-weight:400}
+.pc .pr span{color:var(--doux);font-weight:300}
+
+/* planche */
+.pl{display:grid;grid-template-columns:1.15fr 1fr;min-height:760px}
+.pl .ph{overflow:hidden}
+.pl .tx{background:var(--choco);color:var(--creme);display:flex;flex-direction:column;justify-content:center;padding:80px 9vw 80px 80px}
+.pl .ey{color:#9CCBCE}
+.pl h2{color:var(--neige)}
+.pl p{margin:26px 0;max-width:26em;font-size:17px;opacity:.9}
+.pl ul{list-style:none;border-top:1px solid rgba(255,255,255,.2);margin-bottom:36px}
+.pl li{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.2);padding:14px 0;font-size:15px}
+.pl li span{opacity:.65}
+.pl .px{font-family:var(--serif);font-size:44px;color:var(--neige);margin-bottom:26px}
+.pl .btn{background:var(--neige);color:var(--choco);align-self:flex-start}
+.dots{display:flex;gap:8px}
+.dots i{width:13px;height:13px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.5)}
+
+/* experience */
+.xp{padding:140px 0}
+.xp .top{text-align:center;margin-bottom:70px}
+.xp .row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start}
+.xp figure .ph{overflow:hidden;aspect-ratio:3/4}
+.xp figure:nth-child(even){margin-top:70px}
+.xp figcaption{padding-top:22px}
+.xp figcaption i{font-style:normal;font-size:12px;letter-spacing:.16em;color:var(--bois);display:block;margin-bottom:8px}
+.xp figcaption b{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.15;color:var(--choco);display:block;margin-bottom:6px}
+.xp figcaption span{color:var(--doux);font-size:15px}
+
+/* chiffre */
+.ch{border-top:1px solid var(--beige);padding:90px 0}
+.ch .w{display:flex;align-items:center;gap:50px;justify-content:center}
+.ch .n{font-family:var(--serif);font-size:clamp(80px,10vw,150px);line-height:1;color:var(--choco)}
+.ch p{font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);line-height:1.2;color:var(--choco);max-width:17em}
+.ch small{display:block;margin-top:14px;font-size:12px;color:var(--doux)}
+
+/* newsletter */
+.nl{background:var(--beige);padding:120px 0;text-align:center}
+.nl p{color:var(--doux);margin:18px auto 38px;max-width:30em}
+.nl form{display:flex;max-width:520px;margin:0 auto;border-bottom:1px solid var(--choco)}
+.nl input{flex:1;background:transparent;border:0;font:inherit;font-size:16px;padding:16px 4px;color:var(--txt);outline:none}
+.nl button{background:none;border:0;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--choco);cursor:pointer;padding:0 6px}
+.nl small{display:block;margin-top:18px;font-size:12px;color:var(--doux)}
+
+/* footer */
+.ft{background:var(--choco);color:var(--creme);padding:90px 0 40px}
+.ft .g{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.ft .logo{font-size:34px;color:var(--neige);padding-left:0}
+.ft p{opacity:.7;font-size:15px;margin-top:16px;max-width:20em}
+.ft h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:#9CCBCE;margin-bottom:18px}
+.ft li{list-style:none;font-size:15px;margin-bottom:10px;opacity:.88}
+.ft .bas{margin-top:80px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;font-size:13px;opacity:.6}
+
+/* apparition */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero img{animation:none}}
+
+/* mobile */
+@media (max-width:900px){
+  .w{padding:0 20px}
+  .hd nav,.ic .t{display:none}
+  .burg{display:block}
+  .hd .w{height:68px}
+  .logo{font-size:24px}
+  .hero{height:88vh;min-height:560px}
+  .hero p{font-size:16px}
+  .hero img{object-position:12% center}
+  .ess .ph{aspect-ratio:4/3}
+  .bd .w{justify-content:center}.bd .w span:not(:first-child){display:none}
+  .ess{padding:80px 0}.ess .w{grid-template-columns:1fr;gap:40px}
+  .col{padding:80px 0}.col .top{display:block;margin-bottom:36px}.col .top p{margin-top:14px}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .grid .pc:last-child{grid-column:1/-1}
+  .grid .pc:last-child .im{aspect-ratio:16/11}
+  .pc h3{font-size:21px}.pc .d{font-size:13px}
+  .pl{grid-template-columns:1fr;min-height:0}.pl .ph{aspect-ratio:1/1}.pl .tx{padding:60px 20px}
+  .xp{padding:80px 0}.xp .top{margin-bottom:40px}
+  .xp .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:0 20px}
+  .xp figure{scroll-snap-align:start}.xp figure:nth-child(2){margin-top:0}.xp figure:nth-child(even){margin-top:0}
+  .ch{padding:60px 0}.ch .w{flex-direction:column;align-items:flex-start;gap:14px}
+  .nl{padding:80px 0}
+  .ft{padding:60px 0 30px}.ft .g{grid-template-columns:1fr 1fr}.ft .g>div:first-child{grid-column:1/-1}
+  .ft .bas{flex-direction:column;gap:8px;margin-top:50px}
+}
+
+/* fiche produit */
+.hd.so{position:sticky;top:0;background:var(--neige);color:var(--choco);border-bottom:1px solid var(--beige)}
+.fil{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--doux);padding:26px 0}
+.fil a{border-bottom:1px solid transparent}.fil a:hover{border-color:currentColor}
+.fp{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:start;padding-bottom:110px}
+.ga{display:grid;grid-template-columns:84px 1fr;gap:16px;position:sticky;top:110px}
+.th{display:flex;flex-direction:column;gap:10px}
+.th button{border:1px solid transparent;padding:0;background:#FAFAFA;aspect-ratio:1;cursor:pointer;transition:border-color .3s}
+.th button.on{border-color:var(--choco)}
+.mn{position:relative;aspect-ratio:1;background:#FAFAFA;overflow:hidden}
+.mn img{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.mn img.on{opacity:1}
+.in h1{font-size:clamp(42px,4.4vw,62px)}
+.in .px{font-family:var(--serif);font-size:34px;color:var(--choco);margin:14px 0 6px}
+.in .px+small{color:var(--doux);font-size:14px}
+.in .lead{font-size:17px;margin:26px 0;max-width:30em}
+.lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);margin-bottom:12px}
+.lab b{font-weight:400;color:var(--choco)}
+.sw{display:flex;gap:12px;margin-bottom:30px}
+.sw button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.12);cursor:pointer;outline-offset:4px;transition:transform .2s}
+.sw button:hover{transform:scale(1.08)}
+.sw button.on{outline:1px solid var(--choco)}
+.ach{display:grid;grid-template-columns:120px 1fr;gap:12px;margin-bottom:18px}
+.qt{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--choco);color:var(--choco)}
+.qt button{background:none;border:0;font:inherit;font-size:20px;width:40px;height:100%;cursor:pointer;color:inherit}
+.ach .btn{justify-content:center;border:0;cursor:pointer;font-family:var(--sans)}
+.ras{list-style:none;display:grid;gap:8px;font-size:14px;color:var(--doux);margin:22px 0 34px}
+.ras li:before{content:"—";margin-right:10px;color:var(--bois)}
+.acc{border-top:1px solid var(--beige)}
+.acc details{border-bottom:1px solid var(--beige)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:20px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--choco)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:"+";font-size:18px;transition:transform .3s}
+.acc details[open] summary:after{transform:rotate(45deg)}
+.acc .ct{padding:0 0 22px;font-size:15px;max-width:34em}
+.acc dl{display:grid;grid-template-columns:auto 1fr;gap:10px 30px;font-size:15px}
+.acc dt{color:var(--doux)}
+.ed{background:var(--creme);padding:120px 0}
+.ed .w{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.ed .ph{aspect-ratio:4/5;overflow:hidden}
+.ed p{font-size:17px;margin-top:22px;max-width:28em}
+.cp{padding:120px 0}
+.cp .grid{grid-template-columns:repeat(4,1fr)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--neige);border-top:1px solid var(--beige);display:flex;align-items:center;gap:14px;padding:12px 20px;transform:translateY(100%);transition:transform .4s;z-index:9}
+.bar.on{transform:none}
+.bar img{width:48px;height:48px;background:#FAFAFA}
+.bar div{flex:1;font-size:14px;line-height:1.3}.bar div b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;color:var(--choco)}
+.bar .btn{padding:14px 20px}
+@media (max-width:900px){
+  .hd.so .w{height:60px}
+  .fil{padding:16px 0;font-size:11px}
+  .fp{grid-template-columns:1fr;gap:30px;padding-bottom:70px}
+  .ga{position:static;grid-template-columns:1fr;margin:0 -20px}
+  .th{flex-direction:row;order:2;padding:0 20px}.th button{width:64px}
+  .ed{padding:70px 0}.ed .w{grid-template-columns:1fr;gap:34px}
+  .cp{padding:70px 0}.cp .grid{grid-template-columns:1fr 1fr}
+  .cp .grid .pc:last-child{grid-column:auto}.cp .grid .pc:last-child .im{aspect-ratio:1}
+}
+</style>
+</head>
+<body>
+<header class="hd so"><div class="w">
+  <nav><a href="index.html#collection">Collection</a><a href="index.html#essentiel">Notre histoire</a><a href="#">Journal</a></nav>
+  <a class="logo" href="index.html">VAURE</a>
+  <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="t">Panier (0)</span><svg class="burg" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></div>
+</div></header>
+
+<main class="w">
+  <div class="fil"><a href="index.html">Accueil</a> / <a href="index.html#collection">La collection</a> / La planche 7 en 1</div>
+  <div class="fp">
+    <div class="ga">
+      <div class="th">
+        <button class="on" data-i="0" aria-label="Rose"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""></button>
+        <button data-i="1" aria-label="Violet"><img src="../shopify/assets/vaure-photo-piece-planche-violet.webp" alt=""></button>
+        <button data-i="2" aria-label="Noir"><img src="../shopify/assets/vaure-photo-piece-planche-noir.webp" alt=""></button>
+      </div>
+      <div class="mn">
+        <img class="on" src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt="Planche 7 en 1 rose">
+        <img src="../shopify/assets/vaure-photo-piece-planche-violet.webp" alt="Planche 7 en 1 violette">
+        <img src="../shopify/assets/vaure-photo-piece-planche-noir.webp" alt="Planche 7 en 1 noire">
+      </div>
+    </div>
+    <div class="in">
+      <span class="ey">Planche d'entraînement · Nouveau</span>
+      <h1>La planche <em>7 en 1.</em></h1>
+      <div class="px">119 €</div><small>Payée une seule fois, pas d'abonnement.</small>
+      <p class="lead">Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.</p>
+      <div class="lab">Coloris : <b id="cn">Rose</b></div>
+      <div class="sw">
+        <button class="on" data-i="0" data-n="Rose" style="background:#E7B9C3" aria-label="Rose"></button>
+        <button data-i="1" data-n="Violet" style="background:#8E7CC3" aria-label="Violet"></button>
+        <button data-i="2" data-n="Noir" style="background:#1d1d1f" aria-label="Noir"></button>
+      </div>
+      <div class="ach" id="ach">
+        <div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div>
+        <button class="btn" type="button">Ajouter au panier <span class="ar">→</span></button>
+      </div>
+      <ul class="ras"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé, en une fois</li></ul>
+      <div class="acc">
+        <details open><summary>Description</summary><div class="ct">Une planche à poser au sol, avec des poignées qui se déplacent d'une encoche à l'autre. Vous changez la position des mains selon l'exercice. La corde de résistance est fournie.</div></details>
+        <details><summary>Caractéristiques</summary><div class="ct"><dl><dt>Dimensions</dt><dd>52 × 41 × 11,5 cm</dd><dt>Inclus</dt><dd>Corde de résistance</dd><dt>Coloris</dt><dd>Rose, violet ou noir</dd></dl></div></details>
+        <details><summary>Conseils d'utilisation</summary><div class="ct">Posez la planche sur un sol plat et stable. Changez la position des poignées entre deux exercices, jamais pendant.</div></details>
+        <details><summary>Livraison et retours</summary><div class="ct">Livraison suivie. Vous avez 30 jours pour changer d'avis. Une question ? Écrivez-nous depuis la page Contact.</div></details>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="ed"><div class="w">
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-squat-bande.webp" alt="Femme qui fait du Pilates dans son salon"></div>
+  <div class="rv"><span class="ey">Chez vous</span><h2>Quand vous voulez, <em>même à 22 h.</em></h2><p>Pas de créneau à réserver, pas de trajet. La planche reste chez vous, prête à servir.</p></div>
+</div></section>
+
+<section class="cp col"><div class="w">
+  <div class="top rv"><div><span class="ey">Complétez votre pratique</span><h2>Les autres <em>essentiels.</em></h2></div><p>Chaque accessoire se vend seul.</p></div>
+  <div class="grid">
+    <a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Cercle de Pilates"><span class="vo">Voir</span></div><h3>Le cercle</h3><p class="d">38 cm · deux poignées</p><p class="pr"><span>Prix à venir</span></p></a>
+    <a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Trois bandes élastiques"><span class="vo">Voir</span></div><h3>Les 3 bandes</h3><p class="d">Légère, moyenne, forte</p><p class="pr"><span>Prix à venir</span></p></a>
+    <a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="Brique de Pilates"><span class="vo">Voir</span></div><h3>La brique</h3><p class="d">22,8 × 15,2 × 7,2 cm · 180 g</p><p class="pr"><span>Prix à venir</span></p></a>
+    <a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="Petit ballon"><span class="vo">Voir</span></div><h3>Le petit ballon</h3><p class="d">25 cm · tube de gonflage inclus</p><p class="pr"><span>Prix à venir</span></p></a>
+  </div>
+</div></section>
+
+<footer class="ft"><div class="w">
+  <div class="g">
+    <div><div class="logo">VAURE</div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
+    <div><h4>Boutique</h4><ul><li>La collection</li><li>La planche 7 en 1</li><li>Journal</li></ul></div>
+    <div><h4>Aide</h4><ul><li>Contact</li><li>Livraison et retours</li><li>FAQ</li></ul></div>
+    <div><h4>Suivre VAURE</h4><ul><li>Instagram</li><li>TikTok</li></ul></div>
+  </div>
+  <div class="bas"><span>© 2026 VAURE</span><span>Mentions légales · CGV · Confidentialité</span></div>
+</div></footer>
+
+<div class="bar" id="bar"><img id="bi" src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b>119 € · <span id="bc">Rose</span></div><a class="btn" href="#">Ajouter</a></div>
+<script>
+(function(){
+var imgs=document.querySelectorAll('.mn img'),th=document.querySelectorAll('.th button'),sw=document.querySelectorAll('.sw button');
+function go(i){imgs.forEach(function(e,k){e.classList.toggle('on',k==i)});th.forEach(function(e,k){e.classList.toggle('on',k==i)});sw.forEach(function(e,k){e.classList.toggle('on',k==i)});
+var n=sw[i].dataset.n;document.getElementById('cn').textContent=n;document.getElementById('bc').textContent=n;document.getElementById('bi').src=imgs[i].src}
+th.forEach(function(b){b.onclick=function(){go(+b.dataset.i)}});sw.forEach(function(b){b.onclick=function(){go(+b.dataset.i)}});
+var q=1;document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){q=Math.max(1,q+(+b.dataset.q));document.getElementById('q').textContent=q}});
+var bar=document.getElementById('bar'),ach=document.getElementById('ach');
+new IntersectionObserver(function(es){bar.classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}).observe(ach);
+var els=document.querySelectorAll('.rv');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
+})();
+</script>
+</body>
+</html>
