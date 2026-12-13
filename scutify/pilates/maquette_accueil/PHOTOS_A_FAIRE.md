@@ -14,6 +14,12 @@ Exception : les photos produit sur fond blanc (collection, fiche, panier), qui s
 | gainage-lateral | Notre histoire, bloc 01 |
 | dos-studio | Notre histoire, bloc 02 |
 | bande-tapis-vert | Article « Débuter le Pilates » |
+| repos-sol | Notre histoire, bloc 03 |
+| fente-tapis | Fiche cercle, « même à 22 h » |
+| bande-cheville | Fiche bandes, « même à 22 h » |
+| tapis-fauteuil | Fiche ballon, « même à 22 h » |
+
+## Encore libres (affichés sans photo) : fiche brique, cartes du journal, Contact, 404
 
 ## À trouver ou à faire photographier, par ordre d'importance
 Même style partout : lumière du jour avec une ombre franche, tenue blanche ou écrue, cadrage serré sur le corps, pas de visage face caméra, nos vrais accessoires (noir et gris), aucun logo sur un objet qu'on ne vend pas.

@@ -190,6 +190,12 @@ PRODUITS = [
        ey="Planche d'entraînement · Nouveau", lead="Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.",
        car=[('Dimensions','52 × 41 × 11,5 cm'),('Inclus','Corde de résistance'),('Coloris','Rose, violet ou noir')]),
 ]
+EDPH = {
+  'planche': ('vaure-photo-salon-soir.webp', 'Salon le soir, lumière douce derrière une plante'),
+  'bandes': ('vaure-photo-bande-cheville.webp', 'Bande élastique tendue autour de la cheville'),
+  'cercle': ('vaure-photo-fente-tapis.webp', 'Jambe en fente sur un tapis gris'),
+  'ballon': ('vaure-photo-tapis-fauteuil.webp', 'Tapis roulé posé contre un fauteuil'),
+}
 def purl(p): return 'produit.html' if p['h']=='planche' else f"produit-{p['h']}.html"
 
 def head(title, desc, extra_css=''):
@@ -334,8 +340,8 @@ def fiche(p):
     </div>
   </div>
 </main>
-<section class="ed{'' if p['h']=='planche' else ' ed0'}"><div class="w">
-  {'<div class="ph rv"><img src="'+A+'vaure-photo-salon-soir.webp" alt="Salon le soir, lumière douce derrière une plante"></div>' if p['h']=='planche' else ''}
+<section class="ed{'' if p['h'] in EDPH else ' ed0'}"><div class="w">
+  {'<div class="ph rv"><img src="'+A+EDPH[p['h']][0]+'" alt="'+EDPH[p['h']][1]+'"></div>' if p['h'] in EDPH else ''}
   <div class="rv"><span class="ey">Chez vous</span><h2>Quand vous voulez, <em>même à 22 h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
 </div></section>
 <section class="cp col"><div class="w">
@@ -370,7 +376,7 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
     <div class="rv"><span class="ey">02</span><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
   <blockquote class="rv">« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote>
-  <div class="bl bl0">
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-repos-sol.webp" alt="Femme allongée sur le côté, au repos sur le sol"></div>
     <div class="rv"><span class="ey">03</span><h2>Pourquoi <em>VAURE.</em></h2><p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
     <ul class="pr2"><li>Pas de promesse miracle : on parle de tonus, de posture et de bien-être.</li><li>Pas de faux avis, pas de fausse promotion, pas de faux compte à rebours.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul>
     <p style="margin-top:22px;font-family:var(--serif);font-size:22px;color:var(--choco)">Léo, fondateur de VAURE</p></div></div>
