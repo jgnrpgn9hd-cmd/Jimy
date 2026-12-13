@@ -1182,3 +1182,12 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Bénéfices 1, 2 et 4 déjà sur l'accueil (bloc .xp) ; bénéfice 3 (« 8 accessoires assortis couleur chocolat ») ne s'applique plus (vente à l'unité, coloris différents). Persona Léa : freins traités dans la FAQ (débutante, petit appartement, retours) ; mot « à mon rythme » repris : bénéfice 04 → « Les bases, à votre rythme. ».
 - Étude de marché encore rédigée pour l'ancien kit à 49,90 € : à mettre à jour si besoin (pas sur le site).
 - Photos : 3 déjà sur le site (dos-studio, gainage-lateral, allongee-blanc). Les 2 photos 736 px (dos étiré cheveux mouillés, tapis roulés sombres) restent NON utilisées : format Pinterest, droits non confirmés.
+
+## Accueil allégé : moins de texte, l'essentiel (demande « ça va un peu partout »)
+- Sections retirées de `maquette_accueil/index.html` : « Revenir à l'essentiel » (ess), « Trois traits, une méthode » (sg), « Par où commencer » (gd), bloc 20 % (ch), FAQ « Avant de commander » (fq). Leur CSS reste dans le fichier, sans effet.
+- Hero : « Les accessoires d'un cours de Pilates, chez vous. Payés une seule fois. »
+- Bénéfices réduits à 3 lignes courtes (matériel d'un cours, quand vous voulez, seulement ce qui vous manque).
+- Collection : « Chaque accessoire se vend seul. » Planche : texte d'une ligne, bouton « Choisir ma planche ». Newsletter raccourcie.
+- Accueil = hero + bandeau, collection, planche, 3 bénéfices, newsletter, pied de page. Hauteur bureau 7214 → 4716 px.
+- Photos allongee-blanc et dos-etire ne sont plus utilisées sur l'accueil.
+- Tests allp.js : aucune erreur, aucun débordement. Artefact version 12. Sauvegarde avant coupe : scratchpad index.before_less.html.
