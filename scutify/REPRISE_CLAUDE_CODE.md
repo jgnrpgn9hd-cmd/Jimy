@@ -1078,3 +1078,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 ### 13.12.2026 — « Ça fait trop IA » : plus sobre, plus naturel
 - Animations gadget retirées : inclinaison 3D, badge qui pulse, reflets (carte planche + bouton d'achat), soulèvements au survol, cascade des infos produit. Reste : apparition simple des cartes au défilement (16 px, 0,6 s) et fondu de la photo produit.
 - Textes : fin des répétitions « chaque pièce se vend seule ». Ouverture : « Des accessoires de Pilates simples et beaux, pour pratiquer chez vous quand vous en avez envie. » Contradictions corrigées (constat + mot de Léo critiquaient les accessoires « achetés un par un »). Panier vide, menu, journal, article, vision reformulés plus simplement.
+- 13.12.2026 : photo de la planche changée → version rose du fournisseur (devis 07.12, i-002-006), `assets/vaure-photo-piece-planche.webp` (800×800, bords prolongés). Fiche produit : la photo remplit le cadre (pas de bandes).

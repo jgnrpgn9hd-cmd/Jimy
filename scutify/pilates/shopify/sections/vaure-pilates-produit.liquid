@@ -225,7 +225,7 @@
           {%- if bandes -%}
             <figure class="on cut bd"><img src="{{ i_choco }}" alt="Bande en tissu, tension forte"><img src="{{ i_taupe }}" alt="Bande en tissu, tension moyenne"><img src="{{ i_creme }}" alt="Bande en tissu, tension légère"><figcaption>{{ product.title }}</figcaption></figure>
           {%- elsif cut != blank -%}
-            <figure class="on pc" style="background:{% if product.handle == 'la-planche-7-en-1' %}#010101{% else %}#FAFAFA{% endif %}"><img src="{{ cut }}" alt="{{ product.title | escape }}" fetchpriority="high"><figcaption>{{ product.title }}</figcaption></figure>
+            <figure class="on{% unless product.handle == 'la-planche-7-en-1' %} pc{% endunless %}" style="background:#FAFAFA"><img src="{{ cut }}" alt="{{ product.title | escape }}" fetchpriority="high"><figcaption>{{ product.title }}</figcaption></figure>
           {%- else -%}
             <figure class="on"><img src="{{ p_allongee }}" alt="" fetchpriority="high"></figure>
           {%- endif -%}
