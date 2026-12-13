@@ -1236,3 +1236,18 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Retiré les 3 petites étiquettes au-dessus des titres dans « Choisir sans se tromper » (Vous débutez / Vous voulez sentir le travail / Vous voulez tout en un) : règle anti « site IA ».
 - Ouverture : léger voile sombre en haut de la vidéo + ombre douce sur les icônes (recherche, compte, panier lisibles). Téléphone : voile bas renforcé et ombre légère sur le titre et le texte (le titre passait sur la colonne claire de la vidéo). Pas de dégradé coloré, seulement le bleu VAURE assombri.
 - Tests allp.js : aucune erreur. Artefact version 18. Sauvegarde : scratchpad index.before_top.html.
+
+## Maquette « best-of » (nouvelle, séparée du site)
+- Demande : oublier le site, faire une maquette qui prend le meilleur de plusieurs sites (Fruggies et sites de Pilates/accessoires).
+- Sites étudiés (captures dans maquette_bestof/references/) : fruggies.com, gaia-core.com, osmose-pilates-shop.com, ateliercore-pilates.com, rybreformer.com, fitcore.fr, betterme.world. Mécaniques seulement : aucun texte, photo, couleur ou logo copié.
+- Fichiers : `scutify/pilates/maquette_bestof/src.html` (gabarit) + `build.py` (insère logo, grille produits, méga-menu, avis d'exemple depuis gen.py) → `index.html`.
+- Sections, de haut en bas, avec une note jaune « Idée : … » (bouton pour masquer les notes) :
+  1. barre d'annonce qui défile (Fruggies, Osmose) ; 2. en-tête collant, logo centré, méga-menu produits en photo, bouton « Voir la collection » (Fruggies, Osmose) ;
+  3. ouverture plein écran vidéo + carte produit flottante avec prix et ajout (Fruggies, RYB, Gaia Core) ; 4. bande de garanties avec pictos (Fruggies) ;
+  5. manifeste en grand sur fond bleu (Atelier Core) ; 6. chiffre 20 % sourcé (Fruggies) ; 7. collection avec filtres en pastilles, 2e photo au survol, ajout sur la photo (Osmose, Fruggies) ;
+  8. « Pensé pour vous » 4 profils (RYB) ; 9. « Simple, vraiment » 3 étapes illustrées (Fruggies) ; 10. planche à la une avec coloris qui changent la photo (Gaia Core) ;
+  11. « Bonjour, moi c'est Léo » (Fruggies, Osmose) ; 12. avis en carrousel (avis d'exemple badgés) ; 13. FAQ 2 colonnes ; 14. journal 3 cartes (Gaia Core) ; 15. mur Instagram (Fruggies) ;
+  16. newsletter + pied de page complet (présentation + réseaux, 3 colonnes, contact, garanties, légal, haut de page, logo géant en filigrane) (Fruggies, RYB, Osmose).
+- Panier en tiroir, barre d'achat collante sur téléphone. Chaque photo d'ambiance utilisée une seule fois. Règles anti « site IA » respectées.
+- Tests : aucune erreur JS, aucun débordement (ordi 1440 et téléphone 390), panier et filtre OK.
+- Artefact séparé : https://claude.ai/artifact/URkBoKFzV31S86dGhsTZHn (bundle scratchpad/bestof).
