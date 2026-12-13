@@ -149,6 +149,28 @@ EXTRA = '''
 .av .rv1 h3{font-size:22px;margin:10px 0 6px}
 .av .rv1 p{color:var(--doux);font-size:15px;margin:0}
 .av .ecr{margin-top:30px}
+.cpt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:60px;padding-bottom:120px;align-items:start}
+.cpt .bx{background:var(--creme);padding:44px}
+.cpt h2{font-size:clamp(30px,3vw,42px);margin:8px 0 14px}
+.cpt .bx>p{color:var(--doux);font-size:15px}
+.cpt .so2{display:grid;gap:12px;margin:26px 0 18px}
+.cpt .so2 button{display:flex;align-items:center;justify-content:center;gap:12px;height:52px;border:1px solid var(--choco);background:#fff;color:var(--choco);font:inherit;font-size:15px;cursor:pointer}
+.cpt .so2 button svg{width:20px;height:20px}
+.cpt .ou{display:flex;align-items:center;gap:14px;color:var(--doux);font-size:13px;margin:8px 0 18px}.cpt .ou:before,.cpt .ou:after{content:"";flex:1;height:1px;background:var(--beige)}
+.cpt .fm .btn{width:100%;justify-content:center}
+.cpt small{display:block;color:var(--doux);font-size:13px;margin-top:14px}
+.cpt .ex{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#FCE9C8;color:#7A4B00;padding:5px 10px}
+.cpt .cmd{border:1px solid var(--beige);padding:30px;margin-top:18px}
+.cpt .cmd .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--choco)}
+.cpt .cmd .h small{margin:0}
+.cpt .cmd .it{display:flex;gap:16px;align-items:center;margin:22px 0}
+.cpt .cmd .it img{width:72px;height:72px;object-fit:cover}
+.cpt .stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 22px}
+.cpt .stp span{border-top:3px solid var(--beige);padding-top:10px;font-size:13px;color:var(--doux)}
+.cpt .stp span.on{border-color:var(--choco);color:var(--choco)}
+.cpt .cmd .btn{width:100%;justify-content:center}
+.cpt ul{list-style:none;margin-top:26px;display:grid;gap:10px;color:var(--doux);font-size:15px}.cpt li:before{content:"—";margin-right:10px;color:var(--bois)}
+@media (max-width:900px){.cpt{grid-template-columns:1fr;gap:30px;padding-bottom:70px}.cpt .bx{padding:28px 22px}.cpt .cmd{padding:22px}.cpt .stp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* contact */
 .ct2{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding-bottom:120px}
 .ct2 .ph{aspect-ratio:4/5;overflow:hidden}
@@ -257,6 +279,7 @@ def header(on=''):
   <a class="logo" href="index.html">{LOGO}</a>
   <div class="ic">
     <a href="recherche.html" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <a href="compte.html" aria-label="Mon compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
     <button class="t" data-open="pa">Panier (<span class="nb">0</span>)</button>
     <button class="burg" data-open="mm" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
   </div>
@@ -265,7 +288,7 @@ def header(on=''):
   <button class="x" data-close aria-label="Fermer">×</button>
   <nav><a href="collection.html">La collection</a><a href="histoire.html">Notre histoire</a><a href="journal.html">Le journal</a><a href="contact.html">Contact</a></nav>
   <a class="card" href="produit.html"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><span>Nouveau · 119 €</span></div></a>
-  <div class="pt"><a href="panier.html">Panier</a><a href="recherche.html">Rechercher</a><a href="faq.html">FAQ</a></div>
+  <div class="pt"><a href="compte.html">Mon compte</a><a href="panier.html">Panier</a><a href="recherche.html">Rechercher</a><a href="faq.html">FAQ</a></div>
 </div></div>
 <div class="pa" id="pa"><div class="vo2" data-close></div><div class="pn">
   <header><b>Votre panier</b><button class="x" data-close aria-label="Fermer">×</button></header>
@@ -487,6 +510,27 @@ page('panier.html','Panier','Votre panier VAURE.',f'''
 <div class="grid">{''.join(card(q) for q in PRODUITS[:4])}</div></div></section>''')
 
 # ---------- contact
+page('compte.html','Mon compte','Connectez-vous pour suivre vos commandes et vos colis.',f'''
+<main>
+<section class="ph1"><div class="w rv"><span class="ey">Mon compte</span><h1>Vos commandes, <em>en un coup d'œil.</em></h1><p>Connectez-vous pour retrouver vos commandes et suivre votre colis, sans mot de passe à retenir.</p></div></section>
+<div class="w cpt">
+  <div class="bx rv"><span class="ey">Connexion</span><h2>Se connecter</h2><p>Avec votre compte Google, Apple, ou simplement votre e-mail.</p>
+    <div class="so2"><button type="button"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg> Continuer avec Google</button><button type="button"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.4.8 2.2-1.3 3.1-2.5a10.6 10.6 0 0 0 1.4-2.9 4.4 4.4 0 0 1-2.6-4.1zM13.9 5c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.3-.6 3-1.5z"/></svg> Continuer avec Apple</button></div>
+    <div class="ou">ou</div>
+    <form class="fm" onsubmit="return false"><label>Votre e-mail<input type="email" autocomplete="email"></label><button class="btn" type="submit">Recevoir un code</button></form>
+    <small>Vous recevez un code à 6 chiffres par e-mail. Pas de compte à créer : il est créé à votre première connexion.</small>
+  </div>
+  <div class="rv"><span class="ex">Exemple · ce que vous verrez une fois connectée</span>
+    <div class="cmd"><div class="h"><b>Commande n° 1001</b><small>Passée le 12 janvier</small></div>
+      <div class="it"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b style="color:var(--choco)">La planche 7 en 1</b><br><small style="margin:0">Rose · quantité 1 · 119 €</small></div></div>
+      <div class="stp"><span class="on">Confirmée</span><span class="on">Expédiée</span><span class="on">En cours de livraison</span><span>Livrée</span></div>
+      <a class="btn" href="#">Suivre mon colis <span class="ar">→</span></a>
+    </div>
+    <ul><li>Toutes vos commandes et leurs factures</li><li>Le suivi du colis dès l'expédition</li><li>Vos adresses enregistrées pour aller plus vite</li><li>Une demande de retour en quelques clics</li></ul>
+  </div>
+</div>
+</main>''', on='')
+
 page('contact.html','Contact','Une question avant ou après votre commande ? Écrivez-nous.',f'''
 <main>
 <section class="ph1"><div class="w rv"><span class="ey">Contact</span><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>

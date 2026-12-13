@@ -1158,3 +1158,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 
 ## 2026-12-13 — Collection : planche en rose
 - Cartes de la planche (collection, accueil, fiches « autres essentiels », recherche) : photo noire remplacée par la photo rose (ph_grid supprimé dans gen.py ; index.html patché). La photo noire reste seulement pour le coloris Noir sur la fiche.
+
+## 2026-12-13 — Compte client (connexion e-mail / Google / Apple + suivi commandes)
+- Shopify : la boutique est déjà en « nouveaux comptes clients » (connexion sans mot de passe par code e-mail, liens de connexion visibles). Ces comptes gèrent nativement Google, Apple, Facebook et Shop ; à activer par l'utilisateur dans Admin > Paramètres > Comptes clients > Méthodes de connexion (pas faisable par l'API). La page « Commandes » du compte montre le statut et le lien de suivi dès que l'expédition a un numéro de suivi (ParcelPanel déjà installé : /apps/parcelpanel).
+- Maquette : icône « Mon compte » dans l'en-tête de toutes les pages + lien dans le menu mobile ; nouvelle page compte.html (connexion Google / Apple / e-mail + exemple de commande marqué « Exemple » avec étapes et bouton « Suivre mon colis »).
+- Au port (« envoie ») : l'icône pointe vers le compte Shopify (composant `<shopify-account>` ou routes.account_url) ; la page compte.html de la maquette n'est qu'une illustration (la vraie page est hébergée par Shopify, aux couleurs réglées dans l'éditeur Paiement et comptes).
