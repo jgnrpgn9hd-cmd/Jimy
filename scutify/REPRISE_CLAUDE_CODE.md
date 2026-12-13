@@ -1176,3 +1176,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Boutons avec action + prix : « Choisir ma planche, 119 € » (accueil), « Ajouter au panier, 119 € » et « Ajouter, 119 € » (fiche + barre collante).
 - NON appliqué (contraire aux règles) : faux « 4,8/5 – 2 300 avis », « Vu sur TikTok », promo « 2e à -20 % », emballage cadeau (coût non décidé).
 - À faire côté admin au lancement : e-mail de panier abandonné (Paramètres > Notifications), e-mail de demande d'avis via l'app d'avis, 1 test par semaine (titre / photo d'accueil / prix affiché) en notant les ventes.
+
+## 2026-12-13 — Documents renvoyés (Branding, Bénéfices émotionnels, Bénéfice.pptx, étude de marché, Scutify.pptx, benefices.pdf)
+- Scutify.pptx et benefices.pdf identiques aux fichiers déjà dans maquette_accueil/sources/.
+- Bénéfices 1, 2 et 4 déjà sur l'accueil (bloc .xp) ; bénéfice 3 (« 8 accessoires assortis couleur chocolat ») ne s'applique plus (vente à l'unité, coloris différents). Persona Léa : freins traités dans la FAQ (débutante, petit appartement, retours) ; mot « à mon rythme » repris : bénéfice 04 → « Les bases, à votre rythme. ».
+- Étude de marché encore rédigée pour l'ancien kit à 49,90 € : à mettre à jour si besoin (pas sur le site).
+- Photos : 3 déjà sur le site (dos-studio, gainage-lateral, allongee-blanc). Les 2 photos 736 px (dos étiré cheveux mouillés, tapis roulés sombres) restent NON utilisées : format Pinterest, droits non confirmés.
