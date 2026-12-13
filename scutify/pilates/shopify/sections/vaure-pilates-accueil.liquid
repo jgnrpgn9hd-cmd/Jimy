@@ -440,6 +440,7 @@
   .vfr .kx-l p{font-size:clamp(16px,1.25vw,18px);max-width:440px;margin:0 0 16px;color:var(--c2)}
   .vfr .kx-l small{font-size:13.5px;color:var(--aqd)}
   .vfr .kx-mi{display:none}
+  .vfr .kx .vpc{margin-top:clamp(56px,7vw,100px)}
   .vfr .kx-buy{margin-top:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;background:#F2F8F8;border-radius:24px;padding:clamp(22px,3vw,40px)}
   .vfr .kx-buy>div:first-child{display:flex;gap:20px;align-items:center;flex:1 1 420px}
   .vfr .kx-buy b{font:500 clamp(40px,4.4vw,64px)/1 'Instrument Sans',sans-serif;letter-spacing:-.04em;color:var(--c);white-space:nowrap}
@@ -476,8 +477,8 @@
       <div class="ed-top">
         <div class="ed-txt">
           <h1><span class="l"><span>Votre cours</span></span><span class="l"><span>de Pilates,</span></span><span class="l"><span><em>à la maison.</em></span></span></h1>
-          <p class="ed-up" style="--d:.45s">Tout le matériel d'un cours au sol, réuni dans un seul kit, dans une seule couleur chocolat. Sans abonnement, sans horaires.</p>
-          <div class="acts ed-up" style="--d:.55s">{% render 'vaure-ajout-panier', texte: 'Commander le kit', sans_fleche: true %}<a class="lk" href="#vp-boutique">Voir le détail</a></div>
+          <p class="ed-up" style="--d:.45s">Le cercle, les bandes, la brique, le petit ballon, la planche&nbsp;: chaque pièce se vend seule. Prenez ce qui vous manque. Sans abonnement, sans horaires.</p>
+          <div class="acts ed-up" style="--d:.55s"><a class="bt" href="#vp-pieces">Voir la collection</a><a class="lk" href="#vp-boutique">Chaque pièce en détail</a></div>
         </div>
         <div class="ed-ph"><img src="{{ p_allongee }}" alt="Une femme allongée au sol en tenue de sport blanche, genoux pliés" width="1200" height="1800" fetchpriority="high"></div>
       </div>
@@ -487,7 +488,7 @@
     <div class="mq" aria-label="Nos engagements">
       <div class="tr">
         {%- for k in (1..2) -%}
-          <span>Livraison suivie</span><span>Paiement sécurisé</span><span>Retours sous 30 jours</span><span>Sans abonnement</span><span>Réponse sous 24 h ouvrées</span><span>Une seule couleur, chocolat</span>
+          <span>Livraison suivie</span><span>Paiement sécurisé</span><span>Retours sous 30 jours</span><span>Sans abonnement</span><span>Réponse sous 24 h ouvrées</span><span>Chaque pièce vendue seule</span>
         {%- endfor -%}
       </div>
     </div>
@@ -498,31 +499,30 @@
       <div class="fv" style="--d:.08s">
         <div class="n"><span data-compte="20">20</span>&nbsp;%</div>
         <h2>des femmes seulement font le renforcement musculaire recommandé.</h2>
-        <p>Le studio coûte 25 à 35&nbsp;€ la séance, les horaires ne collent pas toujours, et les accessoires achetés un par un finissent au fond d'un placard. L'idée de VAURE est simple&nbsp;: tout le matériel au même endroit, chez vous, prêt à sortir.</p>
+        <p>Le studio coûte 25 à 35&nbsp;€ la séance, les horaires ne collent pas toujours, et les accessoires achetés un par un finissent au fond d'un placard. L'idée de VAURE est simple&nbsp;: de belles pièces, vendues une par une, qui restent chez vous, prêtes à sortir.</p>
         <p class="src">Source&nbsp;: Santé publique France, Baromètre 2021.</p>
       </div>
     </section>
 
     {%- comment -%} 3 bis. Les bénéfices {%- endcomment -%}
-    <section class="blk bn" aria-label="Ce que le kit change">
+    <section class="blk bn" aria-label="Ce que VAURE change">
       <div class="bn-h">
         <h2 class="fv">Le Pilates, <em>à votre façon.</em></h2>
         <p class="fv" style="--d:.08s">Plus de créneau à réserver, plus de séance à 30&nbsp;€, plus de regard sur vous. Juste vous, votre tapis et quinze minutes.</p>
       </div>
       <ol class="bn-g">
-        <li class="fv"><i>01</i><b>Soulagée</b><p>Le matériel du studio chez vous. Pour moins cher que deux séances.</p><small>49,90&nbsp;€, une seule fois. En studio, une séance coûte 25 à 35&nbsp;€.</small></li>
-        <li class="fv" style="--d:.08s"><i>02</i><b>Libre</b><p>22&nbsp;h, en pyjama&nbsp;? C'est l'heure parfaite.</p><small>Pas de trajet, pas d'horaires&nbsp;: le kit vous attend dans le placard.</small></li>
-        <li class="fv" style="--d:.16s"><i>03</i><b>Fière</b><p>Enfin du matériel de sport qu'on a envie de laisser dans le salon.</p><small>Toutes les pièces sont assorties, dans une seule couleur chocolat.</small></li>
+        <li class="fv"><i>01</i><b>Soulagée</b><p>Le matériel du studio chez vous, payé une seule fois.</p><small>Pas d'abonnement. En studio, une séance coûte 25 à 35&nbsp;€.</small></li>
+        <li class="fv" style="--d:.08s"><i>02</i><b>Libre</b><p>22&nbsp;h, en pyjama&nbsp;? C'est l'heure parfaite.</p><small>Pas de trajet, pas d'horaires&nbsp;: votre matériel vous attend dans le placard.</small></li>
+        <li class="fv" style="--d:.16s"><i>03</i><b>Fière</b><p>Enfin du matériel de sport qu'on a envie de laisser dans le salon.</p><small>Des pièces choisies pour être belles, pas seulement utiles.</small></li>
         <li class="fv" style="--d:.24s"><i>04</i><b>En confiance</b><p>Personne ne vous regarde. Vous essayez, vous recommencez, vous progressez.</p><small>La brique et le ballon vous aident à bien vous placer, à votre rythme.</small></li>
       </ol>
     </section>
 
-    {%- comment -%} 4. Le kit&nbsp;: ce qu'il y a dans la boîte {%- endcomment -%}
-    {%- comment -%} Vision : phrase, chiffres, calculateur {%- endcomment -%}
+        {%- comment -%} Vision : phrase, chiffres, calculateur {%- endcomment -%}
     <div class="vvh">{% render 'vaure-vision' %}</div>
 
-    <section class="blk kx" id="vp-boutique" aria-label="Le kit VAURE">
-      <div class="kx-h"><h2 class="fv">Le kit, <em>pièce par pièce.</em></h2><p class="fv" style="--d:.08s">Quatre pièces, une seule couleur chocolat. Tout le matériel d'un cours de Pilates au sol, dans une seule boîte.</p></div>
+    <section class="blk kx" id="vp-boutique" aria-label="La collection VAURE">
+      <div class="kx-h"><h2 class="fv">Chaque pièce <em>a son rôle.</em></h2><p class="fv" style="--d:.08s">Tout le matériel d'un cours de Pilates au sol, à composer selon vos besoins. Chaque pièce se vend seule.</p></div>
       <div class="kx-w">
         <div class="kx-stage" aria-hidden="true">
           <div class="kx-big"><b>01</b></div>
@@ -537,11 +537,7 @@
           <li data-i="3"><div class="kx-mi kx-brique"><img src="{{ i_brique }}" alt="" width="800" height="630"></div><span>04</span><h3>La brique</h3><p>Elle vous aide à bien vous placer&nbsp;: sous la tête, sous le bassin, ou dans les mains quand le sol est trop loin.</p><small>22,8 × 15,2 × 7,2&nbsp;cm · 180&nbsp;g</small></li>
         </ol>
       </div>
-      <div class="kx-buy fv">
-        <div><b>49,90&nbsp;€</b><span>Les quatre pièces, une seule fois, sans abonnement. Le tapis n'est pas inclus&nbsp;: celui que vous avez déjà fera très bien l'affaire.</span></div>
-        <div class="acts">{% render 'vaure-ajout-panier', sans_fleche: true %}<a class="lk" href="/products/kit-pilates-vaure">Voir le détail</a></div>
-      </div>
-      {% render 'vaure-pieces' %}
+      {% render 'vaure-pieces', titre: 'Choisissez <em>vos pièces.</em>' %}
     </section>
 
     {%- comment -%} 5. Comment ça se passe {%- endcomment -%}
@@ -553,7 +549,7 @@
           <li class="fv"><span>01</span><div><b>Déroulez votre tapis</b><p>Un coin du salon suffit, pas besoin de plus de place.</p></div></li>
           <li class="fv" style="--d:.06s"><span>02</span><div><b>Prenez 2 ou 3 pièces</b><p>Une bande et le ballon pour commencer, par exemple.</p></div></li>
           <li class="fv" style="--d:.12s"><span>03</span><div><b>Bougez 15 minutes</b><p>À votre rythme, le matin ou le soir, quand cela vous arrange.</p></div></li>
-          <li class="fv" style="--d:.18s"><span>04</span><div><b>Rangez tout</b><p>Tout retourne dans la boîte, prêt pour la prochaine séance.</p></div></li>
+          <li class="fv" style="--d:.18s"><span>04</span><div><b>Rangez tout</b><p>Tout se range dans un placard, prêt pour la prochaine séance.</p></div></li>
         </ol>
       </div>
     </section>
@@ -567,19 +563,19 @@
       <h2 class="fv">Pourquoi j'ai créé VAURE</h2>
       <div class="fv" style="--d:.08s">
         <p>Je fais de la muscu depuis des années. Ce que ça m'a appris, c'est que les résultats viennent de la régularité, pas d'une grosse séance de temps en temps.</p>
-        <p>Le Pilates, c'est pareil. Mais entre le prix du studio et le matériel à chercher pièce par pièce, beaucoup abandonnent avant d'avoir commencé. J'ai voulu un kit complet, joli, qu'on a envie de laisser dans le salon et donc d'utiliser.</p>
+        <p>Le Pilates, c'est pareil. Mais entre le prix du studio et le matériel à chercher pièce par pièce, beaucoup abandonnent avant d'avoir commencé. J'ai voulu des pièces belles, vendues une par une, qu'on a envie de laisser dans le salon et donc d'utiliser.</p>
         <p class="sig">Léo, fondateur de VAURE · <a href="/pages/notre-histoire">Lire notre histoire</a></p>
       </div>
     </section>
 
     {%- comment -%} 7. Commander {%- endcomment -%}
-    <section class="blk buy" id="vp-commander" aria-label="Commander le kit">
+    <section class="blk buy" id="vp-commander" aria-label="Commander">
       <div>
         <span id="vp-attente" aria-hidden="true"></span>
-        <h2 class="fv">Le kit VAURE, 49,90&nbsp;€</h2>
+        <h2 class="fv">Choisissez vos pièces.</h2>
         <p class="fv" style="--d:.06s">Livraison suivie, paiement sécurisé, et 30 jours après réception pour changer d'avis.</p>
       </div>
-      <div class="fv" style="--d:.12s">{% render 'vaure-ajout-panier', texte: 'Ajouter au panier', sans_fleche: true %}</div>
+      <div class="fv" style="--d:.12s"><a class="bt" href="#vp-pieces">Voir la collection</a></div>
     </section>
 
     {%- comment -%} 8. Questions {%- endcomment -%}
@@ -591,10 +587,10 @@
       <div>
         <details class="fv"><summary>Je débute, c'est pour moi&nbsp;?</summary><p>Oui. Les accessoires servent aux mouvements de base du Pilates au sol, ceux qu'on apprend en premier.</p></details>
         <details class="fv"><summary>Le tapis est inclus&nbsp;?</summary><p>Non. Un tapis de sol que vous avez déjà, ou une serviette épaisse, suffit pour commencer.</p></details>
-        <details class="fv"><summary>J'ai un petit appartement, j'ai la place&nbsp;?</summary><p>La place d'un tapis suffit. Après la séance, tout se range dans une boîte.</p></details>
+        <details class="fv"><summary>J'ai un petit appartement, j'ai la place&nbsp;?</summary><p>La place d'un tapis suffit. Après la séance, tout se range dans un placard.</p></details>
         <details class="fv"><summary>Ça remplace un cours en studio&nbsp;?</summary><p>Non, ce n'est pas le but. VAURE sert à pratiquer chez vous entre deux cours, ou quand le studio n'est pas possible.</p></details>
-        <details class="fv"><summary>Et si le kit ne me convient pas&nbsp;?</summary><p>Vous avez 30 jours après réception pour changer d'avis. Les délais de livraison sont indiqués avant la commande.</p></details>
-        <details class="fv"><summary>Je peux l'offrir&nbsp;?</summary><p>Oui. Vous pouvez le faire livrer directement chez la personne&nbsp;: il suffit d'indiquer son adresse au moment de la commande.</p></details>
+        <details class="fv"><summary>Et si une pièce ne me convient pas&nbsp;?</summary><p>Vous avez 30 jours après réception pour changer d'avis. Les délais de livraison sont indiqués avant la commande.</p></details>
+        <details class="fv"><summary>Je peux l'offrir&nbsp;?</summary><p>Oui. Vous pouvez faire livrer directement chez la personne&nbsp;: il suffit d'indiquer son adresse au moment de la commande.</p></details>
         <details class="fv"><summary>Il y a des précautions à prendre&nbsp;?</summary><p>Commencez par quelques minutes d'échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</p></details>
       </div>
     </section>

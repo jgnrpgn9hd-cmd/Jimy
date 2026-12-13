@@ -1,23 +1,42 @@
 {%- comment -%}
-  Fiche produit du kit VAURE (refaite le 12/12).
-  Galerie (photo du kit + pièces détourées + photo d'ambiance) → achat → pièces une par une → ce que ça change
-  → studio ou maison → photo d'ambiance → questions. Barre d'achat collante quand le bouton sort de l'écran.
+  Fiche produit VAURE, une pièce à l'unité (refaite le 13/12 : plus de kit, chaque pièce se vend seule).
+  Galerie (photos Shopify du produit ; sinon la pièce détourée + une photo d'ambiance) → achat → en détail
+  → les autres pièces → ce que ça change → vision → questions. Barre d'achat collante quand le bouton sort de l'écran.
+  Les textes propres à chaque pièce sont choisis par le handle du produit (le-cercle, les-3-bandes, la-brique,
+  le-petit-ballon, la-planche-7-en-1). Un autre produit garde un texte neutre et sa description Shopify.
   Seulement des faits vrais : pas de faux avis, pas de prix barré, pas de compte à rebours, pas de promesse médicale.
-  Le nombre total de pièces n'est jamais écrit (à confirmer avec le fournisseur). Tapis non inclus, dit deux fois.
-  Les photos viennent des fichiers du thème ; si « Utiliser les photos du produit » est coché, la galerie prend les médias Shopify.
 {%- endcomment -%}
 {%- liquid
   assign v = product.selected_or_first_available_variant
-  assign p_kit = 'vaure-photo-kit-salon.webp' | asset_url
   assign p_allongee = 'vaure-photo-allongee-blanc.webp' | asset_url
-  assign i_ballon = 'vaure-kit-ballon.webp' | asset_url
-  assign i_cercle = 'vaure-kit-cercle.webp' | asset_url
-  assign i_creme = 'vaure-kit-bande-creme.webp' | asset_url
-  assign i_taupe = 'vaure-kit-bande-taupe.webp' | asset_url
   assign i_choco = 'vaure-kit-bande-chocolat.webp' | asset_url
-  assign i_brique = 'vaure-kit-brique.webp' | asset_url
-  assign i_sliders = 'vaure-kit-sliders.webp' | asset_url
-  assign i_rouleau = 'vaure-kit-rouleau.webp' | asset_url
+  assign i_taupe = 'vaure-kit-bande-taupe.webp' | asset_url
+  assign i_creme = 'vaure-kit-bande-creme.webp' | asset_url
+  assign ey = 'Accessoire de Pilates au sol'
+  assign lead = ''
+  assign cut = ''
+  assign bandes = false
+  assign plein = false
+  case product.handle
+    when 'le-cercle'
+      assign cut = 'vaure-kit-cercle.webp' | asset_url
+      assign lead = "Vous le serrez, il résiste. Entre les mains, il fait travailler les bras et la poitrine ; entre les cuisses, l'intérieur des jambes. Un classique des cours de Pilates au sol."
+    when 'les-3-bandes'
+      assign cut = i_taupe
+      assign bandes = true
+      assign lead = "Trois bandes en tissu, trois tensions : la plus douce pour commencer, la plus forte pour avancer. Autour des cuisses ou des chevilles, elles font travailler les fessiers et les cuisses, sans rouler sur la peau."
+    when 'la-brique'
+      assign cut = 'vaure-kit-brique.webp' | asset_url
+      assign lead = "Elle rapproche le sol de vous. Sous la tête, sous le bassin ou dans les mains, elle vous aide à bien vous placer et à tenir une posture sans forcer. Idéale quand vous débutez."
+    when 'le-petit-ballon'
+      assign cut = 'vaure-kit-ballon.webp' | asset_url
+      assign lead = "Glissé sous le bassin, entre les genoux ou derrière le dos, il apporte un peu d'instabilité : les muscles profonds travaillent pour vous garder en place."
+    when 'la-planche-7-en-1'
+      assign cut = 'vaure-photo-planche-noire.webp' | asset_url
+      assign plein = true
+      assign ey = "Planche d'entraînement"
+      assign lead = "Une planche avec des poignées à placer dans les encoches : vous changez la position des mains et vous variez les exercices. Une corde de résistance est fournie."
+  endcase
 -%}
 <style>
   .vpp{--c:#174E5C;--c2:#3D6F76;--ac:#5E9EA3;--ln:#DCEBEC;--bg2:#F3F8F8;color:var(--c);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#fff;overflow:clip}
@@ -183,7 +202,7 @@
   <div class="in vpp-top">
     {%- comment -%} Galerie {%- endcomment -%}
     <div class="vpp-gal" data-gal>
-      {%- if section.settings.photos and product.media.size > 0 -%}
+      {%- if product.media.size > 0 -%}
         <ul class="vpp-th">
           {%- for m in product.media limit: 8 -%}
             <li><button type="button" class="ph" data-g="{{ forloop.index0 }}" aria-label="Photo {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ m | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button></li>
@@ -197,19 +216,17 @@
         </div>
       {%- else -%}
         <ul class="vpp-th">
-          <li><button type="button" class="ph" data-g="0" aria-label="Le kit complet" aria-current="true"><img src="{{ p_kit }}" alt="" width="76" height="92"></button></li>
-          <li><button type="button" data-g="1" aria-label="Le petit ballon"><img src="{{ i_ballon }}" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-g="2" aria-label="Le cercle"><img src="{{ i_cercle }}" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-g="3" aria-label="Les bandes"><img src="{{ i_taupe }}" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-g="4" aria-label="La brique"><img src="{{ i_brique }}" alt="" loading="lazy"></button></li>
-          <li><button type="button" class="ph" data-g="5" aria-label="En séance"><img src="{{ p_allongee }}" alt="" loading="lazy"></button></li>
+          <li><button type="button" class="{% if plein %}ph{% endif %}" data-g="0" aria-label="{{ product.title | escape }}" aria-current="true">{% if bandes %}<img src="{{ i_taupe }}" alt="">{% elsif cut != blank %}<img src="{{ cut }}" alt="">{% endif %}</button></li>
+          <li><button type="button" class="ph" data-g="1" aria-label="En séance"><img src="{{ p_allongee }}" alt="" loading="lazy"></button></li>
         </ul>
         <div class="vpp-main">
-          <figure class="on"><img src="{{ p_kit }}" alt="Le kit VAURE posé sur un parquet : petit ballon, cercle, brique et trois bandes en tissu" width="1122" height="1402" fetchpriority="high"><figcaption>Le kit au complet</figcaption></figure>
-          <figure class="cut"><img src="{{ i_ballon }}" alt="Le petit ballon chocolat" loading="lazy"><figcaption>Le petit ballon · 25 cm</figcaption></figure>
-          <figure class="cut"><img src="{{ i_cercle }}" alt="Le cercle de Pilates chocolat" loading="lazy"><figcaption>Le cercle · 38 cm</figcaption></figure>
-          <figure class="cut bd"><img src="{{ i_choco }}" alt="Bande en tissu chocolat" loading="lazy"><img src="{{ i_taupe }}" alt="Bande en tissu taupe" loading="lazy"><img src="{{ i_creme }}" alt="Bande en tissu crème" loading="lazy"><figcaption>Les 3 bandes en tissu</figcaption></figure>
-          <figure class="cut"><img src="{{ i_brique }}" alt="La brique crème" loading="lazy"><figcaption>La brique · 22,8 × 15,2 × 7,2 cm</figcaption></figure>
+          {%- if bandes -%}
+            <figure class="on cut bd"><img src="{{ i_choco }}" alt="Bande en tissu, tension forte"><img src="{{ i_taupe }}" alt="Bande en tissu, tension moyenne"><img src="{{ i_creme }}" alt="Bande en tissu, tension légère"><figcaption>{{ product.title }}</figcaption></figure>
+          {%- elsif cut != blank -%}
+            <figure class="on{% unless plein %} cut{% endunless %}"><img src="{{ cut }}" alt="{{ product.title | escape }}" fetchpriority="high"><figcaption>{{ product.title }}</figcaption></figure>
+          {%- else -%}
+            <figure class="on"><img src="{{ p_allongee }}" alt="" fetchpriority="high"></figure>
+          {%- endif -%}
           <figure><img src="{{ p_allongee }}" alt="Une femme allongée au sol en tenue de sport blanche, genoux pliés" loading="lazy" style="object-position:50% 85%"><figcaption>Quinze minutes, chez vous</figcaption></figure>
           <button type="button" class="nv p" aria-label="Photo précédente">←</button><button type="button" class="nv n" aria-label="Photo suivante">→</button>
         </div>
@@ -218,21 +235,12 @@
 
     {%- comment -%} Infos et achat {%- endcomment -%}
     <div class="vpp-info">
-      <span class="ey">Kit de Pilates au sol</span>
+      <span class="ey">{{ ey }}</span>
       <h1>{{ product.title }}</h1>
-      <p class="vpp-lead">Tout le matériel d'un cours de Pilates au sol, réuni dans un seul kit couleur chocolat. Vous déroulez votre tapis, vous sortez le kit, et votre séance commence. Chez vous, à l'heure qui vous va.</p>
+      {%- if lead != blank -%}<p class="vpp-lead">{{ lead }}</p>{%- elsif product.description != blank -%}<div class="vpp-lead">{{ product.description | strip_html | truncatewords: 45 }}</div>{%- endif -%}
 
       <div class="vpp-price"><b>{{ v.price | money }}</b><span>Payé une seule fois. Pas d'abonnement.</span></div>
 
-      <div class="vpp-box">
-        <small>Dans la boîte</small>
-        <ul>
-          <li><i><img src="{{ i_ballon }}" alt="" loading="lazy"></i><span><b>1</b>petit ballon</span></li>
-          <li><i><img src="{{ i_cercle }}" alt="" loading="lazy"></i><span><b>1</b>cercle</span></li>
-          <li><i><img src="{{ i_taupe }}" alt="" loading="lazy"></i><span><b>3</b>bandes en tissu</span></li>
-          <li><i><img src="{{ i_brique }}" alt="" loading="lazy"></i><span><b>1</b>brique</span></li>
-        </ul>
-      </div>
 
       {%- if v.available -%}
         {%- form 'product', product, class: 'vpp-form' -%}
@@ -245,7 +253,6 @@
       {%- else -%}
         <div class="vpp-buy" data-buy><a class="vpp-btn" href="/pages/nous-contacter">Momentanément indisponible · nous écrire</a></div>
       {%- endif -%}
-      <p class="vpp-mat"><b>Tapis non inclus.</b> Le tapis que vous avez déjà fait très bien l'affaire.</p>
 
       <ul class="vpp-ok">
         <li><b>Paiement sécurisé</b>Données protégées</li>
@@ -254,32 +261,28 @@
       </ul>
 
       <div class="vpp-acc">
-        <details open><summary>Le kit en détail</summary><div class="bd">
+        <details open><summary>En détail</summary><div class="bd">
           <dl>
-            <dt>Petit ballon</dt><dd>25 cm, livré avec son tube de gonflage</dd>
-            <dt>Cercle</dt><dd>38 cm, deux poignées</dd>
-            <dt>Bandes en tissu</dt><dd>3 tensions différentes : chocolat, taupe, crème</dd>
-            <dt>Brique</dt><dd>22,8 × 15,2 × 7,2 cm, 180 g</dd>
+            {%- case product.handle -%}
+              {%- when 'le-cercle' -%}<dt>Diamètre</dt><dd>38 cm</dd><dt>Prise</dt><dd>Deux poignées</dd>
+              {%- when 'les-3-bandes' -%}<dt>Contenu</dt><dd>3 bandes en tissu</dd><dt>Tensions</dt><dd>Légère, moyenne, forte</dd>
+              {%- when 'la-brique' -%}<dt>Dimensions</dt><dd>22,8 × 15,2 × 7,2 cm</dd><dt>Poids</dt><dd>180 g</dd>
+              {%- when 'le-petit-ballon' -%}<dt>Diamètre</dt><dd>25 cm</dd><dt>Fourni avec</dt><dd>Son tube de gonflage</dd>
+              {%- when 'la-planche-7-en-1' -%}<dt>Dimensions</dt><dd>52 × 41 × 11,5 cm</dd><dt>Couleurs</dt><dd>Noir, rose ou violet</dd><dt>Fourni avec</dt><dd>Une corde de résistance</dd>
+            {%- endcase -%}
+            <dt>Paiement</dt><dd>Une seule fois, pas d'abonnement</dd>
           </dl>
         </div></details>
         {%- if product.description != blank -%}<details><summary>Description</summary><div class="bd">{{ product.description }}</div></details>{%- endif -%}
         <details><summary>Livraison et retours</summary><div class="bd"><p>La date de livraison estimée pour votre adresse s'affiche avant le paiement. Le colis est suivi.</p><p>Vous avez 30 jours après réception pour changer d'avis. Tout est expliqué sur les pages <a href="/pages/livraison">Livraison</a> et <a href="/pages/retours">Retours</a>.</p></div></details>
-        <details><summary>Matières et entretien</summary><div class="bd"><p>Les conseils pour garder votre kit beau longtemps sont sur la page <a href="/pages/matieres-et-entretien">Matières et entretien</a>.</p></div></details>
+        <details><summary>Matières et entretien</summary><div class="bd"><p>Les conseils pour garder votre matériel beau longtemps sont sur la page <a href="/pages/matieres-et-entretien">Matières et entretien</a>.</p></div></details>
       </div>
     </div>
   </div>
 
-  {%- comment -%} Les pièces une par une {%- endcomment -%}
+  {%- comment -%} Les autres pièces {%- endcomment -%}
   <section class="vpp-sec tt">
-    <div class="in">
-      <div class="vpp-hd"><h2 class="fv">Chaque pièce <em>a son rôle.</em></h2><p class="fv" style="--d:.08s">Rien en trop, rien qui manque. Ce sont les accessoires qu'on vous prête en studio, assortis et rangés chez vous.</p></div>
-      <ul class="vpp-pcs">
-        <li class="fv"><div class="im"><img src="{{ i_ballon }}" alt="Le petit ballon" loading="lazy"></div><div class="hd"><h3>Le petit ballon</h3><span>25 cm</span></div><p>Glissé sous le bassin ou entre les genoux, il vous oblige à trouver votre équilibre. Le centre du corps travaille sans que vous y pensiez.</p><small>Livré avec son tube de gonflage</small></li>
-        <li class="fv" style="--d:.06s"><div class="im"><img src="{{ i_cercle }}" alt="Le cercle de Pilates" loading="lazy"></div><div class="hd"><h3>Le cercle</h3><span>38 cm</span></div><p>Vous le serrez, il résiste. Entre les mains pour les bras, entre les cuisses pour l'intérieur des jambes.</p><small>Deux poignées</small></li>
-        <li class="fv" style="--d:.12s"><div class="im bd"><img src="{{ i_choco }}" alt="" loading="lazy"><img src="{{ i_taupe }}" alt="" loading="lazy"><img src="{{ i_creme }}" alt="" loading="lazy"></div><div class="hd"><h3>Les 3 bandes</h3><span>tissu</span></div><p>Trois tensions pour avancer à votre rythme. En tissu, elles restent en place et ne roulent pas sur la peau.</p><small>Chocolat, taupe, crème</small></li>
-        <li class="fv"><div class="im"><img src="{{ i_brique }}" alt="La brique" loading="lazy"></div><div class="hd"><h3>La brique</h3><span>180 g</span></div><p>Elle rapproche le sol de vous. Idéale quand vous débutez, pour tenir une posture sans forcer.</p><small>22,8 × 15,2 × 7,2 cm</small></li>
-      </ul>
-    </div>
+    <div class="in">{% render 'vaure-pieces', titre: 'Complétez <em>votre pratique.</em>', intro: "Chaque pièce se vend seule. Ajoutez celles qui vous manquent.", exclure: product.handle, id: 'vpp-autres' %}</div>
   </section>
 
   {%- comment -%} Ce que ça change {%- endcomment -%}
@@ -287,10 +290,10 @@
     <div class="in">
       <div class="vpp-hd"><h2 class="fv">Ce qui change <em>chez vous.</em></h2></div>
       <ol class="vpp-why">
-        <li class="fv"><i>Soulagée</i><b>Le matériel du studio, pour moins cher que deux séances.</b><span>49,90 € une seule fois. En studio, une séance coûte souvent 25 à 35 €.</span></li>
-        <li class="fv"><i>Libre</i><b>22 h, en pyjama ? C'est l'heure parfaite.</b><span>Pas de créneau à réserver, pas de trajet. Le kit vous attend dans le placard.</span></li>
-        <li class="fv"><i>Fière</i><b>Enfin du matériel qu'on a envie de laisser dans le salon.</b><span>Toutes les pièces sont assorties, dans une seule couleur chocolat.</span></li>
-        <li class="fv"><i>En confiance</i><b>Personne ne vous regarde. Vous essayez, vous recommencez.</b><span>La brique et le ballon vous aident à bien vous placer, à votre rythme.</span></li>
+        <li class="fv"><i>Soulagée</i><b>Le matériel du studio, payé une seule fois.</b><span>Pas d'abonnement. En studio, une séance coûte souvent 25 à 35 €.</span></li>
+        <li class="fv"><i>Libre</i><b>22 h, en pyjama ? C'est l'heure parfaite.</b><span>Pas de créneau à réserver, pas de trajet. Votre matériel vous attend dans le placard.</span></li>
+        <li class="fv"><i>Fière</i><b>Enfin du matériel qu'on a envie de laisser dans le salon.</b><span>Des pièces choisies pour être belles, pas seulement utiles.</span></li>
+        <li class="fv"><i>En confiance</i><b>Personne ne vous regarde. Vous essayez, vous recommencez.</b><span>Vous avancez à votre rythme, une séance après l'autre.</span></li>
       </ol>
     </div>
   </section>
@@ -304,10 +307,10 @@
       <div><h2 class="fv">Avant de <em>commander.</em></h2></div>
       <div class="fv" style="--d:.08s">
         <div class="vpp-faq">
-          <details><summary>Je débute, c'est fait pour moi&nbsp;?</summary><p>Oui. Les accessoires sont justement là pour vous aider : la brique pour bien vous placer, la bande la plus douce pour commencer sans forcer.</p></details>
-          <details><summary>Le tapis est-il inclus&nbsp;?</summary><p>Non, le tapis n'est pas dans le kit. Le tapis que vous avez déjà suffit, ou une surface stable et un peu moelleuse.</p></details>
-          <details><summary>J'ai un petit appartement, ça rentre&nbsp;?</summary><p>La place d'un tapis suffit pour faire une séance, et tout le kit se range dans un placard.</p></details>
-          <details><summary>Quand vais-je recevoir mon kit&nbsp;?</summary><p>La date estimée pour votre adresse s'affiche avant le paiement. Tous les détails sont sur la page <a href="/pages/livraison">Livraison</a>.</p></details>
+          <details><summary>Je débute, c'est fait pour moi&nbsp;?</summary><p>Oui. Les accessoires sont justement là pour vous aider à bien vous placer et à commencer sans forcer.</p></details>
+          <details><summary>Faut-il un tapis&nbsp;?</summary><p>Non. Le tapis que vous avez déjà suffit, ou une surface stable et un peu moelleuse.</p></details>
+          <details><summary>J'ai un petit appartement, ça rentre&nbsp;?</summary><p>La place d'un tapis suffit pour faire une séance, et tout se range dans un placard.</p></details>
+          <details><summary>Quand vais-je recevoir ma commande&nbsp;?</summary><p>La date estimée pour votre adresse s'affiche avant le paiement. Tous les détails sont sur la page <a href="/pages/livraison">Livraison</a>.</p></details>
           <details><summary>Et s'il ne me convient pas&nbsp;?</summary><p>Vous avez 30 jours après réception pour changer d'avis. Voir <a href="/pages/retours">Retours et remboursements</a>.</p></details>
           <details><summary>Une autre question&nbsp;?</summary><p>Écrivez-nous depuis la page <a href="/pages/nous-contacter">Nous contacter</a>, Léo vous répond.</p></details>
         </div>
@@ -320,8 +323,8 @@
   {%- if v.available -%}
     <div class="vpp-bar" data-bar aria-hidden="true">
       <div class="in">
-        <img src="{{ p_kit }}" alt="" loading="lazy">
-        <div class="t">{{ product.title }}<small>Tapis non inclus · 30 jours pour changer d'avis</small></div>
+        {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}{%- elsif cut != blank -%}<img src="{{ cut }}" alt="" loading="lazy">{%- endif -%}
+        <div class="t">{{ product.title }}<small>Paiement sécurisé · 30 jours pour changer d'avis</small></div>
         {%- form 'product', product -%}
           <input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="quantity" value="1">
           <button class="vpp-btn" type="submit" name="add" tabindex="-1">Ajouter · {{ v.price | money }}</button>

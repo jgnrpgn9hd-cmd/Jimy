@@ -23,7 +23,7 @@
 >
 
 {%- liquid
-  assign vaure_desc = 'Le kit VAURE : petit ballon, cercle, 3 bandes en tissu et brique, tout en couleur chocolat. Votre rituel Pilates chez vous, 49,90 €.'
+  assign vaure_desc = 'VAURE : les accessoires du Pilates au sol, vendus un par un. Cercle, bandes en tissu, brique, petit ballon, planche d’entraînement. Votre rituel Pilates chez vous, sans abonnement.'
   assign og_title = page_title | default: 'VAURE' | replace: shop.name, 'VAURE'
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
@@ -112,7 +112,7 @@
 >
 
 <title>
-  {%- if request.page_type == 'index' -%}VAURE – Kit de Pilates pour la maison, couleur chocolat{%- elsif request.page_type == 'cart' -%}Votre panier{%- elsif request.page_type == 'search' -%}Recherche{%- elsif request.page_type == 'collection' and collection.handle == 'all' -%}La boutique{%- else -%}{{ page_title | replace: shop.name, 'VAURE' }}{%- endif -%}
+  {%- if request.page_type == 'index' -%}VAURE – Accessoires de Pilates pour la maison{%- elsif request.page_type == 'cart' -%}Votre panier{%- elsif request.page_type == 'search' -%}Recherche{%- elsif request.page_type == 'collection' and collection.handle == 'all' -%}La boutique{%- else -%}{{ page_title | replace: shop.name, 'VAURE' }}{%- endif -%}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
   {%- unless request.page_type == 'index' or page_title contains 'VAURE' %} &ndash; VAURE{% endunless -%}

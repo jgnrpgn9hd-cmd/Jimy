@@ -1,7 +1,7 @@
 {%- comment -%}
   Menu VAURE (refait le 09/12 après revue « comme une visiteuse »).
   Ordinateur : panneau crème sobre, liens en grand à gauche, une seule carte à droite
-  (le kit en image pour La boutique, une phrase vraie pour les autres rubriques). Pas d'icône dessinée.
+  (la collection en image pour La boutique, une phrase vraie pour les autres rubriques). Pas d'icône dessinée.
   Téléphone : vraie hiérarchie (rubrique en grand, liens en petit dessous), rien ne flotte par-dessus.
   Les liens viennent du menu Shopify « vaure-pilates ».
 {%- endcomment -%}
@@ -102,9 +102,9 @@
 </style>
 <script>
   (function () {
-    var K = '{{ "vaure-kit-ballon.webp" | asset_url }}', C = '{{ "vaure-kit-cercle.webp" | asset_url }}', P = '{{ "vaure-photo-kit-salon.webp" | asset_url }}';
+    var K = '{{ "vaure-kit-ballon.webp" | asset_url }}', C = '{{ "vaure-kit-cercle.webp" | asset_url }}', P = '{{ "vaure-kit-cercle.webp" | asset_url }}';
     var D = {
-      'La boutique': ['/products/kit-pilates-vaure', 'Le kit VAURE', '49,90 €, une seule fois.', 'Voir le kit', true],
+      'La boutique': ['/#vp-pieces', 'La collection', 'Chaque pièce se vend seule.', 'Voir la collection', true],
       'Le journal': ['/blogs/journal/debuter-pilates-maison', 'À lire en premier', 'Débuter le Pilates à la maison.', 'Lire l\'article', 0, 'w'],
       'La maison VAURE': ['/pages/notre-histoire', 'Notre histoire', '« Ce qui change vraiment les choses, c\'est la régularité. » Léo', 'Lire l\'histoire', 0, 'c'],
       'Aide': ['/pages/nous-contacter', 'Une question ?', 'Nous vous répondons sous 24 h ouvrées.', 'Nous écrire', 0, 'b']
@@ -147,8 +147,8 @@
     function drawer() {
       accord();
       var n = document.querySelector('.menu-drawer__navigation'); if (!n || n.querySelector('.vmd')) return;
-      var a = document.createElement('a'); a.className = 'vmd'; a.href = '/products/kit-pilates-vaure';
-      a.innerHTML = '<img src="' + P + '" alt="" loading="lazy"><div><small>Le kit VAURE</small><b>Votre studio, chez vous. 49,90 €</b><span>Voir le kit</span></div>';
+      var a = document.createElement('a'); a.className = 'vmd'; a.href = '/#vp-pieces';
+      a.innerHTML = '<img src="' + P + '" alt="" loading="lazy"><div><small>La collection VAURE</small><b>Votre studio, chez vous. Pièce par pièce.</b><span>Voir la collection</span></div>';
       n.appendChild(a);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drawer); else drawer();

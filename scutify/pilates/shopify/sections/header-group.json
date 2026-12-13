@@ -82,8 +82,8 @@
         "a1": {
           "type": "_announcement",
           "settings": {
-            "text": "Le kit VAURE · 49,90 € · Livraison suivie · 30 jours pour changer d'avis",
-            "link": "/#vp-boutique",
+            "text": "Accessoires de Pilates vendus à l'unité · Livraison suivie · 30 jours pour changer d'avis",
+            "link": "/#vp-pieces",
             "font": "var(--font-body--family)",
             "font_size": "0.75rem",
             "weight": "",

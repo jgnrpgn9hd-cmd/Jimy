@@ -1052,3 +1052,14 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - `sourcing_produits_numerotes.md` : n° 16 à 19 ajoutés (devis 07.12).
 - 13.12.2026 : l'utilisateur a envoyé une image de planche d'une autre marque (texte + visuels de programme autour). Recadrée sans le texte, en référence seulement (scratchpad, pas dans le dépôt ni sur le site). Nouveau prompt `images_a_creer/prompt_planche_gpt.md` pour une photo VAURE originale.
 - 13.12.2026 : 2e image d'une autre marque (pub avec une femme sur la planche) : pas utilisée ni retouchée (personne réelle + pub d'une autre marque). Prompt « photo d'ambiance avec la planche » ajouté dans prompt_planche_gpt.md.
+
+### 13.12.2026 — PLUS DE KIT : vente à l'unité seulement (« Oublie le kit on vend à l'unité »)
+- Pièces vendues : le cercle, les 3 bandes, la brique, le petit ballon, la planche 7 en 1. Handles Shopify à utiliser à la création : `le-cercle`, `les-3-bandes`, `la-brique`, `le-petit-ballon`, `la-planche-7-en-1`.
+- `snippets/vaure-pieces.liquid` réécrit : la collection, lit chaque produit via all_products[handle] → prix réel + lien si le produit existe, sinon « Bientôt » sans prix. Paramètres titre / intro / exclure / id.
+- Accueil : ouverture (texte « chaque pièce se vend seule », bouton « Voir la collection » → #vp-pieces), bandeau, constat, bénéfices, section #vp-boutique « Chaque pièce a son rôle. » + « Choisissez vos pièces. », bloc d'achat du kit supprimé, Léo, encart final, FAQ.
+- Fiche produit (`vaure-pilates-produit.liquid`) rendue générique : textes par handle (case), galerie = médias Shopify sinon pièce détourée + photo allongée, « En détail » par pièce, « Complétez votre pratique » (autres pièces), plus de « Dans la boîte » ni « Tapis non inclus ».
+- Vision : « 5 pièces », « Votre matériel VAURE, payé une seule fois » (plus de 49,90 €).
+- Menu, panier vide, histoire, journal, article, défi, recherche, pages (boutique vide), meta-tags, bandeau d'annonce (header-group) : plus de kit ni de 49,90 €, liens vers /#vp-pieces.
+- Preview local : `lq.py` (python-liquid) dans le scratchpad pour rendre la fiche produit par handle.
+- Non touché : le produit brouillon « Le kit VAURE » dans Shopify (consigne « ne mets aucun produit »), `vaure-seances.js`, `vaure-ajout-panier` (plus utilisé sur les pages actives).
+- Prix à l'unité : pas encore donnés par l'utilisateur.

@@ -1,7 +1,7 @@
 {%- comment -%}
   Pages intérieures au niveau de l'accueil (Jairo, 08/12 : « fait le site »).
   Bandeau aqua vivant en haut de chaque page (titre qui monte mot par mot, accessoires au trait qui flottent),
-  mêmes polices et couleurs du kit partout, cartes du journal, formulaire, boutique vide remplacée par « le kit arrive bientôt ».
+  mêmes polices et couleurs du kit partout, cartes du journal, formulaire, boutique vide remplacée par « la collection arrive bientôt ».
   Pas de photo. Ne touche ni l'accueil ni la page « Notre histoire » (elle a déjà son bandeau).
 {%- endcomment -%}
 {%- unless template.name == 'index' or template.name == 'product' -%}
@@ -12,7 +12,7 @@
     when 'collection', 'list-collections', 'search'
       assign vph_k = 'La boutique'
     when 'product'
-      assign vph_k = 'Le kit'
+      assign vph_k = 'La boutique'
     when 'cart'
       assign vph_k = 'Votre panier'
     else
@@ -155,10 +155,10 @@
       if (grid) {
         var box = document.createElement('div');
         box.className = 'vks';
-        box.innerHTML = '<div class="bx"><div><h2>Le kit VAURE.</h2><p class="p">49,90 €</p>' +
-          '<p class="t">Tout le nécessaire pour le Pilates à la maison, dans une seule couleur chocolat.</p>' +
-          '<div class="bt"><a class="p1" href="/products/kit-pilates-vaure">Voir le kit</a><a class="p2" href="/#vp-boutique">En savoir plus</a></div></div>' +
-          '<ul><li>Un petit ballon</li><li>Un cercle de Pilates</li><li>3 bandes en tissu</li><li>Une brique</li></ul></div>';
+        box.innerHTML = '<div class="bx"><div><h2>La collection VAURE.</h2><p class="p">Bientôt</p>' +
+          '<p class="t">Les accessoires du Pilates au sol, vendus un par un.</p>' +
+          '<div class="bt"><a class="p1" href="/#vp-pieces">Voir la collection</a><a class="p2" href="/#vp-boutique">En savoir plus</a></div></div>' +
+          '<ul><li>Le cercle</li><li>Les 3 bandes</li><li>La brique</li><li>Le petit ballon</li><li>La planche 7 en 1</li></ul></div>';
         var wrap = grid.closest('[id^="shopify-section"]') || grid;
         wrap.style.display = 'none';
         wrap.parentNode.insertBefore(box, wrap);

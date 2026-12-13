@@ -1,9 +1,9 @@
 {%- comment -%}
   Page d'un article du journal VAURE (créée le 12/12).
-  Retour au journal → titre → image → texte mis en forme (colonne de lecture) → encart kit → deux autres articles.
+  Retour au journal → titre → image → texte mis en forme (colonne de lecture) → encart collection → deux autres articles.
 {%- endcomment -%}
 {%- liquid
-  assign p_kit = 'vaure-photo-kit-salon.webp' | asset_url
+  assign p_kit = 'vaure-photo-tapis-roules.webp' | asset_url
   assign f1 = 'vaure-photo-allongee-blanc.webp' | asset_url
   assign f3 = 'vaure-photo-tapis-roules.webp' | asset_url
   assign mots = article.content | strip_html | split: ' ' | size
@@ -79,13 +79,13 @@
 
     <div class="var-tx">{{ article.content }}</div>
 
-    <a class="var-kit" href="/products/kit-pilates-vaure">
-      <div class="im"><img src="{{ p_kit }}" alt="Le kit VAURE posé sur un parquet" loading="lazy"></div>
+    <a class="var-kit" href="/#vp-pieces">
+      <div class="im"><img src="{{ p_kit }}" alt="Des tapis de sport roulés contre un mur" loading="lazy"></div>
       <div>
-        <small>Le kit VAURE</small>
+        <small>La collection VAURE</small>
         <b>Tout le matériel pour essayer chez vous.</b>
-        <p>Petit ballon, cercle, trois bandes et brique, dans une seule couleur chocolat. Tapis non inclus.</p>
-        <span class="bt">Découvrir le kit →</span>
+        <p>Cercle, bandes, brique, petit ballon, planche&nbsp;: chaque pièce se vend seule.</p>
+        <span class="bt">Voir la collection →</span>
       </div>
     </a>
 

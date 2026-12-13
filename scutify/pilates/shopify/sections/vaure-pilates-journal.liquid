@@ -1,6 +1,6 @@
 {%- comment -%}
   Page « Le journal » (liste des articles), créée le 12/12.
-  Ouverture → premier article en grand → autres articles en cartes → encart kit.
+  Ouverture → premier article en grand → autres articles en cartes → encart collection.
   Image : celle de l'article si elle existe, sinon une photo du thème (à remplacer par les photos que l'utilisateur va envoyer).
 {%- endcomment -%}
 {%- liquid
@@ -108,13 +108,13 @@
       {%- endif -%}
     {%- endpaginate -%}
 
-    <aside class="vjr-kit fv" aria-label="Le kit VAURE">
-      <div class="im"><img src="{{ f2 }}" alt="Le kit VAURE posé sur un parquet" loading="lazy"></div>
+    <aside class="vjr-kit fv" aria-label="La collection VAURE">
+      <div class="im"><img src="{{ f3 }}" alt="Des tapis de sport roulés contre un mur" loading="lazy"></div>
       <div class="tx">
-        <span class="tg" style="color:#A9D6D8">Le kit VAURE</span>
+        <span class="tg" style="color:#A9D6D8">La collection VAURE</span>
         <h2>Tout le matériel pour passer de la lecture à la pratique.</h2>
-        <p>Petit ballon, cercle, trois bandes et brique, dans une seule couleur chocolat. Tapis non inclus.</p>
-        <a class="bt" href="/products/kit-pilates-vaure">Découvrir le kit</a>
+        <p>Cercle, bandes, brique, petit ballon, planche&nbsp;: chaque pièce se vend seule.</p>
+        <a class="bt" href="/#vp-pieces">Voir la collection</a>
       </div>
     </aside>
   </div>
