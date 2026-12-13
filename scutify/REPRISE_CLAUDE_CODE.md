@@ -1095,3 +1095,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Sections : hero « Le mouvement, chez soi. » (photo pont-salon) → bandeau → « Revenir à l'essentiel » → collection 5 pièces (prix à venir sauf planche 119 €) → planche 7 en 1 à la place des « kits » (vente à l'unité) → expérience 3 photos → newsletter → footer.
 - Animations : apparition douce au défilement, léger zoom du hero, survol produit (zoom + bouton Voir).
 - À valider par l'utilisateur avant de reporter dans le thème 199816577406.
+- Même jour : l'utilisateur veut garder « les couleurs qu'on avait dit » → maquette repassée en blanc #FFFFFF + bleu-vert #174E5C, accent #5E9EA3, fonds clairs #F2F7F7 / #E4EEEF. (Version chocolat gardée seulement dans le scratchpad.)
