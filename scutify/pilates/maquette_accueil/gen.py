@@ -188,7 +188,7 @@ def head(title, desc, extra_css=''):
 <link rel="icon" href="{FAV}">
 <meta name="description" content="{html.escape(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>{BASE}{PROD}{EXTRA}{extra_css}</style>
 </head>
 <body>'''

@@ -1,0 +1,10 @@
+cercle: <svg viewBox="0 0 48 48" fill="none" stroke="#174E5C" stroke-width="1.6"><circle cx="24" cy="24" r="15"/><path d="M7 19v10M41 19v10"/><path d="M5 20h4v8H5zM39 20h4v8h-4z"/></svg>
+bandes: <svg viewBox="0 0 48 48" fill="none" stroke="#174E5C" stroke-width="1.6"><path d="M6 14h36M6 24h36M6 34h36"/><path d="M6 14c-3 0-3 5 0 5h36c3 0 3-5 0-5"/><path d="M10 29h28"/></svg>
+brique: <svg viewBox="0 0 48 48" fill="none" stroke="#174E5C" stroke-width="1.6"><path d="M6 20l14-8h22l-14 8z"/><path d="M6 20v16h22V20M28 36l14-8V12"/></svg>
+ballon: <svg viewBox="0 0 48 48" fill="none" stroke="#174E5C" stroke-width="1.6"><circle cx="24" cy="24" r="16"/><path d="M10 18c8 5 20 5 28 0"/></svg>
+planche: <svg viewBox="0 0 48 48" fill="none" stroke="#174E5C" stroke-width="1.6"><path d="M4 32l8-12h24l8 12z"/><path d="M16 26v-8M32 26v-8M14 18h4M30 18h4"/></svg>
+tapis: <svg viewBox="0 0 48 48" fill="none" stroke="#174E5C" stroke-width="1.6"><path d="M6 34h30"/><circle cx="38" cy="29" r="5"/><path d="M6 24h32"/></svg>
+livraison: <svg viewBox="0 0 48 48" fill="none" stroke="#174E5C" stroke-width="1.6"><path d="M4 14h24v20H4zM28 20h9l7 7v7H28"/><circle cx="12" cy="36" r="3"/><circle cx="36" cy="36" r="3"/></svg>
+retour: <svg viewBox="0 0 48 48" fill="none" stroke="#174E5C" stroke-width="1.6"><path d="M14 16H34a8 8 0 0 1 0 16H12"/><path d="M19 11l-6 5 6 5"/></svg>
+une-fois: <svg viewBox="0 0 48 48" fill="none" stroke="#174E5C" stroke-width="1.6"><path d="M6 14h36v22H6zM6 20h36"/><path d="M12 30h8"/></svg>
+question: <svg viewBox="0 0 48 48" fill="none" stroke="#174E5C" stroke-width="1.6"><path d="M6 8h36v26H22l-8 7v-7H6z"/><path d="M18 18h12M18 24h8"/></svg>
