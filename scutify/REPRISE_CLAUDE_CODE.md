@@ -1032,3 +1032,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - 2026-12-12 : 2 liens Alibaba reçus (n° 1601939863869 et 1602002610947) ; pages illisibles ici (french.alibaba.com hors réseau, version anglaise = page anti-robot, non contournée). Demande de référencement écrite : scutify/pilates/demande_referencement_alibaba.md (message pour les 2 produits + message si 2e fournisseur + traduction).
 - 2026-12-13 : aperçus à jour (vitrine_mobile_1..5, fiche_mobile_1..3, accueil et fiche ordi). Fiche produit : espace sous le bloc d'achat rétabli (.vpp .in écrasait le padding). Rien envoyé sur le site.
 - 2026-12-13 : 3 devis de sourcing reçus (Jairo d'Avico, 02/03/04-12) : 15 produits numérotés dans scutify/pilates/sourcing_produits_numerotes.md. Alerte : kit actuel pièce par pièce = 80,95 € livré (sans chevillères) > prix de vente 49,90 € ; quasi aucune pièce en chocolat. En attente du choix de l'utilisateur.
+
+### 13.12.2026 — Sourcing en images
+- `scutify/pilates/images_a_creer/sourcing_produits_numerotes.png` : planche des 15 produits numérotés (photos tirées des 3 PDF de sourcing, prix TTC livré).
+- `scutify/pilates/images_a_creer/sourcing_kit_n1_detail.png` : les 10 pièces du kit n°1 (noms associés aux photos d'après la liste du devis, à confirmer).
+- Rien mis sur le site, aucun produit Shopify touché. En attente des numéros choisis.
