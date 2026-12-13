@@ -1206,3 +1206,12 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Photos allongee-blanc, apaisement-tapis, dos-etire, gainage-vert : plus utilisées sur l'accueil.
 - Limite : aucune vraie photo du cercle, des bandes, de la brique ou du ballon en utilisation (les photos chocolat montrent d'anciens objets d'une autre couleur). À demander au fournisseur ou à faire soi-même.
 - Tests allp.js : aucune erreur. Artefact version 14. Sauvegarde : scratchpad index.before_vraies.html.
+
+## RÈGLE : aucune image générée par IA (demande de l'utilisateur, 13.12)
+- Vérification : les fichiers d'origine reçus (1206 px, envoyés depuis le téléphone) n'ont plus aucune métadonnée → impossible de prouver qu'ils ne sont pas IA. Les seules images marquées IA (C2PA ChatGPT) sont dans images_generees/ et images_a_creer/ (ancien kit), non utilisées dans la maquette.
+- Gardées (origine connue) : photos fournisseur des produits (piece-cercle, -bandes, -brique, -ballon, -planche-rose/-violet/-noir), photos Unsplash (allongee-blanc, dos-studio ; Unsplash interdit l'IA), et vaure-photo-accessoires-ensemble.webp (assemblage des photos fournisseur).
+- Retirées de la maquette et de l'artefact (origine non prouvée) : salon-soir, bande-cheville, fente-tapis, tapis-fauteuil, assise-mur, gainage-lateral (Freepik), repos-sol, etirement-brun, tapis-ombre, jambes-air, bande-tapis-vert, tapis-roule-brun, planche-salon, planche-bougies, gainage-vert, dos-etire, apaisement-tapis, vidéo studio.
+- Remplacements : ouverture = planche rose fournisseur ; bloc planche = planche violette ; fiches : bloc « même à 22 h » sans photo (EDPH vide) ; galerie planche sans photo salon ; Histoire = allongee-blanc / dos-studio / accessoires-ensemble ; Journal : article principal = accessoires-ensemble, 2 autres cartes sans image ; article : plus de couverture ; Contact : plus de photo.
+- Une photo ne revient que si l'utilisateur confirme qu'elle est réelle (prise par lui, fournisseur, ou banque d'images sans IA).
+- Thème Shopify EN LIGNE : contient encore d'anciens visuels IA (vaure-kit-*.webp, silhouette ChatGPT…) → à retirer au « envoie » (pas touché sans accord).
+- Tests allp.js : aucune erreur. Artefact version 15 (fichiers retirés aussi de l'artefact).

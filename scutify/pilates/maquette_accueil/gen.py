@@ -240,13 +240,8 @@ PRODUITS = [
        ey="Planche d'entraînement · Nouveau", lead="Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.",
        car=[('Dimensions','52 × 41 × 11,5 cm'),('Inclus','Corde de résistance'),('Coloris','Rose, violet ou noir')]),
 ]
-EDPH = {
-  'planche': ('vaure-photo-salon-soir.webp', 'Salon le soir, lumière douce derrière une plante'),
-  'bandes': ('vaure-photo-bande-cheville.webp', 'Bande élastique tendue autour de la cheville'),
-  'cercle': ('vaure-photo-fente-tapis.webp', 'Jambe en fente sur un tapis gris'),
-  'ballon': ('vaure-photo-tapis-fauteuil.webp', 'Tapis roulé posé contre un fauteuil'),
-  'brique': ('vaure-photo-assise-mur.webp', 'Femme assise au sol, main posée sur la jambe'),
-}
+# Photos d'ambiance retirées : origine non prouvée (risque d'image IA). Remettre seulement des photos réelles dont la source est connue.
+EDPH = {}
 # AVIS D'EXEMPLE : maquette uniquement. NE JAMAIS les envoyer sur Shopify (demande de l'utilisateur : à supprimer à la sortie).
 AVIS_EXEMPLE=[
  ('Camille','Paris',5,'Simple et bien fait',"Je l'utilise trois soirs par semaine dans le salon. Il se range en deux secondes, c'est exactement ce que je cherchais."),
@@ -360,7 +355,7 @@ def fiche(p):
     autres = ''.join(card(q, cls='pc rv') for q in PRODUITS if q['h']!=p['h'])
     dl = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k,v in p['car'])
     if p['h']=='planche':
-        imgs=[('Rose','vaure-photo-piece-planche-rose.webp','#E7B9C3'),('Violet','vaure-photo-piece-planche-violet.webp','#8E7CC3'),('Noir','vaure-photo-piece-planche-noir.webp','#1d1d1f'),('','vaure-photo-planche-salon.webp','')]
+        imgs=[('Rose','vaure-photo-piece-planche-rose.webp','#E7B9C3'),('Violet','vaure-photo-piece-planche-violet.webp','#8E7CC3'),('Noir','vaure-photo-piece-planche-noir.webp','#1d1d1f')]
     else:
         imgs=[('',p['ph'],'')]
     th = ''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" aria-label="{n or p["nom"]+' en situation'}"><img src="{A}{f}" alt=""></button>' for i,(n,f,c) in enumerate(imgs)) if len(imgs)>1 else ''
@@ -402,7 +397,7 @@ def fiche(p):
 </main>
 <section class="ed{'' if p['h'] in EDPH else ' ed0'}"><div class="w">
   {'<div class="ph rv"><img src="'+A+EDPH[p['h']][0]+'" alt="'+EDPH[p['h']][1]+'"></div>' if p['h'] in EDPH else ''}
-  <div class="rv"><h2>Quand vous voulez, <em>même à 22 h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
+  <div class="rv"><h2>Quand vous voulez, <em>même à 22&nbsp;h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
 </div></section>
 <section class="av" id="avis"><div class="w">
   <div class="rv"><h2>Vos avis <em>sur {p['nom'][0].lower()+p['nom'][1:]}.</em></h2>
@@ -449,12 +444,12 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
 <main>
 <section class="ph1"><div class="w rv"><h1>VAURE, le Pilates <em>chez soi.</em></h1></div></section>
 <div class="w hi">
-  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis"></div>
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée au sol en tenue blanche"></div>
     <div class="rv"><h2>La régularité <em>avant tout.</em></h2><p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p></div></div>
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
     <div class="rv"><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
   <blockquote class="rv">« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote>
-  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-repos-sol.webp" alt="Femme allongée sur le côté, au repos sur le sol"></div>
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-accessoires-ensemble.webp" alt="Le petit ballon, le cercle, la brique et les 3 bandes VAURE"></div>
     <div class="rv"><h2>Pourquoi <em>VAURE.</em></h2><p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
     <ul class="pr2"><li>Pas de promesse miracle : on parle de tonus, de posture et de bien-être.</li><li>Pas de faux avis, pas de fausse promotion, pas de faux compte à rebours.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul>
     <p style="margin-top:22px;font-family:var(--serif);font-size:22px;color:var(--choco)">Léo, fondateur de VAURE</p></div></div>
@@ -463,16 +458,16 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
 </main>''', on='his')
 
 # ---------- journal
-ARTS=[('debuter-pilates-maison','Débuter le Pilates à la maison : le guide simple',"Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.",'vaure-photo-etirement-brun.webp',4),
-('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique, planche : le rôle de chacun, expliqué simplement.",'vaure-photo-tapis-ombre.webp',5),
-('15-minutes-par-jour',"Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps","La régularité compte plus que l'intensité. Ce que disent les recommandations, et comment tenir.",'vaure-photo-jambes-air.webp',4)]
+ARTS=[('debuter-pilates-maison','Débuter le Pilates à la maison : le guide simple',"Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.",'vaure-photo-accessoires-ensemble.webp',4),
+('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique, planche : le rôle de chacun, expliqué simplement.",'',5),
+('15-minutes-par-jour',"Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps","La régularité compte plus que l'intensité. Ce que disent les recommandations, et comment tenir.",'',4)]
 u=ARTS[0]
-gr=''.join(f'<a class="ar2 rv" href="article.html"><div class="ph"><img src="{A}{i}" alt="" loading="lazy"></div><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for k,(h,t,r,i,m) in enumerate(ARTS[1:]))
+gr=''.join(f'<a class="ar2 rv" href="article.html"><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for k,(h,t,r,i,m) in enumerate(ARTS[1:]))
 page('journal.html','Le journal','Des conseils simples pour pratiquer le Pilates chez vous.',f'''
 <main>
 <section class="ph1"><div class="w rv"><h1>Lire, puis <em>pratiquer.</em></h1><p>Des conseils simples pour pratiquer le Pilates chez vous : bien commencer, comprendre le matériel, tenir sur la durée.</p></div></section>
 <div class="w jl">
-  <a class="une rv" href="article.html"><div class="ph"><img src="{A}{u[3]}" alt="Femme en étirement sur un tapis, lumière douce"></div><div><span class="mt">À lire en premier, {u[4]} min</span><h2>{u[1]}</h2><p>{u[2]}</p><span class="lien">Lire l'article</span></div></a>
+  <a class="une rv" href="article.html"><div class="ph"><img src="{A}{u[3]}" alt="Le petit ballon, le cercle, la brique et les 3 bandes VAURE"></div><div><span class="mt">À lire en premier, {u[4]} min</span><h2>{u[1]}</h2><p>{u[2]}</p><span class="lien">Lire l'article</span></div></a>
   <div class="gr">{gr}</div>
 </div>
 </main>''', on='jou')
@@ -480,8 +475,7 @@ page('journal.html','Le journal','Des conseils simples pour pratiquer le Pilates
 page('article.html',u[1],u[2],f'''
 <main>
 <section class="ph1"><div class="w rv"><h1 style="font-size:clamp(40px,5vw,68px);max-width:14em;margin:0 auto">Débuter le Pilates <em>à la maison.</em></h1><p>{u[2]}</p></div></section>
-<div class="w art"><div class="cv rv"><img src="{A}vaure-photo-bande-tapis-vert.webp" alt="Bande élastique, casque et boisson posés sur un tapis au soleil"></div>
-<article class="tx2">
+<div class="w art"><article class="tx2">
 <p>Le Pilates a une réputation : il faudrait être souple, déjà sportive, ou aller en studio. Ce n'est pas vrai. C'est justement une méthode faite pour commencer doucement.</p>
 <h2>1. Choisissez un endroit et une heure</h2><p>La place d'un tapis suffit : un coin du salon, de la chambre. Le plus important, c'est l'heure. Le matin avant le café, à midi, ou le soir avant le dîner : choisissez le moment que vous pouvez tenir tous les jours.</p>
 <h2>2. Commencez court</h2><p>15 minutes suffisent pour commencer. Une séance courte que vous faites vraiment vaut mieux qu'une heure que vous repoussez.</p>
@@ -536,7 +530,7 @@ page('contact.html','Contact','Une question avant ou après votre commande ? Éc
 <main>
 <section class="ph1"><div class="w rv"><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
 <div class="w ct2">
-  <div class="rv"><div class="ph cph"><img src="{A}vaure-photo-tapis-roule-brun.webp" alt="Tapis que l'on déroule avant la séance"></div><div class="ph0"><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div></div>
+  <div class="rv"><div class="ph0"><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div></div>
   <div class="rv"><form class="fm" onsubmit="return false">
     <label>Votre prénom<input type="text" autocomplete="given-name"></label>
     <label>Votre e-mail<input type="email" autocomplete="email"></label>
