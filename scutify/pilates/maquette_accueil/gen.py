@@ -142,6 +142,20 @@ EXTRA = '''
 .e404 .tx3 h1{font-size:52px;margin:10px 0 18px}
 .e404 .tx3 p{color:var(--doux);margin-bottom:30px;max-width:24em}
 .e404 .ph{overflow:hidden}
+
+/* sans photo (une image n'apparaît qu'une fois sur le site) */
+.ed.ed0 .w{grid-template-columns:1fr;text-align:center;max-width:760px}
+.ed.ed0 p{margin:22px auto 0}
+.hi .bl0{grid-template-columns:1fr;max-width:760px;margin-left:auto;margin-right:auto}
+.ty0{background:var(--creme);display:flex;align-items:flex-end;padding:26px 30px;border-top:3px solid var(--choco)}
+.ty0 span{font-family:var(--serif);font-size:110px;line-height:.8;color:var(--choco)}
+.jl .une .ty0 span{font-size:200px}
+.ph0{background:var(--creme);padding:50px;align-self:start}
+.ph0 h2{font-size:clamp(34px,3.4vw,48px);margin-bottom:18px}
+.ph0 p{color:var(--doux);font-size:16px}
+.e404{grid-template-columns:1fr;text-align:center}
+.e404 .tx3{align-items:center}.e404 .tx3 .btn{align-self:center!important}
+@media (max-width:900px){.ph0{padding:30px 22px}.ty0 span{font-size:80px}.jl .une .ty0 span{font-size:130px}}
 @media (max-width:900px){
   .ph1{padding:50px 0 34px}
   .flt{flex-direction:column;align-items:flex-start}
@@ -320,8 +334,8 @@ def fiche(p):
     </div>
   </div>
 </main>
-<section class="ed"><div class="w">
-  <div class="ph rv"><img src="{A}vaure-photo-salon-soir.webp" alt="Salon le soir, lumière douce derrière une plante"></div>
+<section class="ed{'' if p['h']=='planche' else ' ed0'}"><div class="w">
+  {'<div class="ph rv"><img src="'+A+'vaure-photo-salon-soir.webp" alt="Salon le soir, lumière douce derrière une plante"></div>' if p['h']=='planche' else ''}
   <div class="rv"><span class="ey">Chez vous</span><h2>Quand vous voulez, <em>même à 22 h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
 </div></section>
 <section class="cp col"><div class="w">
@@ -353,10 +367,10 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
 <div class="w hi">
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis"></div>
     <div class="rv"><span class="ey">01</span><h2>La régularité <em>avant tout.</em></h2><p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p></div></div>
-  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée au sol en tenue blanche"></div>
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
     <div class="rv"><span class="ey">02</span><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
   <blockquote class="rv">« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote>
-  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos qui s'étire au sol"></div>
+  <div class="bl bl0">
     <div class="rv"><span class="ey">03</span><h2>Pourquoi <em>VAURE.</em></h2><p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
     <ul class="pr2"><li>Pas de promesse miracle : on parle de tonus, de posture et de bien-être.</li><li>Pas de faux avis, pas de fausse promotion, pas de faux compte à rebours.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul>
     <p style="margin-top:22px;font-family:var(--serif);font-size:22px;color:var(--choco)">Léo, fondateur de VAURE</p></div></div>
@@ -369,12 +383,12 @@ ARTS=[('debuter-pilates-maison','Débuter le Pilates à la maison : le guide sim
 ('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique, planche : le rôle de chacun, expliqué simplement.",'vaure-photo-bande-tapis-vert.webp',5),
 ('15-minutes-par-jour',"Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps","La régularité compte plus que l'intensité. Ce que disent les recommandations, et comment tenir.",'vaure-photo-salon-soir.webp',4)]
 u=ARTS[0]
-gr=''.join(f'<a class="ar2 rv" href="article.html"><div class="ph"><img src="{A}{i}" alt=""></div><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for h,t,r,i,m in ARTS[1:])
+gr=''.join(f'<a class="ar2 rv" href="article.html"><div class="ph ty0"><span>{k+2:02d}</span></div><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for k,(h,t,r,i,m) in enumerate(ARTS[1:]))
 page('journal.html','Le journal','Des conseils simples pour pratiquer le Pilates chez vous.',f'''
 <main>
 <section class="ph1"><div class="w rv"><span class="ey">Le journal</span><h1>Lire, puis <em>pratiquer.</em></h1><p>Des conseils simples pour pratiquer le Pilates chez vous : bien commencer, comprendre le matériel, tenir sur la durée.</p></div></section>
 <div class="w jl">
-  <a class="une rv" href="article.html"><div class="ph"><img src="{A}{u[3]}" alt=""></div><div><span class="mt">À lire en premier · {u[4]} min</span><h2>{u[1]}</h2><p>{u[2]}</p><span class="lien">Lire l'article</span></div></a>
+  <a class="une rv" href="article.html"><div class="ph ty0"><span>01</span></div><div><span class="mt">À lire en premier · {u[4]} min</span><h2>{u[1]}</h2><p>{u[2]}</p><span class="lien">Lire l'article</span></div></a>
   <div class="gr">{gr}</div>
 </div>
 </main>''', on='jou')
@@ -382,7 +396,7 @@ page('journal.html','Le journal','Des conseils simples pour pratiquer le Pilates
 page('article.html',u[1],u[2],f'''
 <main>
 <section class="ph1"><div class="w rv"><span class="ey">Le journal · {u[4]} min de lecture</span><h1 style="font-size:clamp(40px,5vw,68px);max-width:14em;margin:0 auto">Débuter le Pilates <em>à la maison.</em></h1><p>{u[2]}</p></div></section>
-<div class="w art"><div class="cv rv"><img src="{A}{u[3]}" alt="Femme allongée au sol en tenue blanche"></div>
+<div class="w art"><div class="cv rv"><img src="{A}vaure-photo-bande-tapis-vert.webp" alt="Bande élastique, casque et boisson posés sur un tapis au soleil"></div>
 <article class="tx2">
 <p>Le Pilates a une réputation : il faudrait être souple, déjà sportive, ou aller en studio. Ce n'est pas vrai. C'est justement une méthode faite pour commencer doucement.</p>
 <h2>1. Choisissez un endroit et une heure</h2><p>La place d'un tapis suffit : un coin du salon, de la chambre. Le plus important, c'est l'heure. Le matin avant le café, à midi, ou le soir avant le dîner : choisissez le moment que vous pouvez tenir tous les jours.</p>
@@ -417,7 +431,7 @@ page('contact.html','Contact','Une question avant ou après votre commande ? Éc
 <main>
 <section class="ph1"><div class="w rv"><span class="ey">Contact</span><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
 <div class="w ct2">
-  <div class="ph rv"><img src="{A}vaure-photo-bande-tapis-vert.webp" alt="Bande élastique, casque et boisson posés sur un tapis au soleil"></div>
+  <div class="ph0 rv"><span class="ey">Notre engagement</span><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div>
   <div class="rv"><form class="fm" onsubmit="return false">
     <label>Votre prénom<input type="text" autocomplete="given-name"></label>
     <label>Votre e-mail<input type="email" autocomplete="email"></label>
@@ -468,7 +482,7 @@ page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section cla
 
 # ---------- 404
 page('404.html','Page introuvable','Cette page n\'existe pas.',f'''<main class="e404"><div class="tx3 rv"><span class="n">404</span><h1>Cette page <em>n'existe pas.</em></h1><p>Le lien est peut-être ancien. La collection, elle, est toujours là.</p><a class="btn" href="collection.html" style="align-self:flex-start">Voir la collection <span class="ar">→</span></a></div>
-<div class="ph"><img src="{A}vaure-photo-dos-studio.webp" alt=""></div></main>''')
+</main>''')
 # ---------- accueil : liens, menu mobile, panier latéral, pied de page communs
 s=open('index.html').read()
 if 'id="mm"' not in s:
