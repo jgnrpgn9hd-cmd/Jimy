@@ -1,0 +1,46 @@
+<section class="un" id="planche">
+  <div class="ph"><img id="unimg" src="{%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-planche-bougies.webp' | asset_url }}{%- endif -%}" alt="Planche 7 en 1 rose posée au sol, bougies sur le rebord de la fenêtre" loading="lazy"></div>
+  <div class="tx">
+    <h2 class="rv">{{ section.settings.titre }}</h2>
+    <p class="rv">{{ section.settings.texte }}</p>
+    <ul class="rv"><li><span>Dimensions</span><span>52 × 41 × 11,5 cm</span></li><li><span>Inclus</span><span>Corde de résistance</span></li><li><span>Paiement</span><span>Une seule fois</span></li></ul>
+    <div class="cl2 rv"><button class="on" style="background:#E7B9C3" data-c="Rose" data-i="{{ 'vaure-photo-piece-planche-rose.webp' | asset_url }}" aria-label="Rose"></button><button style="background:#8E7CC3" data-c="Violet" data-i="{{ 'vaure-photo-piece-planche-violet.webp' | asset_url }}" aria-label="Violet"></button><button style="background:#1d1d1f" data-c="Noir" data-i="{{ 'vaure-photo-piece-planche-noir.webp' | asset_url }}" aria-label="Noir"></button><b>Coloris : <span id="cn">Rose</span></b></div>
+    <div class="px rv">{% if section.settings.produit != blank %}{{ section.settings.produit.price | money }}{% else %}119&nbsp;€{% endif %}</div><small class="rv">Livraison suivie, 30 jours pour changer d'avis.</small>
+    <div class="rv">{% render 'vbo-ajout', produit: section.settings.produit, label: 'Ajouter au panier', cls: 'btn cl', id: 'unadd' %}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE planche à la une",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "La planche <em>7 en 1.</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Les poignées se placent dans les encoches pour changer la position des mains. Livrée avec une corde de résistance."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+    {
+      "type": "product",
+      "id": "produit",
+      "label": "Produit (planche)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE planche à la une"
+    }
+  ]
+}
+{% endschema %}

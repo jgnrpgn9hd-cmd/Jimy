@@ -1,0 +1,67 @@
+<section class="ig">
+  <div class="w">
+    <div class="top rv"><h2>{{ section.settings.titre }}</h2><a class="lien" href="{{ section.settings.lien | default: '#' }}">Suivre VAURE sur Instagram</a></div>
+  </div>
+  <div class="g6">
+    <a class="ph" href="{{ section.settings.lien | default: '#' }}"><img src="{%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-gainage-vert.webp' | asset_url }}{%- endif -%}" alt="" loading="lazy"></a>
+    <a class="ph" href="{{ section.settings.lien | default: '#' }}"><img src="{%- if section.settings.image_2 != blank -%}{{ section.settings.image_2 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-salon-soir.webp' | asset_url }}{%- endif -%}" alt="" loading="lazy"></a>
+    <a class="ph" href="{{ section.settings.lien | default: '#' }}"><img src="{%- if section.settings.image_3 != blank -%}{{ section.settings.image_3 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-fente-tapis.webp' | asset_url }}{%- endif -%}" alt="" loading="lazy"></a>
+    <a class="ph" href="{{ section.settings.lien | default: '#' }}"><img src="{%- if section.settings.image_4 != blank -%}{{ section.settings.image_4 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-planche-salon.webp' | asset_url }}{%- endif -%}" alt="" loading="lazy"></a>
+    <a class="ph" href="{{ section.settings.lien | default: '#' }}"><img src="{%- if section.settings.image_5 != blank -%}{{ section.settings.image_5 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-tapis-ombre.webp' | asset_url }}{%- endif -%}" alt="" loading="lazy"></a>
+    <a class="ph" href="{{ section.settings.lien | default: '#' }}"><img src="{%- if section.settings.image_6 != blank -%}{{ section.settings.image_6 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-repos-sol.webp' | asset_url }}{%- endif -%}" alt="" loading="lazy"></a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE Instagram",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Votre coin <em>Pilates.</em>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image 6"
+    },
+    {
+      "type": "url",
+      "id": "lien",
+      "label": "Lien Instagram"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE Instagram"
+    }
+  ]
+}
+{% endschema %}

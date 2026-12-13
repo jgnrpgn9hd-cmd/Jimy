@@ -1,0 +1,42 @@
+<section class="fd" id="fondateur">
+  <div class="w">
+    <div class="ph rv"><img src="{%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-assise-mur.webp' | asset_url }}{%- endif -%}" alt="Femme assise au sol, main posée sur la jambe" loading="lazy"></div>
+    <div>
+      <h2 class="rv">{{ section.settings.titre }}</h2>
+      <p class="rv">{{ section.settings.texte }}</p>
+      <p class="rv">En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. J'ai créé VAURE pour que le matériel soit chez vous, prêt quand vous l'êtes.</p>
+      <ul class="rv"><li>Pas de promesse miracle : tonus, posture, bien-être.</li><li>Pas de faux avis ni de fausse promotion.</li><li>Une vraie personne répond à vos questions.</li></ul>
+      <span class="sg rv">Léo, fondateur de VAURE</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE fondateur",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Bonjour, <em>moi c'est Léo.</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Le sport fait partie de ma vie depuis des années. Il m'a appris une chose : ce qui change vraiment les choses, c'est la régularité."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE fondateur"
+    }
+  ]
+}
+{% endschema %}

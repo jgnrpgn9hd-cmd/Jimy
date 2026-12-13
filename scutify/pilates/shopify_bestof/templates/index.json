@@ -1,0 +1,86 @@
+{
+  "sections": {
+    "vbo-annonce": {
+      "type": "vbo-annonce",
+      "settings": {}
+    },
+    "vbo-entete": {
+      "type": "vbo-entete",
+      "settings": {}
+    },
+    "vbo-ouverture": {
+      "type": "vbo-ouverture",
+      "settings": {}
+    },
+    "vbo-garanties": {
+      "type": "vbo-garanties",
+      "settings": {}
+    },
+    "vbo-manifeste": {
+      "type": "vbo-manifeste",
+      "settings": {}
+    },
+    "vbo-chiffre": {
+      "type": "vbo-chiffre",
+      "settings": {}
+    },
+    "vbo-collection": {
+      "type": "vbo-collection",
+      "settings": {}
+    },
+    "vbo-pour-qui": {
+      "type": "vbo-pour-qui",
+      "settings": {}
+    },
+    "vbo-etapes": {
+      "type": "vbo-etapes",
+      "settings": {}
+    },
+    "vbo-planche": {
+      "type": "vbo-planche",
+      "settings": {}
+    },
+    "vbo-fondateur": {
+      "type": "vbo-fondateur",
+      "settings": {}
+    },
+    "vbo-avis": {
+      "type": "vbo-avis",
+      "settings": {}
+    },
+    "vbo-faq": {
+      "type": "vbo-faq",
+      "settings": {}
+    },
+    "vbo-journal": {
+      "type": "vbo-journal",
+      "settings": {}
+    },
+    "vbo-instagram": {
+      "type": "vbo-instagram",
+      "settings": {}
+    },
+    "vbo-pied": {
+      "type": "vbo-pied",
+      "settings": {}
+    }
+  },
+  "order": [
+    "vbo-annonce",
+    "vbo-entete",
+    "vbo-ouverture",
+    "vbo-garanties",
+    "vbo-manifeste",
+    "vbo-chiffre",
+    "vbo-collection",
+    "vbo-pour-qui",
+    "vbo-etapes",
+    "vbo-planche",
+    "vbo-fondateur",
+    "vbo-avis",
+    "vbo-faq",
+    "vbo-journal",
+    "vbo-instagram",
+    "vbo-pied"
+  ]
+}

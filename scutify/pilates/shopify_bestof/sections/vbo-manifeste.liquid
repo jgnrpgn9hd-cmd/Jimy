@@ -1,0 +1,33 @@
+<section class="mf">
+  <div class="w">
+    <div>
+      <p class="gr rv">{{ section.settings.texte }}</p>
+      <div class="sig rv"><a class="btn cl" href="#collection">Commencer</a><a class="lien" href="/pages/pourquoi-vaure" style="color:#fff">Pourquoi VAURE</a></div>
+    </div>
+    <div class="ph rv"><img src="{%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-dos-etire.webp' | asset_url }}{%- endif -%}" alt="Femme de dos en étirement, bras tendus" loading="lazy"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE manifeste",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Vous déroulez le tapis entre deux réunions, ou le soir, une fois la maison calme. Vingt minutes rien que pour vous. Pas besoin d'un studio pour ça, seulement du bon matériel à portée de main."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE manifeste"
+    }
+  ]
+}
+{% endschema %}

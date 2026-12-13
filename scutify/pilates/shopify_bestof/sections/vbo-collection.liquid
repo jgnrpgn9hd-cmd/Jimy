@@ -1,0 +1,39 @@
+<section class="col" id="collection">
+  <div class="w">
+    <div class="top rv"><h2>{{ section.settings.titre }}</h2><p>{{ section.settings.texte }}</p></div>
+    <div class="flt rv" role="tablist">
+      <button class="on" data-f="tout">Tout</button><button data-f="debut">Pour débuter</button><button data-f="force">Pour plus de résistance</button><button data-f="planche">La planche</button>
+    </div>
+    <div class="grid" id="grid">{% render 'vbo-cartes', mode: 'grille', collection: section.settings.collection %}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE collection",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "La <em>collection.</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Chaque accessoire se vend seul. Prenez seulement ce qui vous manque."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection (sinon les 5 accessoires)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE collection"
+    }
+  ]
+}
+{% endschema %}

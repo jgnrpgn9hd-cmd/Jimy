@@ -1,0 +1,31 @@
+<section class="av">
+  <div class="w">
+    <div class="top rv"><div><h2>{{ section.settings.titre }}</h2></div><p>{{ section.settings.texte }}</p></div>
+    <p class="vide" style="color:var(--doux);font-size:17px;max-width:34em">Les premiers avis seront publiés ici après les premières commandes. Ils viendront tous de clientes qui ont commandé, sans modification.</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE avis",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Elles en <em>parlent.</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Chaque avis vient d'une cliente qui a commandé. Nous les affichons tous, sans les modifier."
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE avis"
+    }
+  ]
+}
+{% endschema %}

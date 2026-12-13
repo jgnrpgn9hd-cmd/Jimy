@@ -1,0 +1,52 @@
+<section class="hero">
+  {%- if section.settings.video != blank -%}{{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '2000x' }}{%- else -%}<img class="po" src="{{ 'vaure-studio-poster.jpg' | asset_url }}" alt="" fetchpriority="high">{%- endif -%}
+  <div class="w">
+    <h1 class="rv">{{ section.settings.titre }}</h1>
+    <p class="rv">{{ section.settings.texte }}</p>
+    <div class="bt rv"><a class="btn cl" href="#collection">Voir les accessoires</a><a class="btn ln" href="#planche">Découvrir la planche</a></div>
+  </div>
+  <div class="fc rv">
+    <div class="ph"><img src="{%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-piece-planche-rose.webp' | asset_url }}{%- endif -%}" alt="La planche 7 en 1 rose"></div>
+    <div><b>La planche 7 en 1</b><small>52 × 41 × 11,5 cm, 3 coloris</small><div class="row"><span>{% if section.settings.produit != blank %}{{ section.settings.produit.price | money }}{% else %}119&nbsp;€{% endif %}</span>{% render 'vbo-ajout', produit: section.settings.produit, label: 'Ajouter', cls: '' %}</div></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE ouverture",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Le Pilates, <em>chez vous.</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Les accessoires d'un cours de Pilates au sol, choisis un par un. Vous les payez une fois, ils restent chez vous."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Vidéo de fond"
+    },
+    {
+      "type": "product",
+      "id": "produit",
+      "label": "Produit de la carte (planche)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE ouverture"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+<section class="cm">
+  <div class="w">
+    <div class="top rv"><h2>{{ section.settings.titre }}</h2><p>{{ section.settings.texte }}</p></div>
+    <div class="g3">
+      <div class="st rv"><div class="ph"><img src="{%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-accessoires-ensemble.webp' | asset_url }}{%- endif -%}" alt="Le petit ballon, le cercle, la brique et les 3 bandes" loading="lazy"></div><div class="t"><h3>Choisissez.</h3><p>Un seul accessoire ou plusieurs, selon ce que vous avez déjà.</p></div></div>
+      <div class="st rv"><div class="ph"><img src="{%- if section.settings.image_2 != blank -%}{{ section.settings.image_2 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-apaisement-tapis.webp' | asset_url }}{%- endif -%}" alt="Femme assise en tailleur sur un tapis" loading="lazy"></div><div class="t"><h3>Installez-vous.</h3><p>Un coin du salon ou de la chambre suffit.</p></div></div>
+      <div class="st rv"><div class="ph"><img src="{%- if section.settings.image_3 != blank -%}{{ section.settings.image_3 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-bande-cheville.webp' | asset_url }}{%- endif -%}" alt="Bande élastique autour de la cheville" loading="lazy"></div><div class="t"><h3>Pratiquez.</h3><p>Quinze minutes, à l'heure qui vous va.</p></div></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE étapes",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Simple, <em>vraiment.</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "De la commande à la première séance."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE étapes"
+    }
+  ]
+}
+{% endschema %}

@@ -1251,3 +1251,11 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Panier en tiroir, barre d'achat collante sur téléphone. Chaque photo d'ambiance utilisée une seule fois. Règles anti « site IA » respectées.
 - Tests : aucune erreur JS, aucun débordement (ordi 1440 et téléphone 390), panier et filtre OK.
 - Artefact séparé : https://claude.ai/artifact/URkBoKFzV31S86dGhsTZHn (bundle scratchpad/bestof).
+
+## « Envoie » : maquette best-of → thème Shopify (bloqué par le connecteur)
+- Le connecteur Shopify répond « requires additional permissions » : l'utilisateur doit le reconnecter (claude.ai/customize/connectors) puis ouvrir une nouvelle session.
+- En attendant, tout est prêt dans `scutify/pilates/shopify_bestof/` (voir LISEZMOI.md) : 16 sections `vbo-*`, 4 snippets, `templates/index.json`, liste de 28 images.
+  Générateur : `maquette_bestof/to_shopify.py`. Rendu Liquid vérifié en local (python-liquid, rendu `maquette_bestof/rendu_shopify.html`) : aucune erreur, aucun débordement, ordi + téléphone.
+- Choix : pas d'avis d'exemple sur Shopify (message honnête à la place) ; notes de maquette retirées ; faux panier remplacé par le vrai panier Shopify (/cart/add) quand un produit est choisi, sinon lien vers /collections/all ; newsletter = formulaire client Shopify (tag newsletter) ; prix en `| money` si produit choisi.
+- Maquette : menu téléphone (bouton ≡) réparé. Artefact best-of version 2.
+- Reste à faire au prochain accès Shopify : copier les fichiers dans le thème 199816577406, envoyer les images, vérifier les liens de pages, capture d'écran ordi/téléphone, commit ; corriger le lien « Le kit VAURE, 49,90 € » du menu vaure-pilates et la flèche de la page « Suivre ma commande ».
