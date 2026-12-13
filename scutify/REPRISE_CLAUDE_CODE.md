@@ -1051,3 +1051,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Aucun produit Shopify créé, rien envoyé sur le site.
 - `sourcing_produits_numerotes.md` : n° 16 à 19 ajoutés (devis 07.12).
 - 13.12.2026 : l'utilisateur a envoyé une image de planche d'une autre marque (texte + visuels de programme autour). Recadrée sans le texte, en référence seulement (scratchpad, pas dans le dépôt ni sur le site). Nouveau prompt `images_a_creer/prompt_planche_gpt.md` pour une photo VAURE originale.
+- 13.12.2026 : 2e image d'une autre marque (pub avec une femme sur la planche) : pas utilisée ni retouchée (personne réelle + pub d'une autre marque). Prompt « photo d'ambiance avec la planche » ajouté dans prompt_planche_gpt.md.

@@ -17,3 +17,21 @@ Pas de personne. Format 4:5, très net, pas d'effet 3D ni de rendu plastique.
 
 Variante fond uni (pour la carte de l'accueil) : remplacer le décor par
 « sur un fond blanc cassé uni, ombre douce sous l'objet ».
+
+---
+
+# Prompt GPT : photo d'ambiance avec la planche (femme en séance)
+
+Inspiré de la pose seulement (à quatre pattes, jambe tendue en arrière avec la corde).
+Pas de personne réelle copiée, pas de texte sur l'image.
+
+```
+Photo lifestyle réaliste, lumière naturelle de fin d'après-midi, dans un salon clair et épuré
+(parquet clair, murs blancs, une chaise en bouclette crème, une plante). Une femme d'une trentaine
+d'années, cheveux châtains attachés, en brassière et legging bleu pétrole #174E5C, fait un exercice
+de Pilates sur une planche d'entraînement noire mate posée au sol : à quatre pattes, les mains sur
+les poignées de la planche, une jambe tendue vers l'arrière et vers le haut, tenue par une corde
+de résistance accrochée à la planche. Visage de profil, concentré et calme, pas de pose publicitaire.
+Aucun logo, aucun texte, aucune marque. Cadrage horizontal 3:2, appareil photo plein format, 35 mm,
+grain léger, couleurs naturelles, pas de rendu 3D ni de peau lissée.
+```
