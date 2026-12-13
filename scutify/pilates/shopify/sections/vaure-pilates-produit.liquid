@@ -59,7 +59,7 @@
   .vpp-price span{font-size:14.5px;color:var(--c2)}
   .vpp-box{margin:26px 0 0}
   .vpp-box small{display:block;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c2);margin-bottom:12px}
-  .vpp-box ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .vpp-box ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .vpp-box li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--ln);border-radius:12px;font-size:14px;line-height:1.25;color:var(--c)}
   .vpp-box li i{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
   .vpp-box li i img{max-width:100%!important;max-height:100%;width:auto;height:auto;object-fit:contain}
@@ -96,7 +96,7 @@
   .vpp-hd p{margin:0;font-size:17px;line-height:1.6;color:var(--c2);max-width:440px}
 
   /* pièces */
-  .vpp-pcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+  .vpp-pcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
   .vpp-pcs li{background:var(--bg2);border-radius:22px;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column}
   .vpp-pcs .im{height:clamp(160px,17vw,240px);display:flex;align-items:center;justify-content:center;gap:8%;margin-bottom:22px}
   .vpp-pcs .im img{max-height:100%;max-width:78%!important;width:auto;height:auto;object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -202,18 +202,14 @@
           <li><button type="button" data-g="2" aria-label="Le cercle"><img src="{{ i_cercle }}" alt="" loading="lazy"></button></li>
           <li><button type="button" data-g="3" aria-label="Les bandes"><img src="{{ i_taupe }}" alt="" loading="lazy"></button></li>
           <li><button type="button" data-g="4" aria-label="La brique"><img src="{{ i_brique }}" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-g="5" aria-label="Les sliders"><img src="{{ i_sliders }}" alt="" loading="lazy"></button></li>
-          <li><button type="button" data-g="6" aria-label="Les poids de chevilles"><img src="{{ i_rouleau }}" alt="" loading="lazy"></button></li>
-          <li><button type="button" class="ph" data-g="7" aria-label="En séance"><img src="{{ p_allongee }}" alt="" loading="lazy"></button></li>
+          <li><button type="button" class="ph" data-g="5" aria-label="En séance"><img src="{{ p_allongee }}" alt="" loading="lazy"></button></li>
         </ul>
         <div class="vpp-main">
-          <figure class="on"><img src="{{ p_kit }}" alt="Le kit VAURE posé sur un parquet : petit ballon, cercle, brique, trois bandes en tissu, deux sliders et deux poids de chevilles" width="1122" height="1402" fetchpriority="high"><figcaption>Le kit au complet</figcaption></figure>
+          <figure class="on"><img src="{{ p_kit }}" alt="Le kit VAURE posé sur un parquet : petit ballon, cercle, brique et trois bandes en tissu" width="1122" height="1402" fetchpriority="high"><figcaption>Le kit au complet</figcaption></figure>
           <figure class="cut"><img src="{{ i_ballon }}" alt="Le petit ballon chocolat" loading="lazy"><figcaption>Le petit ballon · 25 cm</figcaption></figure>
           <figure class="cut"><img src="{{ i_cercle }}" alt="Le cercle de Pilates chocolat" loading="lazy"><figcaption>Le cercle · 38 cm</figcaption></figure>
           <figure class="cut bd"><img src="{{ i_choco }}" alt="Bande en tissu chocolat" loading="lazy"><img src="{{ i_taupe }}" alt="Bande en tissu taupe" loading="lazy"><img src="{{ i_creme }}" alt="Bande en tissu crème" loading="lazy"><figcaption>Les 3 bandes en tissu</figcaption></figure>
           <figure class="cut"><img src="{{ i_brique }}" alt="La brique crème" loading="lazy"><figcaption>La brique · 22,8 × 15,2 × 7,2 cm</figcaption></figure>
-          <figure class="cut"><img src="{{ i_sliders }}" alt="Les deux sliders chocolat" loading="lazy"><figcaption>Les sliders · la paire</figcaption></figure>
-          <figure class="cut"><img src="{{ i_rouleau }}" alt="Les poids de chevilles chocolat" loading="lazy"><figcaption>Les poids de chevilles · la paire</figcaption></figure>
           <figure><img src="{{ p_allongee }}" alt="Une femme allongée au sol en tenue de sport blanche, genoux pliés" loading="lazy" style="object-position:50% 85%"><figcaption>Quinze minutes, chez vous</figcaption></figure>
           <button type="button" class="nv p" aria-label="Photo précédente">←</button><button type="button" class="nv n" aria-label="Photo suivante">→</button>
         </div>
@@ -235,8 +231,6 @@
           <li><i><img src="{{ i_cercle }}" alt="" loading="lazy"></i><span><b>1</b>cercle</span></li>
           <li><i><img src="{{ i_taupe }}" alt="" loading="lazy"></i><span><b>3</b>bandes en tissu</span></li>
           <li><i><img src="{{ i_brique }}" alt="" loading="lazy"></i><span><b>1</b>brique</span></li>
-          <li><i><img src="{{ i_sliders }}" alt="" loading="lazy"></i><span><b>2</b>sliders</span></li>
-          <li><i><img src="{{ i_rouleau }}" alt="" loading="lazy"></i><span><b>2</b>poids de chevilles</span></li>
         </ul>
       </div>
 
@@ -266,8 +260,6 @@
             <dt>Cercle</dt><dd>38 cm, deux poignées</dd>
             <dt>Bandes en tissu</dt><dd>3 tensions différentes : chocolat, taupe, crème</dd>
             <dt>Brique</dt><dd>22,8 × 15,2 × 7,2 cm, 180 g</dd>
-            <dt>Sliders</dt><dd>La paire</dd>
-            <dt>Poids de chevilles</dt><dd>La paire, se fixent autour des chevilles</dd>
           </dl>
         </div></details>
         {%- if product.description != blank -%}<details><summary>Description</summary><div class="bd">{{ product.description }}</div></details>{%- endif -%}
@@ -286,8 +278,6 @@
         <li class="fv" style="--d:.06s"><div class="im"><img src="{{ i_cercle }}" alt="Le cercle de Pilates" loading="lazy"></div><div class="hd"><h3>Le cercle</h3><span>38 cm</span></div><p>Vous le serrez, il résiste. Entre les mains pour les bras, entre les cuisses pour l'intérieur des jambes.</p><small>Deux poignées</small></li>
         <li class="fv" style="--d:.12s"><div class="im bd"><img src="{{ i_choco }}" alt="" loading="lazy"><img src="{{ i_taupe }}" alt="" loading="lazy"><img src="{{ i_creme }}" alt="" loading="lazy"></div><div class="hd"><h3>Les 3 bandes</h3><span>tissu</span></div><p>Trois tensions pour avancer à votre rythme. En tissu, elles restent en place et ne roulent pas sur la peau.</p><small>Chocolat, taupe, crème</small></li>
         <li class="fv"><div class="im"><img src="{{ i_brique }}" alt="La brique" loading="lazy"></div><div class="hd"><h3>La brique</h3><span>180 g</span></div><p>Elle rapproche le sol de vous. Idéale quand vous débutez, pour tenir une posture sans forcer.</p><small>22,8 × 15,2 × 7,2 cm</small></li>
-        <li class="fv" style="--d:.06s"><div class="im"><img src="{{ i_sliders }}" alt="Les sliders" loading="lazy"></div><div class="hd"><h3>Les sliders</h3><span>la paire</span></div><p>Sous les mains ou sous les pieds, ils glissent au sol. Les mouvements deviennent lents, contrôlés, et beaucoup plus intenses.</p><small>Vendus par deux</small></li>
-        <li class="fv" style="--d:.12s"><div class="im"><img src="{{ i_rouleau }}" alt="Les poids de chevilles" loading="lazy"></div><div class="hd"><h3>Les poids de chevilles</h3><span>la paire</span></div><p>Fixés au bas des jambes, ils ajoutent un peu de charge. Les mêmes mouvements deviennent plus intenses pour les fessiers et les cuisses.</p><small>Un pour chaque cheville</small></li>
       </ul>
     </div>
   </section>

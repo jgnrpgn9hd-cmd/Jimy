@@ -1037,3 +1037,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - `scutify/pilates/images_a_creer/sourcing_produits_numerotes.png` : planche des 15 produits numérotés (photos tirées des 3 PDF de sourcing, prix TTC livré).
 - `scutify/pilates/images_a_creer/sourcing_kit_n1_detail.png` : les 10 pièces du kit n°1 (noms associés aux photos d'après la liste du devis, à confirmer).
 - Rien mis sur le site, aucun produit Shopify touché. En attente des numéros choisis.
+
+### 13.12.2026 — Kit réduit à 4 pièces (choix de l'utilisateur : n° 2, 3, 4, 5 du sourcing)
+- Nouveau contenu du kit : 1 cercle 38 cm, 3 bandes en tissu, 1 brique, 1 petit ballon 25 cm. Sliders et poids de chevilles retirés.
+- Fichiers modifiés (en local seulement, rien envoyé sur Shopify) : accueil (kit pièce par pièce 4 pièces, « Quatre pièces », texte géant, carte journal), produit (galerie 6 photos, « Dans la boîte » 4 cases en 2 colonnes, cartes en 4 colonnes, détail du kit), panier, boutique, journal, article, défi (semaine 3 et 4 sans sliders), vaure-pages, meta-tags, vaure-kit-composition (2 images retirées, cadre carré).
+- Reste à adapter : la page séances (`assets/vaure-seances.js` : exercices avec sliders et rouleau), la photo du kit (`vaure-photo-kit-salon.webp` montre encore sliders + cylindre).
+- Alerte prix : 22,02 + 17,92 + 14,72 + 12,68 = 67,34 € TTC à l'unité, au-dessus du prix de vente 49,90 €. Couleurs du sourcing : pas de chocolat pour ces 4 produits.
