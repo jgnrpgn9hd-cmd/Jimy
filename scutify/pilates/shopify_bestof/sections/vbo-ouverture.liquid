@@ -6,7 +6,7 @@
     <div class="bt rv"><a class="btn cl" href="#collection">Voir les accessoires</a><a class="btn ln" href="#planche">Découvrir la planche</a></div>
   </div>
   <div class="fc rv">
-    <div class="ph"><img src="{%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-piece-planche-rose.webp' | asset_url }}{%- endif -%}" alt="La planche 7 en 1 rose"></div>
+    <div class="ph"><img {%- if section.settings.image_1 != blank -%}src="{{ section.settings.image_1 | image_url: width: 1200 }}" srcset="{{ section.settings.image_1 | image_url: width: 400 }} 400w, {{ section.settings.image_1 | image_url: width: 800 }} 800w, {{ section.settings.image_1 | image_url: width: 1200 }} 1200w, {{ section.settings.image_1 | image_url: width: 1800 }} 1800w" sizes="(max-width: 749px) 100vw, 50vw" width="{{ section.settings.image_1.width }}" height="{{ section.settings.image_1.height }}"{%- else -%}src="{{ 'vaure-photo-piece-planche-rose.webp' | asset_url }}"{%- endif -%} alt="La planche 7 en 1 rose"></div>
     <div><b>La planche 7 en 1</b><small>52 × 41 × 11,5 cm, 3 coloris</small><div class="row"><span>{% if section.settings.produit != blank %}{{ section.settings.produit.price | money }}{% else %}119&nbsp;€{% endif %}</span>{% render 'vbo-ajout', produit: section.settings.produit, label: 'Ajouter', cls: '' %}</div></div>
   </div>
 </section>

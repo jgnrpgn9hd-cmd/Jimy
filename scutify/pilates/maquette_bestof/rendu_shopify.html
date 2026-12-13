@@ -12,7 +12,7 @@
 <style>
 .shopify-section-group-header-group,.shopify-section-group-footer-group,#shopify-section-header,#shopify-section-footer{display:none!important}
 
-:root{--bleu:#174E5C;--bleu2:#123F4A;--accent:#5E9EA3;--lagon:#3FA3A9;--brume:#E4EEEF;--ecume:#F2F7F7;--blanc:#fff;--encre:#1D3A42;--doux:#5B7479;--trait:#D6E5E7;--serif:"Instrument Serif",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+:root{--bleu:#174E5C;--bleu2:#123F4A;--accent:#5E9EA3;--lagon:#3FA3A9;--lagont:#2B868C;--brume:#E4EEEF;--ecume:#F2F7F7;--blanc:#fff;--encre:#1D3A42;--doux:#5B7479;--trait:#D6E5E7;--serif:"Instrument Serif",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--blanc);color:var(--encre);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -22,7 +22,12 @@ button{font:inherit;cursor:pointer}
 .w{max-width:1320px;margin:0 auto;padding:0 40px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;color:var(--bleu)}
 h2{font-size:clamp(36px,4.4vw,64px)}
-h2 em,h1 em{font-style:italic;color:var(--lagon)}
+h2 em,h1 em{font-style:italic;color:var(--lagont)}
+.hero h1 em{white-space:nowrap}
+.saut{position:absolute;left:12px;top:-60px;z-index:100;background:var(--bleu);color:#fff;padding:10px 16px;font-size:14px}
+.saut:focus{top:12px}
+:focus-visible{outline:2px solid var(--lagont);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--bleu);color:#fff;border:1px solid var(--bleu);padding:17px 30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:background .3s,color .3s,transform .3s}
 .btn:hover{background:var(--bleu2)}
 .btn.cl{background:#fff;color:var(--bleu);border-color:#fff}
@@ -109,7 +114,7 @@ section,footer.pd,.ann{position:relative}
 .pb .big{font-family:var(--serif);font-size:clamp(84px,9vw,150px);line-height:.9;color:var(--bleu)}
 .pb h2{font-size:clamp(30px,3vw,44px);margin:18px 0 22px}
 .pb p{color:var(--doux);max-width:30em}
-.pb .so{font-size:12.5px;color:var(--doux);margin:18px 0 30px;opacity:.85}
+.pb .so{font-size:12.5px;color:var(--doux);margin:18px 0 30px}
 .pb .ph{min-height:100%}
 
 /* 7. collection */
@@ -227,15 +232,16 @@ section,footer.pd,.ann{position:relative}
 .nl{background:var(--brume);padding:90px 0}
 .nl .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .nl h2{font-size:clamp(34px,3.6vw,52px)}
-.nl p{color:var(--doux);margin-top:12px}
+.nl p{color:#4A6166;margin-top:12px}
 .nl form{display:flex;border-bottom:1px solid var(--bleu)}
+.nl form:focus-within{border-bottom-width:2px}
 .nl input{flex:1;border:0;background:transparent;padding:18px 0;font:inherit;font-size:17px;color:var(--encre);outline:0}
 .nl form button{background:none;border:0;color:var(--bleu);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.nl small{display:block;color:var(--doux);font-size:13px;margin-top:12px}
+.nl small{display:block;color:#4A6166;font-size:13px;margin-top:12px}
 .nl .ok{display:none;color:var(--bleu);margin-top:12px}
 footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;overflow:hidden}
 .pd .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:70px}
-.pd h4{font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9CCBCE;margin-bottom:20px}
+.pd .ft{font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9CCBCE;margin-bottom:20px}
 .pd ul{list-style:none}
 .pd li{margin-bottom:11px;font-size:15px}
 .pd li a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
@@ -337,7 +343,7 @@ var bm=document.getElementById('bmega');if(bm)bm.onclick=function(){document.get
 // menu téléphone
 var bg=document.querySelector('.burg');if(bg)bg.onclick=function(){document.getElementById('hd').classList.toggle('mm')};
 // filtres
-document.querySelectorAll('.flt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.flt button').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;document.querySelectorAll('#grid .pc').forEach(function(c){c.classList.toggle('cache',f!=='tout'&&c.dataset.f.indexOf(f)<0)})}});
+document.querySelectorAll('.flt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.flt button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});var f=b.dataset.f;document.querySelectorAll('#grid .pc').forEach(function(c){c.classList.toggle('cache',f!=='tout'&&c.dataset.f.indexOf(f)<0)})}});
 // coloris planche
 var cs=document.querySelectorAll('.cl2 button'),img=document.getElementById('unimg');
 cs.forEach(function(b){b.onclick=function(){cs.forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('cn').textContent=b.dataset.c;img.src=b.dataset.i;img.alt='La planche 7 en 1 '+b.dataset.c.toLowerCase();var v=document.querySelector('#unadd [name=id]');if(v&&window.VBO_VAR&&VBO_VAR[b.dataset.c])v.value=VBO_VAR[b.dataset.c]}});
@@ -378,7 +384,7 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
     <div class="bt rv"><a class="btn cl" href="#collection">Voir les accessoires</a><a class="btn ln" href="#planche">Découvrir la planche</a></div>
   </div>
   <div class="fc rv">
-    <div class="ph"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt="La planche 7 en 1 rose"></div>
+    <div class="ph"><imgsrc="../shopify/assets/vaure-photo-piece-planche-rose.webp"alt="La planche 7 en 1 rose"></div>
     <div><b>La planche 7 en 1</b><small>52 × 41 × 11,5 cm, 3 coloris</small><div class="row"><span>119&nbsp;€</span><a class="" href="/collections/all" style="display:inline-flex;align-items:center;justify-content:center;background:var(--bleu);color:#fff;padding:9px 13px;font-size:11px;letter-spacing:.14em;text-transform:uppercase">Ajouter</a></div></div>
   </div>
 </section>
@@ -402,7 +408,7 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
       <p class="gr rv">Vous déroulez le tapis entre deux réunions, ou le soir, une fois la maison calme. Vingt minutes rien que pour vous. Pas besoin d'un studio pour ça, seulement du bon matériel à portée de main.</p>
       <div class="sig rv"><a class="btn cl" href="#collection">Commencer</a><a class="lien" href="/pages/pourquoi-vaure" style="color:#fff">Pourquoi VAURE</a></div>
     </div>
-    <div class="ph rv"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="Femme de dos en étirement, bras tendus" loading="lazy"></div>
+    <div class="ph rv"><imgsrc="../shopify/assets/vaure-photo-dos-etire.webp"alt="Femme de dos en étirement, bras tendus" loading="lazy"></div>
   </div>
 </section>
 
@@ -417,7 +423,7 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
         <span class="so">Sources : Santé publique France, Baromètre 2021 ; OMS, lignes directrices 2020.</span>
         <div><a class="btn" href="#collection">Voir les accessoires</a></div>
       </div>
-      <div class="ph"><img src="../shopify/assets/vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis" loading="lazy"></div>
+      <div class="ph"><imgsrc="../shopify/assets/vaure-photo-gainage-lateral.webp"alt="Femme en gainage latéral sur un tapis" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -426,8 +432,8 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
 <div id="shopify-section-vbo-collection" class="shopify-section"><section class="col" id="collection">
   <div class="w">
     <div class="top rv"><h2>La <em>collection.</em></h2><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div>
-    <div class="flt rv" role="tablist">
-      <button class="on" data-f="tout">Tout</button><button data-f="debut">Pour débuter</button><button data-f="force">Pour plus de résistance</button><button data-f="planche">La planche</button>
+    <div class="flt rv" role="group" aria-label="Filtrer la collection">
+      <button class="on" aria-pressed="true" data-f="tout">Tout</button><button aria-pressed="false" data-f="debut">Pour débuter</button><button aria-pressed="false" data-f="force">Pour plus de résistance</button><button aria-pressed="false" data-f="planche">La planche</button>
     </div>
     <div class="grid" id="grid"><div class="pc rv" data-f="debut"><div class="im"><a href="/collections/all" class="ph"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Le cercle" loading="lazy"></a></div><h3>Le cercle</h3><div class="d">38 cm, deux poignées</div><div class="pr"><span style="color:var(--doux)">Prix à venir</span></div></div><div class="pc rv" data-f="force"><div class="im"><a href="/collections/all" class="ph"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Les 3 bandes" loading="lazy"></a></div><h3>Les 3 bandes</h3><div class="d">Légère, moyenne, forte</div><div class="pr"><span style="color:var(--doux)">Prix à venir</span></div></div><div class="pc rv" data-f="debut"><div class="im"><a href="/collections/all" class="ph"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="La brique" loading="lazy"></a></div><h3>La brique</h3><div class="d">22,8 × 15,2 × 7,2 cm, 180 g</div><div class="pr"><span style="color:var(--doux)">Prix à venir</span></div></div><div class="pc rv" data-f="debut force"><div class="im"><a href="/collections/all" class="ph"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="Le petit ballon" loading="lazy"></a></div><h3>Le petit ballon</h3><div class="d">25 cm, tube de gonflage inclus</div><div class="pr"><span style="color:var(--doux)">Prix à venir</span></div></div><div class="pc rv" data-f="planche force"><div class="im"><a href="/collections/all" class="ph"><span class="bd">Nouveau</span><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt="La planche 7 en 1" loading="lazy"><img class="b2" src="../shopify/assets/vaure-photo-planche-salon.webp" alt="" loading="lazy"></a></div><h3>La planche 7 en 1</h3><div class="d">52 × 41 × 11,5 cm</div><div class="pr"><span>119&nbsp;€</span></div></div></div>
   </div>
@@ -439,10 +445,10 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
   <div class="w">
     <div class="top rv"><h2>Pensé <em>pour vous.</em></h2><p>Que vous débutiez ou que vous alliez déjà en studio.</p></div>
     <div class="g4">
-      <a class="rv" href="/collections/all"><div class="ph"><img src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme allongée au sol en tenue blanche" loading="lazy"></div><h3>Vous débutez.</h3><p>Le cercle et la brique pour apprendre les bons placements.</p><span class="lien">Voir le cercle</span></a>
-      <a class="rv" href="/collections/all"><div class="ph"><img src="../shopify/assets/vaure-photo-tapis-roule-brun.webp" alt="Tapis que l'on déroule avant la séance" loading="lazy"></div><h3>Vous avez peu de place.</h3><p>Tout tient dans un placard, la séance sur la place d'un tapis.</p><span class="lien">Voir la collection</span></a>
-      <a class="rv" href="/collections/all"><div class="ph"><img src="../shopify/assets/vaure-photo-etirement-brun.webp" alt="Femme en étirement sur un tapis" loading="lazy"></div><h3>Vous reprenez le sport.</h3><p>Les 3 bandes pour progresser petit à petit.</p><span class="lien">Voir les bandes</span></a>
-      <a class="rv" href="#planche"><div class="ph"><img src="../shopify/assets/vaure-photo-dos-studio.webp" alt="Femme en gainage, vue de côté" loading="lazy"></div><h3>Vous allez déjà en studio.</h3><p>La planche 7 en 1 pour pratiquer entre deux cours.</p><span class="lien">Voir la planche</span></a>
+      <a class="rv" href="/collections/all"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-allongee-blanc.webp"alt="Femme allongée au sol en tenue blanche" loading="lazy"></div><h3>Vous débutez.</h3><p>Le cercle et la brique pour apprendre les bons placements.</p><span class="lien">Voir le cercle</span></a>
+      <a class="rv" href="/collections/all"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-tapis-roule-brun.webp"alt="Tapis que l'on déroule avant la séance" loading="lazy"></div><h3>Vous avez peu de place.</h3><p>Tout tient dans un placard, la séance sur la place d'un tapis.</p><span class="lien">Voir la collection</span></a>
+      <a class="rv" href="/collections/all"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-etirement-brun.webp"alt="Femme en étirement sur un tapis" loading="lazy"></div><h3>Vous reprenez le sport.</h3><p>Les 3 bandes pour progresser petit à petit.</p><span class="lien">Voir les bandes</span></a>
+      <a class="rv" href="#planche"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-dos-studio.webp"alt="Femme en gainage, vue de côté" loading="lazy"></div><h3>Vous allez déjà en studio.</h3><p>La planche 7 en 1 pour pratiquer entre deux cours.</p><span class="lien">Voir la planche</span></a>
     </div>
   </div>
 </section>
@@ -452,16 +458,16 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
   <div class="w">
     <div class="top rv"><h2>Simple, <em>vraiment.</em></h2><p>De la commande à la première séance.</p></div>
     <div class="g3">
-      <div class="st rv"><div class="ph"><img src="../shopify/assets/vaure-photo-accessoires-ensemble.webp" alt="Le petit ballon, le cercle, la brique et les 3 bandes" loading="lazy"></div><div class="t"><h3>Choisissez.</h3><p>Un seul accessoire ou plusieurs, selon ce que vous avez déjà.</p></div></div>
-      <div class="st rv"><div class="ph"><img src="../shopify/assets/vaure-photo-apaisement-tapis.webp" alt="Femme assise en tailleur sur un tapis" loading="lazy"></div><div class="t"><h3>Installez-vous.</h3><p>Un coin du salon ou de la chambre suffit.</p></div></div>
-      <div class="st rv"><div class="ph"><img src="../shopify/assets/vaure-photo-bande-cheville.webp" alt="Bande élastique autour de la cheville" loading="lazy"></div><div class="t"><h3>Pratiquez.</h3><p>Quinze minutes, à l'heure qui vous va.</p></div></div>
+      <div class="st rv"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-accessoires-ensemble.webp"alt="Le petit ballon, le cercle, la brique et les 3 bandes" loading="lazy"></div><div class="t"><h3>Choisissez.</h3><p>Un seul accessoire ou plusieurs, selon ce que vous avez déjà.</p></div></div>
+      <div class="st rv"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-apaisement-tapis.webp"alt="Femme assise en tailleur sur un tapis" loading="lazy"></div><div class="t"><h3>Installez-vous.</h3><p>Un coin du salon ou de la chambre suffit.</p></div></div>
+      <div class="st rv"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-bande-cheville.webp"alt="Bande élastique autour de la cheville" loading="lazy"></div><div class="t"><h3>Pratiquez.</h3><p>Quinze minutes, à l'heure qui vous va.</p></div></div>
     </div>
   </div>
 </section>
 
 </div>
 <div id="shopify-section-vbo-planche" class="shopify-section"><section class="un" id="planche">
-  <div class="ph"><img id="unimg" src="../shopify/assets/vaure-photo-planche-bougies.webp" alt="Planche 7 en 1 rose posée au sol, bougies sur le rebord de la fenêtre" loading="lazy"></div>
+  <div class="ph"><img id="unimg"src="../shopify/assets/vaure-photo-planche-bougies.webp"alt="Planche 7 en 1 rose posée au sol, bougies sur le rebord de la fenêtre" loading="lazy"></div>
   <div class="tx">
     <h2 class="rv">La planche <em>7 en 1.</em></h2>
     <p class="rv">Les poignées se placent dans les encoches pour changer la position des mains. Livrée avec une corde de résistance.</p>
@@ -476,7 +482,7 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
 </div>
 <div id="shopify-section-vbo-fondateur" class="shopify-section"><section class="fd" id="fondateur">
   <div class="w">
-    <div class="ph rv"><img src="../shopify/assets/vaure-photo-assise-mur.webp" alt="Femme assise au sol, main posée sur la jambe" loading="lazy"></div>
+    <div class="ph rv"><imgsrc="../shopify/assets/vaure-photo-assise-mur.webp"alt="Femme assise au sol, main posée sur la jambe" loading="lazy"></div>
     <div>
       <h2 class="rv">Bonjour, <em>moi c'est Léo.</em></h2>
       <p class="rv">Le sport fait partie de ma vie depuis des années. Il m'a appris une chose : ce qui change vraiment les choses, c'est la régularité.</p>
@@ -492,7 +498,8 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
 <div id="shopify-section-vbo-avis" class="shopify-section"><section class="av">
   <div class="w">
     <div class="top rv"><div><h2>Elles en <em>parlent.</em></h2></div><p>Chaque avis vient d'une cliente qui a commandé. Nous les affichons tous, sans les modifier.</p></div>
-    <p class="vide" style="color:var(--doux);font-size:17px;max-width:34em">Les premiers avis seront publiés ici après les premières commandes. Ils viendront tous de clientes qui ont commandé, sans modification.</p>
+    <div class="car" id="car" tabindex="0" role="region" aria-label="Avis clientes"></div>
+    <div class="nav"><button type="button" data-d="-1" aria-label="Avis précédents">‹</button><button type="button" data-d="1" aria-label="Avis suivants">›</button></div>
   </div>
 </section>
 
@@ -517,9 +524,9 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
   <div class="w">
     <div class="top rv"><h2>Le <em>journal.</em></h2><a class="lien" href="/blogs/news">Tous les articles</a></div>
     <div class="g3">
-      <a class="rv" href="/blogs/news"><div class="ph"><img src="../shopify/assets/vaure-photo-jambes-air.webp" alt="Jambes levées pendant un exercice au sol" loading="lazy"></div><span class="mt">4 min de lecture</span><h3>Débuter le Pilates à la maison</h3><p>Pas besoin d'être souple ni sportive. Comment commencer, pas à pas.</p></a>
-      <a class="rv" href="/blogs/news"><div class="ph"><img src="../shopify/assets/vaure-photo-bande-tapis-vert.webp" alt="Bande élastique posée sur un tapis au soleil" loading="lazy"></div><span class="mt">5 min de lecture</span><h3>Les accessoires du Pilates</h3><p>Cercle, ballon, bandes, brique, planche : le rôle de chacun.</p></a>
-      <a class="rv" href="/blogs/news"><div class="ph"><img src="../shopify/assets/vaure-photo-tapis-fauteuil.webp" alt="Tapis roulé posé contre un fauteuil" loading="lazy"></div><span class="mt">4 min de lecture</span><h3>15 minutes par jour</h3><p>Pourquoi la régularité compte plus que l'intensité.</p></a>
+      <a class="rv" href="/blogs/news"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-jambes-air.webp"alt="Jambes levées pendant un exercice au sol" loading="lazy"></div><span class="mt">4 min de lecture</span><h3>Débuter le Pilates à la maison</h3><p>Pas besoin d'être souple ni sportive. Comment commencer, pas à pas.</p></a>
+      <a class="rv" href="/blogs/news"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-bande-tapis-vert.webp"alt="Bande élastique posée sur un tapis au soleil" loading="lazy"></div><span class="mt">5 min de lecture</span><h3>Les accessoires du Pilates</h3><p>Cercle, ballon, bandes, brique, planche : le rôle de chacun.</p></a>
+      <a class="rv" href="/blogs/news"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-tapis-fauteuil.webp"alt="Tapis roulé posé contre un fauteuil" loading="lazy"></div><span class="mt">4 min de lecture</span><h3>15 minutes par jour</h3><p>Pourquoi la régularité compte plus que l'intensité.</p></a>
     </div>
   </div>
 </section>
@@ -530,12 +537,12 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
     <div class="top rv"><h2>Votre coin <em>Pilates.</em></h2><a class="lien" href="#">Suivre VAURE sur Instagram</a></div>
   </div>
   <div class="g6">
-    <a class="ph" href="#"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="" loading="lazy"></a>
-    <a class="ph" href="#"><img src="../shopify/assets/vaure-photo-salon-soir.webp" alt="" loading="lazy"></a>
-    <a class="ph" href="#"><img src="../shopify/assets/vaure-photo-fente-tapis.webp" alt="" loading="lazy"></a>
-    <a class="ph" href="#"><img src="../shopify/assets/vaure-photo-planche-salon.webp" alt="" loading="lazy"></a>
-    <a class="ph" href="#"><img src="../shopify/assets/vaure-photo-tapis-ombre.webp" alt="" loading="lazy"></a>
-    <a class="ph" href="#"><img src="../shopify/assets/vaure-photo-repos-sol.webp" alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><imgsrc="../shopify/assets/vaure-photo-gainage-vert.webp"alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><imgsrc="../shopify/assets/vaure-photo-salon-soir.webp"alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><imgsrc="../shopify/assets/vaure-photo-fente-tapis.webp"alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><imgsrc="../shopify/assets/vaure-photo-planche-salon.webp"alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><imgsrc="../shopify/assets/vaure-photo-tapis-ombre.webp"alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><imgsrc="../shopify/assets/vaure-photo-repos-sol.webp"alt="" loading="lazy"></a>
   </div>
 </section>
 
@@ -549,12 +556,12 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
 <footer class="pd">
   <div class="w">
     <div class="cols">
-      <div class="ab"><h4>Qui sommes-nous</h4><p>VAURE vend les accessoires d'un cours de Pilates au sol, à l'unité. Pas de faux avis, pas de fausse promo, un prix, un seul.</p>
+      <div class="ab"><p class="ft">Qui sommes-nous</p><p>VAURE vend les accessoires d'un cours de Pilates au sol, à l'unité. Pas de faux avis, pas de fausse promo, un prix, un seul.</p>
         <div class="so"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.5 5 4.5"/></svg></a><a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 8.5c3-1 5 .8 4.3 3.4-.6 2.3-2.8 2.6-3.6 1.2M11.6 10.5 9.5 20"/></svg></a></div></div>
-      <div><h4>Boutique</h4><ul><li><a href="/collections/all">Le cercle</a></li><li><a href="/collections/all">Les 3 bandes</a></li><li><a href="/collections/all">La brique</a></li><li><a href="/collections/all">Le petit ballon</a></li><li><a href="/collections/all">La planche 7 en 1</a></li></ul></div>
-      <div><h4>Aide</h4><ul><li><a href="/pages/suivre-ma-commande">Suivre ma commande</a></li><li><a href="/pages/livraison">Livraison</a></li><li><a href="/pages/retours">Retours</a></li><li><a href="/pages/faq">FAQ</a></li><li><a href="/account">Mon compte</a></li></ul></div>
-      <div><h4>VAURE</h4><ul><li><a href="/pages/pourquoi-vaure">Notre histoire</a></li><li><a href="/blogs/news">Le journal</a></li><li><a href="/pages/utilisation-et-entretien">Utilisation et entretien</a></li></ul></div>
-      <div class="ct"><h4>Nous écrire</h4><p>Une question sur un accessoire ou une commande ? Quelqu'un de l'équipe vous répond.</p><a class="btn cl" href="/pages/contact">Contact</a></div>
+      <div><p class="ft">Boutique</p><ul><li><a href="/collections/all">Le cercle</a></li><li><a href="/collections/all">Les 3 bandes</a></li><li><a href="/collections/all">La brique</a></li><li><a href="/collections/all">Le petit ballon</a></li><li><a href="/collections/all">La planche 7 en 1</a></li></ul></div>
+      <div><p class="ft">Aide</p><ul><li><a href="/pages/suivre-ma-commande">Suivre ma commande</a></li><li><a href="/pages/livraison">Livraison</a></li><li><a href="/pages/retours">Retours</a></li><li><a href="/pages/faq">FAQ</a></li><li><a href="/account">Mon compte</a></li></ul></div>
+      <div><p class="ft">VAURE</p><ul><li><a href="/pages/pourquoi-vaure">Notre histoire</a></li><li><a href="/blogs/news">Le journal</a></li><li><a href="/pages/utilisation-et-entretien">Utilisation et entretien</a></li></ul></div>
+      <div class="ct"><p class="ft">Nous écrire</p><p>Une question sur un accessoire ou une commande ? Quelqu'un de l'équipe vous répond.</p><a class="btn cl" href="/pages/contact">Contact</a></div>
     </div>
     <div class="tr2">
       <div><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 14h5l4 4v4h-9z"/><circle cx="8" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg>Livraison suivie</div>

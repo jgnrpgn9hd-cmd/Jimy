@@ -20,6 +20,7 @@ for k,(pos,n) in enumerate(marks):
     chunks[int(n)]=SRC[pos:nxt]
 def clean(h):
     h=re.sub(r'<!--.*?-->','',h,flags=re.S)
+    h=re.sub(r'</?main[^>]*>\s*','',h)
     h=re.sub(r'\s*<div class="src"[^>]*>.*?</div>','',h)
     return h.strip()
 def esc(s): return s.replace('"','\\"')
@@ -30,7 +31,9 @@ def make(name,html,label,extra_settings=None,pre=''):
     def img(m):
         n[0]+=1; k=f'image_{n[0]}'; f=m.group(1)
         settings.append({"type":"image_picker","id":k,"label":f"Image {n[0]}"})
-        return f'src="{{%- if section.settings.{k} != blank -%}}{{{{ section.settings.{k} | image_url: width: 1800 }}}}{{%- else -%}}{{{{ \'{f}\' | asset_url }}}}{{%- endif -%}}"'
+        v=f'section.settings.{k}'
+        ss=', '.join(f'{{{{ {v} | image_url: width: {w} }}}} {w}w' for w in (400,800,1200,1800))
+        return f'{{%- if {v} != blank -%}}src="{{{{ {v} | image_url: width: 1200 }}}}" srcset="{ss}" sizes="(max-width: 749px) 100vw, 50vw" width="{{{{ {v}.width }}}}" height="{{{{ {v}.height }}}}"{{%- else -%}}src="{{{{ \'{f}\' | asset_url }}}}"{{%- endif -%}}'
     html=re.sub(r'src="\{\{A\}\}([^"]+)"',img,html)
     html=re.sub(r'data-i="([^"]+\.webp)"',lambda m:f'data-i="{{{{ \'{m.group(1)}\' | asset_url }}}}"',html)
     # titre principal + premier texte modifiables

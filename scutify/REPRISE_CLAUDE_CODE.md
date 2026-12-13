@@ -1259,3 +1259,13 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Choix : pas d'avis d'exemple sur Shopify (message honnête à la place) ; notes de maquette retirées ; faux panier remplacé par le vrai panier Shopify (/cart/add) quand un produit est choisi, sinon lien vers /collections/all ; newsletter = formulaire client Shopify (tag newsletter) ; prix en `| money` si produit choisi.
 - Maquette : menu téléphone (bouton ≡) réparé. Artefact best-of version 2.
 - Reste à faire au prochain accès Shopify : copier les fichiers dans le thème 199816577406, envoyer les images, vérifier les liens de pages, capture d'écran ordi/téléphone, commit ; corriger le lien « Le kit VAURE, 49,90 € » du menu vaure-pilates et la flèche de la page « Suivre ma commande ».
+
+## Best-of : accessibilité et images Shopify (13/12/2026)
+- Connecteur Shopify toujours refusé (« additional permissions ») : rien envoyé dans le thème. Il faut le reconnecter.
+- Contrôle axe-core (ordinateur + téléphone) : 7 problèmes corrigés, 0 restant.
+  - Titres en italique : nouvelle teinte texte `--lagont:#2B868C` sur fonds clairs (le lagon #3FA3A9 reste pour les pastilles et fonds sombres).
+  - Filtres : `role=group` + `aria-pressed` ; carrousel d'avis focusable ; liens Instagram nommés ; titres du pied de page en `<p class="ft">` ; zone `<main>` ; lien « Aller au contenu » ; contour de focus visible ; animations coupées si « réduire les animations ».
+  - Newsletter : texte plus foncé (#4A6166) pour le contraste.
+- Téléphone : « chez vous. » ne se coupe plus dans le titre d'ouverture.
+- to_shopify.py : retire `<main>` (le thème a déjà le sien) ; les images choisies dans l'éditeur sortent en srcset 400/800/1200/1800 avec largeur/hauteur.
+- Maquette en ligne : version 3.

@@ -3,7 +3,7 @@
 <style>
 .shopify-section-group-header-group,.shopify-section-group-footer-group,#shopify-section-header,#shopify-section-footer{display:none!important}
 {% raw %}
-:root{--bleu:#174E5C;--bleu2:#123F4A;--accent:#5E9EA3;--lagon:#3FA3A9;--brume:#E4EEEF;--ecume:#F2F7F7;--blanc:#fff;--encre:#1D3A42;--doux:#5B7479;--trait:#D6E5E7;--serif:"Instrument Serif",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+:root{--bleu:#174E5C;--bleu2:#123F4A;--accent:#5E9EA3;--lagon:#3FA3A9;--lagont:#2B868C;--brume:#E4EEEF;--ecume:#F2F7F7;--blanc:#fff;--encre:#1D3A42;--doux:#5B7479;--trait:#D6E5E7;--serif:"Instrument Serif",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--blanc);color:var(--encre);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -13,7 +13,12 @@ button{font:inherit;cursor:pointer}
 .w{max-width:1320px;margin:0 auto;padding:0 40px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;color:var(--bleu)}
 h2{font-size:clamp(36px,4.4vw,64px)}
-h2 em,h1 em{font-style:italic;color:var(--lagon)}
+h2 em,h1 em{font-style:italic;color:var(--lagont)}
+.hero h1 em{white-space:nowrap}
+.saut{position:absolute;left:12px;top:-60px;z-index:100;background:var(--bleu);color:#fff;padding:10px 16px;font-size:14px}
+.saut:focus{top:12px}
+:focus-visible{outline:2px solid var(--lagont);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--bleu);color:#fff;border:1px solid var(--bleu);padding:17px 30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:background .3s,color .3s,transform .3s}
 .btn:hover{background:var(--bleu2)}
 .btn.cl{background:#fff;color:var(--bleu);border-color:#fff}
@@ -100,7 +105,7 @@ section,footer.pd,.ann{position:relative}
 .pb .big{font-family:var(--serif);font-size:clamp(84px,9vw,150px);line-height:.9;color:var(--bleu)}
 .pb h2{font-size:clamp(30px,3vw,44px);margin:18px 0 22px}
 .pb p{color:var(--doux);max-width:30em}
-.pb .so{font-size:12.5px;color:var(--doux);margin:18px 0 30px;opacity:.85}
+.pb .so{font-size:12.5px;color:var(--doux);margin:18px 0 30px}
 .pb .ph{min-height:100%}
 
 /* 7. collection */
@@ -218,15 +223,16 @@ section,footer.pd,.ann{position:relative}
 .nl{background:var(--brume);padding:90px 0}
 .nl .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .nl h2{font-size:clamp(34px,3.6vw,52px)}
-.nl p{color:var(--doux);margin-top:12px}
+.nl p{color:#4A6166;margin-top:12px}
 .nl form{display:flex;border-bottom:1px solid var(--bleu)}
+.nl form:focus-within{border-bottom-width:2px}
 .nl input{flex:1;border:0;background:transparent;padding:18px 0;font:inherit;font-size:17px;color:var(--encre);outline:0}
 .nl form button{background:none;border:0;color:var(--bleu);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.nl small{display:block;color:var(--doux);font-size:13px;margin-top:12px}
+.nl small{display:block;color:#4A6166;font-size:13px;margin-top:12px}
 .nl .ok{display:none;color:var(--bleu);margin-top:12px}
 footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;overflow:hidden}
 .pd .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:70px}
-.pd h4{font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9CCBCE;margin-bottom:20px}
+.pd .ft{font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9CCBCE;margin-bottom:20px}
 .pd ul{list-style:none}
 .pd li{margin-bottom:11px;font-size:15px}
 .pd li a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
@@ -328,7 +334,7 @@ var bm=document.getElementById('bmega');if(bm)bm.onclick=function(){document.get
 // menu téléphone
 var bg=document.querySelector('.burg');if(bg)bg.onclick=function(){document.getElementById('hd').classList.toggle('mm')};
 // filtres
-document.querySelectorAll('.flt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.flt button').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;document.querySelectorAll('#grid .pc').forEach(function(c){c.classList.toggle('cache',f!=='tout'&&c.dataset.f.indexOf(f)<0)})}});
+document.querySelectorAll('.flt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.flt button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});var f=b.dataset.f;document.querySelectorAll('#grid .pc').forEach(function(c){c.classList.toggle('cache',f!=='tout'&&c.dataset.f.indexOf(f)<0)})}});
 // coloris planche
 var cs=document.querySelectorAll('.cl2 button'),img=document.getElementById('unimg');
 cs.forEach(function(b){b.onclick=function(){cs.forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('cn').textContent=b.dataset.c;img.src=b.dataset.i;img.alt='La planche 7 en 1 '+b.dataset.c.toLowerCase();var v=document.querySelector('#unadd [name=id]');if(v&&window.VBO_VAR&&VBO_VAR[b.dataset.c])v.value=VBO_VAR[b.dataset.c]}});

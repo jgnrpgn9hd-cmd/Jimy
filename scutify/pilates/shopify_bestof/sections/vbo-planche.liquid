@@ -1,5 +1,5 @@
 <section class="un" id="planche">
-  <div class="ph"><img id="unimg" src="{%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-planche-bougies.webp' | asset_url }}{%- endif -%}" alt="Planche 7 en 1 rose posée au sol, bougies sur le rebord de la fenêtre" loading="lazy"></div>
+  <div class="ph"><img id="unimg" {%- if section.settings.image_1 != blank -%}src="{{ section.settings.image_1 | image_url: width: 1200 }}" srcset="{{ section.settings.image_1 | image_url: width: 400 }} 400w, {{ section.settings.image_1 | image_url: width: 800 }} 800w, {{ section.settings.image_1 | image_url: width: 1200 }} 1200w, {{ section.settings.image_1 | image_url: width: 1800 }} 1800w" sizes="(max-width: 749px) 100vw, 50vw" width="{{ section.settings.image_1.width }}" height="{{ section.settings.image_1.height }}"{%- else -%}src="{{ 'vaure-photo-planche-bougies.webp' | asset_url }}"{%- endif -%} alt="Planche 7 en 1 rose posée au sol, bougies sur le rebord de la fenêtre" loading="lazy"></div>
   <div class="tx">
     <h2 class="rv">{{ section.settings.titre }}</h2>
     <p class="rv">{{ section.settings.texte }}</p>

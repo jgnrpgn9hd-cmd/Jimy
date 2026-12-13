@@ -1,7 +1,8 @@
 <section class="av">
   <div class="w">
     <div class="top rv"><div><h2>{{ section.settings.titre }}</h2></div><p>{{ section.settings.texte }}</p></div>
-    <p class="vide" style="color:var(--doux);font-size:17px;max-width:34em">Les premiers avis seront publiés ici après les premières commandes. Ils viendront tous de clientes qui ont commandé, sans modification.</p>
+    <div class="car" id="car" tabindex="0" role="region" aria-label="Avis clientes">{{AVIS}}</div>
+    <div class="nav"><button type="button" data-d="-1" aria-label="Avis précédents">‹</button><button type="button" data-d="1" aria-label="Avis suivants">›</button></div>
   </div>
 </section>
 

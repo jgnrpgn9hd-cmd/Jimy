@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bleu:#174E5C;--bleu2:#123F4A;--accent:#5E9EA3;--lagon:#3FA3A9;--brume:#E4EEEF;--ecume:#F2F7F7;--blanc:#fff;--encre:#1D3A42;--doux:#5B7479;--trait:#D6E5E7;--serif:"Instrument Serif",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+:root{--bleu:#174E5C;--bleu2:#123F4A;--accent:#5E9EA3;--lagon:#3FA3A9;--lagont:#2B868C;--brume:#E4EEEF;--ecume:#F2F7F7;--blanc:#fff;--encre:#1D3A42;--doux:#5B7479;--trait:#D6E5E7;--serif:"Instrument Serif",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--blanc);color:var(--encre);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -18,7 +18,12 @@ button{font:inherit;cursor:pointer}
 .w{max-width:1320px;margin:0 auto;padding:0 40px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;color:var(--bleu)}
 h2{font-size:clamp(36px,4.4vw,64px)}
-h2 em,h1 em{font-style:italic;color:var(--lagon)}
+h2 em,h1 em{font-style:italic;color:var(--lagont)}
+.hero h1 em{white-space:nowrap}
+.saut{position:absolute;left:12px;top:-60px;z-index:100;background:var(--bleu);color:#fff;padding:10px 16px;font-size:14px}
+.saut:focus{top:12px}
+:focus-visible{outline:2px solid var(--lagont);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--bleu);color:#fff;border:1px solid var(--bleu);padding:17px 30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:background .3s,color .3s,transform .3s}
 .btn:hover{background:var(--bleu2)}
 .btn.cl{background:#fff;color:var(--bleu);border-color:#fff}
@@ -110,7 +115,7 @@ body.nosrc .src{display:none}
 .pb .big{font-family:var(--serif);font-size:clamp(84px,9vw,150px);line-height:.9;color:var(--bleu)}
 .pb h2{font-size:clamp(30px,3vw,44px);margin:18px 0 22px}
 .pb p{color:var(--doux);max-width:30em}
-.pb .so{font-size:12.5px;color:var(--doux);margin:18px 0 30px;opacity:.85}
+.pb .so{font-size:12.5px;color:var(--doux);margin:18px 0 30px}
 .pb .ph{min-height:100%}
 
 /* 7. collection */
@@ -228,15 +233,16 @@ body.nosrc .src{display:none}
 .nl{background:var(--brume);padding:90px 0}
 .nl .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .nl h2{font-size:clamp(34px,3.6vw,52px)}
-.nl p{color:var(--doux);margin-top:12px}
+.nl p{color:#4A6166;margin-top:12px}
 .nl form{display:flex;border-bottom:1px solid var(--bleu)}
+.nl form:focus-within{border-bottom-width:2px}
 .nl input{flex:1;border:0;background:transparent;padding:18px 0;font:inherit;font-size:17px;color:var(--encre);outline:0}
 .nl form button{background:none;border:0;color:var(--bleu);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.nl small{display:block;color:var(--doux);font-size:13px;margin-top:12px}
+.nl small{display:block;color:#4A6166;font-size:13px;margin-top:12px}
 .nl .ok{display:none;color:var(--bleu);margin-top:12px}
 footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;overflow:hidden}
 .pd .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:70px}
-.pd h4{font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9CCBCE;margin-bottom:20px}
+.pd .ft{font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9CCBCE;margin-bottom:20px}
 .pd ul{list-style:none}
 .pd li{margin-bottom:11px;font-size:15px}
 .pd li a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
@@ -328,6 +334,7 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
 </style>
 </head>
 <body>
+<a class="saut" href="#contenu">Aller au contenu</a>
 
 <button class="tsrc" id="tsrc" type="button">Masquer les notes de maquette</button>
 
@@ -366,6 +373,7 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
 </header>
 
 <!-- 3. OUVERTURE -->
+<main id="contenu">
 <section class="hero">
   <div class="src"><b>Idée : Fruggies, RYB, Gaia Core.</b> Grande image plein écran, titre court, 2 boutons. Carte produit flottante avec le prix et l'ajout au panier directement dans l'ouverture (Gaia Core montre le prix dès l'arrivée).</div>
   <video autoplay muted loop playsinline preload="metadata" poster="../maquette_accueil/media/vaure-studio-poster.jpg"><source src="../maquette_accueil/media/vaure-studio.mp4" type="video/mp4"></video>
@@ -425,8 +433,8 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
   <div class="src"><b>Idée : Osmose, Fruggies.</b> Grille produits avec filtres en pastilles, deuxième photo au survol, bouton « Ajouter » qui apparaît sur la photo, pastilles de coloris.</div>
   <div class="w">
     <div class="top rv"><h2>La <em>collection.</em></h2><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div>
-    <div class="flt rv" role="tablist">
-      <button class="on" data-f="tout">Tout</button><button data-f="debut">Pour débuter</button><button data-f="force">Pour plus de résistance</button><button data-f="planche">La planche</button>
+    <div class="flt rv" role="group" aria-label="Filtrer la collection">
+      <button class="on" aria-pressed="true" data-f="tout">Tout</button><button aria-pressed="false" data-f="debut">Pour débuter</button><button aria-pressed="false" data-f="force">Pour plus de résistance</button><button aria-pressed="false" data-f="planche">La planche</button>
     </div>
     <div class="grid" id="grid">{{GRID}}</div>
   </div>
@@ -493,7 +501,7 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
   <div class="src"><b>Idée : Fruggies, RYB.</b> Note globale en haut, avis en carrousel qu'on fait défiler, flèches de navigation.</div>
   <div class="w">
     <div class="top rv"><div><h2>Elles en <em>parlent.</em></h2><div class="note"><span class="s" aria-hidden="true">★★★★★</span><span>4,8/5, 5 avis</span></div><span class="ex">Avis d'exemple : maquette, à retirer au lancement</span></div><p>Chaque avis vient d'une cliente qui a commandé. Nous les affichons tous, sans les modifier.</p></div>
-    <div class="car" id="car">{{AVIS}}</div>
+    <div class="car" id="car" tabindex="0" role="region" aria-label="Avis clientes">{{AVIS}}</div>
     <div class="nav"><button type="button" data-d="-1" aria-label="Avis précédents">‹</button><button type="button" data-d="1" aria-label="Avis suivants">›</button></div>
   </div>
 </section>
@@ -533,12 +541,12 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
     <div class="top rv"><h2>Votre coin <em>Pilates.</em></h2><a class="lien" href="#">Suivre VAURE sur Instagram</a></div>
   </div>
   <div class="g6">
-    <a class="ph" href="#"><img src="{{A}}vaure-photo-gainage-vert.webp" alt="" loading="lazy"></a>
-    <a class="ph" href="#"><img src="{{A}}vaure-photo-salon-soir.webp" alt="" loading="lazy"></a>
-    <a class="ph" href="#"><img src="{{A}}vaure-photo-fente-tapis.webp" alt="" loading="lazy"></a>
-    <a class="ph" href="#"><img src="{{A}}vaure-photo-planche-salon.webp" alt="" loading="lazy"></a>
-    <a class="ph" href="#"><img src="{{A}}vaure-photo-tapis-ombre.webp" alt="" loading="lazy"></a>
-    <a class="ph" href="#"><img src="{{A}}vaure-photo-repos-sol.webp" alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><img src="{{A}}vaure-photo-gainage-vert.webp" alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><img src="{{A}}vaure-photo-salon-soir.webp" alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><img src="{{A}}vaure-photo-fente-tapis.webp" alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><img src="{{A}}vaure-photo-planche-salon.webp" alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><img src="{{A}}vaure-photo-tapis-ombre.webp" alt="" loading="lazy"></a>
+    <a class="ph" href="#" aria-label="Voir sur Instagram"><img src="{{A}}vaure-photo-repos-sol.webp" alt="" loading="lazy"></a>
   </div>
 </section>
 
@@ -550,16 +558,17 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
     <div class="rv"><form id="nlf"><input type="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" required><button type="submit">S'inscrire</button></form><small>Désinscription en un clic, à tout moment.</small><p class="ok" id="nlok">Merci, c'est noté.</p></div>
   </div>
 </section>
+</main>
 <footer class="pd">
   <div class="src"><b>Idée : Fruggies, RYB, Osmose.</b> Pied de page complet : présentation + réseaux, 3 colonnes de liens, contact, rappel des garanties, liens légaux, et le logo en très grand tout en bas.</div>
   <div class="w">
     <div class="cols">
-      <div class="ab"><h4>Qui sommes-nous</h4><p>VAURE vend les accessoires d'un cours de Pilates au sol, à l'unité. Pas de faux avis, pas de fausse promo, un prix, un seul.</p>
+      <div class="ab"><p class="ft">Qui sommes-nous</p><p>VAURE vend les accessoires d'un cours de Pilates au sol, à l'unité. Pas de faux avis, pas de fausse promo, un prix, un seul.</p>
         <div class="so"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.5 5 4.5"/></svg></a><a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 8.5c3-1 5 .8 4.3 3.4-.6 2.3-2.8 2.6-3.6 1.2M11.6 10.5 9.5 20"/></svg></a></div></div>
-      <div><h4>Boutique</h4><ul><li><a href="#">Le cercle</a></li><li><a href="#">Les 3 bandes</a></li><li><a href="#">La brique</a></li><li><a href="#">Le petit ballon</a></li><li><a href="#">La planche 7 en 1</a></li></ul></div>
-      <div><h4>Aide</h4><ul><li><a href="#">Suivre ma commande</a></li><li><a href="#">Livraison</a></li><li><a href="#">Retours</a></li><li><a href="#">FAQ</a></li><li><a href="#">Mon compte</a></li></ul></div>
-      <div><h4>VAURE</h4><ul><li><a href="#">Notre histoire</a></li><li><a href="#">Le journal</a></li><li><a href="#">Utilisation et entretien</a></li></ul></div>
-      <div class="ct"><h4>Nous écrire</h4><p>Une question sur un accessoire ou une commande ? Quelqu'un de l'équipe vous répond.</p><a class="btn cl" href="#">Contact</a></div>
+      <div><p class="ft">Boutique</p><ul><li><a href="#">Le cercle</a></li><li><a href="#">Les 3 bandes</a></li><li><a href="#">La brique</a></li><li><a href="#">Le petit ballon</a></li><li><a href="#">La planche 7 en 1</a></li></ul></div>
+      <div><p class="ft">Aide</p><ul><li><a href="#">Suivre ma commande</a></li><li><a href="#">Livraison</a></li><li><a href="#">Retours</a></li><li><a href="#">FAQ</a></li><li><a href="#">Mon compte</a></li></ul></div>
+      <div><p class="ft">VAURE</p><ul><li><a href="#">Notre histoire</a></li><li><a href="#">Le journal</a></li><li><a href="#">Utilisation et entretien</a></li></ul></div>
+      <div class="ct"><p class="ft">Nous écrire</p><p>Une question sur un accessoire ou une commande ? Quelqu'un de l'équipe vous répond.</p><a class="btn cl" href="#">Contact</a></div>
     </div>
     <div class="tr2">
       <div><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 14h5l4 4v4h-9z"/><circle cx="8" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg>Livraison suivie</div>
@@ -581,7 +590,7 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
 </div></div>
 
 <!-- barre mobile -->
-<div class="mb" id="mb"><img src="{{A}}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b>119&nbsp;€</div><button class="btn add" type="button" data-n="La planche 7 en 1" data-p="119" data-i="vaure-photo-piece-planche-rose.webp">Ajouter</button></div>
+<div class="mb" id="mb" role="region" aria-label="Achat rapide"><img src="{{A}}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b>119&nbsp;€</div><button class="btn add" type="button" data-n="La planche 7 en 1" data-p="119" data-i="vaure-photo-piece-planche-rose.webp">Ajouter</button></div>
 
 <script>
 (function(){
@@ -596,7 +605,7 @@ document.getElementById('bmega').onclick=function(){document.getElementById('hd'
 // menu téléphone
 document.querySelector('.burg').onclick=function(){document.getElementById('hd').classList.toggle('mm')};
 // filtres
-document.querySelectorAll('.flt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.flt button').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;document.querySelectorAll('#grid .pc').forEach(function(c){c.classList.toggle('cache',f!=='tout'&&c.dataset.f.indexOf(f)<0)})}});
+document.querySelectorAll('.flt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.flt button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});var f=b.dataset.f;document.querySelectorAll('#grid .pc').forEach(function(c){c.classList.toggle('cache',f!=='tout'&&c.dataset.f.indexOf(f)<0)})}});
 // coloris planche
 var cs=document.querySelectorAll('.cl2 button'),img=document.getElementById('unimg'),add=document.getElementById('unadd');
 cs.forEach(function(b){b.onclick=function(){cs.forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('cn').textContent=b.dataset.c;img.src=A+b.dataset.i;img.alt='La planche 7 en 1 '+b.dataset.c.toLowerCase();add.dataset.i=b.dataset.i;add.dataset.c=b.dataset.c}});

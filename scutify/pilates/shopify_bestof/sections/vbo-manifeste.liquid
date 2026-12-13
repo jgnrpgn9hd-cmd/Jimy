@@ -4,7 +4,7 @@
       <p class="gr rv">{{ section.settings.texte }}</p>
       <div class="sig rv"><a class="btn cl" href="#collection">Commencer</a><a class="lien" href="/pages/pourquoi-vaure" style="color:#fff">Pourquoi VAURE</a></div>
     </div>
-    <div class="ph rv"><img src="{%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 1800 }}{%- else -%}{{ 'vaure-photo-dos-etire.webp' | asset_url }}{%- endif -%}" alt="Femme de dos en étirement, bras tendus" loading="lazy"></div>
+    <div class="ph rv"><img {%- if section.settings.image_1 != blank -%}src="{{ section.settings.image_1 | image_url: width: 1200 }}" srcset="{{ section.settings.image_1 | image_url: width: 400 }} 400w, {{ section.settings.image_1 | image_url: width: 800 }} 800w, {{ section.settings.image_1 | image_url: width: 1200 }} 1200w, {{ section.settings.image_1 | image_url: width: 1800 }} 1800w" sizes="(max-width: 749px) 100vw, 50vw" width="{{ section.settings.image_1.width }}" height="{{ section.settings.image_1.height }}"{%- else -%}src="{{ 'vaure-photo-dos-etire.webp' | asset_url }}"{%- endif -%} alt="Femme de dos en étirement, bras tendus" loading="lazy"></div>
   </div>
 </section>
 
