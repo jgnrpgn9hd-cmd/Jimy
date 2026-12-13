@@ -1,0 +1,479 @@
+# Génère les pages de la maquette VAURE (hors accueil) avec en-tête, pied de page,
+# menu mobile et panier latéral communs. Lancer : python3 gen.py
+import re, html
+A = '../shopify/assets/'
+BASE = open('base.css').read()
+PROD = open('prod.css').read()
+
+EXTRA = '''
+/* commun pages intérieures */
+.hd.so{position:sticky;top:0;background:var(--neige);color:var(--choco);border-bottom:1px solid var(--beige)}
+.hd .ic a,.hd .ic button{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;display:flex}
+.hd .ic .burg{display:none}
+@media (max-width:900px){.hd .ic .burg{display:flex}}
+.hd nav a{position:relative}
+.hd nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:currentColor;transition:right .35s}
+.hd nav a:hover:after,.hd nav a.on:after{right:0}
+.ph1{padding:90px 0 60px;text-align:center}
+.ph1 h1{font-size:clamp(46px,6vw,84px)}
+.ph1 p{max-width:34em;margin:20px auto 0;color:var(--doux);font-size:17px}
+.fil{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--doux);padding:26px 0}
+/* menu mobile */
+.mm{position:fixed;inset:0;z-index:20;visibility:hidden}
+.mm .vo2{position:absolute;inset:0;background:rgba(12,38,45,.35);opacity:0;transition:opacity .4s}
+.mm .pn{position:absolute;top:0;left:0;bottom:0;width:min(88vw,420px);background:var(--neige);transform:translateX(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);padding:24px 24px 30px;display:flex;flex-direction:column}
+.mm.on{visibility:visible}.mm.on .vo2{opacity:1}.mm.on .pn{transform:none}
+.mm .x{align-self:flex-end;background:none;border:0;font-size:28px;color:var(--choco);cursor:pointer;line-height:1}
+.mm nav{display:flex;flex-direction:column;margin-top:20px}
+.mm nav a{font-family:var(--serif);font-size:36px;color:var(--choco);padding:8px 0;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.mm.on nav a{opacity:1;transform:none}
+.mm.on nav a:nth-child(2){transition-delay:.05s}.mm.on nav a:nth-child(3){transition-delay:.1s}.mm.on nav a:nth-child(4){transition-delay:.15s}
+.mm .card{margin-top:auto;display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;background:var(--creme);padding:12px}
+.mm .card img{aspect-ratio:1;background:#FAFAFA}
+.mm .card b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--choco);display:block}
+.mm .card span{font-size:13px;color:var(--doux)}
+.mm .pt{display:flex;gap:18px;font-size:13px;color:var(--doux);margin-top:18px}
+/* panier latéral */
+.pa{position:fixed;inset:0;z-index:20;visibility:hidden}
+.pa .vo2{position:absolute;inset:0;background:rgba(12,38,45,.35);opacity:0;transition:opacity .4s}
+.pa .pn{position:absolute;top:0;right:0;bottom:0;width:min(92vw,440px);background:var(--neige);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.pa.on{visibility:visible}.pa.on .vo2{opacity:1}.pa.on .pn{transform:none}
+.pa header{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--beige)}
+.pa header b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--choco)}
+.pa .x{background:none;border:0;font-size:28px;color:var(--choco);cursor:pointer;line-height:1}
+.pa .ok{background:var(--creme);color:var(--choco);font-size:14px;padding:12px 24px}
+.pa .li{flex:1;overflow:auto;padding:20px 24px}
+.pa .it{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:start}
+.pa .it img{aspect-ratio:1;background:#FAFAFA}
+.pa .it b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--choco);display:block}
+.pa .it small{color:var(--doux);font-size:13px}
+.pa .it .q2{display:inline-flex;border:1px solid var(--beige);margin-top:10px;font-size:14px}
+.pa .it .q2 span{padding:4px 12px}
+.pa footer{border-top:1px solid var(--beige);padding:20px 24px 26px}
+.pa footer .tt{display:flex;justify-content:space-between;font-size:16px;color:var(--choco);margin-bottom:4px}
+.pa footer small{display:block;color:var(--doux);font-size:13px;margin-bottom:16px}
+.pa footer .btn{width:100%;justify-content:center}
+/* collection */
+.flt{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--beige);border-bottom:1px solid var(--beige);padding:14px 0;margin-bottom:40px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:none;border:1px solid var(--beige);font:inherit;font-size:13px;letter-spacing:.08em;padding:9px 16px;color:var(--choco);cursor:pointer;transition:background .3s,border-color .3s}
+.chips button.on{background:var(--choco);border-color:var(--choco);color:var(--neige)}
+.flt select{font:inherit;font-size:13px;color:var(--choco);border:0;background:none;letter-spacing:.06em}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;padding-bottom:120px}
+.cgrid .pc.hide{display:none}
+.cgrid .pc .im{aspect-ratio:4/5}
+.tg2{position:absolute;top:12px;left:12px;background:var(--neige);color:var(--choco);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;z-index:2}
+/* texte long */
+.tx2{max-width:720px;margin:0 auto;padding:0 0 120px;font-size:17px}
+.tx2 h2{font-size:34px;margin:50px 0 14px}
+.tx2 h3{font-family:var(--sans);font-size:17px;font-weight:400;color:var(--choco);margin:26px 0 6px}
+.tx2 p,.tx2 li{margin-bottom:12px}
+.tx2 ol{padding-left:22px}
+.tx2 a{border-bottom:1px solid var(--bois)}
+.tx2 em{color:var(--doux)}
+.tx2 .enc{background:var(--creme);padding:26px 28px;margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.tx2 .enc b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--choco)}
+/* FAQ */
+.fq{max-width:820px;margin:0 auto;padding-bottom:120px}
+.fq h2{font-size:30px;margin:46px 0 6px}
+/* histoire */
+.hi{padding-bottom:120px}
+.hi .bl{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:110px}
+.hi .bl:nth-child(even) .ph{order:2}
+.hi .ph{aspect-ratio:4/5;overflow:hidden}
+.hi h2{font-size:clamp(34px,3.6vw,50px);margin-bottom:20px}
+.hi p{font-size:17px;max-width:30em;margin-bottom:14px}
+.hi blockquote{font-family:var(--serif);font-size:clamp(28px,3vw,42px);line-height:1.2;color:var(--choco);text-align:center;max-width:22em;margin:0 auto 110px}
+.hi blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);margin-top:20px}
+.hi ul.pr2{list-style:none;border-top:1px solid var(--beige);max-width:30em}
+.hi ul.pr2 li{padding:14px 0;border-bottom:1px solid var(--beige);font-size:16px}
+/* journal */
+.jl .une{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center;margin-bottom:80px}
+.jl .une .ph{aspect-ratio:4/3;overflow:hidden}
+.jl .une h2{font-size:clamp(34px,3.4vw,48px);margin:10px 0 16px}
+.jl .une p{color:var(--doux);margin-bottom:24px}
+.jl .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-bottom:120px}
+.jl .ar2 .ph{aspect-ratio:4/3;overflow:hidden;margin-bottom:18px}
+.jl .ar2 .ph img,.jl .une .ph img{transition:transform .8s}
+.jl .ar2:hover .ph img,.jl .une:hover .ph img{transform:scale(1.04)}
+.jl .ar2 h3{font-size:26px;margin:6px 0 8px}
+.jl .ar2 p{color:var(--doux);font-size:15px}
+.mt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bois)}
+.art .cv{aspect-ratio:16/7;overflow:hidden;margin-bottom:60px}
+/* panier page */
+.cp2{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;padding-bottom:120px;align-items:start}
+.cp2 table{width:100%;border-collapse:collapse}
+.cp2 th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);font-weight:300;text-align:left;padding-bottom:14px;border-bottom:1px solid var(--beige)}
+.cp2 td{padding:24px 0;border-bottom:1px solid var(--beige);vertical-align:middle}
+.cp2 .pr3{display:flex;gap:18px;align-items:center}
+.cp2 .pr3 img{width:96px;height:96px;background:#FAFAFA}
+.cp2 .pr3 b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--choco);display:block}
+.cp2 .pr3 small{color:var(--doux)}
+.cp2 .rs{background:var(--creme);padding:30px;position:sticky;top:110px}
+.cp2 .rs .tt{display:flex;justify-content:space-between;font-size:17px;color:var(--choco);padding:10px 0}
+.cp2 .rs small{display:block;color:var(--doux);font-size:13px;margin:4px 0 22px}
+.cp2 .rs .btn{width:100%;justify-content:center}
+.cp2 .rs ul{list-style:none;margin-top:22px;font-size:14px;color:var(--doux);display:grid;gap:6px}
+.cp2 .rs li:before{content:"—";margin-right:10px;color:var(--bois)}
+/* contact */
+.ct2{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding-bottom:120px}
+.ct2 .ph{aspect-ratio:4/5;overflow:hidden}
+.fm{display:grid;gap:18px}
+.fm label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);display:grid;gap:8px}
+.fm input,.fm textarea,.fm select{font:inherit;font-size:16px;color:var(--txt);border:0;border-bottom:1px solid var(--choco);background:transparent;padding:10px 2px;outline:none;letter-spacing:0;text-transform:none}
+.fm textarea{min-height:130px;resize:vertical;border:1px solid var(--beige);padding:12px}
+.fm .btn{justify-self:start;border:0;cursor:pointer;font-family:var(--sans)}
+.ct2 .li2{margin-top:40px;border-top:1px solid var(--beige)}
+.ct2 .li2 a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--beige);color:var(--choco)}
+/* recherche / 404 */
+.sr{max-width:640px;margin:0 auto 50px;display:flex;border-bottom:1px solid var(--choco)}
+.sr input{flex:1;font:inherit;font-size:20px;border:0;background:none;padding:14px 2px;outline:none;color:var(--txt)}
+.e404{min-height:70vh;display:grid;grid-template-columns:1fr 1fr}
+.e404 .tx3{display:flex;flex-direction:column;justify-content:center;padding:60px max(40px,calc((100vw - 1320px)/2 + 40px))}
+.e404 .tx3 .n{font-family:var(--serif);font-size:130px;line-height:1;color:var(--bois)}
+.e404 .tx3 h1{font-size:52px;margin:10px 0 18px}
+.e404 .tx3 p{color:var(--doux);margin-bottom:30px;max-width:24em}
+.e404 .ph{overflow:hidden}
+@media (max-width:900px){
+  .ph1{padding:50px 0 34px}
+  .flt{flex-direction:column;align-items:flex-start}
+  .cgrid{grid-template-columns:1fr 1fr;gap:22px 14px;padding-bottom:70px}
+  .tx2{padding-bottom:70px;font-size:16px}
+  .hi .bl{grid-template-columns:1fr;gap:28px;margin-bottom:64px}.hi .bl:nth-child(even) .ph{order:0}.hi .ph{aspect-ratio:4/3}
+  .hi blockquote{margin-bottom:64px}
+  .hi{padding-bottom:70px}
+  .tx2 .enc{flex-direction:column;align-items:flex-start}
+  .jl .une{grid-template-columns:1fr;gap:24px;margin-bottom:50px}.jl .gr{grid-template-columns:1fr;gap:40px;padding-bottom:70px}
+  .art .cv{aspect-ratio:4/3;margin:0 -20px 36px}
+  .cp2{grid-template-columns:1fr;gap:30px}.cp2 thead{display:none}.cp2 td{display:block;padding:0;border:0}.cp2 tr{display:block;padding:20px 0;border-bottom:1px solid var(--beige)}.cp2 td+td{margin-top:12px}
+  .ct2{grid-template-columns:1fr;gap:36px}.ct2 .ph{aspect-ratio:4/3}
+  .e404{grid-template-columns:1fr}.e404 .ph{height:300px}.e404 .tx3{padding:50px 20px}
+}
+'''
+
+PRODUITS = [
+  dict(h='cercle', nom='Le cercle', ph='vaure-photo-piece-cercle.webp', d='38 cm · deux poignées', prix=None, type='acc',
+       ey='Accessoire de Pilates au sol', lead="Un cercle avec une poignée de chaque côté, à serrer entre les mains, les genoux ou les chevilles.",
+       car=[('Diamètre','38 cm'),('Poignées','2')]),
+  dict(h='bandes', nom='Les 3 bandes', ph='vaure-photo-piece-bandes.webp', d='Légère, moyenne, forte', prix=None, type='acc',
+       ey='Accessoire de Pilates au sol', lead="Trois bandes élastiques de résistances différentes. Vous commencez par la légère, puis vous passez à la suivante quand c'est le moment.",
+       car=[('Contenu','Lot de 3'),('Résistances','Légère, moyenne, forte')]),
+  dict(h='brique', nom='La brique', ph='vaure-photo-piece-brique.webp', d='22,8 × 15,2 × 7,2 cm · 180 g', prix=None, type='acc',
+       ey='Accessoire de Pilates au sol', lead="Une brique légère pour vous caler et bien vous placer pendant les exercices, ou pour rendre un mouvement plus accessible.",
+       car=[('Dimensions','22,8 × 15,2 × 7,2 cm'),('Poids','180 g')]),
+  dict(h='ballon', nom='Le petit ballon', ph='vaure-photo-piece-ballon.webp', d='25 cm · tube de gonflage inclus', prix=None, type='acc',
+       ey='Accessoire de Pilates au sol', lead="Un petit ballon à glisser sous le dos, entre les genoux ou sous les mains. Il est livré avec son tube de gonflage.",
+       car=[('Diamètre','25 cm'),('Inclus','Tube de gonflage')]),
+  dict(h='planche', nom='La planche 7 en 1', ph='vaure-photo-piece-planche-rose.webp', ph_grid='vaure-photo-piece-planche-noir.webp', d='52 × 41 × 11,5 cm · 3 coloris', prix='119 €', type='planche',
+       ey="Planche d'entraînement · Nouveau", lead="Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.",
+       car=[('Dimensions','52 × 41 × 11,5 cm'),('Inclus','Corde de résistance'),('Coloris','Rose, violet ou noir')]),
+]
+def purl(p): return 'produit.html' if p['h']=='planche' else f"produit-{p['h']}.html"
+
+def head(title, desc, extra_css=''):
+    return f'''<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} – VAURE</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>{BASE}{PROD}{EXTRA}{extra_css}</style>
+</head>
+<body>'''
+
+def header(on=''):
+    def a(href, txt, k): return f'<a href="{href}"{" class=on" if on==k else ""}>{txt}</a>'
+    return f'''
+<header class="hd so"><div class="w">
+  <nav>{a("collection.html","Collection","col")}{a("histoire.html","Notre histoire","his")}{a("journal.html","Journal","jou")}</nav>
+  <a class="logo" href="index.html">VAURE</a>
+  <div class="ic">
+    <a href="recherche.html" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="t" data-open="pa">Panier (<span class="nb">0</span>)</button>
+    <button class="burg" data-open="mm" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+  </div>
+</div></header>
+<div class="mm" id="mm"><div class="vo2" data-close></div><div class="pn">
+  <button class="x" data-close aria-label="Fermer">×</button>
+  <nav><a href="collection.html">La collection</a><a href="histoire.html">Notre histoire</a><a href="journal.html">Le journal</a><a href="contact.html">Contact</a></nav>
+  <a class="card" href="produit.html"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><span>Nouveau · 119 €</span></div></a>
+  <div class="pt"><a href="panier.html">Panier</a><a href="recherche.html">Rechercher</a><a href="faq.html">FAQ</a></div>
+</div></div>
+<div class="pa" id="pa"><div class="vo2" data-close></div><div class="pn">
+  <header><b>Votre panier</b><button class="x" data-close aria-label="Fermer">×</button></header>
+  <div class="ok" hidden>Ajouté à votre panier.</div>
+  <div class="li"><div class="it" hidden><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><small>Coloris : <span class="pc2">Rose</span></small><div class="q2"><span>−</span><span class="qq">1</span><span>+</span></div></div><span>119 €</span></div>
+  <p class="vide" style="color:var(--doux)">Votre panier est vide pour le moment.</p></div>
+  <footer><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier <span class="ar">→</span></a></footer>
+</div></div>
+'''
+
+FOOTER = '''
+<footer class="ft"><div class="w">
+  <div class="g">
+    <div><div class="logo">VAURE</div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
+    <div><h4>Boutique</h4><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
+    <div><h4>Aide</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+    <div><h4>Suivre VAURE</h4><ul><li>Instagram</li><li>TikTok</li></ul></div>
+  </div>
+  <div class="bas"><span>© 2026 VAURE</span><span>Mentions légales · CGV · Confidentialité · Cookies</span></div>
+</div></footer>
+'''
+
+JS = '''
+<script>
+(function(){
+function op(id){document.getElementById(id).classList.add('on');document.body.style.overflow='hidden'}
+function cl(){document.querySelectorAll('.mm,.pa').forEach(function(e){e.classList.remove('on')});document.body.style.overflow=''}
+document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();op(b.dataset.open)})});
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',cl)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
+window.vaureAjout=function(coul,q){var pa=document.getElementById('pa');pa.querySelector('.it').hidden=false;pa.querySelector('.vide').hidden=true;pa.querySelector('.ok').hidden=false;
+pa.querySelector('.pc2').textContent=coul;pa.querySelector('.qq').textContent=q;pa.querySelector('.st').textContent=(119*q)+' €';
+document.querySelectorAll('.nb').forEach(function(n){n.textContent=q});op('pa')};
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(e,i){if(e.classList.contains('pc'))e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});}
+setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
+})();
+</script>
+'''
+
+def page(fn, title, desc, body, on='', css=''):
+    open(fn,'w').write(head(title,desc,css)+header(on)+body+FOOTER+JS+'</body>\n</html>\n')
+
+def card(p, tag=True, cls='pc rv'):
+    img = p.get('ph_grid', p['ph'])
+    t = '<span class="tg2">Nouveau</span>' if (tag and p['h']=='planche') else ''
+    prix = p['prix'] or '<span>Prix à venir</span>'
+    return f'<a class="{cls}" data-type="{p["type"]}" href="{purl(p)}"><div class="im">{t}<img src="{A}{img}" alt="{p["nom"]}"><span class="vo">Voir</span></div><h3>{p["nom"]}</h3><p class="d">{p["d"]}</p><p class="pr">{prix}</p></a>'
+
+# ---------- collection
+cards = ''.join(card(p) for p in PRODUITS)
+page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus à l\'unité.',f'''
+<main>
+<section class="ph1"><div class="w rv"><span class="ey">Nos essentiels</span><h1>La <em>collection.</em></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
+<div class="w">
+  <div class="flt"><div class="chips"><button class="on" data-f="tout">Tout (5)</button><button data-f="acc">Petits accessoires (4)</button><button data-f="planche">Planche (1)</button></div>
+  <select aria-label="Trier"><option>Trier : par défaut</option><option>Prix croissant</option><option>Prix décroissant</option><option>Nouveautés</option></select></div>
+  <div class="cgrid">{cards}</div>
+</div>
+</main>
+<script>document.querySelectorAll('.chips button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.chips button').forEach(function(x){{x.classList.toggle('on',x===b)}});var f=b.dataset.f;document.querySelectorAll('.cgrid .pc').forEach(function(c){{c.classList.toggle('hide',f!=='tout'&&c.dataset.type!==f)}})}}}})</script>
+''', on='col')
+
+# ---------- fiches produits
+def fiche(p):
+    autres = ''.join(card(q, cls='pc rv') for q in PRODUITS if q['h']!=p['h'])
+    dl = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k,v in p['car'])
+    if p['h']=='planche':
+        imgs=[('Rose','vaure-photo-piece-planche-rose.webp','#E7B9C3'),('Violet','vaure-photo-piece-planche-violet.webp','#8E7CC3'),('Noir','vaure-photo-piece-planche-noir.webp','#1d1d1f')]
+    else:
+        imgs=[('',p['ph'],'')]
+    th = ''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" aria-label="{n or p["nom"]}"><img src="{A}{f}" alt=""></button>' for i,(n,f,c) in enumerate(imgs)) if len(imgs)>1 else ''
+    mn = ''.join(f'<img class="{"on" if i==0 else ""}" src="{A}{f}" alt="{p["nom"]} {n.lower()}">' for i,(n,f,c) in enumerate(imgs))
+    sw = ''
+    if len(imgs)>1:
+        sw = '<div class="lab">Coloris : <b id="cn">Rose</b></div><div class="sw">'+''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" data-n="{n}" style="background:{c}" aria-label="{n}"></button>' for i,(n,f,c) in enumerate(imgs))+'</div>'
+    if p['prix']:
+        prix = f'<div class="px">{p["prix"]}</div><small>Payée une seule fois, pas d\'abonnement.</small>'
+        ach = '<div class="ach" id="ach"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier <span class="ar">→</span></button></div>'
+    else:
+        prix = '<div class="px" style="font-size:24px;color:var(--doux)">Prix à venir</div><small>Bientôt disponible.</small>'
+        ach = '<div class="ach" id="ach" style="grid-template-columns:1fr"><a class="btn" href="contact.html" style="justify-content:center;background:var(--neige);color:var(--choco);border:1px solid var(--choco)">Me prévenir de sa sortie <span class="ar">→</span></a></div>'
+    conseil = "Posez la planche sur un sol plat et stable. Changez la position des poignées entre deux exercices, jamais pendant." if p['h']=='planche' else "Commencez toujours par un échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer."
+    entretien = "Un chiffon humide suffit. Gardez le ballon loin des objets pointus et des sources de chaleur." if p['h']=='ballon' else "Un chiffon humide suffit."
+    bar = f'<div class="bar" id="bar"><img id="bi" src="{A}{imgs[0][1]}" alt=""><div><b>{p["nom"]}</b>{p["prix"] or "Prix à venir"}{" · <span id=bc>Rose</span>" if len(imgs)>1 else ""}</div>' + (f'<a class="btn" href="#" id="add2">Ajouter</a>' if p['prix'] else '<a class="btn" href="contact.html">Me prévenir</a>') + '</div>'
+    body=f'''
+<main class="w">
+  <div class="fil"><a href="index.html">Accueil</a> / <a href="collection.html">La collection</a> / {p["nom"]}</div>
+  <div class="fp">
+    <div class="ga">{'<div class="th">'+th+'</div>' if th else ''}<div class="mn"{' style="grid-column:1/-1"' if not th else ''}>{mn}</div></div>
+    <div class="in">
+      <span class="ey">{p["ey"]}</span>
+      <h1>{p["nom"]}.</h1>
+      {prix}
+      <p class="lead">{p["lead"]}</p>
+      {sw}
+      {ach}
+      <ul class="ras"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé, en une fois</li></ul>
+      <div class="acc">
+        <details open><summary>Description</summary><div class="ct">{p["lead"]}</div></details>
+        <details><summary>Caractéristiques</summary><div class="ct"><dl>{dl}</dl></div></details>
+        <details><summary>Conseils d'utilisation</summary><div class="ct">{conseil}</div></details>
+        <details><summary>Entretien</summary><div class="ct">{entretien}</div></details>
+        <details><summary>Livraison et retours</summary><div class="ct">Livraison suivie, en un seul colis. Vous avez 30 jours après réception pour changer d'avis. <a href="livraison.html" style="border-bottom:1px solid">En savoir plus</a></div></details>
+      </div>
+    </div>
+  </div>
+</main>
+<section class="ed"><div class="w">
+  <div class="ph rv"><img src="{A}vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
+  <div class="rv"><span class="ey">Chez vous</span><h2>Quand vous voulez, <em>même à 22 h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
+</div></section>
+<section class="cp col"><div class="w">
+  <div class="top rv"><div><span class="ey">Complétez votre pratique</span><h2>Les autres <em>essentiels.</em></h2></div><p>Chaque accessoire se vend seul.</p></div>
+  <div class="grid">{autres}</div>
+</div></section>
+{bar}
+<script>
+(function(){{
+var imgs=document.querySelectorAll('.mn img'),th=document.querySelectorAll('.th button'),sw=document.querySelectorAll('.sw button');
+function go(i){{imgs.forEach(function(e,k){{e.classList.toggle('on',k==i)}});th.forEach(function(e,k){{e.classList.toggle('on',k==i)}});sw.forEach(function(e,k){{e.classList.toggle('on',k==i)}});
+if(sw[i]){{var n=sw[i].dataset.n;document.getElementById('cn').textContent=n;var bc=document.getElementById('bc');if(bc)bc.textContent=n;document.getElementById('bi').src=imgs[i].src;document.querySelector('.pa .it img').src=imgs[i].src}}}}
+th.forEach(function(b){{b.onclick=function(){{go(+b.dataset.i)}}}});sw.forEach(function(b){{b.onclick=function(){{go(+b.dataset.i)}}}});
+var q=1;document.querySelectorAll('[data-q]').forEach(function(b){{b.onclick=function(){{q=Math.max(1,q+(+b.dataset.q));document.getElementById('q').textContent=q}}}});
+function add(e){{e&&e.preventDefault();var c=document.getElementById('cn');window.vaureAjout(c?c.textContent:'',q)}}
+var a=document.getElementById('add');if(a)a.onclick=add;var a2=document.getElementById('add2');if(a2)a2.onclick=add;
+var bar=document.getElementById('bar'),ach=document.getElementById('ach');
+new IntersectionObserver(function(es){{bar.classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}}).observe(ach);
+}})();
+</script>
+'''
+    page(purl(p), p['nom'], p['lead'], body, on='col')
+for p in PRODUITS: fiche(p)
+
+# ---------- histoire
+page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo, son fondateur.",f'''
+<main>
+<section class="ph1"><div class="w rv"><span class="ey">Notre histoire</span><h1>VAURE, le Pilates <em>chez soi.</em></h1></div></section>
+<div class="w hi">
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis"></div>
+    <div class="rv"><span class="ey">01</span><h2>La régularité <em>avant tout.</em></h2><p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p></div></div>
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée au sol en tenue blanche"></div>
+    <div class="rv"><span class="ey">02</span><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
+  <blockquote class="rv">« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote>
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
+    <div class="rv"><span class="ey">03</span><h2>Pourquoi <em>VAURE.</em></h2><p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
+    <ul class="pr2"><li>Pas de promesse miracle : on parle de tonus, de posture et de bien-être.</li><li>Pas de faux avis, pas de fausse promotion, pas de faux compte à rebours.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul>
+    <p style="margin-top:22px;font-family:var(--serif);font-size:22px;color:var(--choco)">Léo, fondateur de VAURE</p></div></div>
+  <div class="rv" style="text-align:center"><h2>Et si on commençait <em>ensemble ?</em></h2><p style="margin:16px auto 30px;color:var(--doux)">Les accessoires d'un cours de Pilates au sol, vendus à l'unité.</p><a class="btn" href="collection.html">Voir la collection <span class="ar">→</span></a></div>
+</div>
+</main>''', on='his')
+
+# ---------- journal
+ARTS=[('debuter-pilates-maison','Débuter le Pilates à la maison : le guide simple',"Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.",'vaure-photo-allongee-blanc.webp',4),
+('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique, planche : le rôle de chacun, expliqué simplement.",'vaure-photo-piece-cercle.webp',5),
+('15-minutes-par-jour',"Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps","La régularité compte plus que l'intensité. Ce que disent les recommandations, et comment tenir.",'vaure-photo-gainage-lateral.webp',4)]
+u=ARTS[0]
+gr=''.join(f'<a class="ar2 rv" href="article.html"><div class="ph"><img src="{A}{i}" alt=""></div><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for h,t,r,i,m in ARTS[1:])
+page('journal.html','Le journal','Des conseils simples pour pratiquer le Pilates chez vous.',f'''
+<main>
+<section class="ph1"><div class="w rv"><span class="ey">Le journal</span><h1>Lire, puis <em>pratiquer.</em></h1><p>Des conseils simples pour pratiquer le Pilates chez vous : bien commencer, comprendre le matériel, tenir sur la durée.</p></div></section>
+<div class="w jl">
+  <a class="une rv" href="article.html"><div class="ph"><img src="{A}{u[3]}" alt=""></div><div><span class="mt">À lire en premier · {u[4]} min</span><h2>{u[1]}</h2><p>{u[2]}</p><span class="lien">Lire l'article</span></div></a>
+  <div class="gr">{gr}</div>
+</div>
+</main>''', on='jou')
+
+page('article.html',u[1],u[2],f'''
+<main>
+<section class="ph1"><div class="w rv"><span class="ey">Le journal · {u[4]} min de lecture</span><h1 style="font-size:clamp(40px,5vw,68px);max-width:14em;margin:0 auto">Débuter le Pilates <em>à la maison.</em></h1><p>{u[2]}</p></div></section>
+<div class="w art"><div class="cv rv"><img src="{A}{u[3]}" alt="Femme allongée au sol en tenue blanche"></div>
+<article class="tx2">
+<p>Le Pilates a une réputation : il faudrait être souple, déjà sportive, ou aller en studio. Ce n'est pas vrai. C'est justement une méthode faite pour commencer doucement.</p>
+<h2>1. Choisissez un endroit et une heure</h2><p>La place d'un tapis suffit : un coin du salon, de la chambre. Le plus important, c'est l'heure. Le matin avant le café, à midi, ou le soir avant le dîner : choisissez le moment que vous pouvez tenir tous les jours.</p>
+<h2>2. Commencez court</h2><p>15 minutes suffisent pour commencer. Une séance courte que vous faites vraiment vaut mieux qu'une heure que vous repoussez.</p>
+<h2>3. Apprenez d'abord les bases</h2><p>Respiration, position du bassin, centre du corps : ces trois gestes reviennent dans presque tous les exercices. Prenez le temps de les apprendre, le reste viendra plus facilement.</p>
+<h2>4. Allez lentement</h2><p>En Pilates, on ne cherche pas la vitesse. Un mouvement lent et contrôlé fait davantage travailler qu'un mouvement rapide. Si c'est trop dur, prenez la version plus facile : c'est fait pour ça.</p>
+<h2>5. Cochez vos jours</h2><p>Notez chaque séance faite. Voir les jours cochés s'aligner donne envie de continuer. Vous en ratez une ? Vous reprenez le lendemain, sans culpabiliser.</p>
+<p><em>En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</em></p>
+<div class="enc"><div><b>La collection VAURE</b><p style="margin:4px 0 0;color:var(--doux);font-size:15px">Le cercle, les bandes, la brique, le petit ballon et la planche.</p></div><a class="btn" href="collection.html">Voir <span class="ar">→</span></a></div>
+</article></div>
+</main>''', on='jou')
+
+# ---------- panier
+page('panier.html','Panier','Votre panier VAURE.',f'''
+<main class="w">
+<section class="ph1" style="text-align:left;padding-bottom:40px"><h1>Votre <em>panier.</em></h1></section>
+<div class="cp2">
+  <table><thead><tr><th>Article</th><th>Quantité</th><th style="text-align:right">Total</th></tr></thead><tbody>
+  <tr><td><div class="pr3"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><small>Coloris : Rose · 119 €</small></div></div></td>
+  <td><div class="qt" style="width:120px;height:46px"><button type="button">−</button><span>1</span><button type="button">+</button></div></td><td style="text-align:right;color:var(--choco)">119 €</td></tr>
+  </tbody></table>
+  <aside class="rs"><div class="tt"><span>Sous-total</span><span>119 €</span></div><small>Livraison calculée à l'étape suivante, selon votre adresse.</small>
+  <a class="btn" href="#">Passer au paiement <span class="ar">→</span></a>
+  <ul><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement en une fois, pas d'abonnement</li></ul></aside>
+</div>
+</main>
+<section class="cp col"><div class="w"><div class="top rv"><div><span class="ey">Vous aimerez aussi</span><h2>Les autres <em>essentiels.</em></h2></div></div>
+<div class="grid">{''.join(card(q) for q in PRODUITS[:4])}</div></div></section>''')
+
+# ---------- contact
+page('contact.html','Contact','Une question avant ou après votre commande ? Écrivez-nous.',f'''
+<main>
+<section class="ph1"><div class="w rv"><span class="ey">Contact</span><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
+<div class="w ct2">
+  <div class="ph rv"><img src="{A}vaure-photo-allongee-blanc.webp" alt=""></div>
+  <div class="rv"><form class="fm" onsubmit="return false">
+    <label>Votre prénom<input type="text" autocomplete="given-name"></label>
+    <label>Votre e-mail<input type="email" autocomplete="email"></label>
+    <label>Sujet<select><option>Une question sur un accessoire</option><option>Ma commande</option><option>Un retour</option><option>Autre</option></select></label>
+    <label>Numéro de commande (si vous en avez un)<input type="text"></label>
+    <label>Votre message<textarea></textarea></label>
+    <button class="btn">Envoyer <span class="ar">→</span></button>
+  </form>
+  <div class="li2"><a href="faq.html">Questions fréquentes <span>→</span></a><a href="livraison.html">Livraison <span>→</span></a><a href="retours.html">Retours et remboursements <span>→</span></a></div></div>
+</div>
+</main>''')
+
+# ---------- livraison / retours
+def txt(fn,ey,t1,t2,intro,inner):
+    page(fn,ey,intro,f'''<main><section class="ph1"><div class="w rv"><span class="ey">{ey}</span><h1>{t1} <em>{t2}</em></h1><p>{intro}</p></div></section>
+<div class="w"><article class="tx2 rv">{inner}
+<div class="enc"><div><b>Une autre question ?</b></div><a class="btn" href="contact.html">Nous écrire <span class="ar">→</span></a></div></article></div></main>''')
+txt('livraison.html','Livraison','Livraison','suivie.',"Votre commande est livrée avec suivi, en un seul colis.",
+'''<h2>Délais</h2><p>Préparation : 1 à 3 jours ouvrés, puis transport. La date de livraison estimée pour votre adresse est indiquée avant le paiement, et votre numéro de suivi vous est envoyé par e-mail dès l'expédition.</p>
+<h2>Frais</h2><p>Les frais de livraison sont calculés selon votre adresse et affichés clairement avant la validation de la commande. Aucun frais caché.</p><p>Hors Union européenne, des droits de douane ou des taxes locales peuvent être demandés à la livraison par le transporteur.</p>
+<h2>Suivi</h2><p>Vous pouvez suivre votre colis à tout moment sur la page Suivre ma commande, avec votre numéro de commande et votre e-mail.</p>''')
+txt('retours.html','Retours et remboursements','30 jours pour','changer d\'avis.',"Vous avez 30 jours après réception pour changer d'avis (la loi en impose 14).",
+'''<h2>Comment faire</h2><ol><li>Écrivez-nous via le <a href="contact.html">formulaire de contact</a> avec votre numéro de commande.</li><li>Nous vous envoyons l'adresse de retour.</li><li>Renvoyez l'article non utilisé, dans son emballage d'origine.</li></ol>
+<h2>Remboursement</h2><p>Sous 14 jours après réception du retour, sur le moyen de paiement utilisé.</p>
+<h2>Article abîmé ou manquant</h2><p>Envoyez-nous une photo via le <a href="contact.html">formulaire de contact</a> : nous trouvons une solution rapidement.</p>''')
+
+# ---------- FAQ
+FAQ=[('Les accessoires',[
+ ("Comment sont vendus les accessoires ?","À l'unité : le cercle, les 3 bandes, la brique, le petit ballon et la planche 7 en 1. Vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu : celui que vous avez déjà suffit."),
+ ("Combien coûtent-ils ?","La planche 7 en 1 coûte 119 €, payée une seule fois. Les prix des autres accessoires seront affichés sur leur fiche dès leur sortie."),
+ ("J'ai un petit appartement, j'ai la place ?","Oui : la place d'un tapis suffit, et tout se range dans un placard."),
+ ("On trouve des accessoires moins chers ailleurs. Pourquoi VAURE ?","Nous avons choisi les accessoires d'un cours de Pilates au sol, un par un. Et nous répondons à vos questions avant et après l'achat.")]),
+('Le Pilates à la maison',[
+ ("Je suis débutante, c'est pour moi ?","Oui. Le cercle, la brique et le ballon servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi."),
+ ("Est-ce que ça remplace un cours en studio ?","Non, ce n'est pas le but. VAURE vous permet de pratiquer chez vous entre deux cours, ou quand le studio n'est pas possible.")]),
+('Sécurité',[("Y a-t-il des contre-indications ?","Commencez toujours par un échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer. VAURE parle de tonus, de posture et de bien-être, jamais de promesse médicale.")]),
+('Commande',[("Quels sont les délais de livraison ?",'La date estimée pour votre adresse est affichée avant le paiement. Tous les détails sont sur la page <a href="livraison.html">Livraison</a>.'),
+ ("Et si un accessoire ne me convient pas ?",'Vous avez 30 jours après réception pour le retourner. Voir <a href="retours.html">Retours et remboursements</a>.')])]
+fq=''.join(f'<h2 class="rv">{g}</h2><div class="acc rv">'+''.join(f'<details><summary>{q}</summary><div class="ct">{r}</div></details>' for q,r in it)+'</div>' for g,it in FAQ)
+page('faq.html','Questions fréquentes','Les réponses aux questions les plus posées sur VAURE.',f'''<main><section class="ph1"><div class="w rv"><span class="ey">FAQ</span><h1>Questions <em>fréquentes.</em></h1></div></section>
+<div class="w"><div class="fq">{fq}<div class="tx2" style="padding:40px 0 0;max-width:none"><div class="enc"><div><b>Vous ne trouvez pas votre réponse ?</b></div><a class="btn" href="contact.html">Nous écrire <span class="ar">→</span></a></div></div></div></div></main>''')
+
+# ---------- recherche
+page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section class="ph1"><div class="w rv"><span class="ey">Recherche</span><h1>Que <em>cherchez-vous ?</em></h1></div></section>
+<div class="w"><form class="sr" onsubmit="return false"><input type="search" value="planche" aria-label="Rechercher"><button class="lien" style="background:none;border:0;color:var(--choco);cursor:pointer">Rechercher</button></form>
+<p style="text-align:center;color:var(--doux);margin-bottom:40px">1 résultat pour « planche »</p>
+<div class="cgrid" style="grid-template-columns:repeat(3,1fr)">{card(PRODUITS[4])}</div></div></main>''')
+
+# ---------- 404
+page('404.html','Page introuvable','Cette page n\'existe pas.',f'''<main class="e404"><div class="tx3 rv"><span class="n">404</span><h1>Cette page <em>n'existe pas.</em></h1><p>Le lien est peut-être ancien. La collection, elle, est toujours là.</p><a class="btn" href="collection.html" style="align-self:flex-start">Voir la collection <span class="ar">→</span></a></div>
+<div class="ph"><img src="{A}vaure-photo-dos-studio.webp" alt=""></div></main>''')
+# ---------- accueil : liens, menu mobile, panier latéral, pied de page communs
+s=open('index.html').read()
+if 'id="mm"' not in s:
+    h0=s.index('<header');h1=s.index('</header>')+9
+    hd=header()
+    hd=hd.replace('<header class="hd so">','<header class="hd">')
+    s=s[:h0]+hd.strip()+s[h1:]
+    f0=s.index('<footer');f1=s.index('</footer>')+9
+    s=s[:f0]+FOOTER.strip()+s[f1:]
+    s=s.replace('</body>',JS+'</body>')
+    s=s.replace('href="produit.html"','href="produit.html"')
+    s=s.replace('<style>','<style>'+EXTRA.split('/* collection */')[0].replace('.hd.so{position:sticky;top:0;background:var(--neige);color:var(--choco);border-bottom:1px solid var(--beige)}',''),1)
+    # cartes produits de l'accueil vers leurs fiches
+    for p in PRODUITS:
+        s=s.replace(f'<a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/{p.get("ph_grid",p["ph"])}"',f'<a class="pc rv" href="{purl(p)}"><div class="im"><img src="../shopify/assets/{p.get("ph_grid",p["ph"])}"')
+    s=s.replace('<a class="lien" href="#">Notre histoire</a>','<a class="lien" href="histoire.html">Notre histoire</a>')
+    open('index.html','w').write(s)
+print('ok')
