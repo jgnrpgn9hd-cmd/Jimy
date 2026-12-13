@@ -1101,3 +1101,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
   + bloc chiffre « 20 % des femmes font le renforcement musculaire recommandé » (SPF 2021, OMS 2020) + « Pas de faux avis, pas de fausse promo : un prix, un seul » dans le footer.
   Abandonnés car plus vrais : 8 accessoires, 49,90 €, « prix de deux séances », couleur chocolat, sliders et rouleau.
 - Même jour, « Ok continue » (pas « envoie ») : maquette fiche produit `maquette_accueil/produit.html` (planche 7 en 1) : galerie avec miniatures et fondu, 3 coloris qui changent la photo, quantité, ajout au panier, réassurance (livraison suivie, 30 jours, paiement en une fois), accordéons Description / Caractéristiques / Conseils / Livraison et retours, bloc « Quand vous voulez, même à 22 h », 4 autres essentiels, barre d'achat fixe sur mobile quand on descend. Aperçus `apercu_fiche_planche_*.jpg`. Testé : clic Violet → libellé + photo changent.
+- Même jour : « enlève les photos [IA] met ça » + 5 photos + vidéo studio vide (0_Yoga_Studio_720x1280.mp4).
+  Retirées de la maquette : pont-salon, squat-bande, rouleau-dos, tapis-roules, planche-foulard, apaisement-tapis.
+  Hero = vidéo (compressée sans son, `maquette_accueil/media/vaure-studio.mp4`, 786 Ko + poster) : ordinateur texte à gauche / vidéo à droite ; téléphone plein écran.
+  Essentiel = allongee-blanc (Unsplash, Semen Zhuravlev) ; bénéfices = 1 grande photo gainage-lateral (nom de fichier type Freepik : crédit ou abonnement à vérifier) + liste 01–04 ; fiche produit bloc photo = dos-studio (Unsplash, Esma Eserghep).
+  NON utilisées : les 2 photos 736 px (tapis roulés sombres, dos étiré) : format Pinterest, règle « pas d'images Pinterest ». À remplacer si l'utilisateur en a les droits.
