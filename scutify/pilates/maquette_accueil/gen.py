@@ -4,8 +4,16 @@ import re, html
 A = '../shopify/assets/'
 BASE = open('base.css').read()
 PROD = open('prod.css').read()
+LOGO = open('logo_inline.svg').read()
+FAV = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 1000%22 role=%22img%22 aria-label=%22VAURE%22%3E%3Crect width=%221000%22 height=%221000%22 rx=%22220.0%22 fill=%22%231E1712%22/%3E%3Cg fill=%22%23FFFFFF%22%3E%3Crect x=%22389.6%22 y=%22270.0%22 width=%22257.6%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22467.9%22 width=%22180.3%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22665.8%22 width=%22257.6%22 height=%2264.2%22/%3E%3C/g%3E%3C/svg%3E'
 
 EXTRA = '''
+/* logo */
+.logo .lg{display:block;height:20px;width:auto}
+.ft .logo .lg{height:26px}
+.ft{--logoE:#9CCBCE}
+@media (max-width:900px){.logo .lg{height:16px}.home .hd{--logoE:#BFE0E2}}
+
 /* commun pages intérieures */
 .hd.so{position:sticky;top:0;background:var(--neige);color:var(--choco);border-bottom:1px solid var(--beige)}
 .hd .ic a,.hd .ic button{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;display:flex}
@@ -177,6 +185,7 @@ def head(title, desc, extra_css=''):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} – VAURE</title>
+<link rel="icon" href="{FAV}">
 <meta name="description" content="{html.escape(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -189,7 +198,7 @@ def header(on=''):
     return f'''
 <header class="hd so"><div class="w">
   <nav>{a("collection.html","Collection","col")}{a("histoire.html","Notre histoire","his")}{a("journal.html","Journal","jou")}</nav>
-  <a class="logo" href="index.html">VAURE</a>
+  <a class="logo" href="index.html">{LOGO}</a>
   <div class="ic">
     <a href="recherche.html" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
     <button class="t" data-open="pa">Panier (<span class="nb">0</span>)</button>
@@ -214,7 +223,7 @@ def header(on=''):
 FOOTER = '''
 <footer class="ft"><div class="w">
   <div class="g">
-    <div><div class="logo">VAURE</div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
+    <div><div class="logo">LOGO_SVG</div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
     <div><h4>Boutique</h4><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
     <div><h4>Aide</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><h4>Suivre VAURE</h4><ul><li>Instagram</li><li>TikTok</li></ul></div>
@@ -223,6 +232,7 @@ FOOTER = '''
 </div></footer>
 '''
 
+FOOTER = FOOTER.replace('LOGO_SVG', LOGO)
 JS = '''
 <script>
 (function(){
