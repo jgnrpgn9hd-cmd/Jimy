@@ -1087,3 +1087,11 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Section « Chaque pièce a son rôle » (défilé sticky .kx) supprimée : elle répétait la collection (4 grands blocs sur téléphone). Accueil mobile : 12 583 px → 10 460 px.
 - Lien secondaire de l'ouverture : « Notre histoire ». Grand texte défilant : + « Planche ». FAQ : « Faut-il un tapis ? ».
 - Cartes de la collection : mesures juste sous le texte, prix/étiquette en bas (moins de vide au milieu).
+
+## 13.12.2026 — Brief « Taiga » → maquette accueil (rien envoyé sur Shopify)
+- Taiga (500 €) non acheté : on garde notre thème, on reprend la direction du brief.
+- Maquette autonome : `scutify/pilates/maquette_accueil/index.html` (+ `apercu_ordinateur.jpg`, `apercu_telephone.jpg`).
+- Palette du brief : #FAF9F6 / #EDE5DA / #F4ECE2 / #552B1D + bois #B89470. Polices Cormorant Garamond (titres) + Jost (texte).
+- Sections : hero « Le mouvement, chez soi. » (photo pont-salon) → bandeau → « Revenir à l'essentiel » → collection 5 pièces (prix à venir sauf planche 119 €) → planche 7 en 1 à la place des « kits » (vente à l'unité) → expérience 3 photos → newsletter → footer.
+- Animations : apparition douce au défilement, léger zoom du hero, survol produit (zoom + bouton Voir).
+- À valider par l'utilisateur avant de reporter dans le thème 199816577406.

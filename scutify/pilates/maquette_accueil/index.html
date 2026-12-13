@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAURE – maquette accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --neige:#FAF9F6;--beige:#EDE5DA;--creme:#F4ECE2;--choco:#552B1D;--bois:#B89470;
+  --txt:#3B2418;--doux:#7A6253;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--neige);color:var(--txt);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.w{max-width:1320px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em;color:var(--choco)}
+h2{font-size:clamp(38px,4.6vw,64px)}
+h2 em,h1 em{font-style:italic}
+.ey{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--doux);margin-bottom:18px;display:block}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;padding:17px 30px;background:var(--choco);color:var(--neige);transition:background .3s}
+.btn:hover{background:#3f1f14}
+.btn .ar{transition:transform .3s}
+.btn:hover .ar{transform:translateX(4px)}
+.lien{font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px}
+
+/* en-tête */
+.hd{position:absolute;top:0;left:0;right:0;z-index:5;color:var(--neige)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;height:84px}
+.hd nav{display:flex;gap:34px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.logo{font-family:var(--serif);font-size:30px;letter-spacing:.32em;font-weight:500;padding-left:.32em}
+.ic{display:flex;gap:22px;align-items:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3}
+.burg{display:none}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;color:var(--neige)}
+.hero img{position:absolute;inset:0;animation:lent 14s ease-out both}
+@keyframes lent{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(40,20,12,.55),rgba(40,20,12,.05) 55%,rgba(40,20,12,.25))}
+.hero .tx{position:absolute;left:0;right:0;bottom:9vh;z-index:2}
+.hero h1{color:var(--neige);font-size:clamp(54px,8vw,120px);max-width:9em}
+.hero p{max-width:30em;margin:22px 0 34px;font-size:18px;opacity:.92}
+.hero .btn{background:var(--neige);color:var(--choco)}
+.hero .btn:hover{background:var(--creme)}
+
+/* bandeau */
+.bd{background:var(--beige);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--choco)}
+.bd .w{display:flex;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+
+/* essentiel */
+.ess{padding:140px 0}
+.ess .w{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.ess .ph{aspect-ratio:4/5;overflow:hidden}
+.ess p{font-size:18px;color:var(--txt);max-width:28em;margin:26px 0}
+.ess p+p{margin-top:0}
+
+/* collection */
+.col{padding:120px 0 140px;background:var(--creme)}
+.col .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px}
+.col .top p{max-width:24em;color:var(--doux)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.pc .im{aspect-ratio:1/1;background:#fff;overflow:hidden;position:relative}
+.pc .im img{object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .im img{transform:scale(1.045)}
+.pc .im .vo{position:absolute;left:0;right:0;bottom:0;background:var(--choco);color:var(--neige);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:13px;transform:translateY(100%);transition:transform .4s}
+.pc:hover .vo{transform:none}
+.pc h3{font-size:24px;margin-top:18px}
+.pc .d{font-size:14px;color:var(--doux);margin-top:4px}
+.pc .pr{font-size:15px;margin-top:10px;color:var(--choco);font-weight:400}
+.pc .pr span{color:var(--doux);font-weight:300}
+
+/* planche */
+.pl{display:grid;grid-template-columns:1.15fr 1fr;min-height:760px}
+.pl .ph{overflow:hidden}
+.pl .tx{background:var(--choco);color:var(--creme);display:flex;flex-direction:column;justify-content:center;padding:80px 9vw 80px 80px}
+.pl .ey{color:var(--bois)}
+.pl h2{color:var(--neige)}
+.pl p{margin:26px 0;max-width:26em;font-size:17px;opacity:.9}
+.pl ul{list-style:none;border-top:1px solid rgba(244,236,226,.2);margin-bottom:36px}
+.pl li{display:flex;justify-content:space-between;border-bottom:1px solid rgba(244,236,226,.2);padding:14px 0;font-size:15px}
+.pl li span{opacity:.65}
+.pl .px{font-family:var(--serif);font-size:44px;color:var(--neige);margin-bottom:26px}
+.pl .btn{background:var(--neige);color:var(--choco);align-self:flex-start}
+.dots{display:flex;gap:8px}
+.dots i{width:13px;height:13px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.5)}
+
+/* experience */
+.xp{padding:140px 0}
+.xp .top{text-align:center;margin-bottom:70px}
+.xp .row{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:28px;align-items:start}
+.xp figure .ph{overflow:hidden;aspect-ratio:3/4}
+.xp figure:nth-child(2) .ph{aspect-ratio:4/5}
+.xp figure:nth-child(2){margin-top:80px}
+.xp figcaption{padding-top:22px}
+.xp figcaption b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--choco);display:block;margin-bottom:6px}
+.xp figcaption span{color:var(--doux);font-size:15px}
+
+/* newsletter */
+.nl{background:var(--beige);padding:120px 0;text-align:center}
+.nl p{color:var(--doux);margin:18px auto 38px;max-width:30em}
+.nl form{display:flex;max-width:520px;margin:0 auto;border-bottom:1px solid var(--choco)}
+.nl input{flex:1;background:transparent;border:0;font:inherit;font-size:16px;padding:16px 4px;color:var(--txt);outline:none}
+.nl button{background:none;border:0;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--choco);cursor:pointer;padding:0 6px}
+.nl small{display:block;margin-top:18px;font-size:12px;color:var(--doux)}
+
+/* footer */
+.ft{background:var(--choco);color:var(--creme);padding:90px 0 40px}
+.ft .g{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.ft .logo{font-size:34px;color:var(--neige);padding-left:0}
+.ft p{opacity:.7;font-size:15px;margin-top:16px;max-width:20em}
+.ft h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--bois);margin-bottom:18px}
+.ft li{list-style:none;font-size:15px;margin-bottom:10px;opacity:.88}
+.ft .bas{margin-top:80px;padding-top:26px;border-top:1px solid rgba(244,236,226,.18);display:flex;justify-content:space-between;font-size:13px;opacity:.6}
+
+/* apparition */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero img{animation:none}}
+
+/* mobile */
+@media (max-width:900px){
+  .w{padding:0 20px}
+  .hd nav,.ic .t{display:none}
+  .burg{display:block}
+  .hd .w{height:68px}
+  .logo{font-size:24px}
+  .hero{height:88vh;min-height:560px}
+  .hero p{font-size:16px}
+  .hero img{object-position:12% center}
+  .ess .ph{aspect-ratio:4/3}
+  .bd .w{justify-content:center}.bd .w span:not(:first-child){display:none}
+  .ess{padding:80px 0}.ess .w{grid-template-columns:1fr;gap:40px}
+  .col{padding:80px 0}.col .top{display:block;margin-bottom:36px}.col .top p{margin-top:14px}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .grid .pc:last-child{grid-column:1/-1}
+  .grid .pc:last-child .im{aspect-ratio:16/11}
+  .pc h3{font-size:21px}.pc .d{font-size:13px}
+  .pl{grid-template-columns:1fr;min-height:0}.pl .ph{aspect-ratio:1/1}.pl .tx{padding:60px 20px}
+  .xp{padding:80px 0}.xp .top{margin-bottom:40px}
+  .xp .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:0 20px}
+  .xp figure{scroll-snap-align:start}.xp figure:nth-child(2){margin-top:0}.xp figure .ph,.xp figure:nth-child(2) .ph{aspect-ratio:3/4}
+  .nl{padding:80px 0}
+  .ft{padding:60px 0 30px}.ft .g{grid-template-columns:1fr 1fr}.ft .g>div:first-child{grid-column:1/-1}
+  .ft .bas{flex-direction:column;gap:8px;margin-top:50px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w">
+  <nav><a href="#collection">Collection</a><a href="#essentiel">Notre histoire</a><a href="#">Journal</a></nav>
+  <a class="logo" href="#">VAURE</a>
+  <div class="ic">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <span class="t">Panier (0)</span>
+    <svg class="burg" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+  </div>
+</div></header>
+
+<section class="hero">
+  <img src="../shopify/assets/vaure-photo-pont-salon.webp" alt="Femme en pont fessier sur un tapis, avec un cercle, une brique et un ballon posés à côté">
+  <div class="tx"><div class="w">
+    <h1>Le mouvement, <em>chez soi.</em></h1>
+    <p>Des accessoires de Pilates simples et beaux, pour pratiquer chez vous quand vous en avez envie.</p>
+    <a class="btn" href="#collection">Découvrir la collection <span class="ar">→</span></a>
+  </div></div>
+</section>
+
+<div class="bd"><div class="w"><span>Vendu à l'unité</span><span>Livraison suivie</span><span>30 jours pour changer d'avis</span><span>Paiement en une fois</span></div></div>
+
+<section class="ess" id="essentiel"><div class="w">
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-apaisement-tapis.webp" alt="Femme assise en tailleur sur un tapis"></div>
+  <div class="rv">
+    <span class="ey">La maison VAURE</span>
+    <h2>Revenir à <em>l'essentiel.</em></h2>
+    <p>En cours de Pilates au sol, le studio vous prête un cercle, une brique, des bandes. Chez vous, il n'y a souvent rien. VAURE est né de là.</p>
+    <p>Quelques accessoires bien choisis, un coin de salon, et vous pratiquez à l'heure qui vous convient, sans trajet ni réservation.</p>
+    <a class="lien" href="#">Notre histoire</a>
+  </div>
+</div></section>
+
+<section class="col" id="collection"><div class="w">
+  <div class="top rv">
+    <div><span class="ey">Nos essentiels</span><h2>La <em>collection.</em></h2></div>
+    <p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p>
+  </div>
+  <div class="grid">
+    <a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Cercle de Pilates noir"><span class="vo">Voir</span></div><h3>Le cercle</h3><p class="d">38 cm · deux poignées</p><p class="pr"><span>Prix à venir</span></p></a>
+    <a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Trois bandes élastiques"><span class="vo">Voir</span></div><h3>Les 3 bandes</h3><p class="d">Légère, moyenne, forte</p><p class="pr"><span>Prix à venir</span></p></a>
+    <a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="Brique de Pilates grise"><span class="vo">Voir</span></div><h3>La brique</h3><p class="d">22,8 × 15,2 × 7,2 cm · 180 g</p><p class="pr"><span>Prix à venir</span></p></a>
+    <a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="Petit ballon gris"><span class="vo">Voir</span></div><h3>Le petit ballon</h3><p class="d">25 cm · tube de gonflage inclus</p><p class="pr"><span>Prix à venir</span></p></a>
+    <a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/vaure-photo-piece-planche-noir.webp" alt="Planche d'entraînement 7 en 1 noire"><span class="vo">Voir</span></div><h3>La planche 7 en 1</h3><p class="d">52 × 41 × 11,5 cm · 3 coloris</p><p class="pr">119 €</p></a>
+  </div>
+</div></section>
+
+<section class="pl">
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt="Planche d'entraînement 7 en 1 rose"></div>
+  <div class="tx rv">
+    <span class="ey">Nouveau</span>
+    <h2>La planche <em>7 en 1.</em></h2>
+    <p>Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.</p>
+    <ul>
+      <li>Dimensions <span>52 × 41 × 11,5 cm</span></li>
+      <li>Inclus <span>Corde de résistance</span></li>
+      <li>Coloris <span class="dots"><i style="background:#E7B9C3"></i><i style="background:#8E7CC3"></i><i style="background:#1d1d1f"></i></span></li>
+    </ul>
+    <div class="px">119 €</div>
+    <a class="btn" href="#">Découvrir la planche <span class="ar">→</span></a>
+  </div>
+</section>
+
+<section class="xp"><div class="w">
+  <div class="top rv"><span class="ey">L'expérience VAURE</span><h2>Pratiquer <em>à votre façon.</em></h2></div>
+  <div class="row">
+    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-squat-bande.webp" alt="Femme en squat avec une bande élastique"></div><figcaption><b>Un coin de salon suffit.</b><span>La place d'un tapis, pas plus.</span></figcaption></figure>
+    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-planche-foulard.webp" alt="Femme en gainage sur un tapis"></div><figcaption><b>À l'heure qui vous va.</b><span>Le matin avant le travail ou le soir, sans réserver de créneau.</span></figcaption></figure>
+    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-rouleau-dos.webp" alt="Femme allongée qui s'étire sur un tapis"></div><figcaption><b>Rangé en un instant.</b><span>Tout tient dans un coin une fois la séance finie.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="nl"><div class="w rv">
+  <span class="ey">Newsletter</span>
+  <h2>Entrez dans <em>l'univers VAURE.</em></h2>
+  <p>Des idées de séances, les nouveautés de la collection. Un e-mail de temps en temps, pas plus.</p>
+  <form onsubmit="return false"><input type="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button>S'inscrire</button></form>
+  <small>Désinscription en un clic, à tout moment.</small>
+</div></section>
+
+<footer class="ft"><div class="w">
+  <div class="g">
+    <div><div class="logo">VAURE</div><p>Accessoires de Pilates pour pratiquer chez vous. Marque française.</p></div>
+    <div><h4>Boutique</h4><ul><li>La collection</li><li>La planche 7 en 1</li><li>Journal</li></ul></div>
+    <div><h4>Aide</h4><ul><li>Contact</li><li>Livraison et retours</li><li>FAQ</li></ul></div>
+    <div><h4>Suivre VAURE</h4><ul><li>Instagram</li><li>TikTok</li></ul></div>
+  </div>
+  <div class="bas"><span>© 2026 VAURE</span><span>Mentions légales · CGV · Confidentialité</span></div>
+</div></footer>
+
+<script>
+(function(){var els=document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(e,i){e.style.transitionDelay=(e.classList.contains('pc')?(i%5)*70:0)+'ms';io.observe(e)});
+setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);})();
+</script>
+</body>
+</html>
