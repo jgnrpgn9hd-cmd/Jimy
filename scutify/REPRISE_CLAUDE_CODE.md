@@ -1130,3 +1130,6 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Défi 30 jours : pages « Le défi 30 jours » et « Les exercices » laissées non publiées ; aucune mention dans la maquette. À retirer du thème (template page.defi, vaure-seances.js, liens) au moment de l'« envoie ».
 - Encore à corriger (mentionnent le kit/sliders/rouleau) : Retours, Utilisation et entretien, Pourquoi VAURE (lien vers le kit), Contact ; menu vaure-pilates (lien kit 49,90 €).
 - Page « Retours et remboursements » : « Renvoyez le kit complet » → « Renvoyez l'article complet, non utilisé, dans son emballage d'origine. » (reste inchangé)
+- Pages « Utilisation et entretien » (plus de sliders/rouleau ; « La brique et la planche »), « Pourquoi VAURE » (vente à l'unité, lien → /collections/all « Découvrir les accessoires »), « Contact » (« une question sur un accessoire ») corrigées.
+- Journal (3 articles publiés) : liens « Découvrir le kit » → /collections/all ; article accessoires sans sliders/rouleau ; « l'idée du kit » → « l'idée de VAURE ».
+- Reste pour le lancement : produits (prix cercle/bandes/brique/ballon + accord création), port du thème à l'« envoie », menu vaure-pilates (lien kit), livraison (2 profils : « Profil général » Chronopost + ancien profil « VAURE » 3,90 € bijoux à trier), médiateur conso à désigner, test de commande, réseaux sociaux.
