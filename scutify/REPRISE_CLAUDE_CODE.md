@@ -1122,3 +1122,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Même jour, « Ne met pas 2 fois la même image sur le site » : vérifié par script, chaque photo d'ambiance n'est plus utilisée qu'une fois (photos produit exceptées). Fiches cercle/bandes/brique/ballon : bloc « même à 22 h » sans photo (la photo reste sur la fiche planche). Histoire : bloc 02 = dos-studio, bloc 03 texte seul. Journal : cartes numérotées 01/02/03 sans photo. Article : bande-tapis-vert. Contact : encadré « Une vraie personne vous répond » à la place de la photo. 404 : sans photo.
   Liste des photos à trouver ou à faire photographier : `maquette_accueil/PHOTOS_A_FAIRE.md`.
 - Même jour : 4 photos validées par l'utilisateur → `vaure-photo-repos-sol.webp` (Histoire bloc 03), `vaure-photo-fente-tapis.webp` (fiche cercle), `vaure-photo-bande-cheville.webp` (fiche bandes), `vaure-photo-tapis-fauteuil.webp` (fiche ballon). gen.py : dictionnaire EDPH = photo du bloc « même à 22 h » par fiche. Toujours 1 seule utilisation par photo (vérifié). Restent sans photo : fiche brique, cartes journal, Contact, 404.
+
+## 2026-12-13 — Textes Shopify : FAQ, Livraison, CGV (vente à l'unité) + défi retiré
+- Page « Questions fréquentes » réécrite : plus de kit / 49,90 € / sliders / rouleau. Vente à l'unité (cercle, 3 bandes, brique, petit ballon, planche 7 en 1 à 119 €), autres prix « affichés dès leur sortie ».
+- Page « Livraison » : « Le kit VAURE est livré… » → « Votre commande est livrée avec suivi, en un seul colis. »
+- CGV : §2 « Les accessoires de Pilates VAURE sont vendus à l'unité… », §6 « L'article doit être retourné complet… ». Données légales inchangées.
+- Défi 30 jours : pages « Le défi 30 jours » et « Les exercices » laissées non publiées ; aucune mention dans la maquette. À retirer du thème (template page.defi, vaure-seances.js, liens) au moment de l'« envoie ».
+- Encore à corriger (mentionnent le kit/sliders/rouleau) : Retours, Utilisation et entretien, Pourquoi VAURE (lien vers le kit), Contact ; menu vaure-pilates (lien kit 49,90 €).
