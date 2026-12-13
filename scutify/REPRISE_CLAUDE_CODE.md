@@ -1198,3 +1198,11 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Section 5 du brief « L'expérience VAURE » : 3 photos éditoriales (apaisement-tapis, dos-etire, gainage-vert) avec un titre court et une ligne chacune, zoom léger au survol.
 - Fiches produits : déjà conformes au brief (galerie, prix, variantes, quantité, bouton, description, caractéristiques, conseils, entretien, livraison et retours en accordéons, produits complémentaires). On ne les vide pas, le détail reste replié.
 - Tests allp.js : aucune erreur. Artefact version 13. Sauvegarde : scratchpad index.before_brief.html.
+
+## Accueil : vraies photos des produits (« on n'a pas l'impression qu'on vend des choses »)
+- Ouverture : la vidéo du studio vide est remplacée par la photo de la planche 7 en 1 rose dans le salon (vaure-photo-planche-salon.webp, aussi 4e image de la fiche planche : photo produit, donc doublon admis).
+- « Revenir à l'essentiel » : nouvelle image `vaure-photo-accessoires-ensemble.webp`, faite en assemblant les 4 photos détourées réelles (ballon, cercle, brique, bandes) sur fond #F2F6F6. Produits non modifiés (seul le fond est ramené au blanc). Lien → « Voir les accessoires ».
+- « Le Pilates, à votre façon » : les 3 photos de corps sont remplacées par la planche noire, le cercle et les bandes, chacune avec un lien vers sa fiche (Voir la planche / le cercle / les bandes). Texte 1 : « Votre planche, 119 € une seule fois. »
+- Photos allongee-blanc, apaisement-tapis, dos-etire, gainage-vert : plus utilisées sur l'accueil.
+- Limite : aucune vraie photo du cercle, des bandes, de la brique ou du ballon en utilisation (les photos chocolat montrent d'anciens objets d'une autre couleur). À demander au fournisseur ou à faire soi-même.
+- Tests allp.js : aucune erreur. Artefact version 14. Sauvegarde : scratchpad index.before_vraies.html.
