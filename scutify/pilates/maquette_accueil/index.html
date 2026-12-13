@@ -92,13 +92,20 @@ h2 em,h1 em{font-style:italic}
 /* experience */
 .xp{padding:140px 0}
 .xp .top{text-align:center;margin-bottom:70px}
-.xp .row{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:28px;align-items:start}
+.xp .row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start}
 .xp figure .ph{overflow:hidden;aspect-ratio:3/4}
-.xp figure:nth-child(2) .ph{aspect-ratio:4/5}
-.xp figure:nth-child(2){margin-top:80px}
+.xp figure:nth-child(even){margin-top:70px}
 .xp figcaption{padding-top:22px}
-.xp figcaption b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--choco);display:block;margin-bottom:6px}
+.xp figcaption i{font-style:normal;font-size:12px;letter-spacing:.16em;color:var(--bois);display:block;margin-bottom:8px}
+.xp figcaption b{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.15;color:var(--choco);display:block;margin-bottom:6px}
 .xp figcaption span{color:var(--doux);font-size:15px}
+
+/* chiffre */
+.ch{border-top:1px solid var(--beige);padding:90px 0}
+.ch .w{display:flex;align-items:center;gap:50px;justify-content:center}
+.ch .n{font-family:var(--serif);font-size:clamp(80px,10vw,150px);line-height:1;color:var(--choco)}
+.ch p{font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);line-height:1.2;color:var(--choco);max-width:17em}
+.ch small{display:block;margin-top:14px;font-size:12px;color:var(--doux)}
 
 /* newsletter */
 .nl{background:var(--beige);padding:120px 0;text-align:center}
@@ -143,7 +150,8 @@ h2 em,h1 em{font-style:italic}
   .pl{grid-template-columns:1fr;min-height:0}.pl .ph{aspect-ratio:1/1}.pl .tx{padding:60px 20px}
   .xp{padding:80px 0}.xp .top{margin-bottom:40px}
   .xp .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:0 20px}
-  .xp figure{scroll-snap-align:start}.xp figure:nth-child(2){margin-top:0}.xp figure .ph,.xp figure:nth-child(2) .ph{aspect-ratio:3/4}
+  .xp figure{scroll-snap-align:start}.xp figure:nth-child(2){margin-top:0}.xp figure:nth-child(even){margin-top:0}
+  .ch{padding:60px 0}.ch .w{flex-direction:column;align-items:flex-start;gap:14px}
   .nl{padding:80px 0}
   .ft{padding:60px 0 30px}.ft .g{grid-template-columns:1fr 1fr}.ft .g>div:first-child{grid-column:1/-1}
   .ft .bas{flex-direction:column;gap:8px;margin-top:50px}
@@ -214,12 +222,18 @@ h2 em,h1 em{font-style:italic}
 </section>
 
 <section class="xp"><div class="w">
-  <div class="top rv"><span class="ey">L'expérience VAURE</span><h2>Pratiquer <em>à votre façon.</em></h2></div>
+  <div class="top rv"><span class="ey">L'expérience VAURE</span><h2>Le Pilates, <em>à votre façon.</em></h2></div>
   <div class="row">
-    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-squat-bande.webp" alt="Femme en squat avec une bande élastique"></div><figcaption><b>Un coin de salon suffit.</b><span>La place d'un tapis, pas plus.</span></figcaption></figure>
-    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-planche-foulard.webp" alt="Femme en gainage sur un tapis"></div><figcaption><b>À l'heure qui vous va.</b><span>Le matin avant le travail ou le soir, sans réserver de créneau.</span></figcaption></figure>
-    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-rouleau-dos.webp" alt="Femme allongée qui s'étire sur un tapis"></div><figcaption><b>Rangé en un instant.</b><span>Tout tient dans un coin une fois la séance finie.</span></figcaption></figure>
+    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-squat-bande.webp" alt="Femme en squat avec une bande élastique dans son salon"></div><figcaption><i>01</i><b>Le matériel d'un cours, chez vous.</b><span>Un cours en studio coûte 25 à 35 €. Vos accessoires, vous les payez une seule fois.</span></figcaption></figure>
+    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-rouleau-dos.webp" alt="Femme allongée qui s'étire sur un tapis"></div><figcaption><i>02</i><b>Quand vous voulez, même à 22 h en pyjama.</b><span>Pas de créneau à réserver, pas de trajet.</span></figcaption></figure>
+    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-tapis-roules.webp" alt="Tapis de Pilates roulés"></div><figcaption><i>03</i><b>Seulement ce qui vous manque.</b><span>Chaque accessoire se vend seul. Après la séance, tout se range dans un placard.</span></figcaption></figure>
+    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-planche-foulard.webp" alt="Femme en gainage sur un tapis, un cercle posé devant elle"></div><figcaption><i>04</i><b>Les bases, tranquillement.</b><span>La brique et le ballon aident à bien vous placer. Chez vous, personne ne vous regarde.</span></figcaption></figure>
   </div>
+</div></section>
+
+<section class="ch"><div class="w rv">
+  <div class="n">20 %</div>
+  <div><p>des femmes font le renforcement musculaire recommandé, soit deux jours par semaine.</p><small>Santé publique France, Baromètre 2021 · OMS, lignes directrices 2020</small></div>
 </div></section>
 
 <section class="nl"><div class="w rv">
@@ -232,7 +246,7 @@ h2 em,h1 em{font-style:italic}
 
 <footer class="ft"><div class="w">
   <div class="g">
-    <div><div class="logo">VAURE</div><p>Accessoires de Pilates pour pratiquer chez vous. Marque française.</p></div>
+    <div><div class="logo">VAURE</div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
     <div><h4>Boutique</h4><ul><li>La collection</li><li>La planche 7 en 1</li><li>Journal</li></ul></div>
     <div><h4>Aide</h4><ul><li>Contact</li><li>Livraison et retours</li><li>FAQ</li></ul></div>
     <div><h4>Suivre VAURE</h4><ul><li>Instagram</li><li>TikTok</li></ul></div>

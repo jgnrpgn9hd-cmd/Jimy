@@ -1096,3 +1096,7 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Animations : apparition douce au défilement, léger zoom du hero, survol produit (zoom + bouton Voir).
 - À valider par l'utilisateur avant de reporter dans le thème 199816577406.
 - Même jour : l'utilisateur veut garder « les couleurs qu'on avait dit » → maquette repassée en blanc #FFFFFF + bleu-vert #174E5C, accent #5E9EA3, fonds clairs #F2F7F7 / #E4EEEF. (Version chocolat gardée seulement dans le scratchpad.)
+- Même jour : l'utilisateur rappelle les 4 bénéfices émotionnels (PDF) + plateforme de marque (PPTX), copiés dans `maquette_accueil/sources/`. Intégrés à la maquette, adaptés à la vente à l'unité et au vouvoiement :
+  01 « Le matériel d'un cours, chez vous. » (studio 25–35 €, payé une fois) · 02 « Quand vous voulez, même à 22 h en pyjama. » · 03 « Seulement ce qui vous manque. » (remplace « tout assorti chocolat », plus vrai depuis les photos noir/gris) · 04 « Les bases, tranquillement. »
+  + bloc chiffre « 20 % des femmes font le renforcement musculaire recommandé » (SPF 2021, OMS 2020) + « Pas de faux avis, pas de fausse promo : un prix, un seul » dans le footer.
+  Abandonnés car plus vrais : 8 accessoires, 49,90 €, « prix de deux séances », couleur chocolat, sliders et rouleau.
