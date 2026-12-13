@@ -1223,3 +1223,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
   - Nouvelle section `.bu` sous la fiche : « À quoi il/elle sert » (3 usages) + « Trois exercices pour commencer » (nom, consigne, répétitions) + rappel santé (grossesse, douleur, dos). CSS dans prod.css.
   - Uniquement des données connues (dimensions, poids, inclus, coloris) et de l'usage général du Pilates. Planche : fixation de la corde renvoyée à la notice (non connue).
 - Tests allp.js : aucune erreur. Artefact version 16.
+
+## Accueil remis en version A (complète)
+- L'utilisateur a comparé 4 versions (apercus/versions_accueil.jpg) et choisi A : la version d'avant « moins de texte » (vidéo du studio en ouverture, Revenir à l'essentiel, Trois traits une méthode, collection, Choisir sans se tromper, planche, 4 bénéfices avec gainage-vert, 20 %, FAQ, newsletter).
+- index.html restauré depuis scratchpad index.before_less.html (+ 22&nbsp;h). Version D sauvegardée : scratchpad index.before_retourA.html.
+- Les fiches produits détaillées (INFOS, section « À quoi il sert » + 3 exercices) sont gardées.
+- Vidéo du studio remise dans l'artefact. Tests allp.js : aucune erreur. Artefact version 17.
+- À retenir : l'utilisateur préfère cette page d'accueil ; ne plus la raccourcir sans demande claire.

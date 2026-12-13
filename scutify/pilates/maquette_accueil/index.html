@@ -263,20 +263,6 @@ h1,h2,h3{letter-spacing:0}
 .sg li b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;display:block}
 .sg li span{font-size:15px;opacity:.75}
 @media (max-width:900px){.sg{grid-template-columns:1fr;min-height:0}.sg .ph{aspect-ratio:4/5}.sg .tx{padding:60px 20px}.sg li{grid-template-columns:70px 1fr;gap:18px}.sg li i.c{width:49px}.sg li b{font-size:32px}}
-.xp .w{display:block!important}
-.xp h2{text-align:center;margin-bottom:56px}
-.xg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.xg figure{margin:0}.xg .ph{aspect-ratio:4/5;overflow:hidden}
-.xg .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
-.xg figure:hover img{transform:scale(1.03)}
-.xg figcaption{padding-top:20px}
-.xg b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;color:var(--choco);display:block;margin-bottom:6px}
-.xg span{color:var(--doux);font-size:15px}
-.ess .w>div:last-child p{margin-bottom:28px}
-@media(max-width:900px){.xg{grid-template-columns:1fr;gap:40px}.xg .ph{aspect-ratio:4/3}.xp h2{margin-bottom:36px}}
-.hero .vd img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
-.xg .ph{display:block;background:#F2F6F6}
-.xg figcaption span{display:block}.xg figcaption .lien{display:inline-block;margin-top:14px}
 </style>
 </head>
 <body class="home">
@@ -305,11 +291,11 @@ h1,h2,h3{letter-spacing:0}
 </div></div>
 
 <section class="hero">
-  <div class="vd"><img src="../shopify/assets/vaure-photo-planche-salon.webp" alt="Planche 7 en 1 rose posée sur un tapis, dans un salon" fetchpriority="high"></div>
+  <div class="vd"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg"><source src="media/vaure-studio.mp4" type="video/mp4"></video></div>
   <div class="tx"><div class="in2">
     
     <h1>Le Pilates, <em>chez vous.</em></h1>
-    <p>Les accessoires d'un cours de Pilates, chez vous. Payés une seule fois.</p>
+    <p>Un cours en studio coûte 25 à 35 € et tombe rarement au bon moment. Avec les bons accessoires, la séance commence quand vous voulez, sur la place d'un tapis.</p>
     <a class="btn" href="#collection">Voir les accessoires</a>
     <a class="hl" href="produit.html">La planche 7 en 1, 119&nbsp;€</a>
   </div></div>
@@ -318,18 +304,27 @@ h1,h2,h3{letter-spacing:0}
 <div class="bd"><div class="w"><span>Vendu à l'unité</span><span>Livraison suivie</span><span>30 jours pour changer d'avis</span><span>Paiement en une fois</span></div></div>
 
 <section class="ess" id="essentiel"><div class="w">
-  <div class="ph rv"><img src="../shopify/assets/vaure-photo-accessoires-ensemble.webp" alt="Le petit ballon, le cercle, la brique et les 3 bandes VAURE" loading="lazy"></div>
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme allongée au sol en tenue blanche"></div>
   <div class="rv">
+    
     <h2>Revenir à <em>l'essentiel.</em></h2>
-    <p>En studio, on vous prête le cercle, la brique, les bandes. Chez vous, il n'y a souvent rien. VAURE est né de là.</p>
-    <a class="lien" href="#collection">Voir les accessoires</a>
+    <p>En cours de Pilates au sol, le studio vous prête un cercle, une brique, des bandes. Chez vous, il n'y a souvent rien. VAURE est né de là.</p>
+    <p>Quelques accessoires bien choisis, un coin de salon, et vous pratiquez à l'heure qui vous convient, sans trajet ni réservation.</p>
+    <a class="lien" href="histoire.html">Notre histoire</a>
   </div>
 </div></section>
+
+<section class="sg">
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="Femme de dos qui s'étire au sol, bras tendus devant elle"></div>
+  <div class="tx rv"><h2>Trois traits, <em>une méthode.</em></h2>
+  <p>Le E de VAURE est dessiné avec trois traits. Ce sont les trois gestes qu'on répète à chaque séance.</p>
+  <ul><li><i></i><div><b>Respire.</b><span>Le souffle guide chaque mouvement.</span></div></li><li><i class="c"></i><div><b>Gaine.</b><span>Le centre du corps, la force qui tient tout.</span></div></li><li><i></i><div><b>Aligne.</b><span>La posture, du bassin à la nuque.</span></div></li></ul></div>
+</section>
 
 <section class="col" id="collection"><div class="w">
   <div class="top rv">
     <div><h2>La <em>collection.</em></h2></div>
-    <p>Chaque accessoire se vend seul.</p>
+    <p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p>
   </div>
   <div class="grid">
     <a class="pc rv" href="produit-cercle.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Cercle de Pilates noir"><span class="vo">Voir</span></div><h3>Le cercle</h3><p class="d">38 cm, deux poignées</p><p class="pr"><span>Prix à venir</span></p></a>
@@ -340,37 +335,48 @@ h1,h2,h3{letter-spacing:0}
   </div>
 </div></section>
 
+<section class="gd"><div class="w">
+  <div class="tp rv"><div><h2>Choisir <em>sans se tromper.</em></h2></div><p>Trois points de départ, selon votre envie. Vous pourrez toujours compléter plus tard.</p></div>
+  <div class="g3"><a class="c rv" href="collection.html"><span class="k">Vous débutez</span><h3>Les bases.</h3><p>Le cercle et la brique accompagnent les mouvements du Pilates au sol. La brique sert d'appui quand un mouvement est encore difficile.</p><div class="im"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="" loading="lazy"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="" loading="lazy"></div><span class="lien">Voir le cercle et la brique</span></a><a class="c rv" href="collection.html"><span class="k">Vous voulez sentir le travail</span><h3>Plus de résistance.</h3><p>Les 3 bandes, de la plus légère à la plus forte, pour progresser petit à petit. Le petit ballon ajoute de l'instabilité.</p><div class="im"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="" loading="lazy"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div><span class="lien">Voir les bandes et le ballon</span></a><a class="c rv" href="produit.html"><span class="k">Vous voulez tout en un</span><h3>La planche 7 en 1.</h3><p>Une planche avec poignées et corde de résistance, pour varier les exercices sur la place d'un tapis. 119&nbsp;€.</p><div class="im"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt="" loading="lazy"></div><span class="lien">Découvrir la planche</span></a></div>
+</div></section>
+
 <section class="pl">
   <div class="ph rv"><img src="../shopify/assets/vaure-photo-planche-bougies.webp" alt="Planche 7 en 1 rose posée au sol, bougies allumées sur le rebord de la fenêtre"></div>
   <div class="tx rv">
     
     <h2>La planche <em>7 en 1.</em></h2>
-    <p>Poignées réglables et corde de résistance incluse. Sur la place d'un tapis.</p>
+    <p>Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.</p>
     <ul>
       <li>Dimensions <span>52 × 41 × 11,5 cm</span></li>
       <li>Inclus <span>Corde de résistance</span></li>
       <li>Coloris <span class="dots"><i style="background:#E7B9C3"></i><i style="background:#8E7CC3"></i><i style="background:#1d1d1f"></i></span></li>
     </ul>
     <div class="px">119&nbsp;€</div>
-    <a class="btn" href="produit.html">Choisir ma planche</a>
+    <a class="btn" href="produit.html">Choisir ma planche, 119&nbsp;€</a>
   </div>
 </section>
 
 <section class="xp"><div class="w">
-  <h2 class="rv">Le Pilates, <em>à votre façon.</em></h2>
-  <div class="xg">
-    <figure class="rv"><a class="ph" href="produit.html"><img src="../shopify/assets/vaure-photo-piece-planche-noir.webp" alt="Planche 7 en 1 noire, poignées et corde de résistance" loading="lazy"></a><figcaption><b>Le matériel d'un cours, chez vous.</b><span>Un cours en studio coûte 25 à 35 €. Votre planche, 119 € une seule fois.</span><a class="lien" href="produit.html">Voir la planche</a></figcaption></figure>
-    <figure class="rv"><a class="ph" href="produit-cercle.html"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Cercle de Pilates noir, deux poignées" loading="lazy"></a><figcaption><b>Quand vous voulez, même à 22&nbsp;h.</b><span>Sans créneau ni trajet.</span><a class="lien" href="produit-cercle.html">Voir le cercle</a></figcaption></figure>
-    <figure class="rv"><a class="ph" href="produit-bandes.html"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Les 3 bandes, légère, moyenne et forte" loading="lazy"></a><figcaption><b>Seulement ce qui vous manque.</b><span>Chaque accessoire se vend seul.</span><a class="lien" href="produit-bandes.html">Voir les bandes</a></figcaption></figure>
-  </div>
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Ventre et taille d'une femme en mouvement, brassière vert clair"></div>
+  <div><h2 class="rv">Le Pilates, <em>à votre façon.</em></h2><ol><li class="rv"><div><b>Le matériel d'un cours, chez vous.</b><span>Un cours en studio coûte 25 à 35 €. Vos accessoires, vous les payez une seule fois.</span></div></li><li class="rv"><div><b>Quand vous voulez, même à 22&nbsp;h en pyjama.</b><span>Pas de créneau à réserver, pas de trajet.</span></div></li><li class="rv"><div><b>Seulement ce qui vous manque.</b><span>Chaque accessoire se vend seul. Après la séance, tout se range dans un placard.</span></div></li><li class="rv"><div><b>Les bases, à votre rythme.</b><span>La brique et le ballon aident à bien vous placer. Chez vous, personne ne vous regarde.</span></div></li></ol></div>
+</div></section>
+
+<section class="ch"><div class="w rv">
+  <div class="n">20 %</div>
+  <div><p>des femmes font le renforcement musculaire recommandé, soit deux jours par semaine.</p><small>Sources : Santé publique France, Baromètre 2021 ; OMS, lignes directrices 2020</small></div>
+</div></section>
+
+<section class="fq"><div class="w">
+  <div class="in rv"><h2>Avant de <em>commander.</em></h2><p>Les réponses aux questions qu'on nous pose le plus. Une autre question&nbsp;? Une vraie personne vous répond.</p><p style="margin-top:22px"><a href="faq.html">Toutes les questions</a> &nbsp;&nbsp;&nbsp;&nbsp; <a href="contact.html">Nous écrire</a></p></div>
+  <div class="rv"><details><summary>Comment sont vendus les accessoires&nbsp;?</summary><p>À l'unité&nbsp;: le cercle, les 3 bandes, la brique, le petit ballon et la planche 7 en 1. Vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu&nbsp;: celui que vous avez déjà suffit.</p></details><details><summary>Je suis débutante, c'est pour moi&nbsp;?</summary><p>Oui. Le cercle, la brique et le ballon servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi.</p></details><details><summary>J'ai un petit appartement, j'ai la place&nbsp;?</summary><p>Oui&nbsp;: la place d'un tapis suffit, et tout se range dans un placard.</p></details><details><summary>Et si un accessoire ne me convient pas&nbsp;?</summary><p>Vous avez 30 jours après réception pour le retourner, non utilisé, dans son emballage d'origine.</p></details></div>
 </div></section>
 
 <section class="nl"><div class="w rv">
   
   <h2>Entrez dans <em>l'univers VAURE.</em></h2>
-  <p>Les nouveautés, de temps en temps. Pas plus.</p>
+  <p>Des idées de séances, les nouveautés de la collection. Un e-mail de temps en temps, pas plus.</p>
   <form onsubmit="return false"><input type="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button>S'inscrire</button></form>
-  <small>Désinscription en un clic.</small>
+  <small>Désinscription en un clic, à tout moment.</small>
 </div></section>
 
 <footer class="ft"><div class="w">
