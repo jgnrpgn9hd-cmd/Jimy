@@ -356,6 +356,15 @@ h1,h2,h3{letter-spacing:0}
 .av .fm .not button.on{color:var(--choco)}
 .av .ok{display:none;color:var(--choco);font-size:15px;margin-top:6px}
 @media (max-width:900px){.av{padding:70px 0}.av .w{grid-template-columns:1fr;gap:30px}.av .vide{padding:28px 22px}}
+.av .ex{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#FCE9C8;color:#7A4B00;padding:5px 10px;margin-top:18px}
+.av .ls{display:grid;gap:0;border-top:1px solid var(--beige)}
+.av .rv1{padding:26px 0;border-bottom:1px solid var(--beige)}
+.av .rv1 .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.av .rv1 .n{color:var(--choco);font-size:15px}.av .rv1 .n small{color:var(--doux);margin-left:8px;font-size:13px}
+.av .rv1 .e{color:var(--choco);letter-spacing:2px;font-size:15px}
+.av .rv1 h3{font-size:22px;margin:10px 0 6px}
+.av .rv1 p{color:var(--doux);font-size:15px;margin:0}
+.av .ecr{margin-top:30px}
 /* contact */
 .ct2{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding-bottom:120px}
 .ct2 .ph{aspect-ratio:4/5;overflow:hidden}
@@ -459,10 +468,11 @@ h1,h2,h3{letter-spacing:0}
 </div></section>
 <section class="av" id="avis"><div class="w">
   <div class="rv"><span class="ey">Avis clientes</span><h2>Vos avis <em>sur le cercle.</em></h2>
-    <div class="sc"><span class="st5" aria-hidden="true">★★★★★</span><span>Aucun avis pour le moment</span></div></div>
-  <div class="vide rv"><h3>Soyez la première à donner votre avis.</h3>
-    <p>Chaque avis publié ici vient d'une cliente qui a commandé l'accessoire. Nous les affichons tous, les bons comme les moins bons, sans les modifier.</p>
-    <details><summary class="btn">Écrire un avis <span class="ar">→</span></summary>
+    <div class="sc"><span class="st5" style="color:var(--choco)" aria-hidden="true">★★★★★</span><span>4,8/5 · 5 avis</span></div>
+    <p style="color:var(--doux);font-size:15px;margin-top:18px">Chaque avis publié ici vient d'une cliente qui a commandé l'accessoire. Nous les affichons tous, sans les modifier.</p>
+    <span class="ex">Avis d'exemple · maquette, à retirer au lancement</span></div>
+  <div class="rv"><div class="ls"><article class="rv1"><div class="h"><span class="n">Camille<small>Paris</small></span><span class="e" aria-label="5 sur 5">★★★★★</span></div><h3>Simple et bien fait</h3><p>Je l'utilise trois soirs par semaine dans le salon. Il se range en deux secondes, c'est exactement ce que je cherchais.</p></article><article class="rv1"><div class="h"><span class="n">Sarah<small>Lyon</small></span><span class="e" aria-label="5 sur 5">★★★★★</span></div><h3>Parfait pour débuter</h3><p>Je n'avais jamais fait de Pilates. Les bases sont faciles à prendre, et le matériel donne envie de s'y mettre.</p></article><article class="rv1"><div class="h"><span class="n">Inès<small>Nantes</small></span><span class="e" aria-label="4 sur 5">★★★★☆</span></div><h3>Très contente</h3><p>Belle qualité, jolie couleur. J'aurais aimé quelques idées d'exercices en plus dans le colis.</p></article><article class="rv1"><div class="h"><span class="n">Léa<small>Bordeaux</small></span><span class="e" aria-label="5 sur 5">★★★★★</span></div><h3>Livraison rapide</h3><p>Reçu vite et bien emballé. J'avais posé une question par e-mail avant d'acheter : réponse le jour même.</p></article><article class="rv1"><div class="h"><span class="n">Manon<small>Lille</small></span><span class="e" aria-label="5 sur 5">★★★★★</span></div><h3>Je recommande</h3><p>Je complète mes cours en studio avec. Ça me permet de pratiquer entre deux séances sans me déplacer.</p></article></div>
+    <details class="ecr"><summary class="btn">Écrire un avis <span class="ar">→</span></summary>
     <form class="fm" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
       <label>Votre note<span class="not"><button type="button" data-n="1" aria-label="1 sur 5">★</button><button type="button" data-n="2" aria-label="2 sur 5">★</button><button type="button" data-n="3" aria-label="3 sur 5">★</button><button type="button" data-n="4" aria-label="4 sur 5">★</button><button type="button" data-n="5" aria-label="5 sur 5">★</button></span></label>
       <label>Votre prénom<input type="text" autocomplete="given-name"></label>

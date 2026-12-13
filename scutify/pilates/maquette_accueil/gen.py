@@ -140,6 +140,15 @@ EXTRA = '''
 .av .fm .not button.on{color:var(--choco)}
 .av .ok{display:none;color:var(--choco);font-size:15px;margin-top:6px}
 @media (max-width:900px){.av{padding:70px 0}.av .w{grid-template-columns:1fr;gap:30px}.av .vide{padding:28px 22px}}
+.av .ex{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#FCE9C8;color:#7A4B00;padding:5px 10px;margin-top:18px}
+.av .ls{display:grid;gap:0;border-top:1px solid var(--beige)}
+.av .rv1{padding:26px 0;border-bottom:1px solid var(--beige)}
+.av .rv1 .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.av .rv1 .n{color:var(--choco);font-size:15px}.av .rv1 .n small{color:var(--doux);margin-left:8px;font-size:13px}
+.av .rv1 .e{color:var(--choco);letter-spacing:2px;font-size:15px}
+.av .rv1 h3{font-size:22px;margin:10px 0 6px}
+.av .rv1 p{color:var(--doux);font-size:15px;margin:0}
+.av .ecr{margin-top:30px}
 /* contact */
 .ct2{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding-bottom:120px}
 .ct2 .ph{aspect-ratio:4/5;overflow:hidden}
@@ -215,6 +224,14 @@ EDPH = {
   'ballon': ('vaure-photo-tapis-fauteuil.webp', 'Tapis roulé posé contre un fauteuil'),
   'brique': ('vaure-photo-assise-mur.webp', 'Femme assise au sol, main posée sur la jambe'),
 }
+# AVIS D'EXEMPLE : maquette uniquement. NE JAMAIS les envoyer sur Shopify (demande de l'utilisateur : à supprimer à la sortie).
+AVIS_EXEMPLE=[
+ ('Camille','Paris',5,'Simple et bien fait',"Je l'utilise trois soirs par semaine dans le salon. Il se range en deux secondes, c'est exactement ce que je cherchais."),
+ ('Sarah','Lyon',5,'Parfait pour débuter',"Je n'avais jamais fait de Pilates. Les bases sont faciles à prendre, et le matériel donne envie de s'y mettre."),
+ ('Inès','Nantes',4,'Très contente',"Belle qualité, jolie couleur. J'aurais aimé quelques idées d'exercices en plus dans le colis."),
+ ('Léa','Bordeaux',5,'Livraison rapide',"Reçu vite et bien emballé. J'avais posé une question par e-mail avant d'acheter : réponse le jour même."),
+ ('Manon','Lille',5,'Je recommande',"Je complète mes cours en studio avec. Ça me permet de pratiquer entre deux séances sans me déplacer."),
+]
 def purl(p): return 'produit.html' if p['h']=='planche' else f"produit-{p['h']}.html"
 
 def head(title, desc, extra_css=''):
@@ -365,10 +382,11 @@ def fiche(p):
 </div></section>
 <section class="av" id="avis"><div class="w">
   <div class="rv"><span class="ey">Avis clientes</span><h2>Vos avis <em>sur {p['nom'][0].lower()+p['nom'][1:]}.</em></h2>
-    <div class="sc"><span class="st5" aria-hidden="true">★★★★★</span><span>Aucun avis pour le moment</span></div></div>
-  <div class="vide rv"><h3>Soyez la première à donner votre avis.</h3>
-    <p>Chaque avis publié ici vient d'une cliente qui a commandé l'accessoire. Nous les affichons tous, les bons comme les moins bons, sans les modifier.</p>
-    <details><summary class="btn">Écrire un avis <span class="ar">→</span></summary>
+    <div class="sc"><span class="st5" style="color:var(--choco)" aria-hidden="true">★★★★★</span><span>{str(round(sum(a[2] for a in AVIS_EXEMPLE)/len(AVIS_EXEMPLE),1)).replace('.',',')}/5 · {len(AVIS_EXEMPLE)} avis</span></div>
+    <p style="color:var(--doux);font-size:15px;margin-top:18px">Chaque avis publié ici vient d'une cliente qui a commandé l'accessoire. Nous les affichons tous, sans les modifier.</p>
+    <span class="ex">Avis d'exemple · maquette, à retirer au lancement</span></div>
+  <div class="rv"><div class="ls">{''.join(f'<article class="rv1"><div class="h"><span class="n">{n}<small>{v}</small></span><span class="e" aria-label="{e} sur 5">{'★'*e}{'☆'*(5-e)}</span></div><h3>{t}</h3><p>{x}</p></article>' for n,v,e,t,x in AVIS_EXEMPLE)}</div>
+    <details class="ecr"><summary class="btn">Écrire un avis <span class="ar">→</span></summary>
     <form class="fm" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
       <label>Votre note<span class="not">{''.join(f'<button type="button" data-n="{i}" aria-label="{i} sur 5">★</button>' for i in range(1,6))}</span></label>
       <label>Votre prénom<input type="text" autocomplete="given-name"></label>

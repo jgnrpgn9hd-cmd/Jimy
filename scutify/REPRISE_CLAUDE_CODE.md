@@ -1143,3 +1143,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 ## 2026-12-13 — Partie « Avis clientes » sur les 5 fiches
 - Demande : section avis + 5 avis « obligés ». Section ajoutée (gen.py, `.av`, #avis) avec état vide « Soyez la première à donner votre avis » + formulaire (note, prénom, e-mail de commande, avis).
 - Les 5 avis n'ont PAS été inventés : aucun produit vendu, faux avis interdits (Code conso L121-2/L121-4, règle du projet). À remplir avec de vrais avis (testeuses réelles avec accord, ou app d'avis vérifiés Shopify / Judge.me après les premières commandes).
+- Sur demande explicite (« crée 5 avis que je supprimerai à la sortie du site ») : 5 avis d'EXEMPLE ajoutés dans la maquette (liste AVIS_EXEMPLE dans gen.py), avec un badge visible « Avis d'exemple · maquette, à retirer au lancement ». RÈGLE : ils ne doivent JAMAIS être envoyés sur Shopify ; au port du thème, la section avis part vide (état « Soyez la première… »).
