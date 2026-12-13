@@ -1170,3 +1170,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Petites étiquettes au-dessus des titres (.ey) → toutes retirées (27), y compris « L'expérience VAURE » ; numérotation 01–04 des bénéfices retirée.
 - Dégradé violet et emojis : aucun sur le site (vérifié).
 - RÈGLE pour la suite : pas de flèche dans les boutons, pas de « · », pas d'étiquette au-dessus des titres, pas d'emoji, pas de numérotation 01/02/03.
+
+## 2026-12-13 — Check-list « 6 réflexes » (collée par l'utilisateur) appliquée
+- Accroche : « Le Pilates, chez vous. » + phrase de tension factuelle (studio 25 à 35 €, horaires) ; bouton « Voir les accessoires » + lien direct « La planche 7 en 1, 119 € ».
+- Boutons avec action + prix : « Choisir ma planche, 119 € » (accueil), « Ajouter au panier, 119 € » et « Ajouter, 119 € » (fiche + barre collante).
+- NON appliqué (contraire aux règles) : faux « 4,8/5 – 2 300 avis », « Vu sur TikTok », promo « 2e à -20 % », emballage cadeau (coût non décidé).
+- À faire côté admin au lancement : e-mail de panier abandonné (Paramètres > Notifications), e-mail de demande d'avis via l'app d'avis, 1 test par semaine (titre / photo d'accueil / prix affiché) en notant les ventes.
