@@ -213,7 +213,7 @@ PRODUITS = [
   dict(h='ballon', nom='Le petit ballon', ph='vaure-photo-piece-ballon.webp', d='25 cm · tube de gonflage inclus', prix=None, type='acc',
        ey='Accessoire de Pilates au sol', lead="Un petit ballon à glisser sous le dos, entre les genoux ou sous les mains. Il est livré avec son tube de gonflage.",
        car=[('Diamètre','25 cm'),('Inclus','Tube de gonflage')]),
-  dict(h='planche', nom='La planche 7 en 1', ph='vaure-photo-piece-planche-rose.webp', ph_grid='vaure-photo-piece-planche-noir.webp', d='52 × 41 × 11,5 cm · 3 coloris', prix='119 €', type='planche',
+  dict(h='planche', nom='La planche 7 en 1', ph='vaure-photo-piece-planche-rose.webp', d='52 × 41 × 11,5 cm · 3 coloris', prix='119 €', type='planche',
        ey="Planche d'entraînement · Nouveau", lead="Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.",
        car=[('Dimensions','52 × 41 × 11,5 cm'),('Inclus','Corde de résistance'),('Coloris','Rose, violet ou noir')]),
 ]

@@ -1155,3 +1155,6 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Nouvelle section `.gd` (après la collection) : 3 cartes pour choisir (Les bases : cercle + brique ; Plus de résistance : bandes + ballon ; Tout en un : planche 119 €), uniquement des faits déjà validés.
 - Nouvelle section `.fq` (avant la newsletter) : 4 questions dépliables reprises de la FAQ Shopify + liens FAQ / Contact.
 - Espaces insécables (119 €, « ? », « : »). Tests allp.js OK.
+
+## 2026-12-13 — Collection : planche en rose
+- Cartes de la planche (collection, accueil, fiches « autres essentiels », recherche) : photo noire remplacée par la photo rose (ph_grid supprimé dans gen.py ; index.html patché). La photo noire reste seulement pour le coloris Noir sur la fiche.
