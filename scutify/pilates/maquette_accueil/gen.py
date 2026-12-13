@@ -98,9 +98,10 @@ EXTRA = '''
 /* journal */
 .jl .une{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center;margin-bottom:80px}
 .jl .une .ph{aspect-ratio:4/3;overflow:hidden}
+.jl .une .ph img{object-position:center 75%}
 .jl .une h2{font-size:clamp(34px,3.4vw,48px);margin:10px 0 16px}
 .jl .une p{color:var(--doux);margin-bottom:24px}
-.jl .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-bottom:120px}
+.jl .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;padding-bottom:120px}
 .jl .ar2 .ph{aspect-ratio:4/3;overflow:hidden;margin-bottom:18px}
 .jl .ar2 .ph img,.jl .une .ph img{transition:transform .8s}
 .jl .ar2:hover .ph img,.jl .une:hover .ph img{transform:scale(1.04)}
@@ -126,6 +127,7 @@ EXTRA = '''
 /* contact */
 .ct2{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding-bottom:120px}
 .ct2 .ph{aspect-ratio:4/5;overflow:hidden}
+.ct2 .cph{aspect-ratio:5/4}.ct2 .cph img{width:100%;height:100%;object-fit:cover}.ct2 .cph+.ph0{align-self:auto}
 .fm{display:grid;gap:18px}
 .fm label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);display:grid;gap:8px}
 .fm input,.fm textarea,.fm select{font:inherit;font-size:16px;color:var(--txt);border:0;border-bottom:1px solid var(--choco);background:transparent;padding:10px 2px;outline:none;letter-spacing:0;text-transform:none}
@@ -195,6 +197,7 @@ EDPH = {
   'bandes': ('vaure-photo-bande-cheville.webp', 'Bande élastique tendue autour de la cheville'),
   'cercle': ('vaure-photo-fente-tapis.webp', 'Jambe en fente sur un tapis gris'),
   'ballon': ('vaure-photo-tapis-fauteuil.webp', 'Tapis roulé posé contre un fauteuil'),
+  'brique': ('vaure-photo-assise-mur.webp', 'Femme assise au sol, main posée sur la jambe'),
 }
 def purl(p): return 'produit.html' if p['h']=='planche' else f"produit-{p['h']}.html"
 
@@ -385,16 +388,16 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
 </main>''', on='his')
 
 # ---------- journal
-ARTS=[('debuter-pilates-maison','Débuter le Pilates à la maison : le guide simple',"Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.",'vaure-photo-allongee-blanc.webp',4),
-('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique, planche : le rôle de chacun, expliqué simplement.",'vaure-photo-bande-tapis-vert.webp',5),
-('15-minutes-par-jour',"Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps","La régularité compte plus que l'intensité. Ce que disent les recommandations, et comment tenir.",'vaure-photo-salon-soir.webp',4)]
+ARTS=[('debuter-pilates-maison','Débuter le Pilates à la maison : le guide simple',"Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.",'vaure-photo-etirement-brun.webp',4),
+('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique, planche : le rôle de chacun, expliqué simplement.",'vaure-photo-tapis-ombre.webp',5),
+('15-minutes-par-jour',"Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps","La régularité compte plus que l'intensité. Ce que disent les recommandations, et comment tenir.",'vaure-photo-jambes-air.webp',4)]
 u=ARTS[0]
-gr=''.join(f'<a class="ar2 rv" href="article.html"><div class="ph ty0"><span>{k+2:02d}</span></div><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for k,(h,t,r,i,m) in enumerate(ARTS[1:]))
+gr=''.join(f'<a class="ar2 rv" href="article.html"><div class="ph"><img src="{A}{i}" alt="" loading="lazy"></div><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for k,(h,t,r,i,m) in enumerate(ARTS[1:]))
 page('journal.html','Le journal','Des conseils simples pour pratiquer le Pilates chez vous.',f'''
 <main>
 <section class="ph1"><div class="w rv"><span class="ey">Le journal</span><h1>Lire, puis <em>pratiquer.</em></h1><p>Des conseils simples pour pratiquer le Pilates chez vous : bien commencer, comprendre le matériel, tenir sur la durée.</p></div></section>
 <div class="w jl">
-  <a class="une rv" href="article.html"><div class="ph ty0"><span>01</span></div><div><span class="mt">À lire en premier · {u[4]} min</span><h2>{u[1]}</h2><p>{u[2]}</p><span class="lien">Lire l'article</span></div></a>
+  <a class="une rv" href="article.html"><div class="ph"><img src="{A}{u[3]}" alt="Femme en étirement sur un tapis, lumière douce"></div><div><span class="mt">À lire en premier · {u[4]} min</span><h2>{u[1]}</h2><p>{u[2]}</p><span class="lien">Lire l'article</span></div></a>
   <div class="gr">{gr}</div>
 </div>
 </main>''', on='jou')
@@ -437,7 +440,7 @@ page('contact.html','Contact','Une question avant ou après votre commande ? Éc
 <main>
 <section class="ph1"><div class="w rv"><span class="ey">Contact</span><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
 <div class="w ct2">
-  <div class="ph0 rv"><span class="ey">Notre engagement</span><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div>
+  <div class="rv"><div class="ph cph"><img src="{A}vaure-photo-tapis-roule-brun.webp" alt="Tapis que l'on déroule avant la séance"></div><div class="ph0"><span class="ey">Notre engagement</span><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div></div>
   <div class="rv"><form class="fm" onsubmit="return false">
     <label>Votre prénom<input type="text" autocomplete="given-name"></label>
     <label>Votre e-mail<input type="email" autocomplete="email"></label>

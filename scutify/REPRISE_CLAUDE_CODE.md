@@ -1133,3 +1133,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Pages « Utilisation et entretien » (plus de sliders/rouleau ; « La brique et la planche »), « Pourquoi VAURE » (vente à l'unité, lien → /collections/all « Découvrir les accessoires »), « Contact » (« une question sur un accessoire ») corrigées.
 - Journal (3 articles publiés) : liens « Découvrir le kit » → /collections/all ; article accessoires sans sliders/rouleau ; « l'idée du kit » → « l'idée de VAURE ».
 - Reste pour le lancement : produits (prix cercle/bandes/brique/ballon + accord création), port du thème à l'« envoie », menu vaure-pilates (lien kit), livraison (2 profils : « Profil général » Chronopost + ancien profil « VAURE » 3,90 € bijoux à trier), médiateur conso à désigner, test de commande, réseaux sociaux.
+
+## 2026-12-13 — 5 nouvelles photos validées par l'utilisateur
+- Ajoutées (webp, 1206 px) : vaure-photo-assise-mur (fiche brique, bloc « Quand vous voulez »), -etirement-brun (journal, article 01), -tapis-ombre (journal 02), -jambes-air (journal 03), -tapis-roule-brun (contact, au-dessus de « Une vraie personne vous répond »).
+- 3 autres photos envoyées étaient déjà sur le site (repos-sol, fente-tapis, tapis-fauteuil) : pas de doublon.
+- Journal : cartes photo au lieu des grands chiffres, grille 2 colonnes. Chaque photo lifestyle reste utilisée une seule fois (vérifié). Tests allp.js : OK, aucune erreur, aucun débordement.
+- Maquette consultable : artefact privé « VAURE – maquette accueil ».
