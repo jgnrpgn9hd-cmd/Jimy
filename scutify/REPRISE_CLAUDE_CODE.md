@@ -1050,3 +1050,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Nouvel asset `assets/vaure-photo-planche-noire.webp` : photo fournisseur 400 px, provisoire, à remplacer par une vraie photo.
 - Aucun produit Shopify créé, rien envoyé sur le site.
 - `sourcing_produits_numerotes.md` : n° 16 à 19 ajoutés (devis 07.12).
+- 13.12.2026 : l'utilisateur a envoyé une image de planche d'une autre marque (texte + visuels de programme autour). Recadrée sans le texte, en référence seulement (scratchpad, pas dans le dépôt ni sur le site). Nouveau prompt `images_a_creer/prompt_planche_gpt.md` pour une photo VAURE originale.
