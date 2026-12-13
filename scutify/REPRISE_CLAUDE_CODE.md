@@ -1215,3 +1215,11 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Une photo ne revient que si l'utilisateur confirme qu'elle est réelle (prise par lui, fournisseur, ou banque d'images sans IA).
 - Thème Shopify EN LIGNE : contient encore d'anciens visuels IA (vaure-kit-*.webp, silhouette ChatGPT…) → à retirer au « envoie » (pas touché sans accord).
 - Tests allp.js : aucune erreur. Artefact version 15 (fichiers retirés aussi de l'artefact).
+
+## « Avant c'était mieux » + fiches plus explicatives
+- Retour à la version d'avant le tri « sans IA » (gen.py et index.html restaurés depuis le scratchpad, gen.before_noia.py / index.before_noia.html). Les photos validées par l'utilisateur reviennent (ouverture planche salon, bloc planche bougies, blocs « 22 h » des fiches, Histoire, Journal, Contact). L'utilisateur garde ces photos : il les considère comme valables. Règle maintenue : ne jamais créer ni ajouter soi-même d'image générée par IA.
+- Fiches produits : nouveau dictionnaire INFOS dans gen.py (desc, pour, ex) pour les 5 produits.
+  - Accordéon « Description » : 2 paragraphes (rôle de l'accessoire, comment il s'utilise).
+  - Nouvelle section `.bu` sous la fiche : « À quoi il/elle sert » (3 usages) + « Trois exercices pour commencer » (nom, consigne, répétitions) + rappel santé (grossesse, douleur, dos). CSS dans prod.css.
+  - Uniquement des données connues (dimensions, poids, inclus, coloris) et de l'usage général du Pilates. Planche : fixation de la corde renvoyée à la notice (non connue).
+- Tests allp.js : aucune erreur. Artefact version 16.

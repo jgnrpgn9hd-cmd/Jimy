@@ -223,6 +223,18 @@ h1,h2,h3{letter-spacing:0}
   .cp{padding:70px 0}.cp .grid{grid-template-columns:1fr 1fr}
   .cp .grid .pc:last-child{grid-column:auto}.cp .grid .pc:last-child .im{aspect-ratio:1}
 }
+.bu{padding:110px 0;border-top:1px solid var(--beige)}
+.bu .w{display:grid;grid-template-columns:1fr 1.3fr;gap:90px;align-items:start}
+.bu h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:28px}
+.bu ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--beige)}
+.bu ul li{padding:18px 0;border-bottom:1px solid var(--beige);font-size:17px;color:var(--txt)}
+.bu ol{list-style:none;padding:0;margin:0;border-top:1px solid var(--beige)}
+.bu ol li{padding:22px 0;border-bottom:1px solid var(--beige)}
+.bu ol b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--choco);margin-bottom:6px}
+.bu ol span{color:var(--doux);font-size:15.5px;line-height:1.6}
+.bu .nb2{margin-top:22px;font-size:13.5px;color:var(--doux)}
+.acc .ct p{margin:0 0 12px}.acc .ct p:last-child{margin:0}
+@media(max-width:900px){.bu{padding:70px 0}.bu .w{grid-template-columns:1fr;gap:56px}}
 
 /* logo */
 .logo .lg{display:block;height:20px;width:auto}
@@ -477,7 +489,7 @@ h1,h2,h3{letter-spacing:0}
       <div class="ach" id="ach" style="grid-template-columns:1fr"><a class="btn" href="contact.html" style="justify-content:center;background:var(--neige);color:var(--choco);border:1px solid var(--choco)">Me prévenir de sa sortie</a></div>
       <ul class="ras"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé, en une fois</li></ul>
       <div class="acc">
-        <details open><summary>Description</summary><div class="ct">Trois bandes élastiques de résistances différentes. Vous commencez par la légère, puis vous passez à la suivante quand c'est le moment.</div></details>
+        <details open><summary>Description</summary><div class="ct"><p>Trois bandes élastiques en tissu, de trois résistances : légère, moyenne et forte. Elles se placent autour des cuisses, des chevilles ou des poignets et ajoutent une résistance aux mouvements.</p><p>Vous commencez avec la légère pour apprendre le geste, puis vous passez à la suivante quand l'exercice devient facile. C'est une façon simple de progresser sans changer d'exercice.</p></div></details>
         <details><summary>Caractéristiques</summary><div class="ct"><dl><dt>Contenu</dt><dd>Lot de 3</dd><dt>Résistances</dt><dd>Légère, moyenne, forte</dd></dl></div></details>
         <details><summary>Conseils d'utilisation</summary><div class="ct">Commencez toujours par un échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</div></details>
         <details><summary>Entretien</summary><div class="ct">Un chiffon humide suffit.</div></details>
@@ -486,8 +498,15 @@ h1,h2,h3{letter-spacing:0}
     </div>
   </div>
 </main>
-<section class="ed ed0"><div class="w">
-  
+<section class="bu"><div class="w">
+  <div class="rv"><h2>À quoi <em>elles servent.</em></h2>
+    <ul><li>Travailler les fessiers et les cuisses</li><li>Progresser petit à petit, en changeant de bande</li><li>Les emporter partout : elles tiennent dans un sac</li></ul></div>
+  <div class="rv"><h2>Trois exercices <em>pour commencer.</em></h2>
+    <ol><li><b>Ouverture des genoux</b><span>Allongée sur le côté, bande au-dessus des genoux, genoux pliés. Ouvrez le genou du dessus sans bouger le bassin. 12 fois de chaque côté.</span></li><li><b>Pont avec bande</b><span>Sur le dos, bande au-dessus des genoux. Montez le bassin en poussant légèrement les genoux vers l'extérieur. 10 fois.</span></li><li><b>Pas chassés</b><span>Debout, genoux un peu pliés, bande autour des chevilles. Faites 10 petits pas sur le côté, puis revenez.</span></li></ol>
+    <p class="nb2">Allez lentement et respirez. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</p></div>
+</div></section>
+<section class="ed"><div class="w">
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-bande-cheville.webp" alt="Bande élastique tendue autour de la cheville"></div>
   <div class="rv"><h2>Quand vous voulez, <em>même à 22&nbsp;h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
 </div></section>
 <section class="av" id="avis"><div class="w">

@@ -223,6 +223,18 @@ h1,h2,h3{letter-spacing:0}
   .cp{padding:70px 0}.cp .grid{grid-template-columns:1fr 1fr}
   .cp .grid .pc:last-child{grid-column:auto}.cp .grid .pc:last-child .im{aspect-ratio:1}
 }
+.bu{padding:110px 0;border-top:1px solid var(--beige)}
+.bu .w{display:grid;grid-template-columns:1fr 1.3fr;gap:90px;align-items:start}
+.bu h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:28px}
+.bu ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--beige)}
+.bu ul li{padding:18px 0;border-bottom:1px solid var(--beige);font-size:17px;color:var(--txt)}
+.bu ol{list-style:none;padding:0;margin:0;border-top:1px solid var(--beige)}
+.bu ol li{padding:22px 0;border-bottom:1px solid var(--beige)}
+.bu ol b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--choco);margin-bottom:6px}
+.bu ol span{color:var(--doux);font-size:15.5px;line-height:1.6}
+.bu .nb2{margin-top:22px;font-size:13.5px;color:var(--doux)}
+.acc .ct p{margin:0 0 12px}.acc .ct p:last-child{margin:0}
+@media(max-width:900px){.bu{padding:70px 0}.bu .w{grid-template-columns:1fr;gap:56px}}
 
 /* logo */
 .logo .lg{display:block;height:20px;width:auto}
@@ -467,7 +479,7 @@ h1,h2,h3{letter-spacing:0}
 <main class="w">
   <div class="fil"><a href="index.html">Accueil</a> / <a href="collection.html">La collection</a> / La planche 7 en 1</div>
   <div class="fp">
-    <div class="ga"><div class="th"><button class="on" data-i="0" aria-label="Rose"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""></button><button class="" data-i="1" aria-label="Violet"><img src="../shopify/assets/vaure-photo-piece-planche-violet.webp" alt=""></button><button class="" data-i="2" aria-label="Noir"><img src="../shopify/assets/vaure-photo-piece-planche-noir.webp" alt=""></button></div><div class="mn"><img class="on" src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt="La planche 7 en 1 rose"><img class="" src="../shopify/assets/vaure-photo-piece-planche-violet.webp" alt="La planche 7 en 1 violet"><img class="" src="../shopify/assets/vaure-photo-piece-planche-noir.webp" alt="La planche 7 en 1 noir"></div></div>
+    <div class="ga"><div class="th"><button class="on" data-i="0" aria-label="Rose"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""></button><button class="" data-i="1" aria-label="Violet"><img src="../shopify/assets/vaure-photo-piece-planche-violet.webp" alt=""></button><button class="" data-i="2" aria-label="Noir"><img src="../shopify/assets/vaure-photo-piece-planche-noir.webp" alt=""></button><button class="" data-i="3" aria-label="La planche 7 en 1 en situation"><img src="../shopify/assets/vaure-photo-planche-salon.webp" alt=""></button></div><div class="mn"><img class="on" src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt="La planche 7 en 1 rose"><img class="" src="../shopify/assets/vaure-photo-piece-planche-violet.webp" alt="La planche 7 en 1 violet"><img class="" src="../shopify/assets/vaure-photo-piece-planche-noir.webp" alt="La planche 7 en 1 noir"><img class="" src="../shopify/assets/vaure-photo-planche-salon.webp" alt="La planche 7 en 1 posée sur un tapis, dans le salon"></div></div>
     <div class="in">
       
       <h1>La planche 7 en 1.</h1>
@@ -477,7 +489,7 @@ h1,h2,h3{letter-spacing:0}
       <div class="ach" id="ach"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier, 119&nbsp;€</button></div>
       <ul class="ras"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé, en une fois</li></ul>
       <div class="acc">
-        <details open><summary>Description</summary><div class="ct">Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.</div></details>
+        <details open><summary>Description</summary><div class="ct"><p>La planche 7 en 1 mesure 52 × 41 × 11,5 cm et existe en rose, violet ou noir. Les poignées se placent dans les encoches de la planche : selon l'endroit, vos mains sont plus serrées, plus écartées ou décalées.</p><p>Changer la position des mains change les muscles qui travaillent le plus : bras, épaules, poitrine ou dos. Elle est livrée avec une corde de résistance pour ajouter des exercices de tirage.</p></div></details>
         <details><summary>Caractéristiques</summary><div class="ct"><dl><dt>Dimensions</dt><dd>52 × 41 × 11,5 cm</dd><dt>Inclus</dt><dd>Corde de résistance</dd><dt>Coloris</dt><dd>Rose, violet ou noir</dd></dl></div></details>
         <details><summary>Conseils d'utilisation</summary><div class="ct">Posez la planche sur un sol plat et stable. Changez la position des poignées entre deux exercices, jamais pendant.</div></details>
         <details><summary>Entretien</summary><div class="ct">Un chiffon humide suffit.</div></details>
@@ -486,8 +498,15 @@ h1,h2,h3{letter-spacing:0}
     </div>
   </div>
 </main>
-<section class="ed ed0"><div class="w">
-  
+<section class="bu"><div class="w">
+  <div class="rv"><h2>À quoi <em>elle sert.</em></h2>
+    <ul><li>Renforcer le haut du corps chez vous</li><li>Varier les exercices sans racheter de matériel</li><li>Les séances courtes : elle s'installe en quelques secondes</li></ul></div>
+  <div class="rv"><h2>Trois exercices <em>pour commencer.</em></h2>
+    <ol><li><b>Pompes sur les genoux</b><span>Poignées en position large, genoux au sol. Descendez lentement la poitrine, remontez en expirant. 8 à 10 fois.</span></li><li><b>Gainage sur les poignées</b><span>Mains sur les poignées, bras tendus, corps aligné des épaules aux genoux ou aux pieds. Tenez 20 à 30 secondes.</span></li><li><b>Tirage avec la corde</b><span>Fixez la corde comme indiqué dans la notice, puis tirez les poignées vers vous en serrant les omoplates. 12 fois.</span></li></ol>
+    <p class="nb2">Allez lentement et respirez. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</p></div>
+</div></section>
+<section class="ed"><div class="w">
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-salon-soir.webp" alt="Salon le soir, lumière douce derrière une plante"></div>
   <div class="rv"><h2>Quand vous voulez, <em>même à 22&nbsp;h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
 </div></section>
 <section class="av" id="avis"><div class="w">

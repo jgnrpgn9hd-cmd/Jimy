@@ -223,6 +223,18 @@ h1,h2,h3{letter-spacing:0}
   .cp{padding:70px 0}.cp .grid{grid-template-columns:1fr 1fr}
   .cp .grid .pc:last-child{grid-column:auto}.cp .grid .pc:last-child .im{aspect-ratio:1}
 }
+.bu{padding:110px 0;border-top:1px solid var(--beige)}
+.bu .w{display:grid;grid-template-columns:1fr 1.3fr;gap:90px;align-items:start}
+.bu h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:28px}
+.bu ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--beige)}
+.bu ul li{padding:18px 0;border-bottom:1px solid var(--beige);font-size:17px;color:var(--txt)}
+.bu ol{list-style:none;padding:0;margin:0;border-top:1px solid var(--beige)}
+.bu ol li{padding:22px 0;border-bottom:1px solid var(--beige)}
+.bu ol b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--choco);margin-bottom:6px}
+.bu ol span{color:var(--doux);font-size:15.5px;line-height:1.6}
+.bu .nb2{margin-top:22px;font-size:13.5px;color:var(--doux)}
+.acc .ct p{margin:0 0 12px}.acc .ct p:last-child{margin:0}
+@media(max-width:900px){.bu{padding:70px 0}.bu .w{grid-template-columns:1fr;gap:56px}}
 
 /* logo */
 .logo .lg{display:block;height:20px;width:auto}
@@ -467,7 +479,7 @@ h1,h2,h3{letter-spacing:0}
 <main>
 <section class="ph1"><div class="w rv"><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
 <div class="w ct2">
-  <div class="rv"><div class="ph0"><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div></div>
+  <div class="rv"><div class="ph cph"><img src="../shopify/assets/vaure-photo-tapis-roule-brun.webp" alt="Tapis que l'on déroule avant la séance"></div><div class="ph0"><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div></div>
   <div class="rv"><form class="fm" onsubmit="return false">
     <label>Votre prénom<input type="text" autocomplete="given-name"></label>
     <label>Votre e-mail<input type="email" autocomplete="email"></label>
