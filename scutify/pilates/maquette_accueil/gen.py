@@ -321,7 +321,7 @@ def fiche(p):
   </div>
 </main>
 <section class="ed"><div class="w">
-  <div class="ph rv"><img src="{A}vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
+  <div class="ph rv"><img src="{A}vaure-photo-salon-soir.webp" alt="Salon le soir, lumière douce derrière une plante"></div>
   <div class="rv"><span class="ey">Chez vous</span><h2>Quand vous voulez, <em>même à 22 h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
 </div></section>
 <section class="cp col"><div class="w">
@@ -356,7 +356,7 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée au sol en tenue blanche"></div>
     <div class="rv"><span class="ey">02</span><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
   <blockquote class="rv">« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote>
-  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos qui s'étire au sol"></div>
     <div class="rv"><span class="ey">03</span><h2>Pourquoi <em>VAURE.</em></h2><p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
     <ul class="pr2"><li>Pas de promesse miracle : on parle de tonus, de posture et de bien-être.</li><li>Pas de faux avis, pas de fausse promotion, pas de faux compte à rebours.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul>
     <p style="margin-top:22px;font-family:var(--serif);font-size:22px;color:var(--choco)">Léo, fondateur de VAURE</p></div></div>
@@ -367,7 +367,7 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
 # ---------- journal
 ARTS=[('debuter-pilates-maison','Débuter le Pilates à la maison : le guide simple',"Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.",'vaure-photo-allongee-blanc.webp',4),
 ('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique, planche : le rôle de chacun, expliqué simplement.",'vaure-photo-piece-cercle.webp',5),
-('15-minutes-par-jour',"Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps","La régularité compte plus que l'intensité. Ce que disent les recommandations, et comment tenir.",'vaure-photo-gainage-lateral.webp',4)]
+('15-minutes-par-jour',"Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps","La régularité compte plus que l'intensité. Ce que disent les recommandations, et comment tenir.",'vaure-photo-salon-soir.webp',4)]
 u=ARTS[0]
 gr=''.join(f'<a class="ar2 rv" href="article.html"><div class="ph"><img src="{A}{i}" alt=""></div><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for h,t,r,i,m in ARTS[1:])
 page('journal.html','Le journal','Des conseils simples pour pratiquer le Pilates chez vous.',f'''

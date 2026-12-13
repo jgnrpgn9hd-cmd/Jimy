@@ -146,7 +146,7 @@ h2 em,h1 em{font-style:italic}
 .xp{padding:140px 0;background:var(--creme)}
 .xp .w{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
 .xp .ph{aspect-ratio:4/5;overflow:hidden}
-.xp .ph img{object-position:30% center}
+.xp .ph img{object-position:center}
 .xp ol{list-style:none;margin-top:40px;border-top:1px solid var(--beige)}
 .xp li{display:grid;grid-template-columns:54px 1fr;padding:24px 0;border-bottom:1px solid var(--beige)}
 .xp li i{font-style:normal;font-size:12px;letter-spacing:.16em;color:var(--bois);padding-top:8px}
@@ -218,6 +218,19 @@ h2 em,h1 em{font-style:italic}
 .ey:before{content:"";display:inline-block;width:12px;height:12px;margin-right:12px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='%233FA3A9'%3E%3Crect y='2' width='30' height='5'/%3E%3Crect y='12.5' width='21' height='5'/%3E%3Crect y='23' width='30' height='5'/%3E%3C/svg%3E") no-repeat center/contain}
 h1,h2,h3{letter-spacing:0}
 .hero h1{font-size:clamp(58px,7vw,112px)}
+
+/* signature */
+.sg{display:grid;grid-template-columns:1fr 1fr;min-height:860px;background:#0E2F37;color:#fff}
+.sg .ph{overflow:hidden}
+.sg .tx{display:flex;flex-direction:column;justify-content:center;padding:90px max(40px,calc((100vw - 1320px)/2 + 40px)) 90px 90px}
+.sg .ey{color:#9CCBCE}.sg h2{color:#fff}
+.sg p{margin:24px 0 40px;max-width:28em;font-size:17px;opacity:.85}
+.sg ul{list-style:none;display:grid;gap:30px}
+.sg li{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center}
+.sg li i{display:block;height:9px;background:#3FA3A9}.sg li i.c{width:84px}
+.sg li b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;display:block}
+.sg li span{font-size:15px;opacity:.75}
+@media (max-width:900px){.sg{grid-template-columns:1fr;min-height:0}.sg .ph{aspect-ratio:4/5}.sg .tx{padding:60px 20px}.sg li{grid-template-columns:70px 1fr;gap:18px}.sg li i.c{width:49px}.sg li b{font-size:32px}}
 </style>
 </head>
 <body class="home">
@@ -241,15 +254,7 @@ h1,h2,h3{letter-spacing:0}
   <div class="ok" hidden>Ajouté à votre panier.</div>
   <div class="li"><div class="it" hidden><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><small>Coloris : <span class="pc2">Rose</span></small><div class="q2"><span>−</span><span class="qq">1</span><span>+</span></div></div><span>119 €</span></div>
   <p class="vide" style="color:var(--doux)">Votre panier est vide pour le moment.</p></div>
-  <footer class="ft"><div class="w">
-  <div class="g">
-    <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
-    <div><h4>Boutique</h4><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
-    <div><h4>Aide</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
-    <div><h4>Suivre VAURE</h4><ul><li>Instagram</li><li>TikTok</li></ul></div>
-  </div>
-  <div class="bas"><span>© 2026 VAURE</span><span>Mentions légales · CGV · Confidentialité · Cookies</span></div>
-</div></footer>
+  <footer><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier <span class="ar">→</span></a></footer>
 </div></div>
 
 <section class="hero">
@@ -274,6 +279,13 @@ h1,h2,h3{letter-spacing:0}
     <a class="lien" href="histoire.html">Notre histoire</a>
   </div>
 </div></section>
+
+<section class="sg">
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="Femme de dos qui s'étire au sol, bras tendus devant elle"></div>
+  <div class="tx rv"><span class="ey">La signature</span><h2>Trois traits, <em>une méthode.</em></h2>
+  <p>Le E de VAURE est dessiné avec trois traits. Ce sont les trois gestes qu'on répète à chaque séance.</p>
+  <ul><li><i></i><div><b>Respire.</b><span>Le souffle guide chaque mouvement.</span></div></li><li><i class="c"></i><div><b>Gaine.</b><span>Le centre du corps, la force qui tient tout.</span></div></li><li><i></i><div><b>Aligne.</b><span>La posture, du bassin à la nuque.</span></div></li></ul></div>
+</section>
 
 <section class="col" id="collection"><div class="w">
   <div class="top rv">
@@ -306,7 +318,7 @@ h1,h2,h3{letter-spacing:0}
 </section>
 
 <section class="xp"><div class="w">
-  <div class="ph rv"><img src="../shopify/assets/vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis"></div>
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Ventre et taille d'une femme en mouvement, brassière vert clair"></div>
   <div><span class="ey rv">L'expérience VAURE</span><h2 class="rv">Le Pilates, <em>à votre façon.</em></h2><ol><li class="rv"><i>01</i><div><b>Le matériel d'un cours, chez vous.</b><span>Un cours en studio coûte 25 à 35 €. Vos accessoires, vous les payez une seule fois.</span></div></li><li class="rv"><i>02</i><div><b>Quand vous voulez, même à 22 h en pyjama.</b><span>Pas de créneau à réserver, pas de trajet.</span></div></li><li class="rv"><i>03</i><div><b>Seulement ce qui vous manque.</b><span>Chaque accessoire se vend seul. Après la séance, tout se range dans un placard.</span></div></li><li class="rv"><i>04</i><div><b>Les bases, tranquillement.</b><span>La brique et le ballon aident à bien vous placer. Chez vous, personne ne vous regarde.</span></div></li></ol></div>
 </div></section>
 
@@ -326,11 +338,11 @@ h1,h2,h3{letter-spacing:0}
 <footer class="ft"><div class="w">
   <div class="g">
     <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
-    <div><h4>Boutique</h4><ul><li>La collection</li><li>La planche 7 en 1</li><li>Journal</li></ul></div>
-    <div><h4>Aide</h4><ul><li>Contact</li><li>Livraison et retours</li><li>FAQ</li></ul></div>
+    <div><h4>Boutique</h4><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
+    <div><h4>Aide</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><h4>Suivre VAURE</h4><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
-  <div class="bas"><span>© 2026 VAURE</span><span>Mentions légales · CGV · Confidentialité</span></div>
+  <div class="bas"><span>© 2026 VAURE</span><span>Mentions légales · CGV · Confidentialité · Cookies</span></div>
 </div></footer>
 
 <script>

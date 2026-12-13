@@ -257,9 +257,9 @@ pages.append(f'''<section class="pg">
 <div class="ph">
 <div class="a"><img src="{A}vaure-photo-gainage-lateral.webp" alt="" style="object-position:30% center"></div>
 <div><img src="{A}vaure-photo-allongee-blanc.webp" alt=""></div>
-<div class="t"><b>À faire</b><ul><li>Lumière du jour, douce.</li><li>Tenues blanches, grises ou écrues.</li><li>Gros plans sur le corps en mouvement.</li><li>Fonds clairs, murs nus, sol simple.</li><li>Les produits sur fond blanc, sans retouche.</li></ul></div>
+<div class="t"><b>À faire</b><ul><li>Lumière du jour, douce.</li><li>Tenues blanches, grises ou écrues.</li><li>Gros plans sur le corps en mouvement.</li><li>Fonds clairs ou ombre franche, murs nus.</li><li>Les produits sur fond blanc, sans retouche.</li></ul></div>
 <div class="t"><b>À éviter</b><ul><li>Images qui ont l'air faites par IA.</li><li>Couleurs saturées, filtres forts.</li><li>Sourires forcés face caméra.</li><li>Images Pinterest sans droits.</li><li>Textes écrits sur les photos produits.</li></ul></div>
-<div><img src="{A}vaure-photo-dos-studio.webp" alt=""></div>
+<div><img src="{A}vaure-photo-dos-etire.webp" alt=""></div>
 </div>
 {num(7,"Photographie")}</section>''')
 
