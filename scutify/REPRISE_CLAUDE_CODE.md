@@ -1129,3 +1129,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - CGV : §2 « Les accessoires de Pilates VAURE sont vendus à l'unité… », §6 « L'article doit être retourné complet… ». Données légales inchangées.
 - Défi 30 jours : pages « Le défi 30 jours » et « Les exercices » laissées non publiées ; aucune mention dans la maquette. À retirer du thème (template page.defi, vaure-seances.js, liens) au moment de l'« envoie ».
 - Encore à corriger (mentionnent le kit/sliders/rouleau) : Retours, Utilisation et entretien, Pourquoi VAURE (lien vers le kit), Contact ; menu vaure-pilates (lien kit 49,90 €).
+- Page « Retours et remboursements » : « Renvoyez le kit complet » → « Renvoyez l'article complet, non utilisé, dans son emballage d'origine. » (reste inchangé)
