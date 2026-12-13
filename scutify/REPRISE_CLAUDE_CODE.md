@@ -1191,3 +1191,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Accueil = hero + bandeau, collection, planche, 3 bénéfices, newsletter, pied de page. Hauteur bureau 7214 → 4716 px.
 - Photos allongee-blanc et dos-etire ne sont plus utilisées sur l'accueil.
 - Tests allp.js : aucune erreur, aucun débordement. Artefact version 12. Sauvegarde avant coupe : scratchpad index.before_less.html.
+
+## Rappel du brief « Taiga » : accueil remis en conformité, version courte
+- L'utilisateur a recollé le brief complet (« on oublie pas ça »). Écarts déjà décidés par lui et conservés : pas de thème Taiga (500 €, non acheté), couleurs bleues gardées à la place de la palette chocolat, pas de kits (vente à l'unité, la planche 7 en 1 tient la place de la section « kits »).
+- Section 2 du brief « Revenir à l'essentiel » remise (photo allongee-blanc + 1 phrase + lien Notre histoire), placée entre l'ouverture et la collection.
+- Section 5 du brief « L'expérience VAURE » : 3 photos éditoriales (apaisement-tapis, dos-etire, gainage-vert) avec un titre court et une ligne chacune, zoom léger au survol.
+- Fiches produits : déjà conformes au brief (galerie, prix, variantes, quantité, bouton, description, caractéristiques, conseils, entretien, livraison et retours en accordéons, produits complémentaires). On ne les vide pas, le détail reste replié.
+- Tests allp.js : aucune erreur. Artefact version 13. Sauvegarde : scratchpad index.before_brief.html.

@@ -263,6 +263,17 @@ h1,h2,h3{letter-spacing:0}
 .sg li b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;display:block}
 .sg li span{font-size:15px;opacity:.75}
 @media (max-width:900px){.sg{grid-template-columns:1fr;min-height:0}.sg .ph{aspect-ratio:4/5}.sg .tx{padding:60px 20px}.sg li{grid-template-columns:70px 1fr;gap:18px}.sg li i.c{width:49px}.sg li b{font-size:32px}}
+.xp .w{display:block!important}
+.xp h2{text-align:center;margin-bottom:56px}
+.xg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.xg figure{margin:0}.xg .ph{aspect-ratio:4/5;overflow:hidden}
+.xg .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.xg figure:hover img{transform:scale(1.03)}
+.xg figcaption{padding-top:20px}
+.xg b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;color:var(--choco);display:block;margin-bottom:6px}
+.xg span{color:var(--doux);font-size:15px}
+.ess .w>div:last-child p{margin-bottom:28px}
+@media(max-width:900px){.xg{grid-template-columns:1fr;gap:40px}.xg .ph{aspect-ratio:4/3}.xp h2{margin-bottom:36px}}
 </style>
 </head>
 <body class="home">
@@ -303,6 +314,15 @@ h1,h2,h3{letter-spacing:0}
 
 <div class="bd"><div class="w"><span>Vendu à l'unité</span><span>Livraison suivie</span><span>30 jours pour changer d'avis</span><span>Paiement en une fois</span></div></div>
 
+<section class="ess" id="essentiel"><div class="w">
+  <div class="ph rv"><img src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme allongée au sol en tenue blanche" loading="lazy"></div>
+  <div class="rv">
+    <h2>Revenir à <em>l'essentiel.</em></h2>
+    <p>En studio, on vous prête le cercle, la brique, les bandes. Chez vous, il n'y a souvent rien. VAURE est né de là.</p>
+    <a class="lien" href="histoire.html">Notre histoire</a>
+  </div>
+</div></section>
+
 <section class="col" id="collection"><div class="w">
   <div class="top rv">
     <div><h2>La <em>collection.</em></h2></div>
@@ -334,8 +354,12 @@ h1,h2,h3{letter-spacing:0}
 </section>
 
 <section class="xp"><div class="w">
-  <div class="ph rv"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Ventre et taille d'une femme en mouvement, brassière vert clair"></div>
-  <div><h2 class="rv">Le Pilates, <em>à votre façon.</em></h2><ol><li class="rv"><div><b>Le matériel d'un cours, chez vous.</b><span>Un cours en studio coûte 25 à 35 €. Vos accessoires, une seule fois.</span></div></li><li class="rv"><div><b>Quand vous voulez, même à 22 h.</b><span>Sans créneau ni trajet.</span></div></li><li class="rv"><div><b>Seulement ce qui vous manque.</b><span>Chaque accessoire se vend seul.</span></div></li></ol></div>
+  <h2 class="rv">Le Pilates, <em>à votre façon.</em></h2>
+  <div class="xg">
+    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-apaisement-tapis.webp" alt="Femme assise en tailleur sur un tapis, lumière douce" loading="lazy"></div><figcaption><b>Le matériel d'un cours, chez vous.</b><span>Un cours en studio coûte 25 à 35 €. Vos accessoires, une seule fois.</span></figcaption></figure>
+    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="Femme de dos, bras tendus vers l'avant, en étirement" loading="lazy"></div><figcaption><b>Quand vous voulez, même à 22 h.</b><span>Sans créneau ni trajet.</span></figcaption></figure>
+    <figure class="rv"><div class="ph"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Ventre et taille d'une femme en mouvement, brassière vert clair" loading="lazy"></div><figcaption><b>Seulement ce qui vous manque.</b><span>Chaque accessoire se vend seul.</span></figcaption></figure>
+  </div>
 </div></section>
 
 <section class="nl"><div class="w rv">
