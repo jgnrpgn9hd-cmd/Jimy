@@ -204,7 +204,20 @@ EXTRA = '''
 .av .rv1 .e{color:var(--choco);letter-spacing:2px;font-size:15px}
 .av .rv1 h3{font-size:22px;margin:10px 0 6px}
 .av .rv1 p{color:var(--doux);font-size:15px;margin:0}
-.av .ecr{margin-top:30px}
+.av .dis{display:grid;gap:6px;margin:22px 0 26px;max-width:320px}
+.av .dl{display:grid;grid-template-columns:34px 1fr 20px;gap:10px;align-items:center;font-size:13px;color:var(--doux)}
+.av .dl i{height:6px;background:var(--beige);display:block}.av .dl i b{display:block;height:100%;background:var(--choco)}
+.av .vrf{margin-top:34px;border-top:1px solid var(--beige);padding-top:22px}
+.av .vrf .vt{font-family:var(--serif);font-size:22px;color:var(--choco);margin-bottom:10px}
+.av .vrf ul{list-style:none;display:grid;gap:8px;font-size:14px;color:var(--doux)}
+.av .vrf li{padding-left:22px;position:relative}.av .vrf li:before{content:"";position:absolute;left:0;top:9px;width:12px;height:1.5px;background:var(--bois)}
+.av .ok2{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#287A80;margin-top:6px}
+.av .ok2 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4}
+.av .aide{display:block;font-size:12.5px;color:var(--doux);margin-top:6px}
+.av .err{color:#9B2C2C;font-size:14px}
+.av .ok3{background:var(--creme);color:var(--choco);padding:22px 24px;font-size:15px}
+.av .ecr{margin-top:30px;scroll-margin-top:100px}
+
 .cpt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:60px;padding-bottom:120px;align-items:start}
 .cpt .bx{background:var(--creme);padding:44px}
 .cpt h2{font-size:clamp(30px,3vw,42px);margin:8px 0 14px}
@@ -557,21 +570,31 @@ def fiche(p):
 <section class="av" id="avis"><div class="w">
   <div class="rv"><h2>Vos avis <em>sur {p['nom'][0].lower()+p['nom'][1:]}.</em></h2>
     <div class="sc"><span class="st5" style="color:var(--choco)" aria-hidden="true">★★★★★</span><span>{str(round(sum(a[2] for a in AVIS_EXEMPLE)/len(AVIS_EXEMPLE),1)).replace('.',',')}/5, {len(AVIS_EXEMPLE)} avis</span></div>
-    <p style="color:var(--doux);font-size:15px;margin-top:18px">Chaque avis publié ici vient d'une cliente qui a commandé l'accessoire. Nous les affichons tous, sans les modifier.</p>
+    <div class="dis">{''.join(f'<div class="dl"><span>{k} ★</span><i><b style="width:{round(100*sum(1 for a in AVIS_EXEMPLE if a[2]==k)/len(AVIS_EXEMPLE))}%"></b></i><span>{sum(1 for a in AVIS_EXEMPLE if a[2]==k)}</span></div>' for k in (5,4,3,2,1))}</div>
+    <a class="btn ajav" href="#ecrire">Ajouter un avis</a>
+    <div class="vrf"><p class="vt">Des avis vérifiés</p><ul>
+      <li>Seules les clientes qui ont commandé peuvent publier : nous vérifions l'e-mail ou le numéro de la commande.</li>
+      <li>Chaque avis porte la mention « Achat vérifié ».</li>
+      <li>Tous les avis sont publiés, même les moins bons, sans les modifier.</li></ul></div>
     <span class="ex">Avis d'exemple : maquette, à retirer au lancement</span></div>
-  <div class="rv"><div class="ls">{''.join(f'<article class="rv1"><div class="h"><span class="n">{n}<small>{v}</small></span><span class="e" aria-label="{e} sur 5">{'★'*e}{'☆'*(5-e)}</span></div><h3>{t}</h3><p>{x}</p></article>' for n,v,e,t,x in AVIS_EXEMPLE)}</div>
-    <details class="ecr"><summary class="btn">Écrire un avis</summary>
-    <form class="fm" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
-      <label>Votre note<span class="not">{''.join(f'<button type="button" data-n="{i}" aria-label="{i} sur 5">★</button>' for i in range(1,6))}</span></label>
-      <label>Votre prénom<input type="text" autocomplete="given-name"></label>
-      <label>Votre e-mail de commande<input type="email" autocomplete="email"></label>
-      <label>Votre avis<textarea></textarea></label>
+  <div class="rv"><div class="ls">{''.join(f'<article class="rv1"><div class="h"><span class="n">{n}<small>{v}</small></span><span class="e" aria-label="{e} sur 5">{'★'*e}{'☆'*(5-e)}</span></div><span class="ok2"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.4"/></svg>Achat vérifié</span><h3>{t}</h3><p>{x}</p></article>' for n,v,e,t,x in AVIS_EXEMPLE)}</div>
+    <details class="ecr" id="ecrire"><summary class="btn">Ajouter un avis</summary>
+    <form class="fm" id="avf" novalidate>
+      <label>Votre note<span class="not" role="radiogroup" aria-label="Votre note">{''.join(f'<button type="button" data-n="{i}" aria-label="{i} sur 5">★</button>' for i in range(1,6))}</span></label>
+      <label>Titre de votre avis<input type="text" name="titre" required maxlength="80"></label>
+      <label>Votre avis<textarea name="avis" required minlength="20"></textarea></label>
+      <label>Votre prénom<input type="text" name="prenom" autocomplete="given-name" required></label>
+      <label>E-mail ou numéro de commande<input type="text" name="cmd" required><small class="aide">Il sert seulement à vérifier votre achat. Il n'est jamais affiché.</small></label>
+      <label>Une photo (facultatif)<input type="file" name="photo" accept="image/*"></label>
+      <p class="err" hidden>Choisissez une note et remplissez les champs.</p>
       <button class="btn" type="submit">Envoyer mon avis</button>
-      <p class="ok">Merci. Votre avis sera publié après vérification de votre commande.</p>
-    </form></details>
+    </form>
+    <p class="ok3" hidden role="status" tabindex="-1">Merci. Votre avis sera publié dès que votre commande est vérifiée, avec la mention « Achat vérifié ».</p></details>
   </div>
 </div></section>
-<script>document.querySelectorAll('.av .not button').forEach(function(b,_,a){{b.onclick=function(){{a.forEach(function(x){{x.classList.toggle('on',+x.dataset.n<=+b.dataset.n)}})}}}})</script>
+<script>(function(){{var nt=0,bs=document.querySelectorAll('.av .not button');bs.forEach(function(b){{b.onclick=function(){{nt=+b.dataset.n;bs.forEach(function(x){{x.classList.toggle('on',+x.dataset.n<=nt)}})}}}});
+var d=document.getElementById('ecrire');document.querySelectorAll('.ajav').forEach(function(a){{a.onclick=function(e){{e.preventDefault();d.open=true;d.scrollIntoView({{behavior:'smooth',block:'start'}})}}}});
+var f=document.getElementById('avf');f.addEventListener('submit',function(e){{e.preventDefault();var er=f.querySelector('.err');if(!nt||!f.checkValidity()){{er.hidden=false;return}}er.hidden=true;f.hidden=true;var ok=d.querySelector('.ok3');ok.hidden=false;ok.focus()}})}})();</script>
 <section class="cp col"><div class="w">
   <div class="top rv"><div><h2>Les autres <em>essentiels.</em></h2></div><p>Chaque accessoire se vend seul.</p></div>
   <div class="grid">{autres}</div>

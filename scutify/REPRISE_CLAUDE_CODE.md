@@ -1300,3 +1300,12 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
   - « Par où commencer ? » : 6 repères (débuter, souplesse, progresser, centre du corps, haut du corps, hésiter → Nous écrire).
   - Textes tirés des fiches existantes (INFOS), rien d'inventé.
 - Tests : pages, panier, accessibilité = 0 problème. Maquette en ligne version 21.
+
+## Photo planche « qui fait IA » remplacée, bouton boutique, avis vérifiés (14/12/2026)
+- Accueil : photo aux bougies (vaure-photo-planche-bougies) retirée. À la place : vraie photo de la planche dans un salon, recadrée en 4:5 (`assets/vaure-photo-planche-salon-reperes.webp`, tirée de vaure-photo-planche-salon), avec 3 repères : corde de résistance incluse, encoches (mains serrées, écartées ou décalées), poignées à déplacer. Seuls des éléments sûrs sont nommés (pas la cale ni le gobelet visibles sur la photo).
+  - Note : la photo d'origine reste aussi dans la galerie de la fiche planche.
+- Accueil, bloc planche : bouton « Voir la boutique » (vers la collection) à côté de « Choisir ma planche ».
+- Best-of : photo aux bougies remplacée par la photo produit rose (les pastilles changent toujours la photo). Fichiers Shopify régénérés (27 images).
+- Fiches produits, avis : répartition des notes, bouton « Ajouter un avis » en haut, encadré « Des avis vérifiés » (seules les clientes qui ont commandé publient, mention « Achat vérifié », tous publiés sans modification), mention « Achat vérifié » sur chaque avis, formulaire complet (note, titre, avis, prénom, e-mail ou n° de commande jamais affiché, photo facultative) avec contrôle et message de confirmation.
+  - Au lancement : il faut une application d'avis Shopify qui vérifie les achats (ex. Judge.me) pour que la mention soit vraie. Les avis d'exemple restent badgés « à retirer ».
+- Tests : pages, panier, avis, accessibilité = 0 problème. Maquette version 22, best-of version 5.

@@ -18,7 +18,6 @@ vaure-photo-piece-cercle.webp
 vaure-photo-piece-planche-noir.webp
 vaure-photo-piece-planche-rose.webp
 vaure-photo-piece-planche-violet.webp
-vaure-photo-planche-bougies.webp
 vaure-photo-planche-salon.webp
 vaure-photo-repos-sol.webp
 vaure-photo-salon-soir.webp
