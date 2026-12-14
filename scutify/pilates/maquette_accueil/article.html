@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Débuter le Pilates à la maison : le guide simple – VAURE</title>
+<title>Débuter le Pilates à la maison : le guide simple – VAURE</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 1000%22 role=%22img%22 aria-label=%22VAURE%22%3E%3Crect width=%221000%22 height=%221000%22 rx=%22220.0%22 fill=%22%231E1712%22/%3E%3Cg fill=%22%23FFFFFF%22%3E%3Crect x=%22389.6%22 y=%22270.0%22 width=%22257.6%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22467.9%22 width=%22180.3%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22665.8%22 width=%22257.6%22 height=%2264.2%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Pas besoin d&#x27;être souple ni sportive. Voici comment commencer, pas à pas, avec la place d&#x27;un tapis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
+<script>document.documentElement.classList.add("mo")</script><style>
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
   --txt:#1D3A42;--doux:#4F666B;
@@ -517,6 +517,94 @@ h1,h2,h3{letter-spacing:0}
   .ct2{grid-template-columns:1fr;gap:36px}.ct2 .ph{aspect-ratio:4/3}
   .e404{grid-template-columns:1fr}.e404 .ph{height:300px}.e404 .tx3{padding:50px 20px}
 }
+/* ---------- couche d'animation (motion.css) ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtO .35s ease both}
+::view-transition-new(root){animation:vtI .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vtO{to{opacity:0}}
+@keyframes vtI{from{opacity:0;transform:translateY(10px)}}
+
+/* barre de lecture */
+.prg{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--lagon,#3FA3A9);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+
+/* en-tête : verre dépoli au défilement, se cache en descendant */
+.hd{transition:transform .5s cubic-bezier(.2,.7,.2,1),background .4s,box-shadow .4s}
+.hd.so.sc{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-bottom-color:rgba(23,78,92,.08)}
+.hd.hid{transform:translateY(-100%)}
+.home .hd.fx{position:fixed;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);color:var(--choco);--logoE:#3FA3A9;box-shadow:0 1px 0 rgba(23,78,92,.08);animation:hdIn .55s cubic-bezier(.2,.7,.2,1)}
+.home .hd.fx .ic{color:var(--choco);text-shadow:none}
+.home .hd.fx .w{height:68px}
+.home .hd.fx.hid{transform:translateY(-100%)}
+@keyframes hdIn{from{transform:translateY(-100%)}}
+
+/* titres : chaque mot monte depuis un masque */
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wm>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i,0) * 55ms)}
+.spl.vu .wm>span{transform:none}
+
+/* accueil : arrivée */
+.mo .hero .vd video,.hero .vd img.pst{transform:scale(1.14);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.mo .hero.go .vd video{transform:scale(1)}
+.mo .hero .tx p,.hero .tx .btn,.hero .tx .hl{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.mo .hero.go .tx p{opacity:1;transform:none;transition-delay:.55s}
+.mo .hero.go .tx .btn,.hero.go .tx .hl{opacity:1;transform:none;transition-delay:.72s}
+.mo .hero .hc{opacity:0;transform:translateX(30px);transition:opacity .9s ease 1s,transform 1.1s cubic-bezier(.2,.7,.2,1) 1s}
+.mo .hero.go .hc{opacity:1;transform:none}
+
+/* photos : ouverture en rideau puis léger parallaxe */
+.ph.rv,.ph.rv.on{opacity:1;transform:none}
+.mo .ph.rv{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.65,0,.2,1)}
+.mo .ph.rv.on{clip-path:inset(0 0 0 0)}
+.ph.rv img{transform:translate3d(0,var(--py,0px),0) scale(1.12);transition:transform .1s linear;will-change:transform}
+
+/* bandeau qui défile */
+.bd.mq{overflow:hidden}
+.bd.mq .w{display:block;max-width:none;padding-left:0;padding-right:0}
+.bd.mq .tk{display:flex;width:max-content;animation:tk 38s linear infinite}
+.bd.mq:hover .tk{animation-play-state:paused}
+.bd.mq .tk span{display:flex;align-items:center;white-space:nowrap;padding:0 34px}
+.bd.mq .tk span:before{content:"";width:16px;height:1px;background:var(--lagon,#3FA3A9);margin-right:34px;display:block}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media (max-width:900px){.bd.mq .w{display:block}.bd.mq .tk{font-size:11px;letter-spacing:.12em}.bd.mq .tk span{padding:0 22px}.bd.mq .tk span:before{margin-right:22px}}
+
+/* boutons : remplissage qui glisse */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:before{content:"";position:absolute;inset:0;background:var(--lagont,#2B868C);transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s cubic-bezier(.65,0,.2,1);z-index:-1}
+.btn:hover:before{transform:scaleX(1);transform-origin:0 50%}
+.btn:hover{background:var(--choco)}
+.pl .btn:before,.hero .btn:before{background:#E3F1F2}
+.pl .btn:hover,.hero .btn:hover{background:var(--neige)}
+.pl .btn.b2:before{background:rgba(255,255,255,.14)}
+.pl .btn.b2:hover{background:transparent}
+@media (max-width:900px){.hero .btn:hover{background:var(--neige)}}
+
+/* cartes produits */
+.pc{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pc .im{transition:box-shadow .6s}
+@media (hover:hover){.pc:hover{transform:translateY(-6px)}.pc:hover .im{box-shadow:0 24px 40px -28px rgba(23,78,92,.45)}}
+
+/* repères de la planche : pulsation */
+.pl .rp i{position:relative}
+.pl .rp i:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #fff;animation:pls 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+.pl .rp:nth-of-type(2) i:after{animation-delay:.8s}.pl .rp:nth-of-type(3) i:after{animation-delay:1.6s}
+@keyframes pls{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}
+.pl .rp b{transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.mo .rpx:not(.on) .rp b{opacity:0;transform:translateY(6px)}
+.mo .rpx.on .rp:nth-of-type(2) b{transition-delay:.25s}.rpx.on .rp:nth-of-type(3) b{transition-delay:.5s}
+
+/* liens soulignés qui se redessinent */
+.lien,.hero .hl{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;border-bottom:0!important;transition:background-size .5s cubic-bezier(.65,0,.2,1)}
+@media (hover:hover){.lien:hover,.hero .hl:hover{background-size:0 1px;background-position:100% 100%}}
+
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .wm>span,.hero .tx p,.hero .tx .btn,.hero .tx .hl,.hero .hc{transform:none!important;opacity:1!important;transition:none!important}
+  .hero .vd video{transform:none!important}
+  .ph.rv{clip-path:none!important}.ph.rv img{transform:none!important}
+  .bd.mq .tk{animation:none}.pl .rp i:after{animation:none;display:none}
+  .rpx .rp b{opacity:1!important;transform:none!important}
+  .prg{display:none}.hd{transition:none}
+}
 </style>
 </head>
 <body>
@@ -548,19 +636,19 @@ h1,h2,h3{letter-spacing:0}
 <section class="ph1"><div class="w rv"><h1 style="font-size:clamp(40px,5vw,68px);max-width:14em;margin:0 auto">Débuter le Pilates <em>à la maison.</em></h1><p>Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.</p></div></section>
 <div class="w art"><div class="cv rv"><img src="../shopify/assets/vaure-photo-bande-tapis-vert.webp" alt="Bande élastique, casque et boisson posés sur un tapis au soleil"></div>
 <article class="tx2">
-<p>Le Pilates a une réputation : il faudrait être souple, déjà sportive, ou aller en studio. Ce n'est pas vrai. C'est justement une méthode faite pour commencer doucement.</p>
-<h2>1. Choisissez un endroit et une heure</h2><p>La place d'un tapis suffit : un coin du salon, de la chambre. Le plus important, c'est l'heure. Le matin avant le café, à midi, ou le soir avant le dîner : choisissez le moment que vous pouvez tenir tous les jours.</p>
+<p>Le Pilates a une réputation : il faudrait être souple, déjà sportive, ou aller en studio. Ce n'est pas vrai. C'est justement une méthode faite pour commencer doucement.</p>
+<h2>1. Choisissez un endroit et une heure</h2><p>La place d'un tapis suffit : un coin du salon, de la chambre. Le plus important, c'est l'heure. Le matin avant le café, à midi, ou le soir avant le dîner : choisissez le moment que vous pouvez tenir tous les jours.</p>
 <h2>2. Commencez court</h2><p>15 minutes suffisent pour commencer. Une séance courte que vous faites vraiment vaut mieux qu'une heure que vous repoussez.</p>
-<h2>3. Apprenez d'abord les bases</h2><p>Respiration, position du bassin, centre du corps : ces trois gestes reviennent dans presque tous les exercices. Prenez le temps de les apprendre, le reste viendra plus facilement.</p>
-<h2>4. Allez lentement</h2><p>En Pilates, on ne cherche pas la vitesse. Un mouvement lent et contrôlé fait davantage travailler qu'un mouvement rapide. Si c'est trop dur, prenez la version plus facile : c'est fait pour ça.</p>
-<h2>5. Cochez vos jours</h2><p>Notez chaque séance faite. Voir les jours cochés s'aligner donne envie de continuer. Vous en ratez une ? Vous reprenez le lendemain, sans culpabiliser.</p>
+<h2>3. Apprenez d'abord les bases</h2><p>Respiration, position du bassin, centre du corps : ces trois gestes reviennent dans presque tous les exercices. Prenez le temps de les apprendre, le reste viendra plus facilement.</p>
+<h2>4. Allez lentement</h2><p>En Pilates, on ne cherche pas la vitesse. Un mouvement lent et contrôlé fait davantage travailler qu'un mouvement rapide. Si c'est trop dur, prenez la version plus facile : c'est fait pour ça.</p>
+<h2>5. Cochez vos jours</h2><p>Notez chaque séance faite. Voir les jours cochés s'aligner donne envie de continuer. Vous en ratez une ? Vous reprenez le lendemain, sans culpabiliser.</p>
 <p><em>En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</em></p>
 <div class="enc"><div><b>La collection VAURE</b><p style="margin:4px 0 0;color:var(--doux);font-size:15px">Le cercle, les bandes, la brique, le petit ballon et la planche.</p></div><a class="btn" href="collection.html">Voir</a></div>
 </article></div>
 </main>
 <footer class="ft"><div class="w">
   <div class="g">
-    <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
+    <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
     <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
@@ -583,8 +671,8 @@ function ecrire(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
 function nb(){return P.reduce(function(t,x){return t+x.q},0)}
 function tot(){return P.reduce(function(t,x){return t+x.q*x.p},0)}
 function ligne(x,i,grand){var img='<img src="'+x.i+'" alt="">',q='<div class="q2"><button type="button" data-d="-1" data-k="'+i+'" aria-label="Retirer une '+x.n+'">−</button><span>'+x.q+'</span><button type="button" data-d="1" data-k="'+i+'" aria-label="Ajouter une '+x.n+'">+</button></div>',rm='<button type="button" class="rm" data-rm="'+i+'">Retirer</button>';
-if(grand)return '<tr><td><div class="pr3">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+', '+eur(x.p)+'</small>'+rm+'</div></div></td><td>'+q+'</td><td class="lt">'+eur(x.p*x.q)+'</td></tr>';
-return '<div class="it">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+'</small><div class="bas2">'+q+rm+'</div></div><span class="lt">'+eur(x.p*x.q)+'</span></div>'}
+if(grand)return '<tr><td><div class="pr3">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+', '+eur(x.p)+'</small>'+rm+'</div></div></td><td>'+q+'</td><td class="lt">'+eur(x.p*x.q)+'</td></tr>';
+return '<div class="it">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+'</small><div class="bas2">'+q+rm+'</div></div><span class="lt">'+eur(x.p*x.q)+'</span></div>'}
 function rendu(){var n=nb(),t=tot();document.querySelectorAll('.nb').forEach(function(e){e.textContent=n});
 document.querySelectorAll('[data-lignes]').forEach(function(e){e.innerHTML=P.map(function(x,i){return ligne(x,i,e.tagName==='TBODY')}).join('')});
 document.querySelectorAll('[data-vide]').forEach(function(e){e.hidden=n>0});document.querySelectorAll('[data-pied],[data-plein]').forEach(function(e){e.hidden=n===0});
@@ -600,6 +688,48 @@ var els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 els.forEach(function(e,i){if(e.classList.contains('pc'))e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});}
 setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
+})();
+</script>
+<script>(function(){
+var R=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var D=document,hd=D.querySelector('.hd'),home=D.body.classList.contains('home'),hero=D.querySelector('.hero');
+/* barre de lecture */
+var pg=D.createElement('div');pg.className='prg';pg.setAttribute('aria-hidden','true');D.body.appendChild(pg);
+/* titres découpés en mots */
+function decoupe(el){var i=0;(function w(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+ if(c.nodeType===3){var f=D.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;
+  if(/^\s+$/.test(t)){f.appendChild(D.createTextNode(t));return}
+  var o=D.createElement('span');o.className='wm';var s=D.createElement('span');s.style.setProperty('--i',i++);s.textContent=t;o.appendChild(s);f.appendChild(o)});
+  n.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR')w(c)})})(el);el.classList.add('spl')}
+var tit=R?[]:Array.prototype.slice.call(D.querySelectorAll('h1, main h2, section h2, .tx h2, .tx3 h1')).filter(function(h){return !h.closest('.pa,.mm,details,.ft')&&!h.classList.contains('vh')});
+tit.forEach(decoupe);
+/* bandeau défilant */
+var bd=D.querySelector('.bd .w');
+if(bd&&!R){var sp=bd.innerHTML;bd.parentNode.classList.add('mq');bd.innerHTML='<div class="tk">'+sp+sp+sp+sp+'</div>';
+ bd.querySelectorAll('.tk span').forEach(function(s,i){if(i>=4)s.setAttribute('aria-hidden','true')})}
+/* apparitions */
+var vus=tit.concat(Array.prototype.slice.call(D.querySelectorAll('.rpx,.ch .n')));
+function montre(e){if(e.classList.contains('spl'))e.classList.add('vu');else e.classList.add('on');if(e.matches('.ch .n'))compte(e)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){montre(e.target);io.unobserve(e.target)}})},{threshold:.2,rootMargin:'0px 0px -6% 0px'});
+ vus.forEach(function(e){if(!(hero&&hero.contains(e)))io.observe(e)})}else vus.forEach(montre);
+/* compteur */
+function compte(e){if(R||e.dataset.ok)return;e.dataset.ok=1;var m=e.textContent.match(/^(\d+)(.*)$/);if(!m)return;var n=+m[1],t0=null;
+ function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400),v=1-Math.pow(1-k,3);e.textContent=Math.round(n*v)+m[2];if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+/* arrivée de l'accueil */
+if(hero){var go=function(){hero.classList.add('go');hero.querySelectorAll('.spl').forEach(function(h){h.classList.add('vu')})};
+ if(R)go();else requestAnimationFrame(function(){requestAnimationFrame(go)})}
+/* défilement : en-tête, barre, parallaxe */
+var phs=R?[]:Array.prototype.slice.call(D.querySelectorAll('.ph.rv img')),y0=0,tk=false;
+function maj(){tk=false;var y=scrollY,H=D.documentElement.scrollHeight-innerHeight;
+ pg.style.transform='scaleX('+(H>0?y/H:0)+')';
+ if(hd){var lim=home?(hero?hero.offsetHeight*.85:300):140;
+  if(home)hd.classList.toggle('fx',y>lim);else hd.classList.toggle('sc',y>8);
+  var ouvert=D.querySelector('.mm.on,.pa.on');
+  if(!R&&!ouvert&&y>lim+120&&y>y0+4)hd.classList.add('hid');else if(y<y0-4||y<=lim||ouvert)hd.classList.remove('hid')}
+ y0=y;
+ phs.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  var c=Math.max(-.8,Math.min(.8,(r.top+r.height/2-innerHeight/2)/innerHeight));im.style.setProperty('--py',(c*-4).toFixed(2)+'%')})}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(maj)}},{passive:true});addEventListener('resize',maj);maj();
 })();
 </script>
 </body>

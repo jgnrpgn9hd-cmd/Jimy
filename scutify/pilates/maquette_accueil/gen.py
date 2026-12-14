@@ -12,6 +12,9 @@ PA_HTML = '''<div class="pa" id="pa" role="dialog" aria-modal="true" aria-label=
 '''
 BASE = open('base.css').read()
 PROD = open('prod.css').read()
+MCSS = open('motion.css').read()
+MJS = '<script>'+open('motion.js').read()+'</script>\n'
+MHEAD = '<script>document.documentElement.classList.add("mo")</script>'
 LOGO = open('logo_inline.svg').read()
 FAV = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 1000%22 role=%22img%22 aria-label=%22VAURE%22%3E%3Crect width=%221000%22 height=%221000%22 rx=%22220.0%22 fill=%22%231E1712%22/%3E%3Cg fill=%22%23FFFFFF%22%3E%3Crect x=%22389.6%22 y=%22270.0%22 width=%22257.6%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22467.9%22 width=%22180.3%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22665.8%22 width=%22257.6%22 height=%2264.2%22/%3E%3C/g%3E%3C/svg%3E'
 
@@ -380,7 +383,7 @@ def head(title, desc, extra_css=''):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<style>{BASE}{PROD}{EXTRA}{extra_css}</style>
+{MHEAD}<style>{BASE}{PROD}{EXTRA}{extra_css}{MCSS}</style>
 </head>
 <body>'''
 
@@ -434,8 +437,8 @@ function ecrire(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
 function nb(){return P.reduce(function(t,x){return t+x.q},0)}
 function tot(){return P.reduce(function(t,x){return t+x.q*x.p},0)}
 function ligne(x,i,grand){var img='<img src="'+x.i+'" alt="">',q='<div class="q2"><button type="button" data-d="-1" data-k="'+i+'" aria-label="Retirer une '+x.n+'">−</button><span>'+x.q+'</span><button type="button" data-d="1" data-k="'+i+'" aria-label="Ajouter une '+x.n+'">+</button></div>',rm='<button type="button" class="rm" data-rm="'+i+'">Retirer</button>';
-if(grand)return '<tr><td><div class="pr3">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+', '+eur(x.p)+'</small>'+rm+'</div></div></td><td>'+q+'</td><td class="lt">'+eur(x.p*x.q)+'</td></tr>';
-return '<div class="it">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+'</small><div class="bas2">'+q+rm+'</div></div><span class="lt">'+eur(x.p*x.q)+'</span></div>'}
+if(grand)return '<tr><td><div class="pr3">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+', '+eur(x.p)+'</small>'+rm+'</div></div></td><td>'+q+'</td><td class="lt">'+eur(x.p*x.q)+'</td></tr>';
+return '<div class="it">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+'</small><div class="bas2">'+q+rm+'</div></div><span class="lt">'+eur(x.p*x.q)+'</span></div>'}
 function rendu(){var n=nb(),t=tot();document.querySelectorAll('.nb').forEach(function(e){e.textContent=n});
 document.querySelectorAll('[data-lignes]').forEach(function(e){e.innerHTML=P.map(function(x,i){return ligne(x,i,e.tagName==='TBODY')}).join('')});
 document.querySelectorAll('[data-vide]').forEach(function(e){e.hidden=n>0});document.querySelectorAll('[data-pied],[data-plein]').forEach(function(e){e.hidden=n===0});
@@ -458,7 +461,7 @@ setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
 JS = JS0.replace('__A__', A)
 
 def page(fn, title, desc, body, on='', css=''):
-    open(fn,'w').write(head(title,desc,css)+header(on)+body+FOOTER+JS+'</body>\n</html>\n')
+    open(fn,'w').write(head(title,desc,css)+header(on)+body+FOOTER+JS+MJS+'</body>\n</html>\n')
 
 def card(p, tag=True, cls='pc rv'):
     img = p.get('ph_grid', p['ph'])
@@ -804,3 +807,28 @@ nc=EXTRA[EXTRA.index('.pa .li{'):EXTRA.index('}',EXTRA.index('.pa .cnt{'))+1]
 s=s[:a]+nc+s[b:]
 open('index.html','w').write(s)
 print('ok')
+
+# ---------- accueil : couche d'animation
+s=open('index.html').read()
+import re as _re
+s=_re.sub(r'<script>document.documentElement.classList.add\("mo"\)</script>','',s)
+s=_re.sub(r'<style id="motion">.*?</style>','',s,flags=_re.S)
+s=_re.sub(r'<script id="motionjs">.*?</script>\n?','',s,flags=_re.S)
+s=s.replace('</head>',MHEAD+'<style id="motion">'+MCSS+'</style>\n</head>',1)
+s=s.replace('</body>',MJS.replace('<script>','<script id="motionjs">',1)+'</body>',1)
+open('index.html','w').write(s)
+print('motion ok')
+
+# ---------- typographie française : espace fine insécable avant ? ! ; : » et après «
+import glob as _g, re as _re
+def _typo(t):
+    t=_re.sub(r'(?<=\S)[  ](?=[?!;:»])',' ',t).replace('&nbsp;?',' ?').replace('&nbsp;!',' !').replace('&nbsp;:',' :')
+    t=_re.sub(r'«[  ]','« ',t)
+    return t
+for _f in _g.glob('*.html'):
+    if _f.startswith('rendu'): continue
+    s=open(_f).read()
+    parts=_re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)',s,flags=_re.S)
+    s=''.join(p if (i%2) else _typo(p) for i,p in enumerate(parts))
+    open(_f,'w').write(s)
+print('typo ok')

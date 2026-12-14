@@ -1317,3 +1317,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Bandeau des garanties : les 4 visibles sur téléphone (2 colonnes) ; « 30 jours pour changer d'avis » devient « Retour sous 30 jours » dans ce bandeau.
 - « Le Pilates, à votre façon » : 1er point réécrit (« Payé une fois, rangé chez vous. ») pour ne plus répéter le prix des cours déjà dit dans l'ouverture.
 - Tests : pages, panier, accessibilité = 0 problème. Maquette version 23.
+
+## 14/12/2026 : produit planche dans Shopify + couche d'animation
+- Shopify (API GraphQL, tout en BROUILLON, rien de publié) : créé « La planche 7 en 1 » (handle planche-7-en-1-vaure, 119 €, coloris Rose/Violet/Noir, 52 x 41 x 11,5 cm, corde incluse). Les 4 brouillons existants (cercle 44,90 €, petit ballon 24,90 €, 3 bandes 34,90 €, brique 29,90 €) n'ont pas été modifiés : prix à confirmer par la fondatrice. Photos de la planche à ajouter depuis l'admin Shopify (l'envoi de fichiers par l'API a été refusé).
+- Maquette : nouveaux fichiers `maquette_accueil/motion.css` et `motion.js`, injectés par gen.py dans toutes les pages (index.html compris) : transitions entre pages (View Transitions), barre de lecture, en-tête en verre dépoli qui se cache en descendant et revient en remontant, titres révélés mot par mot, arrivée animée de l'accueil (vidéo qui se recadre, texte puis carte produit), photos qui s'ouvrent en rideau + léger parallaxe, bandeau de réassurance qui défile, boutons à remplissage glissé, cartes qui se soulèvent, repères de la planche qui pulsent, compteur 20 %. Tout est coupé si « réduire les animations » est activé.
+- Typographie : espace fine insécable avant ? ! : ; » et après « sur toutes les pages (post-traitement en fin de gen.py).
+- Tests : allp, cart, sr, av2, axecc (contraste + titres) sans erreur. Artifact VaAVC v24.
