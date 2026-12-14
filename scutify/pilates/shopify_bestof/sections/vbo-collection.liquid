@@ -2,7 +2,7 @@
   <div class="w">
     <div class="top rv"><h2>{{ section.settings.titre }}</h2><p>{{ section.settings.texte }}</p></div>
     <div class="flt rv" role="group" aria-label="Filtrer la collection">
-      <button class="on" aria-pressed="true" data-f="tout">Tout</button><button aria-pressed="false" data-f="debut">Pour débuter</button><button aria-pressed="false" data-f="force">Pour plus de résistance</button><button aria-pressed="false" data-f="planche">La planche</button>
+      <button class="on" aria-pressed="true" data-f="tout">Tout</button><button aria-pressed="false" data-f="debut">Pour débuter</button><button aria-pressed="false" data-f="force">Pour plus de résistance</button>
     </div>
     <div class="grid" id="grid">{% render 'vbo-cartes', mode: 'grille', collection: section.settings.collection %}</div>
   </div>
@@ -27,7 +27,7 @@
     {
       "type": "collection",
       "id": "collection",
-      "label": "Collection (sinon les 5 accessoires)"
+      "label": "Collection (sinon les 4 accessoires)"
     }
   ],
   "presets": [

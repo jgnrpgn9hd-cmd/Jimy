@@ -8,8 +8,7 @@ A='../shopify/assets/'
 P=[('cercle','Le cercle','38 cm, deux poignées',None,'vaure-photo-piece-cercle.webp','debut',''),
    ('bandes','Les 3 bandes','Légère, moyenne, forte',None,'vaure-photo-piece-bandes.webp','force',''),
    ('brique','La brique','22,8 × 15,2 × 7,2 cm, 180 g',None,'vaure-photo-piece-brique.webp','debut',''),
-   ('ballon','Le petit ballon','25 cm, tube de gonflage inclus',None,'vaure-photo-piece-ballon.webp','debut force',''),
-   ('planche','La planche 7 en 1','52 × 41 × 11,5 cm',119,'vaure-photo-piece-planche-rose.webp','planche force','vaure-photo-planche-salon.webp')]
+   ('ballon','Le petit ballon','25 cm, tube de gonflage inclus',None,'vaure-photo-piece-ballon.webp','debut force','')]
 grid=''
 for h,n,d,p,i,f,i2 in P:
     b2=f'<img class="b2" src="{A}{i2}" alt="" loading="lazy">' if i2 else ''
@@ -22,7 +21,7 @@ for h,n,d,p,i,f,i2 in P:
         pr='<span style="color:var(--doux)">Prix à venir</span>'
     grid+=f'<div class="pc rv" data-f="{f}"><div class="im"><a href="#" class="ph">{bd}<img src="{A}{i}" alt="{n}" loading="lazy">{b2}</a>{qa}</div><h3>{n}</h3><div class="d">{d}</div><div class="pr">{pr}</div></div>\n'
 mega=''.join(f'<a class="pr" href="#collection"><div class="ph"><img src="{A}{i}" alt="" loading="lazy"></div><b>{n}</b><span>{(str(p)+" €") if p else "Prix à venir"}</span></a>' for h,n,d,p,i,f,i2 in P)
-K={'cercle':'anneau magic circle debuter','bandes':'elastique resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','planche':'board reformer resistance corde'}
+K={'cercle':'anneau magic circle debuter','bandes':'elastique resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter'}
 rech=''.join(f'<a class="ri" href="#collection" data-k="{K[h]} {f}"><div class="ph"><img src="{A}{i}" alt="" loading="lazy"></div><span><b>{n}</b><small>{d}</small><small>{(str(p)+"&nbsp;€") if p else "Prix à venir"}</small></span></a>' for h,n,d,p,i,f,i2 in P)
 av=re.search(r"AVIS_EXEMPLE=\[(.*?)\n\]",g,re.S).group(1)
 AV=eval('['+av+']')

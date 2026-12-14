@@ -3,12 +3,17 @@
   <div class="w">
     <h1 class="rv">{{ section.settings.titre }}</h1>
     <p class="rv">{{ section.settings.texte }}</p>
-    <div class="bt rv"><a class="btn cl" href="#collection">Voir les accessoires</a><a class="btn ln" href="#planche">Découvrir la planche</a></div>
+    <div class="bt rv"><a class="btn cl" href="{{ routes.all_products_collection_url }}">Voir les accessoires</a><a class="btn ln" href="/pages/pourquoi-vaure">Notre histoire</a></div>
   </div>
-  <div class="fc rv">
-    <div class="ph"><img {%- if section.settings.image_1 != blank -%}src="{{ section.settings.image_1 | image_url: width: 1200 }}" srcset="{{ section.settings.image_1 | image_url: width: 400 }} 400w, {{ section.settings.image_1 | image_url: width: 800 }} 800w, {{ section.settings.image_1 | image_url: width: 1200 }} 1200w, {{ section.settings.image_1 | image_url: width: 1800 }} 1800w" sizes="(max-width: 749px) 100vw, 50vw" width="{{ section.settings.image_1.width }}" height="{{ section.settings.image_1.height }}"{%- else -%}src="{{ 'vaure-photo-piece-planche-rose.webp' | asset_url }}"{%- endif -%} alt="La planche 7 en 1 rose"></div>
-    <div><b>La planche 7 en 1</b><small>52 × 41 × 11,5 cm, 3 coloris</small><div class="row"><span>{% if section.settings.produit != blank %}{{ section.settings.produit.price | money }}{% else %}119&nbsp;€{% endif %}</span>{% render 'vbo-ajout', produit: section.settings.produit, label: 'Ajouter', cls: '' %}</div></div>
-  </div>
+  <div class="vr" aria-live="off" data-fixe="1">
+  <div class="l1 mn"><span>VAURE, la collection</span><span class="pi">À l'unité</span></div>
+  <div class="nm2 mn" data-nm>Le cercle</div>
+  <div class="big" aria-hidden="true"><span class="od" data-od></span><span class="un" data-un>cm</span></div>
+  <span class="vh" data-lu>Le cercle : 38 cm, deux poignées.</span>
+  <div class="et mn"><span class="on">Cercle</span><span>Bandes</span><span>Brique</span><span>Ballon</span></div>
+  <div class="br"><b></b></div>
+  <div class="l3 mn"><span class="dt" data-dt>Deux poignées</span><a href="{{ routes.all_products_collection_url }}" data-a>Voir la fiche</a></div>
+</div>
 </section>
 
 {% schema %}
@@ -28,19 +33,9 @@
       "default": "Les accessoires d'un cours de Pilates au sol, choisis un par un. Vous les payez une fois, ils restent chez vous."
     },
     {
-      "type": "image_picker",
-      "id": "image_1",
-      "label": "Image 1"
-    },
-    {
       "type": "video",
       "id": "video",
       "label": "Vidéo de fond"
-    },
-    {
-      "type": "product",
-      "id": "produit",
-      "label": "Produit de la carte (planche)"
     }
   ],
   "presets": [

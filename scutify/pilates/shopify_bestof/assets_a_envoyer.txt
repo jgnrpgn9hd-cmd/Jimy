@@ -15,10 +15,7 @@ vaure-photo-piece-ballon.webp
 vaure-photo-piece-bandes.webp
 vaure-photo-piece-brique.webp
 vaure-photo-piece-cercle.webp
-vaure-photo-piece-planche-noir.webp
-vaure-photo-piece-planche-rose.webp
-vaure-photo-piece-planche-violet.webp
-vaure-photo-planche-salon.webp
+vaure-photo-pont-salon.webp
 vaure-photo-repos-sol.webp
 vaure-photo-salon-soir.webp
 vaure-photo-tapis-fauteuil.webp

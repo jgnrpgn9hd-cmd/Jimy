@@ -1336,3 +1336,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Inspiration (mécanique seulement) : vidéo Instagram envoyée par la fondatrice, post d'un studio de design montrant le site « Dwell » : carte en verre dépoli sur une photo, étiquettes en police à chasse fixe, pastille d'état, gros chiffre qui défile comme un compteur, barre d'étapes.
 - Ajouté : `maquette_accueil/verre.css`, `verre.html`, `verre.js`, injectés dans index.html en fin de gen.py. La carte fait défiler les 4 accessoires avec leurs vraies mesures (cercle 38 cm, bandes 3 niveaux, brique 180 g, ballon 25 cm), chiffres en compteur, barre qui avance, lien vers la fiche ; pause au survol, reflet qui suit la souris ; sur mobile en haut de la vidéo (masquée si l'écran est trop bas) ; pas d'animation si « réduire les animations ».
 - Tests allp, axecc sans erreur. Artifact VaAVC v26.
+
+## 14/12/2026 (suite) : best-of sans planche, verre partout
+- Maquette best-of (src.html, build.py) : planche retirée (carte du héros remplacée par la carte en verre de verre.html/css/js avec liens vers #collection, section « planche à la une » supprimée, barre d'achat mobile supprimée, filtre et suggestion « Planche » retirés, carte « Vous allez déjà en studio » réécrite, FAQ/journal/pied de page corrigés, photo Instagram planche remplacée par vaure-photo-pont-salon.webp, grilles en 4 colonnes). Artifact URkBo v6.
+- to_shopify.py : section vbo-planche supprimée (fichier shopify_bestof/sections/vbo-planche.liquid retiré), réglage produit de l'ouverture retiré, script de la carte en verre ajouté au snippet vbo-base (découpe du JS corrigée), LISEZMOI mis à jour.
+- Maquette principale : fond flouté derrière le panier et le menu (motion.css). Artifact VaAVC v27.
+- Tests : allp, bo, rs, axe (best-of) sans erreur.

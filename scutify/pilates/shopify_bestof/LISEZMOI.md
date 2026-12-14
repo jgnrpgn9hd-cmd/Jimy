@@ -11,8 +11,7 @@ Thème cible : « VAURE Pilates – photos » (gid://shopify/OnlineStoreTheme/19
 - les images de `assets_a_envoyer.txt` dans `assets/` (depuis `pilates/shopify/assets/` et `maquette_accueil/media/vaure-studio-poster.jpg`)
 
 Après envoi, dans l'éditeur Shopify :
-- Ouverture : choisir la vidéo du studio (réglage « Vidéo de fond ») et le produit planche quand il existera.
-- Planche à la une : choisir le produit planche (le coloris choisi change la variante si les variantes s'appellent Rose, Violet, Noir).
+- Ouverture : choisir la vidéo du studio (réglage « Vidéo de fond »). La carte en verre fait défiler les 4 accessoires (textes dans le snippet vbo-base).
 - Pied de page : liens Instagram, TikTok, Pinterest.
 - Pas d'avis d'exemple sur Shopify : la section avis affiche un message honnête tant qu'il n'y a pas d'avis.
 

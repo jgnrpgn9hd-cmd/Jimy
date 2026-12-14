@@ -36,10 +36,6 @@
       "type": "vbo-etapes",
       "settings": {}
     },
-    "vbo-planche": {
-      "type": "vbo-planche",
-      "settings": {}
-    },
     "vbo-fondateur": {
       "type": "vbo-fondateur",
       "settings": {}
@@ -75,7 +71,6 @@
     "vbo-collection",
     "vbo-pour-qui",
     "vbo-etapes",
-    "vbo-planche",
     "vbo-fondateur",
     "vbo-avis",
     "vbo-faq",

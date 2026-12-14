@@ -7,7 +7,10 @@ M='../maquette_accueil/'
 LOGO=open(M+'logo_inline.svg').read()
 lines=SRC.split('\n')
 css=SRC[SRC.index('<style>')+7:SRC.index('</style>')]
-js=SRC[SRC.index('<script>\n(function(){')+8:SRC.rindex('</script>')]
+_j=SRC.index('<script>\n(function(){')+8
+js=SRC[_j:SRC.index('</script>',_j)]
+# script de la carte en verre (dernier script de la page)
+VJS=SRC[SRC.rindex('<script>')+8:SRC.rindex('</script>')]
 # notes de maquette retirées
 css=re.sub(r'/\* notes de maquette.*?\.tsrc\{[^}]*\}\n','',css,flags=re.S)
 css=css.replace('  .tsrc{bottom:78px;right:8px;font-size:11px;padding:7px 10px}\n','')
@@ -58,8 +61,8 @@ h=clean(chunks[2])
 h=h.replace('{{LOGO}}','{% render \'vbo-logo\' %}').replace('<a class="logo" href="#"','<a class="logo" href="{{ routes.root_url }}"')
 h=h.replace('<a href="#" aria-label="Rechercher" id="brch"','<a href="{{ routes.search_url }}" aria-label="Rechercher" id="brch"')
 h=h.replace('<form action="#" role="search" id="rchf">','<form action="{{ routes.search_url }}" method="get" role="search" id="rchf"><input type="hidden" name="type" value="product">')
-K={'Le cercle':'anneau magic circle debuter','Les 3 bandes':'elastique resistance debuter','La brique':'bloc yoga debuter','Le petit ballon':'balle debuter','La planche 7 en 1':'board reformer resistance corde'}
-RP=[('Le cercle','38 cm, deux poignées','vaure-photo-piece-cercle.webp'),('Les 3 bandes','Légère, moyenne, forte','vaure-photo-piece-bandes.webp'),('La brique','22,8 × 15,2 × 7,2 cm, 180 g','vaure-photo-piece-brique.webp'),('Le petit ballon','25 cm, tube de gonflage inclus','vaure-photo-piece-ballon.webp'),('La planche 7 en 1','52 × 41 × 11,5 cm','vaure-photo-piece-planche-rose.webp')]
+K={'Le cercle':'anneau magic circle debuter','Les 3 bandes':'elastique resistance debuter','La brique':'bloc yoga debuter','Le petit ballon':'balle debuter'}
+RP=[('Le cercle','38 cm, deux poignées','vaure-photo-piece-cercle.webp'),('Les 3 bandes','Légère, moyenne, forte','vaure-photo-piece-bandes.webp'),('La brique','22,8 × 15,2 × 7,2 cm, 180 g','vaure-photo-piece-brique.webp'),('Le petit ballon','25 cm, tube de gonflage inclus','vaure-photo-piece-ballon.webp')]
 rech=''.join(f'''<a class="ri" href="{{{{ routes.search_url }}}}?type=product&amp;q={n.split()[1] if n.startswith('La planche') else n.split()[-1]}" data-k="{K[n]}"><div class="ph"><img src="{{{{ '{i}' | asset_url }}}}" alt="" loading="lazy"></div><span><b>{n}</b><small>{d}</small><small>{'119&nbsp;€' if 'planche' in n else 'Prix à venir'}</small></span></a>''' for n,d,i in RP)
 h=h.replace('{{RECH}}',rech)
 h=h.replace('<a href="#" aria-label="Mon compte">','<a href="{{ routes.account_url }}" aria-label="Mon compte">')
@@ -68,25 +71,21 @@ h=h.replace('href="#fondateur">Notre histoire',f'href="{PAGES["histoire"]}">Notr
 h=h.replace('{{MEGA}}','{% render \'vbo-cartes\', mode: \'mega\', collection: section.settings.collection %}')
 h=h.replace('<a class="lien" href="#collection">Tout voir</a>',f'<a class="lien" href="{ALL}">Tout voir</a>')
 order.append(make('vbo-entete',h,'VAURE en-tête',[{"type":"collection","id":"collection","label":"Collection du menu"}],pre="{% render 'vbo-base' %}\n"))
-# 3 ouverture : vidéo + carte planche
-h=clean(chunks[3])
+# 3 ouverture : vidéo + carte en verre
+h=clean(chunks[3]).replace('href="#fondateur"',f'href="{PAGES["histoire"]}"').replace('href="#collection"',f'href="{ALL}"')
 h=re.sub(r'<video.*?</video>','''{%- if section.settings.video != blank -%}{{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '2000x' }}{%- else -%}<img class="po" src="{{ 'vaure-studio-poster.jpg' | asset_url }}" alt="" fetchpriority="high">{%- endif -%}''',h,flags=re.S)
 h=re.sub(r'<button type="button" class="add"[^>]*>Ajouter</button>',"{% render 'vbo-ajout', produit: section.settings.produit, label: 'Ajouter', cls: '' %}",h)
 h=h.replace('<span>119&nbsp;€</span>','<span>{% if section.settings.produit != blank %}{{ section.settings.produit.price | money }}{% else %}119&nbsp;€{% endif %}</span>')
-order.append(make('vbo-ouverture',h,'VAURE ouverture',[{"type":"video","id":"video","label":"Vidéo de fond"},{"type":"product","id":"produit","label":"Produit de la carte (planche)"}]))
+order.append(make('vbo-ouverture',h,'VAURE ouverture',[{"type":"video","id":"video","label":"Vidéo de fond"}]))
 order.append(make('vbo-garanties',clean(chunks[4]),'VAURE garanties'))
 h=clean(chunks[5]).replace('href="#fondateur"',f'href="{PAGES["histoire"]}"')
 order.append(make('vbo-manifeste',h,'VAURE manifeste'))
 order.append(make('vbo-chiffre',clean(chunks[6]),'VAURE chiffre'))
 h=clean(chunks[7]).replace('{{GRID}}',"{% render 'vbo-cartes', mode: 'grille', collection: section.settings.collection %}")
-order.append(make('vbo-collection',h,'VAURE collection',[{"type":"collection","id":"collection","label":"Collection (sinon les 5 accessoires)"}]))
+order.append(make('vbo-collection',h,'VAURE collection',[{"type":"collection","id":"collection","label":"Collection (sinon les 4 accessoires)"}]))
 h=clean(chunks[8]).replace('href="#collection"',f'href="{ALL}"')
 order.append(make('vbo-pour-qui',h,'VAURE pour qui'))
 order.append(make('vbo-etapes',clean(chunks[9]),'VAURE étapes'))
-h=clean(chunks[10])
-h=re.sub(r'<button class="btn cl add"[^>]*>Ajouter au panier</button>',"{% render 'vbo-ajout', produit: section.settings.produit, label: 'Ajouter au panier', cls: 'btn cl', id: 'unadd' %}",h)
-h=h.replace('<div class="px rv">119&nbsp;€</div>','<div class="px rv">{% if section.settings.produit != blank %}{{ section.settings.produit.price | money }}{% else %}119&nbsp;€{% endif %}</div>')
-order.append(make('vbo-planche',h,'VAURE planche à la une',[{"type":"product","id":"produit","label":"Produit (planche)"}]))
 order.append(make('vbo-fondateur',clean(chunks[11]),'VAURE fondateur'))
 # 12 avis : pas d'avis d'exemple sur Shopify
 h=clean(chunks[12])
@@ -105,7 +104,7 @@ h=re.sub(r'<form id="nlf">(.*?)</form>',lambda m:"{% form 'customer', id: 'nlf' 
 h=h.replace('<p class="ok" id="nlok">Merci, c\'est noté.</p>','{% if form.posted_successfully? %}<p class="ok" style="display:block">Merci, c\'est noté.</p>{% endif %}')
 h=h.replace('{% form \'customer\', id: \'nlf\' %}','{% form \'customer\', id: \'nlf\' %}').replace('{% endform %}</div>','{% if form.posted_successfully? %}<p class="ok" style="display:block">Merci, c\'est noté.</p>{% endif %}{% endform %}</div>',1) if False else h
 h=h.replace('{{LOGO}}',"{% render 'vbo-logo' %}")
-links={'Le cercle':ALL,'Les 3 bandes':ALL,'La brique':ALL,'Le petit ballon':ALL,'La planche 7 en 1':ALL,'Suivre ma commande':PAGES['suivi'],'Livraison':PAGES['livraison'],'Retours':PAGES['retours'],'FAQ':PAGES['faq'],'Mon compte':'{{ routes.account_url }}','Notre histoire':PAGES['histoire'],'Le journal':'{{ routes.blogs_url }}','Utilisation et entretien':PAGES['entretien'],'Mentions légales':'/pages/mentions-legales','CGV':'/pages/cgv','Confidentialité':'{{ shop.privacy_policy.url | default: "/policies/privacy-policy" }}','Cookies':'{{ shop.privacy_policy.url | default: "/policies/privacy-policy" }}'}
+links={'Le cercle':ALL,'Les 3 bandes':ALL,'La brique':ALL,'Le petit ballon':ALL,'Suivre ma commande':PAGES['suivi'],'Livraison':PAGES['livraison'],'Retours':PAGES['retours'],'FAQ':PAGES['faq'],'Mon compte':'{{ routes.account_url }}','Notre histoire':PAGES['histoire'],'Le journal':'{{ routes.blogs_url }}','Utilisation et entretien':PAGES['entretien'],'Mentions légales':'/pages/mentions-legales','CGV':'/pages/cgv','Confidentialité':'{{ shop.privacy_policy.url | default: "/policies/privacy-policy" }}','Cookies':'{{ shop.privacy_policy.url | default: "/policies/privacy-policy" }}'}
 for k,v in links.items(): h=h.replace(f'<a href="#">{k}</a>',f'<a href="{v}">{k}</a>')
 h=h.replace('<a class="btn cl" href="#">Contact</a>',f'<a class="btn cl" href="{PAGES["contact"]}">Contact</a>')
 h=h.replace('<a href="#" aria-label="Instagram">','<a href="{{ section.settings.instagram | default: \'#\' }}" aria-label="Instagram">').replace('<a href="#" aria-label="TikTok">','<a href="{{ section.settings.tiktok | default: \'#\' }}" aria-label="TikTok">').replace('<a href="#" aria-label="Pinterest">','<a href="{{ section.settings.pinterest | default: \'#\' }}" aria-label="Pinterest">')
@@ -134,6 +133,7 @@ base='''<link rel="preconnect" href="https://fonts.googleapis.com">
 .pc .qa form,.fc form{display:contents}
 </style>
 <script>{% raw %}document.addEventListener('DOMContentLoaded',function(){'''+js2.replace('(function(){','',1).rstrip().rstrip(')();').rstrip('}')+'''});{% endraw %}</script>
+<script>{% raw %}'''+VJS+'''{% endraw %}</script>
 '''
 open(f'{OUT}/snippets/vbo-base.liquid','w').write(base)
 # bouton d'ajout : vrai panier si un produit est choisi, sinon lien vers la boutique
@@ -150,7 +150,7 @@ open(f'{OUT}/snippets/vbo-ajout.liquid','w').write('''{%- comment -%} produit, l
 {%- endif -%}
 ''')
 # cartes produits : collection choisie ou les 5 accessoires (statiques)
-P=[('Le cercle','38 cm, deux poignées','vaure-photo-piece-cercle.webp','debut',''),('Les 3 bandes','Légère, moyenne, forte','vaure-photo-piece-bandes.webp','force',''),('La brique','22,8 × 15,2 × 7,2 cm, 180 g','vaure-photo-piece-brique.webp','debut',''),('Le petit ballon','25 cm, tube de gonflage inclus','vaure-photo-piece-ballon.webp','debut force',''),('La planche 7 en 1','52 × 41 × 11,5 cm','vaure-photo-piece-planche-rose.webp','planche force','vaure-photo-planche-salon.webp')]
+P=[('Le cercle','38 cm, deux poignées','vaure-photo-piece-cercle.webp','debut',''),('Les 3 bandes','Légère, moyenne, forte','vaure-photo-piece-bandes.webp','force',''),('La brique','22,8 × 15,2 × 7,2 cm, 180 g','vaure-photo-piece-brique.webp','debut',''),('Le petit ballon','25 cm, tube de gonflage inclus','vaure-photo-piece-ballon.webp','debut force','')]
 stat_grid=''.join(f'''<div class="pc rv" data-f="{f}"><div class="im"><a href="{ALL}" class="ph">{'<span class="bd">Nouveau</span>' if 'planche' in f else ''}<img src="{{{{ '{i}' | asset_url }}}}" alt="{n}" loading="lazy">{f'<img class="b2" src="{{{{ {chr(39)}{i2}{chr(39)} | asset_url }}}}" alt="" loading="lazy">' if i2 else ''}</a></div><h3>{n}</h3><div class="d">{d}</div><div class="pr">{'<span>119&nbsp;€</span>' if 'planche' in f else '<span style="color:var(--doux)">Prix à venir</span>'}</div></div>''' for n,d,i,f,i2 in P)
 stat_mega=''.join(f'''<a class="pr" href="{ALL}"><div class="ph"><img src="{{{{ '{i}' | asset_url }}}}" alt="" loading="lazy"></div><b>{n}</b><span>{'119 €' if 'planche' in f else 'Prix à venir'}</span></a>''' for n,d,i,f,i2 in P)
 open(f'{OUT}/snippets/vbo-cartes.liquid','w').write('''{%- comment -%} mode: 'grille' ou 'mega', collection {%- endcomment -%}
