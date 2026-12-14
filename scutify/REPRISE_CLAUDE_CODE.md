@@ -1309,3 +1309,11 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Fiches produits, avis : répartition des notes, bouton « Ajouter un avis » en haut, encadré « Des avis vérifiés » (seules les clientes qui ont commandé publient, mention « Achat vérifié », tous publiés sans modification), mention « Achat vérifié » sur chaque avis, formulaire complet (note, titre, avis, prénom, e-mail ou n° de commande jamais affiché, photo facultative) avec contrôle et message de confirmation.
   - Au lancement : il faut une application d'avis Shopify qui vérifie les achats (ex. Judge.me) pour que la mention soit vraie. Les avis d'exemple restent badgés « à retirer ».
 - Tests : pages, panier, avis, accessibilité = 0 problème. Maquette version 22, best-of version 5.
+
+## Accueil : finitions (14/12/2026)
+- Ouverture (ordinateur) : carte flottante de la planche 7 en 1 sur la vidéo (photo, dimensions, 119 €, bouton « Ajouter » qui met la planche rose dans le vrai panier). Cachée sur téléphone.
+- Lien sous « Voir les accessoires » : « Le guide pour choisir » (collection.html#guide) au lieu de « La planche 7 en 1, 119 € » (déjà sur la carte).
+- « chez vous. » ne se coupe plus dans le titre.
+- Bandeau des garanties : les 4 visibles sur téléphone (2 colonnes) ; « 30 jours pour changer d'avis » devient « Retour sous 30 jours » dans ce bandeau.
+- « Le Pilates, à votre façon » : 1er point réécrit (« Payé une fois, rangé chez vous. ») pour ne plus répéter le prix des cours déjà dit dans l'ouverture.
+- Tests : pages, panier, accessibilité = 0 problème. Maquette version 23.

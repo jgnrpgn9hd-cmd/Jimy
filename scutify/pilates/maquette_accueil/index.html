@@ -263,7 +263,7 @@ h2 em,h1 em{font-style:italic}
   .hero p{font-size:16px}
   .hero .btn{background:var(--neige);color:var(--choco)}
   .ess .ph{aspect-ratio:4/3}
-  .bd .w{justify-content:center}.bd .w span:not(:first-child){display:none}
+  .bd .w{justify-content:center}.bd .w{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;text-align:center;font-size:10.5px;letter-spacing:.06em}
   .ess{padding:80px 0}.ess .w{grid-template-columns:1fr;gap:40px}
   .col{padding:80px 0}.col .top{display:block;margin-bottom:36px}.col .top p{margin-top:14px}
   .grid{grid-template-columns:1fr 1fr;gap:14px}
@@ -305,6 +305,15 @@ h1,h2,h3{letter-spacing:0}
   .hero h1,.hero p{text-shadow:0 1px 14px rgba(0,0,0,.25)}
 }
 .gl{display:inline-block;margin-top:8px;color:var(--choco);text-decoration:underline;text-underline-offset:4px}
+.hero h1 em{white-space:nowrap}
+.hero .hc{position:absolute;right:40px;bottom:11vh;z-index:3;width:340px;background:var(--neige);color:var(--txt);display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:center;padding:14px 18px 14px 14px;box-shadow:0 24px 50px -24px rgba(0,0,0,.5);text-shadow:none}
+.hero .hc img{width:88px;height:88px;object-fit:cover;display:block}
+.hero .hc b{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--choco);display:block;line-height:1.1}
+.hero .hc small{display:block;color:var(--doux);font-size:13px;margin:3px 0 10px}
+.hero .hcr{display:flex;justify-content:space-between;align-items:center;color:var(--choco)}
+.hero .hcb{background:var(--choco);color:var(--neige);border:0;font:inherit;font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;cursor:pointer}
+.hero .hcb:hover{background:#0f3a45}
+@media (max-width:900px){.hero .hc{display:none}}
 </style>
 </head>
 <body class="home">
@@ -333,17 +342,18 @@ h1,h2,h3{letter-spacing:0}
 </div></div>
 
 <section class="hero">
-  <div class="vd"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg"><source src="media/vaure-studio.mp4" type="video/mp4"></video></div>
+  <div class="vd"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg"><source src="media/vaure-studio.mp4" type="video/mp4"></video>
+    <div class="hc"><a href="produit.html" class="hci"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""></a><div><a href="produit.html"><b>La planche 7 en 1</b></a><small>52 × 41 × 11,5 cm, 3 coloris</small><div class="hcr"><span>119&nbsp;€</span><button type="button" class="hcb" aria-label="Ajouter la planche 7 en 1 rose au panier">Ajouter</button></div></div></div></div>
   <div class="tx"><div class="in2">
     
     <h1>Le Pilates, <em>chez vous.</em></h1>
     <p>Un cours en studio coûte 25 à 35 € et tombe rarement au bon moment. Avec les bons accessoires, la séance commence quand vous voulez, sur la place d'un tapis.</p>
     <a class="btn" href="#collection">Voir les accessoires</a>
-    <a class="hl" href="produit.html">La planche 7 en 1, 119&nbsp;€</a>
+    <a class="hl" href="collection.html#guide">Le guide pour choisir</a>
   </div></div>
 </section>
 
-<div class="bd"><div class="w"><span>Vendu à l'unité</span><span>Livraison suivie</span><span>30 jours pour changer d'avis</span><span>Paiement en une fois</span></div></div>
+<div class="bd"><div class="w"><span>Vendu à l'unité</span><span>Livraison suivie</span><span>Retour sous 30 jours</span><span>Paiement en une fois</span></div></div>
 
 <section class="ess" id="essentiel"><div class="w">
   <div class="ph rv"><img src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme allongée au sol en tenue blanche"></div>
@@ -399,7 +409,7 @@ h1,h2,h3{letter-spacing:0}
 
 <section class="xp"><div class="w">
   <div class="ph rv"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Ventre et taille d'une femme en mouvement, brassière vert clair"></div>
-  <div><h2 class="rv">Le Pilates, <em>à votre façon.</em></h2><ol><li class="rv"><div><b>Le matériel d'un cours, chez vous.</b><span>Un cours en studio coûte 25 à 35 €. Vos accessoires, vous les payez une seule fois.</span></div></li><li class="rv"><div><b>Quand vous voulez, même à 22&nbsp;h en pyjama.</b><span>Pas de créneau à réserver, pas de trajet.</span></div></li><li class="rv"><div><b>Seulement ce qui vous manque.</b><span>Chaque accessoire se vend seul. Après la séance, tout se range dans un placard.</span></div></li><li class="rv"><div><b>Les bases, à votre rythme.</b><span>La brique et le ballon aident à bien vous placer. Chez vous, personne ne vous regarde.</span></div></li></ol></div>
+  <div><h2 class="rv">Le Pilates, <em>à votre façon.</em></h2><ol><li class="rv"><div><b>Payé une fois, rangé chez vous.</b><span>Pas d'abonnement : vos accessoires restent chez vous, prêts pour la prochaine séance.</span></div></li><li class="rv"><div><b>Quand vous voulez, même à 22&nbsp;h en pyjama.</b><span>Pas de créneau à réserver, pas de trajet.</span></div></li><li class="rv"><div><b>Seulement ce qui vous manque.</b><span>Chaque accessoire se vend seul. Après la séance, tout se range dans un placard.</span></div></li><li class="rv"><div><b>Les bases, à votre rythme.</b><span>La brique et le ballon aident à bien vous placer. Chez vous, personne ne vous regarde.</span></div></li></ol></div>
 </div></section>
 
 <section class="ch"><div class="w rv">
@@ -472,5 +482,6 @@ els.forEach(function(e,i){if(e.classList.contains('pc'))e.style.transitionDelay=
 setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
 })();
 </script>
+<script>document.querySelectorAll('.hcb').forEach(function(b){b.onclick=function(){window.vaureAjout&&window.vaureAjout('Rose',1)}})</script>
 </body>
 </html>
