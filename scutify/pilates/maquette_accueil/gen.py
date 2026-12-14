@@ -84,6 +84,30 @@ EXTRA = '''
 .chips button{background:none;border:1px solid var(--beige);font:inherit;font-size:13px;letter-spacing:.08em;padding:9px 16px;color:var(--choco);cursor:pointer;transition:background .3s,border-color .3s}
 .chips button.on{background:var(--choco);border-color:var(--choco);color:var(--neige)}
 .flt select{font:inherit;font-size:13px;color:var(--choco);border:0;background:none;letter-spacing:.06em}
+.gui{background:var(--creme);padding:110px 0 120px}
+.gui .gtp{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.gui .gtp p{color:var(--doux);max-width:30em}
+.gui .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gui .c{background:var(--neige);padding:34px 30px 30px;display:flex;flex-direction:column;color:var(--txt)}
+.gui .c h3{font-size:30px;margin-bottom:12px}
+.gui .c p{color:var(--doux);font-size:15px;margin-bottom:24px}
+.gui .c .im{display:flex;gap:10px;margin-top:auto;margin-bottom:22px}
+.gui .c .im img{width:96px;height:96px;background:#FAFAFA}
+.gui .c .lien{align-self:flex-start;color:var(--choco)}
+.gui .gst{font-size:clamp(30px,3vw,42px);margin:90px 0 26px;scroll-margin-top:110px}
+.gui .tab{background:var(--neige)}
+.gui .tr{display:grid;grid-template-columns:1.2fr 1.6fr 1.5fr 1.1fr .7fr;gap:24px;align-items:center;padding:18px 24px;border-bottom:1px solid var(--beige);font-size:15px;color:var(--doux)}
+.gui a.tr:hover{background:#FBFDFD}
+.gui .th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);padding-top:20px;padding-bottom:16px}
+.gui .nm{display:flex;align-items:center;gap:14px}
+.gui .nm img{width:56px;height:56px;background:#FAFAFA;flex:none}
+.gui .nm b{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--choco);line-height:1.1}
+.gui .px{color:var(--choco);white-space:nowrap}
+.gui .rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.gui .r{border-top:1px solid var(--beige);padding:24px 0 28px}
+.gui .r b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--choco);margin-bottom:8px}
+.gui .r p{color:var(--doux);font-size:15px;margin-bottom:12px}
+.gui .r .lien{color:var(--choco)}
 .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;padding-bottom:120px}
 .cgrid .pc.hide{display:none}
 .cgrid .pc .im{aspect-ratio:4/5}
@@ -241,6 +265,10 @@ EXTRA = '''
 @media (max-width:900px){
   .ph1{padding:50px 0 34px}
   .flt{flex-direction:column;align-items:flex-start}
+  .gui{padding:70px 0 80px}.gui .g3,.gui .rep{grid-template-columns:1fr}.gui .gst{margin-top:60px}
+  .gui .th{display:none}.gui .tr{grid-template-columns:1fr;gap:6px;padding:20px}
+  .gui .tr span[data-l]:before{content:attr(data-l)" : ";color:var(--txt)}
+  .gui .nm{margin-bottom:6px}
   .cgrid{grid-template-columns:1fr 1fr;gap:22px 14px;padding-bottom:70px}
   .tx2{padding-bottom:70px;font-size:16px}
   .hi .bl{grid-template-columns:1fr;gap:28px;margin-bottom:64px}.hi .bl:nth-child(even) .ph{order:0}.hi .ph{aspect-ratio:4/3}
@@ -425,6 +453,35 @@ def card(p, tag=True, cls='pc rv'):
     prix = p['prix'] or '<span>Prix à venir</span>'
     return f'<a class="{cls}" data-type="{p["type"]}" href="{purl(p)}"><div class="im">{t}<img src="{A}{img}" alt="{p["nom"]}"><span class="vo">Voir</span></div><h3>{p["nom"]}</h3><p class="d">{p["d"]}</p><p class="pr">{prix}</p></a>'
 
+
+SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.'}
+def gligne(p):
+    prix = p['prix'] or 'Prix à venir'
+    return f'<a class="tr rv" role="row" href="{purl(p)}"><span role="cell" class="nm"><img src="{A}{p["ph"]}" alt="" loading="lazy"><b>{p["nom"]}</b></span><span role="cell" data-l="À quoi il sert">{SERT[p["h"]]}</span><span role="cell" data-l="Idéal pour">{INFOS[p["h"]]["pour"][0]}</span><span role="cell" data-l="En bref">{p["d"]}</span><span role="cell" class="px">{prix}</span></a>'
+GUIDE = '''
+<section class="gui" id="guide"><div class="w">
+  <div class="gtp rv"><h2>Le guide <em>pour choisir.</em></h2><p>Chaque accessoire a son rôle. Voici à quoi sert chacun, pour qui il est fait, et par où commencer. Vous pourrez toujours compléter plus tard.</p></div>
+  <div class="g3">
+    <a class="c rv" href="#tableau"><h3>Les bases.</h3><p>Le cercle et la brique accompagnent les mouvements du Pilates au sol. La brique sert d'appui quand un mouvement est encore difficile.</p><div class="im"><img src="{A}vaure-photo-piece-cercle.webp" alt="" loading="lazy"><img src="{A}vaure-photo-piece-brique.webp" alt="" loading="lazy"></div><span class="lien">Le cercle et la brique</span></a>
+    <a class="c rv" href="#tableau"><h3>Plus de résistance.</h3><p>Les 3 bandes, de la plus légère à la plus forte, pour progresser petit à petit. Le petit ballon ajoute de l'instabilité.</p><div class="im"><img src="{A}vaure-photo-piece-bandes.webp" alt="" loading="lazy"><img src="{A}vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div><span class="lien">Les bandes et le ballon</span></a>
+    <a class="c rv" href="produit.html"><h3>La planche 7 en 1.</h3><p>Une planche avec poignées et corde de résistance, pour varier les exercices sur la place d'un tapis.</p><div class="im"><img src="{A}vaure-photo-piece-planche-rose.webp" alt="" loading="lazy"></div><span class="lien">Découvrir la planche</span></a>
+  </div>
+  <h3 class="gst rv" id="tableau">Comparer les accessoires</h3>
+  <div class="tab rv" role="table" aria-label="Comparatif des accessoires">
+    <div class="tr th" role="row"><span role="columnheader">Accessoire</span><span role="columnheader">À quoi il sert</span><span role="columnheader">Idéal pour</span><span role="columnheader">En bref</span><span role="columnheader">Prix</span></div>
+    {GLIGNES}
+  </div>
+  <h3 class="gst rv">Par où commencer ?</h3>
+  <div class="rep">
+    <div class="r rv"><b>Vous débutez.</b><p>Le cercle pour sentir les bons muscles travailler, la brique pour vous placer sans forcer.</p></div>
+    <div class="r rv"><b>Vous manquez de souplesse.</b><p>La brique : glissée sous le bassin, les mains ou la tête, elle rend le mouvement plus accessible.</p></div>
+    <div class="r rv"><b>Vous voulez progresser.</b><p>Les 3 bandes : commencez avec la légère, passez à la suivante quand l'exercice devient facile.</p></div>
+    <div class="r rv"><b>Vous ciblez le centre du corps.</b><p>Le petit ballon : sous le dos, il ajoute un peu d'instabilité et fait travailler le centre du corps en douceur.</p></div>
+    <div class="r rv"><b>Vous voulez renforcer le haut du corps.</b><p>La planche 7 en 1 : en changeant la place des poignées, vous travaillez bras, épaules, poitrine ou dos.</p></div>
+    <div class="r rv"><b>Vous hésitez encore.</b><p>Écrivez-nous ce que vous cherchez : quelqu'un de l'équipe vous répond et vous conseille.</p><a class="lien" href="contact.html">Nous écrire</a></div>
+  </div>
+</div></section>'''.replace('{A}', A).replace('{GLIGNES}', ''.join(gligne(p) for p in PRODUITS))
+
 # ---------- collection
 cards = ''.join(card(p) for p in PRODUITS)
 page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus à l\'unité.',f'''
@@ -436,6 +493,7 @@ page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus
   <h2 class="vh">Les accessoires</h2>
   <div class="cgrid">{cards}</div>
 </div>
+{GUIDE}
 </main>
 <script>document.querySelectorAll('.chips button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.chips button').forEach(function(x){{x.classList.toggle('on',x===b)}});var f=b.dataset.f;document.querySelectorAll('.cgrid .pc').forEach(function(c){{c.classList.toggle('hide',f!=='tout'&&c.dataset.type!==f)}})}}}})</script>
 ''', on='col')

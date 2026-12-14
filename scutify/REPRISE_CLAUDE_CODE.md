@@ -1290,3 +1290,13 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Lisibilité (axe sur 15 pages, ordinateur + téléphone : 0 problème) : --doux #4F666B, bas du pied de page plus lisible, dates du journal #287A80, titres du pied de page en <p class="fth">, titre caché « Les accessoires » avant les grilles.
 - Textes honnêtes : FAQ « questions les plus posées » remplacé (la boutique n'a pas encore de clientes).
 - Maquette en ligne : version 20.
+
+## Accueil allégé, guide pour choisir sur la Collection (14/12/2026)
+- Demande : enlever « Choisir sans se tromper » de l'accueil et mettre un guide plus complet sur la page des produits.
+- Accueil (index.html) : section .gd retirée ; lien « Lire le guide pour choisir » ajouté sous le titre « La collection » (vers collection.html#guide).
+- collection.html (gen.py : SERT, gligne, GUIDE) : nouvelle section « Le guide pour choisir » sous la grille :
+  - les 3 points de départ (bases, résistance, planche) ;
+  - « Comparer les accessoires » : tableau (à quoi il sert, idéal pour, en bref, prix), en fiches sur téléphone, chaque ligne mène à la fiche produit ;
+  - « Par où commencer ? » : 6 repères (débuter, souplesse, progresser, centre du corps, haut du corps, hésiter → Nous écrire).
+  - Textes tirés des fiches existantes (INFOS), rien d'inventé.
+- Tests : pages, panier, accessibilité = 0 problème. Maquette en ligne version 21.
