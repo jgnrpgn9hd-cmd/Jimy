@@ -68,6 +68,24 @@ section,footer.pd,.ann{position:relative}
 .hd .menu:hover~.mega,.mega:hover,.hd.mo .mega{opacity:1;visibility:visible;transform:none}
 .mega .w{display:grid;grid-template-columns:1.1fr repeat(5,1fr);gap:22px;padding-top:30px;padding-bottom:34px;height:auto}
 .mega .intro h3{font-size:34px;margin-bottom:10px}
+.rch{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--trait);box-shadow:0 18px 30px -24px rgba(23,78,92,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.3s}
+.hd.ro .rch{opacity:1;visibility:visible;transform:none}
+.rch .w{display:block;padding-top:28px;padding-bottom:34px}
+.rch form{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--bleu)}
+.rch form svg{width:22px;height:22px;fill:none;stroke:var(--bleu);stroke-width:1.4;flex:none}
+.rch input{flex:1;min-width:0;border:0;background:transparent;padding:16px 0;font:inherit;font-family:var(--serif);font-size:30px;color:var(--bleu);outline:0}
+.rch input::-webkit-search-cancel-button{display:none}
+.rch .x{background:none;border:0;font-size:28px;line-height:1;color:var(--bleu);padding:6px}
+.rch .sug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 24px}
+.rch .sug span{font-size:13px;color:var(--doux);margin-right:6px}
+.rch .sug button{background:none;border:1px solid var(--trait);color:var(--encre);padding:6px 14px;font-size:14px;border-radius:40px}
+.rch .sug button:hover{border-color:var(--bleu)}
+.rch .res{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.rch .ri{display:block}
+.rch .ri .ph{aspect-ratio:1;background:var(--ecume)}
+.rch .ri b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;color:var(--bleu);margin-top:10px}
+.rch .ri small{display:block;font-size:13px;color:var(--doux)}
+.rch .vide{color:var(--doux)}
 .mega .intro p{color:var(--doux);font-size:15px;margin-bottom:18px}
 .mega a.pr .ph{aspect-ratio:1;background:#FAFAFA}
 .mega a.pr b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--bleu);margin-top:10px}
@@ -143,6 +161,8 @@ section,footer.pd,.ann{position:relative}
 .pq{padding:130px 0;background:var(--ecume)}
 .pq .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .pq a .ph{aspect-ratio:3/4}
+.pq .g4>a{display:flex;flex-direction:column}
+.pq .g4>a .lien{margin-top:auto;align-self:flex-start}
 .pq h3{font-size:27px;margin:18px 0 6px}
 .pq p{color:var(--doux);font-size:15px;margin-bottom:12px}
 .pq .lien{font-size:12px}
@@ -205,7 +225,8 @@ section,footer.pd,.ann{position:relative}
 
 /* 13. FAQ */
 .fq{padding:130px 0}
-.fq .w{display:grid;grid-template-columns:1fr 1.4fr;gap:90px}
+.fq .w{display:grid;grid-template-columns:1fr 1.4fr;gap:90px;align-items:start}
+.fq .w>div:first-child{position:sticky;top:120px}
 .fq p.i{color:var(--doux);margin:20px 0 28px;max-width:24em}
 .fq details{border-bottom:1px solid var(--trait)}
 .fq details:first-child{border-top:1px solid var(--trait)}
@@ -294,6 +315,11 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
   .av .car{grid-auto-columns:calc((100% - 22px)/2)}
 }
 @media (max-width:900px){
+  .rch .res{grid-template-columns:1fr;gap:10px}
+  .rch .ri{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+  .rch .ri b{margin-top:0;font-size:18px}
+  .rch input{font-size:24px}
+  .rch .w{padding-top:16px;padding-bottom:22px;max-height:calc(100vh - 80px);overflow:auto}
   .w{padding:0 20px}
   .src{top:8px;right:8px;max-width:230px;font-size:11px}
   .hd>.w{grid-template-columns:auto 1fr auto;height:62px}
@@ -318,6 +344,7 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
   .cm .g3,.jr .g3{grid-template-columns:1fr}
   .un{grid-template-columns:1fr}.un .ph{min-height:0;aspect-ratio:4/5}.un .tx{padding:56px 22px}
   .fd .w,.fq .w,.nl .w{grid-template-columns:1fr;gap:40px}
+  .fq .w>div:first-child{position:static}
   .av .car{grid-auto-columns:86%}
   .ig .g6{grid-template-columns:repeat(3,1fr)}
   .pd .cols{grid-template-columns:1fr 1fr}.pd .tr2{grid-template-columns:1fr 1fr}
@@ -339,6 +366,18 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 // méga-menu au clic (tactile)
+// recherche
+(function(){var hd=document.getElementById('hd'),b=document.getElementById('brch'),q=document.getElementById('rchq'),v=document.getElementById('rchv'),its=[].slice.call(document.querySelectorAll('#rchr .ri'));if(!b||!q)return;
+function n(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function f(){var t=n(q.value.trim()),k=0;its.forEach(function(i){var ok=!t||n(i.dataset.k+' '+i.textContent).indexOf(t)>=0;i.hidden=!ok;if(ok)k++});v.hidden=k>0}
+function o(x){hd.classList.toggle('ro',x);hd.classList.remove('mo');b.setAttribute('aria-expanded',x);if(x)setTimeout(function(){q.focus()},50);else b.focus()}
+b.addEventListener('click',function(e){e.preventDefault();o(!hd.classList.contains('ro'))});
+document.getElementById('rchx').onclick=function(){o(false)};
+q.addEventListener('input',f);
+document.querySelectorAll('#rch .sug button').forEach(function(x){x.onclick=function(){q.value=x.textContent;f();q.focus()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&hd.classList.contains('ro'))o(false)});
+var fm=document.getElementById('rchf');if(fm.getAttribute('action')==='#')fm.addEventListener('submit',function(e){e.preventDefault()});
+})();
 var bm=document.getElementById('bmega');if(bm)bm.onclick=function(){document.getElementById('hd').classList.toggle('mo')};
 // menu téléphone
 var bg=document.querySelector('.burg');if(bg)bg.onclick=function(){document.getElementById('hd').classList.toggle('mm')};
@@ -367,13 +406,19 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
     </nav>
     <a class="logo" href="/" aria-label="VAURE, accueil"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></a>
     <div class="ic">
-      <a href="/search" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <a href="/search" aria-label="Rechercher" id="brch" aria-expanded="false" aria-controls="rch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
       <a href="/account" aria-label="Mon compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
       <a href="/cart" aria-label="Panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="nb">0</span></a>
       <a class="cta" href="#collection">Voir la collection</a>
       <button class="burg" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
     </div>
   </div>
+  <div class="rch" id="rch" role="dialog" aria-label="Rechercher un accessoire"><div class="w">
+    <form action="/search" method="get" role="search" id="rchf"><input type="hidden" name="type" value="product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" name="q" id="rchq" placeholder="Cercle, bandes, planche…" autocomplete="off" aria-label="Rechercher un accessoire"><button type="button" class="x" id="rchx" aria-label="Fermer la recherche">×</button></form>
+    <div class="sug"><span>Suggestions</span><button type="button">Cercle</button><button type="button">Bandes</button><button type="button">Brique</button><button type="button">Ballon</button><button type="button">Planche</button><button type="button">Débuter</button></div>
+    <div class="res" id="rchr"><a class="ri" href="/search?type=product&amp;q=cercle" data-k="anneau magic circle debuter"><div class="ph"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="" loading="lazy"></div><span><b>Le cercle</b><small>38 cm, deux poignées</small><small>Prix à venir</small></span></a><a class="ri" href="/search?type=product&amp;q=bandes" data-k="elastique resistance debuter"><div class="ph"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="" loading="lazy"></div><span><b>Les 3 bandes</b><small>Légère, moyenne, forte</small><small>Prix à venir</small></span></a><a class="ri" href="/search?type=product&amp;q=brique" data-k="bloc yoga debuter"><div class="ph"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="" loading="lazy"></div><span><b>La brique</b><small>22,8 × 15,2 × 7,2 cm, 180 g</small><small>Prix à venir</small></span></a><a class="ri" href="/search?type=product&amp;q=ballon" data-k="balle debuter"><div class="ph"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div><span><b>Le petit ballon</b><small>25 cm, tube de gonflage inclus</small><small>Prix à venir</small></span></a><a class="ri" href="/search?type=product&amp;q=planche" data-k="board reformer resistance corde"><div class="ph"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt="" loading="lazy"></div><span><b>La planche 7 en 1</b><small>52 × 41 × 11,5 cm</small><small>119&nbsp;€</small></span></a></div>
+    <p class="vide" id="rchv" hidden>Aucun accessoire ne correspond. Écrivez-nous, quelqu'un de l'équipe vous répond.</p>
+  </div></div>
 </header>
 
 
@@ -507,7 +552,7 @@ var hero=document.querySelector('.hero'),mb=document.getElementById('mb');if(her
 </div>
 <div id="shopify-section-vbo-faq" class="shopify-section"><section class="fq">
   <div class="w">
-    <div class="rv"><h2>Vous hésitez <em>encore ?</em></h2><p class="i">Les réponses aux questions qu'on nous pose le plus. Une autre question ? Une vraie personne vous répond.</p><a class="btn ln" href="/pages/contact" style="color:var(--bleu)">Nous écrire</a></div>
+    <div class="rv"><h2>Vous hésitez <em>encore ?</em></h2><p class="i">Les réponses aux questions que l'on se pose avant de commencer. Une autre question ? Une vraie personne vous répond.</p><a class="btn ln" href="/pages/contact" style="color:var(--bleu)">Nous écrire</a></div>
     <div class="rv">
       <details open><summary>Comment sont vendus les accessoires ?</summary><p>À l'unité. Vous choisissez seulement ce qui vous manque : le cercle, les 3 bandes, la brique, le petit ballon ou la planche 7 en 1.</p></details>
       <details><summary>Je débute, c'est pour moi ?</summary><p>Oui. Le cercle et la brique aident à trouver les bons placements, et chaque fiche donne trois exercices pour commencer.</p></details>

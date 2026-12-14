@@ -22,10 +22,12 @@ for h,n,d,p,i,f,i2 in P:
         pr='<span style="color:var(--doux)">Prix à venir</span>'
     grid+=f'<div class="pc rv" data-f="{f}"><div class="im"><a href="#" class="ph">{bd}<img src="{A}{i}" alt="{n}" loading="lazy">{b2}</a>{qa}</div><h3>{n}</h3><div class="d">{d}</div><div class="pr">{pr}</div></div>\n'
 mega=''.join(f'<a class="pr" href="#collection"><div class="ph"><img src="{A}{i}" alt="" loading="lazy"></div><b>{n}</b><span>{(str(p)+" €") if p else "Prix à venir"}</span></a>' for h,n,d,p,i,f,i2 in P)
+K={'cercle':'anneau magic circle debuter','bandes':'elastique resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','planche':'board reformer resistance corde'}
+rech=''.join(f'<a class="ri" href="#collection" data-k="{K[h]} {f}"><div class="ph"><img src="{A}{i}" alt="" loading="lazy"></div><span><b>{n}</b><small>{d}</small><small>{(str(p)+"&nbsp;€") if p else "Prix à venir"}</small></span></a>' for h,n,d,p,i,f,i2 in P)
 av=re.search(r"AVIS_EXEMPLE=\[(.*?)\n\]",g,re.S).group(1)
 AV=eval('['+av+']')
 avis=''.join(f'<article><span class="s" aria-label="{e} sur 5">{"★"*e}{"☆"*(5-e)}</span><h3>{t}</h3><p>{x}</p><span class="n">{n}<small>{v}</small></span></article>' for n,v,e,t,x in AV)
 s=open('src.html').read()
-for k,v in {'{{LOGO}}':LOGO,'{{FAV}}':FAV,'{{GRID}}':grid,'{{MEGA}}':mega,'{{AVIS}}':avis,'{{A}}':A}.items(): s=s.replace(k,v)
+for k,v in {'{{LOGO}}':LOGO,'{{FAV}}':FAV,'{{GRID}}':grid,'{{MEGA}}':mega,'{{RECH}}':rech,'{{AVIS}}':avis,'{{A}}':A}.items(): s=s.replace(k,v)
 open('index.html','w').write(s)
 print('ok',len(s))

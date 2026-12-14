@@ -56,7 +56,12 @@ order.append(make('vbo-annonce',clean(chunks[1]),'VAURE annonce'))
 # 2 en-tête : liens Shopify, logo, styles communs
 h=clean(chunks[2])
 h=h.replace('{{LOGO}}','{% render \'vbo-logo\' %}').replace('<a class="logo" href="#"','<a class="logo" href="{{ routes.root_url }}"')
-h=h.replace('<a href="#" aria-label="Rechercher">','<a href="{{ routes.search_url }}" aria-label="Rechercher">')
+h=h.replace('<a href="#" aria-label="Rechercher" id="brch"','<a href="{{ routes.search_url }}" aria-label="Rechercher" id="brch"')
+h=h.replace('<form action="#" role="search" id="rchf">','<form action="{{ routes.search_url }}" method="get" role="search" id="rchf"><input type="hidden" name="type" value="product">')
+K={'Le cercle':'anneau magic circle debuter','Les 3 bandes':'elastique resistance debuter','La brique':'bloc yoga debuter','Le petit ballon':'balle debuter','La planche 7 en 1':'board reformer resistance corde'}
+RP=[('Le cercle','38 cm, deux poignées','vaure-photo-piece-cercle.webp'),('Les 3 bandes','Légère, moyenne, forte','vaure-photo-piece-bandes.webp'),('La brique','22,8 × 15,2 × 7,2 cm, 180 g','vaure-photo-piece-brique.webp'),('Le petit ballon','25 cm, tube de gonflage inclus','vaure-photo-piece-ballon.webp'),('La planche 7 en 1','52 × 41 × 11,5 cm','vaure-photo-piece-planche-rose.webp')]
+rech=''.join(f'''<a class="ri" href="{{{{ routes.search_url }}}}?type=product&amp;q={n.split()[1] if n.startswith('La planche') else n.split()[-1]}" data-k="{K[n]}"><div class="ph"><img src="{{{{ '{i}' | asset_url }}}}" alt="" loading="lazy"></div><span><b>{n}</b><small>{d}</small><small>{'119&nbsp;€' if 'planche' in n else 'Prix à venir'}</small></span></a>''' for n,d,i in RP)
+h=h.replace('{{RECH}}',rech)
 h=h.replace('<a href="#" aria-label="Mon compte">','<a href="{{ routes.account_url }}" aria-label="Mon compte">')
 h=h.replace('<button type="button" class="opa" aria-label="Panier">','<a href="{{ routes.cart_url }}" aria-label="Panier">').replace('<span class="nb">0</span></button>','<span class="nb">{{ cart.item_count }}</span></a>')
 h=h.replace('href="#fondateur">Notre histoire',f'href="{PAGES["histoire"]}">Notre histoire').replace('href="#journal">Journal','href="{{ routes.blogs_url }}">Journal')

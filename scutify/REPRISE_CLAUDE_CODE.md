@@ -1269,3 +1269,12 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Téléphone : « chez vous. » ne se coupe plus dans le titre d'ouverture.
 - to_shopify.py : retire `<main>` (le thème a déjà le sien) ; les images choisies dans l'éditeur sortent en srcset 400/800/1200/1800 avec largeur/hauteur.
 - Maquette en ligne : version 3.
+
+## Best-of : recherche, alignements, texte FAQ (14/12/2026)
+- Shopify toujours bloqué dans cette session (autorisations) : il faut une nouvelle session après reconnexion.
+- Nouvelle recherche dans l'en-tête (idée Fruggies) : panneau sous l'en-tête, champ, suggestions (Cercle, Bandes, Brique, Ballon, Planche, Débuter), les 5 accessoires filtrés pendant la frappe (sans accents), message si rien ne correspond, Échap pour fermer. Téléphone : liste compacte.
+  - Shopify : le formulaire envoie vers la recherche Shopify (type=product) ; sans JavaScript, l'icône mène à la page de recherche.
+- « Pensé pour vous » : liens alignés en bas des 4 cartes.
+- FAQ : colonne de gauche fixe au défilement (ordinateur).
+- Texte FAQ corrigé (maquette best-of + maquette principale) : « questions qu'on nous pose le plus » devenu « questions que l'on se pose avant de commencer » (la boutique n'a pas encore de clientes).
+- Tests : recherche, panier, filtres, rendu Shopify, accessibilité axe = 0 problème. Maquette en ligne version 4.
