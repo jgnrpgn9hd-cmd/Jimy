@@ -2,6 +2,14 @@
 # menu mobile et panier latéral communs. Lancer : python3 gen.py
 import re, html
 A = '../shopify/assets/'
+PA_HTML = '''<div class="pa" id="pa" role="dialog" aria-modal="true" aria-label="Votre panier"><div class="vo2" data-close></div><div class="pn">
+  <header><b>Votre panier<span class="cnt"></span></b><button class="x" data-close aria-label="Fermer le panier">×</button></header>
+  <div class="ok" hidden role="status">Ajouté à votre panier.</div>
+  <div class="li" data-lignes></div>
+  <div class="vide" data-vide><p>Votre panier est vide pour le moment.</p><a class="lien" href="collection.html">Voir la collection</a></div>
+  <footer data-pied><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier</a><ul class="rass"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Sans abonnement</li></ul></footer>
+</div></div>
+'''
 BASE = open('base.css').read()
 PROD = open('prod.css').read()
 LOGO = open('logo_inline.svg').read()
@@ -50,17 +58,26 @@ EXTRA = '''
 .pa header b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--choco)}
 .pa .x{background:none;border:0;font-size:28px;color:var(--choco);cursor:pointer;line-height:1}
 .pa .ok{background:var(--creme);color:var(--choco);font-size:14px;padding:12px 24px}
-.pa .li{flex:1;overflow:auto;padding:20px 24px}
-.pa .it{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:start}
+.pa .li{flex:1;overflow:auto;padding:8px 24px}
+.pa .it{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--beige)}
 .pa .it img{aspect-ratio:1;background:#FAFAFA}
-.pa .it b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--choco);display:block}
-.pa .it small{color:var(--doux);font-size:13px}
-.pa .it .q2{display:inline-flex;border:1px solid var(--beige);margin-top:10px;font-size:14px}
-.pa .it .q2 span{padding:4px 12px}
-.pa footer{border-top:1px solid var(--beige);padding:20px 24px 26px}
+.pa .it b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--choco);display:block;line-height:1.1}
+.pa .it small{display:block;color:var(--doux);font-size:13px;margin-top:2px}
+.pa .it .lt{color:var(--choco);font-size:15px;white-space:nowrap}
+.pa .bas2{display:flex;align-items:center;gap:16px;margin-top:10px}
+.q2{display:inline-flex;align-items:center;border:1px solid var(--beige);font-size:14px}
+.q2 button{background:none;border:0;width:32px;height:32px;color:var(--choco);font-size:16px;cursor:pointer}
+.q2 span{min-width:22px;text-align:center}
+.rm{background:none;border:0;color:var(--doux);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;font-family:inherit;font-weight:300}
+.rm:hover{color:var(--choco)}
+.pa .vide{flex:1;padding:40px 24px;color:var(--doux)}
+.pa .vide p{margin-bottom:18px}
+.pa footer{border-top:1px solid var(--beige);padding:20px 24px 24px}
 .pa footer .tt{display:flex;justify-content:space-between;font-size:16px;color:var(--choco);margin-bottom:4px}
 .pa footer small{display:block;color:var(--doux);font-size:13px;margin-bottom:16px}
 .pa footer .btn{width:100%;justify-content:center}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 /* collection */
 .flt{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--beige);border-bottom:1px solid var(--beige);padding:14px 0;margin-bottom:40px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -107,7 +124,7 @@ EXTRA = '''
 .jl .ar2:hover .ph img,.jl .une:hover .ph img{transform:scale(1.04)}
 .jl .ar2 h3{font-size:26px;margin:6px 0 8px}
 .jl .ar2 p{color:var(--doux);font-size:15px}
-.mt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bois)}
+.mt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#287A80}
 .art .cv{aspect-ratio:16/7;overflow:hidden;margin-bottom:60px}
 /* panier page */
 .cp2{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;padding-bottom:120px;align-items:start}
@@ -122,6 +139,21 @@ EXTRA = '''
 .cp2 .rs .tt{display:flex;justify-content:space-between;font-size:17px;color:var(--choco);padding:10px 0}
 .cp2 .rs small{display:block;color:var(--doux);font-size:13px;margin:4px 0 22px}
 .cp2 .rs .btn{width:100%;justify-content:center}
+.cp2 td.lt{text-align:right;color:var(--choco);white-space:nowrap}
+.cp2 .pr3 small{display:block}
+.cp2 .pr3 .rm{margin-top:8px}
+.cp2 .q2 button{width:40px;height:44px}
+.pvide{padding:10px 0 120px;color:var(--doux);font-size:17px}
+.pvide p{margin-bottom:24px}
+.ctok{background:var(--creme);padding:40px}.ctok h2{font-size:clamp(32px,3.4vw,44px);margin-bottom:14px}.ctok p{color:var(--doux)}
+.sr input::-webkit-search-cancel-button{display:none}
+.sr button{font-family:var(--sans);font-weight:400}
+.sug2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:-10px 0 26px}
+.sug2 span{font-size:13px;color:var(--doux);margin-right:6px}
+.sug2 button{background:none;border:1px solid var(--beige);color:var(--txt);padding:6px 14px;font-size:14px;border-radius:40px;cursor:pointer;font-family:inherit;font-weight:300}
+.sug2 button:hover{border-color:var(--choco)}
+.nbr{text-align:center;color:var(--doux);margin-bottom:40px}
+.srv{text-align:center;color:var(--doux);padding:20px 0 100px}.srv a{color:var(--choco);text-decoration:underline}
 .cp2 .rs ul{list-style:none;margin-top:22px;font-size:14px;color:var(--doux);display:grid;gap:6px}
 .cp2 .rs li:before{content:"—";margin-right:10px;color:var(--bois)}
 /* avis */
@@ -217,7 +249,7 @@ EXTRA = '''
   .tx2 .enc{flex-direction:column;align-items:flex-start}
   .jl .une{grid-template-columns:1fr;gap:24px;margin-bottom:50px}.jl .gr{grid-template-columns:1fr;gap:40px;padding-bottom:70px}
   .art .cv{aspect-ratio:4/3;margin:0 -20px 36px}
-  .cp2{grid-template-columns:1fr;gap:30px}.cp2 thead{display:none}.cp2 td{display:block;padding:0;border:0}.cp2 tr{display:block;padding:20px 0;border-bottom:1px solid var(--beige)}.cp2 td+td{margin-top:12px}
+  .cp2{grid-template-columns:1fr;gap:30px}.cp2 thead{display:none}.cp2 td{padding:0;border:0}.cp2 tr{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:14px;padding:20px 0;border-bottom:1px solid var(--beige)}.cp2 td:first-child{grid-column:1/-1}.cp2 .pr3 img{width:84px;height:84px}
   .ct2{grid-template-columns:1fr;gap:36px}.ct2 .ph{aspect-ratio:4/3}
   .e404{grid-template-columns:1fr}.e404 .ph{height:300px}.e404 .tx3{padding:50px 20px}
 }
@@ -330,29 +362,22 @@ def header(on=''):
   <a class="card" href="produit.html"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><span>Nouveau, 119 €</span></div></a>
   <div class="pt"><a href="compte.html">Mon compte</a><a href="panier.html">Panier</a><a href="recherche.html">Rechercher</a><a href="faq.html">FAQ</a></div>
 </div></div>
-<div class="pa" id="pa"><div class="vo2" data-close></div><div class="pn">
-  <header><b>Votre panier</b><button class="x" data-close aria-label="Fermer">×</button></header>
-  <div class="ok" hidden>Ajouté à votre panier.</div>
-  <div class="li"><div class="it" hidden><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><small>Coloris : <span class="pc2">Rose</span></small><div class="q2"><span>−</span><span class="qq">1</span><span>+</span></div></div><span>119 €</span></div>
-  <p class="vide" style="color:var(--doux)">Votre panier est vide pour le moment.</p></div>
-  <footer><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier</a></footer>
-</div></div>
-'''
+'''+PA_HTML+''''''
 
 FOOTER = '''
 <footer class="ft"><div class="w">
   <div class="g">
     <div><div class="logo">LOGO_SVG</div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
-    <div><h4>Boutique</h4><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
-    <div><h4>Aide</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
-    <div><h4>Suivre VAURE</h4><ul><li>Instagram</li><li>TikTok</li></ul></div>
+    <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
+    <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+    <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
   <div class="bas"><span>© 2026 VAURE</span><span class="lgl"><span>Mentions légales</span><span>CGV</span><span>Confidentialité</span><span>Cookies</span></span></div>
 </div></footer>
 '''
 
 FOOTER = FOOTER.replace('LOGO_SVG', LOGO)
-JS = '''
+JS0 = '''
 <script>
 (function(){
 function op(id){document.getElementById(id).classList.add('on');document.body.style.overflow='hidden'}
@@ -360,9 +385,27 @@ function cl(){document.querySelectorAll('.mm,.pa').forEach(function(e){e.classLi
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();op(b.dataset.open)})});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',cl)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
-window.vaureAjout=function(coul,q){var pa=document.getElementById('pa');pa.querySelector('.it').hidden=false;pa.querySelector('.vide').hidden=true;pa.querySelector('.ok').hidden=false;
-pa.querySelector('.pc2').textContent=coul;pa.querySelector('.qq').textContent=q;pa.querySelector('.st').textContent=(119*q)+' €';
-document.querySelectorAll('.nb').forEach(function(n){n.textContent=q});op('pa')};
+// panier de démonstration (garde le contenu d'une page à l'autre)
+var A='__A__',K='vaure_panier',P=[];
+function eur(n){return n+'\u00a0€'}
+function lire(){try{P=JSON.parse(localStorage.getItem(K))||[]}catch(e){P=P||[]}}
+function ecrire(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
+function nb(){return P.reduce(function(t,x){return t+x.q},0)}
+function tot(){return P.reduce(function(t,x){return t+x.q*x.p},0)}
+function ligne(x,i,grand){var img='<img src="'+x.i+'" alt="">',q='<div class="q2"><button type="button" data-d="-1" data-k="'+i+'" aria-label="Retirer une '+x.n+'">−</button><span>'+x.q+'</span><button type="button" data-d="1" data-k="'+i+'" aria-label="Ajouter une '+x.n+'">+</button></div>',rm='<button type="button" class="rm" data-rm="'+i+'">Retirer</button>';
+if(grand)return '<tr><td><div class="pr3">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+', '+eur(x.p)+'</small>'+rm+'</div></div></td><td>'+q+'</td><td class="lt">'+eur(x.p*x.q)+'</td></tr>';
+return '<div class="it">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+'</small><div class="bas2">'+q+rm+'</div></div><span class="lt">'+eur(x.p*x.q)+'</span></div>'}
+function rendu(){var n=nb(),t=tot();document.querySelectorAll('.nb').forEach(function(e){e.textContent=n});
+document.querySelectorAll('[data-lignes]').forEach(function(e){e.innerHTML=P.map(function(x,i){return ligne(x,i,e.tagName==='TBODY')}).join('')});
+document.querySelectorAll('[data-vide]').forEach(function(e){e.hidden=n>0});document.querySelectorAll('[data-pied],[data-plein]').forEach(function(e){e.hidden=n===0});
+document.querySelectorAll('.st').forEach(function(e){e.textContent=eur(t)});document.querySelectorAll('.cnt').forEach(function(e){e.textContent=n?'('+n+')':''})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-d],[data-rm]');if(!b)return;lire();
+if(b.dataset.rm!==undefined)P.splice(+b.dataset.rm,1);else{var x=P[+b.dataset.k];if(x){x.q+=+b.dataset.d;if(x.q<1)P.splice(+b.dataset.k,1)}}
+var ok=document.querySelector('.pa .ok');if(ok)ok.hidden=true;ecrire();rendu()});
+window.vaureAjout=function(coul,q){lire();var k='planche-'+coul,x=P.filter(function(y){return y.k===k})[0];
+if(x)x.q+=q;else P.push({k:k,n:'La planche 7 en 1',c:coul,p:119,q:q,i:A+'vaure-photo-piece-planche-'+coul.toLowerCase()+'.webp'});
+ecrire();rendu();document.querySelector('.pa .ok').hidden=false;op('pa')};
+lire();rendu();
 var els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 els.forEach(function(e,i){if(e.classList.contains('pc'))e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});}
@@ -370,6 +413,8 @@ setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
 })();
 </script>
 '''
+
+JS = JS0.replace('__A__', A)
 
 def page(fn, title, desc, body, on='', css=''):
     open(fn,'w').write(head(title,desc,css)+header(on)+body+FOOTER+JS+'</body>\n</html>\n')
@@ -388,6 +433,7 @@ page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus
 <div class="w">
   <div class="flt"><div class="chips"><button class="on" data-f="tout">Tout (5)</button><button data-f="acc">Petits accessoires (4)</button><button data-f="planche">Planche (1)</button></div>
   <select aria-label="Trier"><option>Trier : par défaut</option><option>Prix croissant</option><option>Prix décroissant</option><option>Nouveautés</option></select></div>
+  <h2 class="vh">Les accessoires</h2>
   <div class="cgrid">{cards}</div>
 </div>
 </main>
@@ -477,7 +523,7 @@ def fiche(p):
 (function(){{
 var imgs=document.querySelectorAll('.mn img'),th=document.querySelectorAll('.th button'),sw=document.querySelectorAll('.sw button');
 function go(i){{imgs.forEach(function(e,k){{e.classList.toggle('on',k==i)}});th.forEach(function(e,k){{e.classList.toggle('on',k==i)}});sw.forEach(function(e,k){{e.classList.toggle('on',k==i)}});
-if(sw[i]){{var n=sw[i].dataset.n;document.getElementById('cn').textContent=n;var bc=document.getElementById('bc');if(bc)bc.textContent=n;document.getElementById('bi').src=imgs[i].src;document.querySelector('.pa .it img').src=imgs[i].src}}}}
+if(sw[i]){{var n=sw[i].dataset.n;document.getElementById('cn').textContent=n;var bc=document.getElementById('bc');if(bc)bc.textContent=n;document.getElementById('bi').src=imgs[i].src}}}}
 th.forEach(function(b){{b.onclick=function(){{go(+b.dataset.i)}}}});sw.forEach(function(b){{b.onclick=function(){{go(+b.dataset.i)}}}});
 var q=1;document.querySelectorAll('[data-q]').forEach(function(b){{b.onclick=function(){{q=Math.max(1,q+(+b.dataset.q));document.getElementById('q').textContent=q}}}});
 function add(e){{e&&e.preventDefault();var c=document.getElementById('cn');window.vaureAjout(c?c.textContent:'',q)}}
@@ -543,15 +589,13 @@ page('article.html',u[1],u[2],f'''
 page('panier.html','Panier','Votre panier VAURE.',f'''
 <main class="w">
 <section class="ph1" style="text-align:left;padding-bottom:40px"><h1>Votre <em>panier.</em></h1></section>
-<div class="cp2">
-  <table><thead><tr><th>Article</th><th>Quantité</th><th style="text-align:right">Total</th></tr></thead><tbody>
-  <tr><td><div class="pr3"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><small>Coloris : Rose, 119 €</small></div></div></td>
-  <td><div class="qt" style="width:120px;height:46px"><button type="button">−</button><span>1</span><button type="button">+</button></div></td><td style="text-align:right;color:var(--choco)">119 €</td></tr>
-  </tbody></table>
-  <aside class="rs"><div class="tt"><span>Sous-total</span><span>119 €</span></div><small>Livraison calculée à l'étape suivante, selon votre adresse.</small>
+<div class="cp2" data-plein hidden>
+  <table><thead><tr><th>Article</th><th>Quantité</th><th style="text-align:right">Total</th></tr></thead><tbody data-lignes></tbody></table>
+  <aside class="rs"><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante, selon votre adresse.</small>
   <a class="btn" href="#">Passer au paiement</a>
   <ul><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement en une fois, pas d'abonnement</li></ul></aside>
 </div>
+<div class="pvide" data-vide><p>Votre panier est vide pour le moment.</p><a class="btn" href="collection.html">Voir la collection</a></div>
 </main>
 <section class="cp col"><div class="w"><div class="top rv"><div><h2>Les autres <em>essentiels.</em></h2></div></div>
 <div class="grid">{''.join(card(q) for q in PRODUITS[:4])}</div></div></section>''')
@@ -583,14 +627,16 @@ page('contact.html','Contact','Une question avant ou après votre commande ? Éc
 <section class="ph1"><div class="w rv"><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
 <div class="w ct2">
   <div class="rv"><div class="ph cph"><img src="{A}vaure-photo-tapis-roule-brun.webp" alt="Tapis que l'on déroule avant la séance"></div><div class="ph0"><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div></div>
-  <div class="rv"><form class="fm" onsubmit="return false">
-    <label>Votre prénom<input type="text" autocomplete="given-name"></label>
-    <label>Votre e-mail<input type="email" autocomplete="email"></label>
+  <div class="rv"><form class="fm" id="ctf">
+    <label>Votre prénom<input type="text" name="prenom" autocomplete="given-name" required></label>
+    <label>Votre e-mail<input type="email" name="email" autocomplete="email" required></label>
     <label>Sujet<select><option>Une question sur un accessoire</option><option>Ma commande</option><option>Un retour</option><option>Autre</option></select></label>
     <label>Numéro de commande (si vous en avez un)<input type="text"></label>
-    <label>Votre message<textarea></textarea></label>
+    <label>Votre message<textarea name="message" required minlength="10"></textarea></label>
     <button class="btn">Envoyer</button>
   </form>
+  <div class="ctok" id="ctok" hidden role="status" tabindex="-1"><h2>Merci, <em>c'est bien reçu.</em></h2><p>Nous vous répondons par e-mail, à l'adresse indiquée. Pensez à regarder vos courriers indésirables si rien n'arrive.</p></div>
+  <script>(function(){{var f=document.getElementById('ctf'),ok=document.getElementById('ctok');f.addEventListener('submit',function(e){{e.preventDefault();if(!f.checkValidity()){{f.reportValidity();return}}f.hidden=true;ok.hidden=false;ok.focus()}})}})();</script>
   <div class="li2"><a href="faq.html">Questions fréquentes</a><a href="livraison.html">Livraison</a><a href="retours.html">Retours et remboursements</a></div></div>
 </div>
 </main>''')
@@ -622,14 +668,27 @@ FAQ=[('Les accessoires',[
 ('Commande',[("Quels sont les délais de livraison ?",'La date estimée pour votre adresse est affichée avant le paiement. Tous les détails sont sur la page <a href="livraison.html">Livraison</a>.'),
  ("Et si un accessoire ne me convient pas ?",'Vous avez 30 jours après réception pour le retourner. Voir <a href="retours.html">Retours et remboursements</a>.')])]
 fq=''.join(f'<h2 class="rv">{g}</h2><div class="acc rv">'+''.join(f'<details><summary>{q}</summary><div class="ct">{r}</div></details>' for q,r in it)+'</div>' for g,it in FAQ)
-page('faq.html','Questions fréquentes','Les réponses aux questions les plus posées sur VAURE.',f'''<main><section class="ph1"><div class="w rv"><h1>Questions <em>fréquentes.</em></h1></div></section>
+page('faq.html','Questions fréquentes','Les réponses aux questions que l\'on se pose avant de commander chez VAURE.',f'''<main><section class="ph1"><div class="w rv"><h1>Questions <em>fréquentes.</em></h1></div></section>
 <div class="w"><div class="fq">{fq}<div class="tx2" style="padding:40px 0 0;max-width:none"><div class="enc"><div><b>Vous ne trouvez pas votre réponse ?</b></div><a class="btn" href="contact.html">Nous écrire</a></div></div></div></div></main>''')
 
 # ---------- recherche
 page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section class="ph1"><div class="w rv"><h1>Que <em>cherchez-vous ?</em></h1></div></section>
-<div class="w"><form class="sr" onsubmit="return false"><input type="search" value="planche" aria-label="Rechercher"><button class="lien" style="background:none;border:0;color:var(--choco);cursor:pointer">Rechercher</button></form>
-<p style="text-align:center;color:var(--doux);margin-bottom:40px">1 résultat pour « planche »</p>
-<div class="cgrid" style="grid-template-columns:repeat(3,1fr)">{card(PRODUITS[4])}</div></div></main>''')
+<div class="w"><form class="sr" id="srf" action="recherche.html" role="search"><input type="search" name="q" id="srq" placeholder="Cercle, bandes, planche…" autocomplete="off" aria-label="Rechercher un accessoire"><button class="lien" style="background:none;border:0;color:var(--choco);cursor:pointer">Rechercher</button></form>
+<div class="sug2"><span>Suggestions</span><button type="button">Cercle</button><button type="button">Bandes</button><button type="button">Brique</button><button type="button">Ballon</button><button type="button">Planche</button><button type="button">Débuter</button></div>
+<p class="nbr" id="srn" role="status">Les 5 accessoires VAURE</p>
+<h2 class="vh">Résultats</h2><div class="cgrid" id="srg">{''.join(card(p) for p in PRODUITS)}</div>
+<div class="srv" id="srv" hidden><p>Aucun accessoire ne correspond. Essayez un autre mot, ou <a href="contact.html">écrivez-nous</a> : quelqu'un de l'équipe vous répond.</p></div></div></main>
+<script>
+(function(){{var K={{'cercle':'anneau magic circle debuter','bandes':'elastique elastiques resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','planche':'board reformer resistance corde rose violet noir'}};
+var q=document.getElementById('srq'),n=document.getElementById('srn'),v=document.getElementById('srv'),cs=[].slice.call(document.querySelectorAll('#srg .pc'));
+function nm(t){{return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}}
+function kw(c){{var h=c.getAttribute('href');for(var k in K)if(h.indexOf(k)>=0||(k==='planche'&&h==='produit.html'))return K[k];return ''}}
+function f(){{var t=nm(q.value.trim()),k=0;cs.forEach(function(c){{var ok=!t||nm(kw(c)+' '+c.textContent).indexOf(t)>=0;c.hidden=!ok;if(ok)k++}});
+n.textContent=t?(k+(k>1?' résultats':' résultat')+' pour « '+q.value.trim()+' »'):'Les 5 accessoires VAURE';v.hidden=k>0;n.hidden=k===0}}
+var p=new URLSearchParams(location.search).get('q');if(p)q.value=p;f();
+q.addEventListener('input',f);document.getElementById('srf').addEventListener('submit',function(e){{e.preventDefault();f()}});
+document.querySelectorAll('.sug2 button').forEach(function(b){{b.onclick=function(){{q.value=b.textContent;f();q.focus()}}}});}})();
+</script>''')
 
 # ---------- 404
 page('404.html','Page introuvable','Cette page n\'existe pas.',f'''<main class="e404"><div class="tx3 rv"><span class="n">404</span><h1>Cette page <em>n'existe pas.</em></h1><p>Le lien est peut-être ancien. La collection, elle, est toujours là.</p><a class="btn" href="collection.html" style="align-self:flex-start">Voir la collection</a></div>
@@ -651,4 +710,16 @@ if 'id="mm"' not in s:
         s=s.replace(f'<a class="pc rv" href="#"><div class="im"><img src="../shopify/assets/{p.get("ph_grid",p["ph"])}"',f'<a class="pc rv" href="{purl(p)}"><div class="im"><img src="../shopify/assets/{p.get("ph_grid",p["ph"])}"')
     s=s.replace('<a class="lien" href="#">Notre histoire</a>','<a class="lien" href="histoire.html">Notre histoire</a>')
     open('index.html','w').write(s)
+print('ok')
+
+# ---------- accueil : remet à jour le panier latéral, son style et le script commun
+s=open('index.html').read()
+a=s.index('<div class="pa" id="pa"');b=s.index('</div></div>',s.index('</footer>',a))+len('</div></div>')
+s=s[:a]+PA_HTML.strip()+s[b:]
+a=s.index('<script>\n(function(){\nfunction op(id)');b=s.index('})();\n</script>',a)+len('})();\n</script>')
+s=s[:a]+JS.strip()+s[b:]
+a=s.index('.pa .li{');b=s.index('}',s.index('.pa footer .btn{',a))+1
+nc=EXTRA[EXTRA.index('.pa .li{'):EXTRA.index('}',EXTRA.index('.pa .cnt{'))+1]
+s=s[:a]+nc+s[b:]
+open('index.html','w').write(s)
 print('ok')

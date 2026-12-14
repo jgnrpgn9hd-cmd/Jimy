@@ -1278,3 +1278,15 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - FAQ : colonne de gauche fixe au défilement (ordinateur).
 - Texte FAQ corrigé (maquette best-of + maquette principale) : « questions qu'on nous pose le plus » devenu « questions que l'on se pose avant de commencer » (la boutique n'a pas encore de clientes).
 - Tests : recherche, panier, filtres, rendu Shopify, accessibilité axe = 0 problème. Maquette en ligne version 4.
+
+## Maquette principale : toutes les pages et le panier (14/12/2026)
+- Panier refait (gen.py : PA_HTML + JS commun, recopiés dans index.html par la fin de gen.py) :
+  - plusieurs lignes (un coloris = une ligne), boutons − / + et « Retirer » qui marchent, total par ligne, sous-total, nombre d'articles dans l'en-tête et le titre du tiroir ;
+  - contenu gardé d'une page à l'autre (localStorage, avec repli en mémoire si bloqué) ;
+  - panier vide : message + lien vers la collection ; rappels sous le bouton (livraison suivie, 30 jours, sans abonnement) ;
+  - page Panier : lit le même panier (avant, elle affichait toujours une planche rose), quantités et retrait, état vide, mise en page téléphone en 2 lignes.
+- Page Recherche fonctionnelle : lit ?q=, filtre les 5 accessoires pendant la frappe (sans accents, mots-clés), suggestions, nombre de résultats, message si rien.
+- Contact : champs obligatoires vérifiés, message de confirmation après envoi.
+- Lisibilité (axe sur 15 pages, ordinateur + téléphone : 0 problème) : --doux #4F666B, bas du pied de page plus lisible, dates du journal #287A80, titres du pied de page en <p class="fth">, titre caché « Les accessoires » avant les grilles.
+- Textes honnêtes : FAQ « questions les plus posées » remplacé (la boutique n'a pas encore de clientes).
+- Maquette en ligne : version 20.

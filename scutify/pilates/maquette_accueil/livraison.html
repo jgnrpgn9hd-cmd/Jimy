@@ -11,7 +11,7 @@
 <style>
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
-  --txt:#1D3A42;--doux:#5B7378;
+  --txt:#1D3A42;--doux:#4F666B;
   --serif:'Instrument Serif',Georgia,serif;--sans:'Jost',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -120,9 +120,9 @@ h2 em,h1 em{font-style:italic}
 .ft .g{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
 .ft .logo{font-size:34px;color:var(--neige);padding-left:0}
 .ft p{opacity:.7;font-size:15px;margin-top:16px;max-width:20em}
-.ft h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:#9CCBCE;margin-bottom:18px}
+.ft .fth{opacity:1;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:#9CCBCE;margin-bottom:18px}
 .ft li{list-style:none;font-size:15px;margin-bottom:10px;opacity:.88}
-.ft .bas{margin-top:80px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;font-size:13px;opacity:.6}
+.ft .bas{margin-top:80px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;font-size:13px;opacity:.78}
 
 /* apparition */
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -165,6 +165,9 @@ h2 em,h1 em{font-style:italic}
 .ey:before{content:"";display:inline-block;width:12px;height:12px;margin-right:12px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='%233FA3A9'%3E%3Crect y='2' width='30' height='5'/%3E%3Crect y='12.5' width='21' height='5'/%3E%3Crect y='23' width='30' height='5'/%3E%3C/svg%3E") no-repeat center/contain}
 h1,h2,h3{letter-spacing:0}
 .hero h1{font-size:clamp(58px,7vw,112px)}
+
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
 /* fiche produit */
 .hd.so{position:sticky;top:0;background:var(--neige);color:var(--choco);border-bottom:1px solid var(--beige)}
 .fil{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--doux);padding:26px 0}
@@ -278,17 +281,26 @@ h1,h2,h3{letter-spacing:0}
 .pa header b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--choco)}
 .pa .x{background:none;border:0;font-size:28px;color:var(--choco);cursor:pointer;line-height:1}
 .pa .ok{background:var(--creme);color:var(--choco);font-size:14px;padding:12px 24px}
-.pa .li{flex:1;overflow:auto;padding:20px 24px}
-.pa .it{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:start}
+.pa .li{flex:1;overflow:auto;padding:8px 24px}
+.pa .it{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--beige)}
 .pa .it img{aspect-ratio:1;background:#FAFAFA}
-.pa .it b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--choco);display:block}
-.pa .it small{color:var(--doux);font-size:13px}
-.pa .it .q2{display:inline-flex;border:1px solid var(--beige);margin-top:10px;font-size:14px}
-.pa .it .q2 span{padding:4px 12px}
-.pa footer{border-top:1px solid var(--beige);padding:20px 24px 26px}
+.pa .it b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--choco);display:block;line-height:1.1}
+.pa .it small{display:block;color:var(--doux);font-size:13px;margin-top:2px}
+.pa .it .lt{color:var(--choco);font-size:15px;white-space:nowrap}
+.pa .bas2{display:flex;align-items:center;gap:16px;margin-top:10px}
+.q2{display:inline-flex;align-items:center;border:1px solid var(--beige);font-size:14px}
+.q2 button{background:none;border:0;width:32px;height:32px;color:var(--choco);font-size:16px;cursor:pointer}
+.q2 span{min-width:22px;text-align:center}
+.rm{background:none;border:0;color:var(--doux);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;font-family:inherit;font-weight:300}
+.rm:hover{color:var(--choco)}
+.pa .vide{flex:1;padding:40px 24px;color:var(--doux)}
+.pa .vide p{margin-bottom:18px}
+.pa footer{border-top:1px solid var(--beige);padding:20px 24px 24px}
 .pa footer .tt{display:flex;justify-content:space-between;font-size:16px;color:var(--choco);margin-bottom:4px}
 .pa footer small{display:block;color:var(--doux);font-size:13px;margin-bottom:16px}
 .pa footer .btn{width:100%;justify-content:center}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 /* collection */
 .flt{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--beige);border-bottom:1px solid var(--beige);padding:14px 0;margin-bottom:40px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -335,7 +347,7 @@ h1,h2,h3{letter-spacing:0}
 .jl .ar2:hover .ph img,.jl .une:hover .ph img{transform:scale(1.04)}
 .jl .ar2 h3{font-size:26px;margin:6px 0 8px}
 .jl .ar2 p{color:var(--doux);font-size:15px}
-.mt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bois)}
+.mt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#287A80}
 .art .cv{aspect-ratio:16/7;overflow:hidden;margin-bottom:60px}
 /* panier page */
 .cp2{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;padding-bottom:120px;align-items:start}
@@ -350,6 +362,21 @@ h1,h2,h3{letter-spacing:0}
 .cp2 .rs .tt{display:flex;justify-content:space-between;font-size:17px;color:var(--choco);padding:10px 0}
 .cp2 .rs small{display:block;color:var(--doux);font-size:13px;margin:4px 0 22px}
 .cp2 .rs .btn{width:100%;justify-content:center}
+.cp2 td.lt{text-align:right;color:var(--choco);white-space:nowrap}
+.cp2 .pr3 small{display:block}
+.cp2 .pr3 .rm{margin-top:8px}
+.cp2 .q2 button{width:40px;height:44px}
+.pvide{padding:10px 0 120px;color:var(--doux);font-size:17px}
+.pvide p{margin-bottom:24px}
+.ctok{background:var(--creme);padding:40px}.ctok h2{font-size:clamp(32px,3.4vw,44px);margin-bottom:14px}.ctok p{color:var(--doux)}
+.sr input::-webkit-search-cancel-button{display:none}
+.sr button{font-family:var(--sans);font-weight:400}
+.sug2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:-10px 0 26px}
+.sug2 span{font-size:13px;color:var(--doux);margin-right:6px}
+.sug2 button{background:none;border:1px solid var(--beige);color:var(--txt);padding:6px 14px;font-size:14px;border-radius:40px;cursor:pointer;font-family:inherit;font-weight:300}
+.sug2 button:hover{border-color:var(--choco)}
+.nbr{text-align:center;color:var(--doux);margin-bottom:40px}
+.srv{text-align:center;color:var(--doux);padding:20px 0 100px}.srv a{color:var(--choco);text-decoration:underline}
 .cp2 .rs ul{list-style:none;margin-top:22px;font-size:14px;color:var(--doux);display:grid;gap:6px}
 .cp2 .rs li:before{content:"—";margin-right:10px;color:var(--bois)}
 /* avis */
@@ -445,7 +472,7 @@ h1,h2,h3{letter-spacing:0}
   .tx2 .enc{flex-direction:column;align-items:flex-start}
   .jl .une{grid-template-columns:1fr;gap:24px;margin-bottom:50px}.jl .gr{grid-template-columns:1fr;gap:40px;padding-bottom:70px}
   .art .cv{aspect-ratio:4/3;margin:0 -20px 36px}
-  .cp2{grid-template-columns:1fr;gap:30px}.cp2 thead{display:none}.cp2 td{display:block;padding:0;border:0}.cp2 tr{display:block;padding:20px 0;border-bottom:1px solid var(--beige)}.cp2 td+td{margin-top:12px}
+  .cp2{grid-template-columns:1fr;gap:30px}.cp2 thead{display:none}.cp2 td{padding:0;border:0}.cp2 tr{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:14px;padding:20px 0;border-bottom:1px solid var(--beige)}.cp2 td:first-child{grid-column:1/-1}.cp2 .pr3 img{width:84px;height:84px}
   .ct2{grid-template-columns:1fr;gap:36px}.ct2 .ph{aspect-ratio:4/3}
   .e404{grid-template-columns:1fr}.e404 .ph{height:300px}.e404 .tx3{padding:50px 20px}
 }
@@ -468,12 +495,12 @@ h1,h2,h3{letter-spacing:0}
   <a class="card" href="produit.html"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><span>Nouveau, 119 €</span></div></a>
   <div class="pt"><a href="compte.html">Mon compte</a><a href="panier.html">Panier</a><a href="recherche.html">Rechercher</a><a href="faq.html">FAQ</a></div>
 </div></div>
-<div class="pa" id="pa"><div class="vo2" data-close></div><div class="pn">
-  <header><b>Votre panier</b><button class="x" data-close aria-label="Fermer">×</button></header>
-  <div class="ok" hidden>Ajouté à votre panier.</div>
-  <div class="li"><div class="it" hidden><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><small>Coloris : <span class="pc2">Rose</span></small><div class="q2"><span>−</span><span class="qq">1</span><span>+</span></div></div><span>119 €</span></div>
-  <p class="vide" style="color:var(--doux)">Votre panier est vide pour le moment.</p></div>
-  <footer><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier</a></footer>
+<div class="pa" id="pa" role="dialog" aria-modal="true" aria-label="Votre panier"><div class="vo2" data-close></div><div class="pn">
+  <header><b>Votre panier<span class="cnt"></span></b><button class="x" data-close aria-label="Fermer le panier">×</button></header>
+  <div class="ok" hidden role="status">Ajouté à votre panier.</div>
+  <div class="li" data-lignes></div>
+  <div class="vide" data-vide><p>Votre panier est vide pour le moment.</p><a class="lien" href="collection.html">Voir la collection</a></div>
+  <footer data-pied><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier</a><ul class="rass"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Sans abonnement</li></ul></footer>
 </div></div>
 <main><section class="ph1"><div class="w rv"><h1>Livraison <em>suivie.</em></h1><p>Votre commande est livrée avec suivi, en un seul colis.</p></div></section>
 <div class="w"><article class="tx2 rv"><h2>Délais</h2><p>Préparation : 1 à 3 jours ouvrés, puis transport. La date de livraison estimée pour votre adresse est indiquée avant le paiement, et votre numéro de suivi vous est envoyé par e-mail dès l'expédition.</p>
@@ -483,9 +510,9 @@ h1,h2,h3{letter-spacing:0}
 <footer class="ft"><div class="w">
   <div class="g">
     <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
-    <div><h4>Boutique</h4><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
-    <div><h4>Aide</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
-    <div><h4>Suivre VAURE</h4><ul><li>Instagram</li><li>TikTok</li></ul></div>
+    <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
+    <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+    <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
   <div class="bas"><span>© 2026 VAURE</span><span class="lgl"><span>Mentions légales</span><span>CGV</span><span>Confidentialité</span><span>Cookies</span></span></div>
 </div></footer>
@@ -497,9 +524,27 @@ function cl(){document.querySelectorAll('.mm,.pa').forEach(function(e){e.classLi
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();op(b.dataset.open)})});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',cl)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
-window.vaureAjout=function(coul,q){var pa=document.getElementById('pa');pa.querySelector('.it').hidden=false;pa.querySelector('.vide').hidden=true;pa.querySelector('.ok').hidden=false;
-pa.querySelector('.pc2').textContent=coul;pa.querySelector('.qq').textContent=q;pa.querySelector('.st').textContent=(119*q)+' €';
-document.querySelectorAll('.nb').forEach(function(n){n.textContent=q});op('pa')};
+// panier de démonstration (garde le contenu d'une page à l'autre)
+var A='../shopify/assets/',K='vaure_panier',P=[];
+function eur(n){return n+' €'}
+function lire(){try{P=JSON.parse(localStorage.getItem(K))||[]}catch(e){P=P||[]}}
+function ecrire(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
+function nb(){return P.reduce(function(t,x){return t+x.q},0)}
+function tot(){return P.reduce(function(t,x){return t+x.q*x.p},0)}
+function ligne(x,i,grand){var img='<img src="'+x.i+'" alt="">',q='<div class="q2"><button type="button" data-d="-1" data-k="'+i+'" aria-label="Retirer une '+x.n+'">−</button><span>'+x.q+'</span><button type="button" data-d="1" data-k="'+i+'" aria-label="Ajouter une '+x.n+'">+</button></div>',rm='<button type="button" class="rm" data-rm="'+i+'">Retirer</button>';
+if(grand)return '<tr><td><div class="pr3">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+', '+eur(x.p)+'</small>'+rm+'</div></div></td><td>'+q+'</td><td class="lt">'+eur(x.p*x.q)+'</td></tr>';
+return '<div class="it">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+'</small><div class="bas2">'+q+rm+'</div></div><span class="lt">'+eur(x.p*x.q)+'</span></div>'}
+function rendu(){var n=nb(),t=tot();document.querySelectorAll('.nb').forEach(function(e){e.textContent=n});
+document.querySelectorAll('[data-lignes]').forEach(function(e){e.innerHTML=P.map(function(x,i){return ligne(x,i,e.tagName==='TBODY')}).join('')});
+document.querySelectorAll('[data-vide]').forEach(function(e){e.hidden=n>0});document.querySelectorAll('[data-pied],[data-plein]').forEach(function(e){e.hidden=n===0});
+document.querySelectorAll('.st').forEach(function(e){e.textContent=eur(t)});document.querySelectorAll('.cnt').forEach(function(e){e.textContent=n?'('+n+')':''})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-d],[data-rm]');if(!b)return;lire();
+if(b.dataset.rm!==undefined)P.splice(+b.dataset.rm,1);else{var x=P[+b.dataset.k];if(x){x.q+=+b.dataset.d;if(x.q<1)P.splice(+b.dataset.k,1)}}
+var ok=document.querySelector('.pa .ok');if(ok)ok.hidden=true;ecrire();rendu()});
+window.vaureAjout=function(coul,q){lire();var k='planche-'+coul,x=P.filter(function(y){return y.k===k})[0];
+if(x)x.q+=q;else P.push({k:k,n:'La planche 7 en 1',c:coul,p:119,q:q,i:A+'vaure-photo-piece-planche-'+coul.toLowerCase()+'.webp'});
+ecrire();rendu();document.querySelector('.pa .ok').hidden=false;op('pa')};
+lire();rendu();
 var els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 els.forEach(function(e,i){if(e.classList.contains('pc'))e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});}
