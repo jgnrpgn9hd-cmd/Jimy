@@ -1,0 +1,116 @@
+/* ===== Couche « épurée » : beaucoup d'air, petites étiquettes machine, grandes photos ===== */
+:root{--fond:#F7F6F2;--ligne:rgba(23,78,92,.16);--pale:#DCEDEE;--mono:'DM Mono',ui-monospace,Menlo,monospace}
+body{background:var(--fond)}
+::selection{background:var(--pale);color:var(--choco)}
+
+/* titres : plus petits, serrés, sans couleur ajoutée */
+h2{font-size:clamp(34px,3.5vw,54px);line-height:1;letter-spacing:-.015em}
+h1 em,h2 em{color:inherit}
+p{text-wrap:pretty}
+
+/* étiquettes, liens, navigation : police machine */
+.hd nav,.ic,.lien,.bd,.ft .fth,.ft .bas,.pc .d,.pc .pr,.hl,.gl,.nl small,.ch small,.mn,.nbp,.pa .rass,.pa small,.pa .tt{font-family:var(--mono)}
+.hd nav,.ic{font-size:11.5px;letter-spacing:.08em}
+.lien{font-size:11.5px;letter-spacing:.08em;border-bottom-color:var(--ligne);transition:border-color .3s}
+.lien:hover{border-bottom-color:currentColor}
+
+/* boutons : petites pilules */
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;padding:14px 24px;border-radius:999px;gap:10px}
+.btn.cl,.hero .hl{background:var(--pale);color:var(--choco)}
+.hero .hl{display:inline-flex;align-items:center;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:14px 24px;border-radius:999px;margin-left:8px;border:0;transition:background .3s}
+.home .hero .tx .hl{color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
+.home .hero .tx .hl:hover{background:rgba(255,255,255,.26)}
+
+/* ouverture : titre plus fin, deux pilules */
+.hero h1{font-size:clamp(52px,5.6vw,96px);line-height:.98;letter-spacing:-.02em}
+.hero p{font-size:16px;line-height:1.55;max-width:24em;margin:20px 0 28px}
+
+/* bandeau : discret, entre deux filets */
+.bd{background:transparent;border-bottom:1px solid var(--ligne);color:var(--doux);font-size:11px;letter-spacing:.1em}
+
+/* sections : plus d'air */
+.ess{padding:150px 0}
+.ess .w{grid-template-columns:1.2fr 1fr;gap:110px}
+.ess .ph{aspect-ratio:4/5}
+.ess p{font-size:16.5px;color:var(--doux)}
+.ess p:first-of-type{color:var(--txt)}
+
+/* collection : cartes au filet fin, grandes photos */
+.col{background:var(--fond);border-top:1px solid var(--ligne);padding:130px 0 150px}
+.col .top{flex-direction:column;align-items:center;text-align:center;margin-bottom:64px}
+.col .top p{color:var(--doux);font-size:15.5px;max-width:30em}
+.col .top .gl{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;display:inline-block;margin-top:10px;border-bottom:1px solid var(--ligne);padding-bottom:3px}
+.grid{gap:16px}
+.pc{display:block;border:1px solid var(--ligne);border-radius:18px;padding:8px 8px 20px;background:#fff;transition:border-color .4s,transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.pc:hover{border-color:var(--choco);box-shadow:0 24px 50px -30px rgba(23,78,92,.35)}
+.pc .im{aspect-ratio:4/5;border-radius:12px;background:#FAFAFA}
+.pc .im img{object-fit:contain}
+.pc h3{font-size:26px;margin:18px 12px 0;letter-spacing:-.01em}
+.pc .d{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:6px 12px 0;color:var(--doux)}
+.pc .pr{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:14px 12px 0;padding-top:12px;border-top:1px solid var(--ligne);display:flex;justify-content:space-between}
+.pc .pr:after{content:"Voir la fiche";color:var(--choco)}
+
+/* photo pleine largeur */
+.sg h2{font-size:clamp(34px,3.4vw,52px)}
+
+/* avantages : filets fins */
+.xp{background:var(--fond);border-top:1px solid var(--ligne)}
+.xp ol{border-top-color:var(--ligne)}
+.xp li{border-bottom-color:var(--ligne);grid-template-columns:1fr}
+.xp li b{font-size:24px}
+.xp li span{font-size:14.5px}
+
+/* chiffre : panneau arrondi */
+.ch{border:0;padding:30px 0 120px;background:var(--fond)}
+.ch .w>*{position:relative}
+.ch .w{background:#EDEBE5;border-radius:26px;padding:56px 60px;max-width:1080px;justify-content:space-between}
+.ch .n{font-size:clamp(72px,8vw,124px)}
+.ch p{font-size:clamp(22px,2vw,30px)}
+.ch small{font-size:10.5px;letter-spacing:.04em}
+
+/* questions */
+.fq{background:var(--fond);border-top:1px solid var(--ligne)}
+.fq details{border-color:var(--ligne)!important}
+.fq summary{font-family:var(--serif);font-size:24px;letter-spacing:-.01em}
+
+/* lettre */
+.nl{background:var(--pale);border-radius:28px;margin:0 12px 12px;padding:110px 0}
+.nl form{background:#fff;border:0;border-radius:999px;padding:6px 6px 6px 22px}
+.nl button{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;background:var(--choco);color:#fff;border-radius:999px;padding:12px 22px}
+.nl input{padding:10px 4px;min-width:0}
+
+/* pied de page */
+.ft{border-radius:28px 28px 0 0}
+.ft .fth{font-size:11px;letter-spacing:.1em}
+.ft .bas{font-size:11px;letter-spacing:.04em}
+
+/* menu téléphone : panneau lagon pâle, grands liens */
+.mm .pn{background:var(--pale)!important;color:var(--choco)}
+.mm nav a{font-family:var(--serif);font-size:38px;line-height:1.15;letter-spacing:-.01em;text-transform:none}
+.mm .pt a{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.mm .card{background:rgba(255,255,255,.55)!important;border-radius:18px;overflow:hidden}
+
+/* pages intérieures */
+.fil,.lab,.acc summary{font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.hd.so{background:var(--fond);border-bottom-color:var(--ligne)}
+.hd.so.sc,.hd.fx{background:rgba(247,246,242,.78)}
+.pg,.fiche,.cl{background:var(--fond)}
+
+@media (max-width:900px){
+  .hero .hl{margin:10px 0 0}
+  .ess{padding:90px 0}.ess .w{grid-template-columns:1fr;gap:40px}
+  .col{padding:84px 0 90px}
+  .col .top{margin-bottom:36px}
+  /* les produits défilent en grand, comme un carrousel */
+  .col .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+  .col .grid::-webkit-scrollbar{display:none}
+  .col .grid .pc{flex:0 0 78%;scroll-snap-align:center}
+  .col .grid .pc:last-child .im{aspect-ratio:4/5}
+  .pc h3{font-size:24px}
+  .ch{padding:10px 0 80px}
+  .ch .w{padding:40px 26px;margin:0 12px;border-radius:22px}
+  .nl{margin:0 8px 8px;padding:80px 0;border-radius:22px}
+  .fq summary{font-size:21px}
+  .mm nav a{font-size:34px}
+}
+.e404 .tx3 .n{color:#3F8287}

@@ -1366,3 +1366,11 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Maquette principale (motion.css / motion.js, toutes les pages) : boutons en pilule ; photos, cartes produits, galerie, vignettes arrondies (22 px ; la photo pleine largeur de la section sombre reste droite) ; ouverture des photos en rideau arrondi ; pastille de verre sur chaque carte produit avec la mesure clé (38 cm, 3 niveaux, 180 g, 25 cm) ; bouton « Voir » en pilule de verre ; panier en panneau de verre flottant (ordinateur) et menu en verre dépoli ; champs arrondis.
 - Best-of : ouverture en cadre arrondi qui s'ouvre jusqu'au plein écran, vidéo qui se recadre, bouton secondaire en verre, boutons et bouton d'en-tête en pilule, photos et cartes arrondies ; titre « Où en êtes-vous ? » avec l'italique sur « êtes-vous ».
 - cart.js est obsolète (il ajoutait la planche) ; allp, bo, rs sans erreur. Artifacts VaAVC v31, URkBo v9.
+
+## 14/12/2026 : style épuré façon Dwell (vidéo de référence)
+- Nouveau fichier `maquette_accueil/epure.css`, injecté en dernier sur toutes les pages par la fin de `gen.py` (`<style id="epure">`) ; ajout de la police DM Mono (étiquettes « machine »).
+- Fond blanc cassé #F7F6F2, filets fins, titres serif plus petits, étiquettes et boutons en DM Mono, boutons pilule ; deuxième bouton de l'accueil en pilule de verre.
+- Cartes produits : bordure fine, photo 4/5 entière (contain), mesure, ligne « Prix à venir / Voir la fiche ». Sur téléphone, les produits défilent en grand (carrousel).
+- Chiffre 20 % dans un panneau arrondi, lettre d'information dans un panneau lagon pâle, menu téléphone lagon pâle avec grands liens serif.
+- Best-of : même couche dans `src.html` (`<style id="epure">`), reprise par `to_shopify.py` dans vbo-base.
+- Tests : allp, sr, av2, axecc, bo, rs sans erreur. Artifacts : principal v32, best-of v10.

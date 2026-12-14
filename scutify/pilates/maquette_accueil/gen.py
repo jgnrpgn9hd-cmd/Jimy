@@ -840,3 +840,14 @@ s=s[:_v]+'\n    '+open('verre.html').read().strip()+'<!--/vr-->'+s[_v:]
 s=s.replace('</body>','<script id="verrejs">'+open('verre.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('verre ok')
+
+# ---------- couche épurée (en dernier, sur toutes les pages)
+EPURE=open('epure.css').read()
+for _f in _g.glob('*.html'):
+    if _f.startswith('rendu'): continue
+    s=open(_f).read()
+    s=_re.sub(r'<style id="epure">.*?</style>\n?','',s,flags=_re.S)
+    s=s.replace('family=Jost:wght@300;400;500&display','family=Jost:wght@300;400;500&family=DM+Mono:wght@400&display')
+    s=s.replace('</head>','<style id="epure">'+EPURE+'</style>\n</head>',1)
+    open(_f,'w').write(s)
+print('epure ok')

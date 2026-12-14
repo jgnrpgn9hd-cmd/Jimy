@@ -8,7 +8,7 @@
 
 </div>
 <div id="shopify-section-vbo-entete" class="shopify-section"><link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 .shopify-section-group-header-group,.shopify-section-group-footer-group,#shopify-section-header,#shopify-section-footer{display:none!important}
 
@@ -375,7 +375,7 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
 .vr .dg.off{width:0}
 .vr .dg i{display:flex;flex-direction:column;font-style:normal;transition:transform 1.1s cubic-bezier(.65,0,.2,1)}
 .vr .dg i span{height:58px;line-height:58px;text-align:center}
-.vr .un{font-size:24px;margin:8px 0 0 6px;opacity:.9;transition:opacity .35s}
+.vr .unt{font-size:24px;margin:8px 0 0 6px;opacity:.9;transition:opacity .35s}
 .vr .et{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .vr .et span{opacity:.62;transition:opacity .4s}
 .vr .et span.on{opacity:1}
@@ -384,16 +384,45 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
 .vr .l3{display:flex;justify-content:space-between;align-items:center;gap:12px;opacity:.9}
 .vr .l3 a{color:#fff;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:1px;white-space:nowrap}
 .vr .dt{transition:opacity .35s}
-.vr.chg .nm2,.vr.chg .un,.vr.chg .dt{opacity:0}
+.vr.chg .nm2,.vr.chg .unt,.vr.chg .dt{opacity:0}
 .hero .vr_x{opacity:0;transform:translateY(24px) scale(.97);transition:opacity 1s ease .9s,transform 1.2s cubic-bezier(.2,.7,.2,1) .9s}
 .hero.go .vr_x{opacity:1;transform:none}
 @media (max-width:900px){
  .vr{left:20px;right:20px;top:88px;bottom:auto;width:auto;padding:14px 16px 13px;border-radius:16px}
- .vr .big{font-size:44px;height:44px;margin:2px 0 10px}.vr .od,.vr .dg,.vr .dg i span{height:44px;line-height:44px}.vr .un{font-size:19px;margin-top:6px}
+ .vr .big{font-size:44px;height:44px;margin:2px 0 10px}.vr .od,.vr .dg,.vr .dg i span{height:44px;line-height:44px}.vr .unt{font-size:19px;margin-top:6px}
  .vr .mn{font-size:9.5px;letter-spacing:.1em}.vr .nm2{margin-top:9px}.vr .br{margin:6px 0 10px}
 }
-@media (max-width:900px) and (max-height:760px){.vr{display:none}}
+@media (max-width:900px){.hero{min-height:720px}}
+@media (max-width:900px) and (max-height:760px){.vr{top:76px;padding:11px 14px 10px}.vr .l1{display:none}.vr .nm2{margin-top:0}.vr .big{font-size:38px;height:38px;margin:0 0 8px}.vr .od,.vr .dg,.vr .dg i span{height:38px;line-height:38px}.vr .unt{font-size:17px;margin-top:4px}.vr .br{margin:5px 0 8px}}
 @media (prefers-reduced-motion:reduce){.vr .dg,.vr .dg i,.vr .br b,.vr:after{transition:none}.hero .vr_x{opacity:1;transform:none}}
+
+/* ouverture en cadre arrondi, verre, pilules */
+@media (min-width:901px){.hero{margin:0 12px 12px;border-radius:28px;height:calc(100vh - 126px);clip-path:inset(0 round 28px);animation:cadre 1.6s cubic-bezier(.7,0,.15,1) both}
+ @keyframes cadre{from{clip-path:inset(12% 8% 12% 48% round 28px)}to{clip-path:inset(0 round 28px)}}
+ .hero video,.hero .po{animation:zoomv 2.4s cubic-bezier(.2,.7,.2,1) both}@keyframes zoomv{from{transform:scale(1.14)}to{transform:none}}}
+@media (prefers-reduced-motion:reduce){.hero,.hero video,.hero .po{animation:none}}
+.btn,.cta{border-radius:999px}
+.pc .im,.ph{border-radius:20px;overflow:hidden}
+.hero .ph,.hero .vr .ph{border-radius:0}
+.hero .bt .btn.ln{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+
+
+:root{--fond:#F7F6F2;--ligne:rgba(23,78,92,.16);--pale:#DCEDEE;--mono:'DM Mono',ui-monospace,Menlo,monospace}
+body{background:var(--fond)}
+section{background-color:transparent}
+.col,.fq,.av,.jr,.pq,.cm{background:var(--fond)!important}
+h2{letter-spacing:-.015em}
+.btn,.cta,.pc .qa,.pc .bd,.pc .d,.lien{font-family:var(--mono);letter-spacing:.08em}
+.btn,.cta{font-size:11.5px;padding:14px 24px}
+.pc{border:1px solid var(--ligne);border-radius:18px;padding:8px 8px 18px;background:#fff;transition:border-color .4s,box-shadow .6s}
+.pc:hover{border-color:var(--bleu);box-shadow:0 24px 50px -30px rgba(23,78,92,.35)}
+.pc .im,.pc .ph{border-radius:12px}
+.pc .ph{background:#FAFAFA}.pc .ph img{object-fit:contain}
+.pc h3{margin:16px 10px 0;font-size:24px}
+.pc .d{font-size:11px;text-transform:uppercase;margin:4px 10px 0}
+.pc .pr{margin:12px 10px 0;padding-top:10px;border-top:1px solid var(--ligne);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.pc .qa{border-radius:999px;font-size:10.5px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nl{background:var(--pale)!important;border-radius:28px;margin:0 12px 12px}
 
 .pc .qa form,.fc form{display:contents}
 </style>
@@ -487,7 +516,7 @@ c.addEventListener('pointerleave',function(){c.style.removeProperty('--mx');c.st
   <div class="vr" aria-live="off" data-fixe="1">
   <div class="l1 mn"><span>VAURE, la collection</span><span class="pi">À l'unité</span></div>
   <div class="nm2 mn" data-nm>Le cercle</div>
-  <div class="big" aria-hidden="true"><span class="od" data-od></span><span class="un" data-un>cm</span></div>
+  <div class="big" aria-hidden="true"><span class="od" data-od></span><span class="unt" data-un>cm</span></div>
   <span class="vh" data-lu>Le cercle : 38 cm, deux poignées.</span>
   <div class="et mn"><span class="on">Cercle</span><span>Bandes</span><span>Brique</span><span>Ballon</span></div>
   <div class="br"><b></b></div>
@@ -537,7 +566,7 @@ c.addEventListener('pointerleave',function(){c.style.removeProperty('--mx');c.st
 </div>
 <div id="shopify-section-vbo-collection" class="shopify-section"><section class="col" id="collection">
   <div class="w">
-    <div class="top rv"><h2>La <em>collection.</em></h2><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div>
+    <div class="top rv"><h2>Quatre accessoires, <em>rien de superflu.</em></h2><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div>
     <div class="flt rv" role="group" aria-label="Filtrer la collection">
       <button class="on" aria-pressed="true" data-f="tout">Tout</button><button aria-pressed="false" data-f="debut">Pour débuter</button><button aria-pressed="false" data-f="force">Pour plus de résistance</button>
     </div>
@@ -549,7 +578,7 @@ c.addEventListener('pointerleave',function(){c.style.removeProperty('--mx');c.st
 </div>
 <div id="shopify-section-vbo-pour-qui" class="shopify-section"><section class="pq" id="pourqui">
   <div class="w">
-    <div class="top rv"><h2>Pensé <em>pour vous.</em></h2><p>Que vous débutiez ou que vous alliez déjà en studio.</p></div>
+    <div class="top rv"><h2>Où en <em>êtes-vous ?</em></h2><p>Débutante, petit appartement, reprise ou déjà en studio : chacune son point de départ.</p></div>
     <div class="g4">
       <a class="rv" href="/collections/all"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-allongee-blanc.webp"alt="Femme allongée au sol en tenue blanche" loading="lazy"></div><h3>Vous débutez.</h3><p>Le cercle et la brique pour apprendre les bons placements.</p><span class="lien">Voir le cercle</span></a>
       <a class="rv" href="/collections/all"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-tapis-roule-brun.webp"alt="Tapis que l'on déroule avant la séance" loading="lazy"></div><h3>Vous avez peu de place.</h3><p>Tout tient dans un placard, la séance sur la place d'un tapis.</p><span class="lien">Voir la collection</span></a>
@@ -562,7 +591,7 @@ c.addEventListener('pointerleave',function(){c.style.removeProperty('--mx');c.st
 </div>
 <div id="shopify-section-vbo-etapes" class="shopify-section"><section class="cm">
   <div class="w">
-    <div class="top rv"><h2>Simple, <em>vraiment.</em></h2><p>De la commande à la première séance.</p></div>
+    <div class="top rv"><h2>De la commande <em>à la première séance.</em></h2><p>Rien à monter, rien à installer.</p></div>
     <div class="g3">
       <div class="st rv"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-accessoires-ensemble.webp"alt="Le petit ballon, le cercle, la brique et les 3 bandes" loading="lazy"></div><div class="t"><h3>Choisissez.</h3><p>Un seul accessoire ou plusieurs, selon ce que vous avez déjà.</p></div></div>
       <div class="st rv"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-apaisement-tapis.webp"alt="Femme assise en tailleur sur un tapis" loading="lazy"></div><div class="t"><h3>Installez-vous.</h3><p>Un coin du salon ou de la chambre suffit.</p></div></div>
@@ -614,7 +643,7 @@ c.addEventListener('pointerleave',function(){c.style.removeProperty('--mx');c.st
 </div>
 <div id="shopify-section-vbo-journal" class="shopify-section"><section class="jr" id="journal">
   <div class="w">
-    <div class="top rv"><h2>Le <em>journal.</em></h2><a class="lien" href="/blogs/news">Tous les articles</a></div>
+    <div class="top rv"><h2>Lire, puis <em>pratiquer.</em></h2><a class="lien" href="/blogs/news">Tous les articles</a></div>
     <div class="g3">
       <a class="rv" href="/blogs/news"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-jambes-air.webp"alt="Jambes levées pendant un exercice au sol" loading="lazy"></div><span class="mt">4 min de lecture</span><h3>Débuter le Pilates à la maison</h3><p>Pas besoin d'être souple ni sportive. Comment commencer, pas à pas.</p></a>
       <a class="rv" href="/blogs/news"><div class="ph"><imgsrc="../shopify/assets/vaure-photo-bande-tapis-vert.webp"alt="Bande élastique posée sur un tapis au soleil" loading="lazy"></div><span class="mt">5 min de lecture</span><h3>Les accessoires du Pilates</h3><p>Cercle, ballon, bandes, brique : le rôle de chacun.</p></a>
@@ -641,7 +670,7 @@ c.addEventListener('pointerleave',function(){c.style.removeProperty('--mx');c.st
 </div>
 <div id="shopify-section-vbo-pied" class="shopify-section"><section class="nl">
   <div class="w">
-    <div class="rv"><h2>Entrez dans <em>l'univers VAURE.</em></h2><p>Des idées de séances et les nouveautés. Un e-mail de temps en temps, pas plus.</p></div>
+    <div class="rv"><h2>Une idée de séance, <em>de temps en temps.</em></h2><p>Des exercices simples à refaire chez vous, et les nouveautés. Un e-mail de temps en temps, pas plus.</p></div>
     <div class="rv"><form><input type="hidden" name="contact[tags]" value="newsletter"><input type="email" name="contact[email]" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" required><button type="submit">S'inscrire</button></form><small>Désinscription en un clic, à tout moment.</small></div>
   </div>
 </section>

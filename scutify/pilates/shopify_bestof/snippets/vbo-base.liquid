@@ -1,5 +1,5 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 .shopify-section-group-header-group,.shopify-section-group-footer-group,#shopify-section-header,#shopify-section-footer{display:none!important}
 {% raw %}
@@ -396,6 +396,24 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
 .pc .im,.ph{border-radius:20px;overflow:hidden}
 .hero .ph,.hero .vr .ph{border-radius:0}
 .hero .bt .btn.ln{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+
+
+:root{--fond:#F7F6F2;--ligne:rgba(23,78,92,.16);--pale:#DCEDEE;--mono:'DM Mono',ui-monospace,Menlo,monospace}
+body{background:var(--fond)}
+section{background-color:transparent}
+.col,.fq,.av,.jr,.pq,.cm{background:var(--fond)!important}
+h2{letter-spacing:-.015em}
+.btn,.cta,.pc .qa,.pc .bd,.pc .d,.lien{font-family:var(--mono);letter-spacing:.08em}
+.btn,.cta{font-size:11.5px;padding:14px 24px}
+.pc{border:1px solid var(--ligne);border-radius:18px;padding:8px 8px 18px;background:#fff;transition:border-color .4s,box-shadow .6s}
+.pc:hover{border-color:var(--bleu);box-shadow:0 24px 50px -30px rgba(23,78,92,.35)}
+.pc .im,.pc .ph{border-radius:12px}
+.pc .ph{background:#FAFAFA}.pc .ph img{object-fit:contain}
+.pc h3{margin:16px 10px 0;font-size:24px}
+.pc .d{font-size:11px;text-transform:uppercase;margin:4px 10px 0}
+.pc .pr{margin:12px 10px 0;padding-top:10px;border-top:1px solid var(--ligne);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.pc .qa{border-radius:999px;font-size:10.5px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nl{background:var(--pale)!important;border-radius:28px;margin:0 12px 12px}
 {% endraw %}
 .pc .qa form,.fc form{display:contents}
 </style>

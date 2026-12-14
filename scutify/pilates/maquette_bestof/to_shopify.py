@@ -7,6 +7,8 @@ M='../maquette_accueil/'
 LOGO=open(M+'logo_inline.svg').read()
 lines=SRC.split('\n')
 css=SRC[SRC.index('<style>')+7:SRC.index('</style>')]
+_e=SRC.find('<style id="epure">')
+if _e>=0: css+='\n'+SRC[_e+len('<style id="epure">'):SRC.index('</style>',_e)]
 _j=SRC.index('<script>\n(function(){')+8
 js=SRC[_j:SRC.index('</script>',_j)]
 # script de la carte en verre (dernier script de la page)
@@ -126,7 +128,7 @@ js2=js2.replace("var cs=document.querySelectorAll('.cl2 button'),img=document.ge
 js2=js2.replace("document.querySelector('.burg').onclick","var bg=document.querySelector('.burg');if(bg)bg.onclick")
 js2=js2.replace("document.getElementById('bmega').onclick","var bm=document.getElementById('bmega');if(bm)bm.onclick")
 base='''<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 .shopify-section-group-header-group,.shopify-section-group-footer-group,#shopify-section-header,#shopify-section-footer{display:none!important}
 {% raw %}'''+css+'''{% endraw %}
