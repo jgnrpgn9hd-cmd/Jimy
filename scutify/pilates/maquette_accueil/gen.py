@@ -828,3 +828,15 @@ for _f in _g.glob('*.html'):
     s=''.join(p if (i%2) else _typo(p) for i,p in enumerate(parts))
     open(_f,'w').write(s)
 print('typo ok')
+
+# ---------- accueil : carte en verre sur la vidéo
+s=open('index.html').read()
+s=_re.sub(r'<style id="verre">.*?</style>','',s,flags=_re.S)
+s=_re.sub(r'<script id="verrejs">.*?</script>\n?','',s,flags=_re.S)
+s=_re.sub(r'\s*<div class="vr".*?<!--/vr-->','',s,flags=_re.S)
+s=s.replace('</head>','<style id="verre">'+open('verre.css').read()+'</style>\n</head>',1)
+_v=s.index('<div class="vd">');_v=s.index('</video>',_v)+len('</video>')
+s=s[:_v]+'\n    '+open('verre.html').read().strip()+'<!--/vr-->'+s[_v:]
+s=s.replace('</body>','<script id="verrejs">'+open('verre.js').read()+'</script>\n</body>',1)
+open('index.html','w').write(s)
+print('verre ok')

@@ -1331,3 +1331,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - motion.js : sécurité qui affiche les titres dès qu'ils sont à l'écran.
 - La maquette best-of (maquette_bestof) contient encore la planche : non modifiée.
 - Tests allp, sr, av2, axecc sans erreur. Artifact VaAVC v25.
+
+## 14/12/2026 (suite) : carte en verre « liquid glass » sur la vidéo d'accueil
+- Inspiration (mécanique seulement) : vidéo Instagram envoyée par la fondatrice, post d'un studio de design montrant le site « Dwell » : carte en verre dépoli sur une photo, étiquettes en police à chasse fixe, pastille d'état, gros chiffre qui défile comme un compteur, barre d'étapes.
+- Ajouté : `maquette_accueil/verre.css`, `verre.html`, `verre.js`, injectés dans index.html en fin de gen.py. La carte fait défiler les 4 accessoires avec leurs vraies mesures (cercle 38 cm, bandes 3 niveaux, brique 180 g, ballon 25 cm), chiffres en compteur, barre qui avance, lien vers la fiche ; pause au survol, reflet qui suit la souris ; sur mobile en haut de la vidéo (masquée si l'écran est trop bas) ; pas d'animation si « réduire les animations ».
+- Tests allp, axecc sans erreur. Artifact VaAVC v26.
