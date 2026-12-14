@@ -86,6 +86,7 @@ EXTRA = '''
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{background:none;border:1px solid var(--beige);font:inherit;font-size:13px;letter-spacing:.08em;padding:9px 16px;color:var(--choco);cursor:pointer;transition:background .3s,border-color .3s}
 .chips button.on{background:var(--choco);border-color:var(--choco);color:var(--neige)}
+.flt .nbp{font-size:13px;letter-spacing:.06em;color:var(--doux)}
 .flt select{font:inherit;font-size:13px;color:var(--choco);border:0;background:none;letter-spacing:.06em}
 .gui{background:var(--creme);padding:110px 0 120px}
 .gui .gtp{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
@@ -111,7 +112,7 @@ EXTRA = '''
 .gui .r b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--choco);margin-bottom:8px}
 .gui .r p{color:var(--doux);font-size:15px;margin-bottom:12px}
 .gui .r .lien{color:var(--choco)}
-.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;padding-bottom:120px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px;padding-bottom:120px}
 .cgrid .pc.hide{display:none}
 .cgrid .pc .im{aspect-ratio:4/5}
 .tg2{position:absolute;top:12px;left:12px;background:var(--neige);color:var(--choco);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;z-index:2}
@@ -312,9 +313,6 @@ PRODUITS = [
   dict(h='ballon', nom='Le petit ballon', ph='vaure-photo-piece-ballon.webp', d='25 cm, tube de gonflage inclus', prix=None, type='acc',
        ey='Accessoire de Pilates au sol', lead="Un petit ballon à glisser sous le dos, entre les genoux ou sous les mains. Il est livré avec son tube de gonflage.",
        car=[('Diamètre','25 cm'),('Inclus','Tube de gonflage')]),
-  dict(h='planche', nom='La planche 7 en 1', ph='vaure-photo-piece-planche-rose.webp', d='52 × 41 × 11,5 cm, 3 coloris', prix='119 €', type='planche',
-       ey="Planche d'entraînement · Nouveau", lead="Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.",
-       car=[('Dimensions','52 × 41 × 11,5 cm'),('Inclus','Corde de résistance'),('Coloris','Rose, violet ou noir')]),
 ]
 
 # Textes détaillés des fiches (usage général du Pilates, pas de caractéristique inventée)
@@ -403,7 +401,7 @@ def header(on=''):
 <div class="mm" id="mm"><div class="vo2" data-close></div><div class="pn">
   <button class="x" data-close aria-label="Fermer">×</button>
   <nav><a href="collection.html">La collection</a><a href="histoire.html">Notre histoire</a><a href="journal.html">Le journal</a><a href="contact.html">Contact</a></nav>
-  <a class="card" href="produit.html"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><span>Nouveau, 119 €</span></div></a>
+  <a class="card" href="collection.html"><img src="{A}vaure-photo-piece-cercle.webp" alt=""><div><b>La collection</b><span>Cercle, bandes, brique, ballon</span></div></a>
   <div class="pt"><a href="compte.html">Mon compte</a><a href="panier.html">Panier</a><a href="recherche.html">Rechercher</a><a href="faq.html">FAQ</a></div>
 </div></div>
 '''+PA_HTML+''''''
@@ -412,7 +410,7 @@ FOOTER = '''
 <footer class="ft"><div class="w">
   <div class="g">
     <div><div class="logo">LOGO_SVG</div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
-    <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
+    <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="collection.html#guide">Le guide pour choisir</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
@@ -479,8 +477,8 @@ GUIDE = '''
   <div class="gtp rv"><h2>Le guide <em>pour choisir.</em></h2><p>Chaque accessoire a son rôle. Voici à quoi sert chacun, pour qui il est fait, et par où commencer. Vous pourrez toujours compléter plus tard.</p></div>
   <div class="g3">
     <a class="c rv" href="#tableau"><h3>Les bases.</h3><p>Le cercle et la brique accompagnent les mouvements du Pilates au sol. La brique sert d'appui quand un mouvement est encore difficile.</p><div class="im"><img src="{A}vaure-photo-piece-cercle.webp" alt="" loading="lazy"><img src="{A}vaure-photo-piece-brique.webp" alt="" loading="lazy"></div><span class="lien">Le cercle et la brique</span></a>
-    <a class="c rv" href="#tableau"><h3>Plus de résistance.</h3><p>Les 3 bandes, de la plus légère à la plus forte, pour progresser petit à petit. Le petit ballon ajoute de l'instabilité.</p><div class="im"><img src="{A}vaure-photo-piece-bandes.webp" alt="" loading="lazy"><img src="{A}vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div><span class="lien">Les bandes et le ballon</span></a>
-    <a class="c rv" href="produit.html"><h3>La planche 7 en 1.</h3><p>Une planche avec poignées et corde de résistance, pour varier les exercices sur la place d'un tapis.</p><div class="im"><img src="{A}vaure-photo-piece-planche-rose.webp" alt="" loading="lazy"></div><span class="lien">Découvrir la planche</span></a>
+    <a class="c rv" href="#tableau"><h3>Plus de résistance.</h3><p>Les 3 bandes, de la plus légère à la plus forte, pour progresser petit à petit.</p><div class="im"><img src="{A}vaure-photo-piece-bandes.webp" alt="" loading="lazy"><img src="{A}vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div><span class="lien">Les bandes et le ballon</span></a>
+    <a class="c rv" href="produit-ballon.html"><h3>Un peu d'instabilité.</h3><p>Le petit ballon, glissé sous le dos ou entre les genoux, fait travailler le centre du corps en douceur.</p><div class="im"><img src="{A}vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div></a>
   </div>
   <h3 class="gst rv" id="tableau">Comparer les accessoires</h3>
   <div class="tab rv" role="table" aria-label="Comparatif des accessoires">
@@ -493,7 +491,6 @@ GUIDE = '''
     <div class="r rv"><b>Vous manquez de souplesse.</b><p>La brique : glissée sous le bassin, les mains ou la tête, elle rend le mouvement plus accessible.</p></div>
     <div class="r rv"><b>Vous voulez progresser.</b><p>Les 3 bandes : commencez avec la légère, passez à la suivante quand l'exercice devient facile.</p></div>
     <div class="r rv"><b>Vous ciblez le centre du corps.</b><p>Le petit ballon : sous le dos, il ajoute un peu d'instabilité et fait travailler le centre du corps en douceur.</p></div>
-    <div class="r rv"><b>Vous voulez renforcer le haut du corps.</b><p>La planche 7 en 1 : en changeant la place des poignées, vous travaillez bras, épaules, poitrine ou dos.</p></div>
     <div class="r rv"><b>Vous hésitez encore.</b><p>Écrivez-nous ce que vous cherchez : quelqu'un de l'équipe vous répond et vous conseille.</p><a class="lien" href="contact.html">Nous écrire</a></div>
   </div>
 </div></section>'''.replace('{A}', A).replace('{GLIGNES}', ''.join(gligne(p) for p in PRODUITS))
@@ -504,8 +501,7 @@ page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus
 <main>
 <section class="ph1"><div class="w rv"><h1>La <em>collection.</em></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
 <div class="w">
-  <div class="flt"><div class="chips"><button class="on" data-f="tout">Tout (5)</button><button data-f="acc">Petits accessoires (4)</button><button data-f="planche">Planche (1)</button></div>
-  <select aria-label="Trier"><option>Trier : par défaut</option><option>Prix croissant</option><option>Prix décroissant</option><option>Nouveautés</option></select></div>
+  <div class="flt"><span class="nbp">4 accessoires, vendus à l'unité</span><a class="lien" href="#guide">Le guide pour choisir</a></div>
   <h2 class="vh">Les accessoires</h2>
   <div class="cgrid">{cards}</div>
 </div>
@@ -640,7 +636,7 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
 
 # ---------- journal
 ARTS=[('debuter-pilates-maison','Débuter le Pilates à la maison : le guide simple',"Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.",'vaure-photo-etirement-brun.webp',4),
-('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique, planche : le rôle de chacun, expliqué simplement.",'vaure-photo-tapis-ombre.webp',5),
+('accessoires-pilates','Les accessoires du Pilates, et à quoi ils servent',"Cercle, ballon, bandes, brique : le rôle de chacun, expliqué simplement.",'vaure-photo-tapis-ombre.webp',5),
 ('15-minutes-par-jour',"Pourquoi 15 minutes par jour valent mieux qu'une heure de temps en temps","La régularité compte plus que l'intensité. Ce que disent les recommandations, et comment tenir.",'vaure-photo-jambes-air.webp',4)]
 u=ARTS[0]
 gr=''.join(f'<a class="ar2 rv" href="article.html"><div class="ph"><img src="{A}{i}" alt="" loading="lazy"></div><span class="mt">{m} min de lecture</span><h3>{t}</h3><p>{r}</p></a>' for k,(h,t,r,i,m) in enumerate(ARTS[1:]))
@@ -665,7 +661,7 @@ page('article.html',u[1],u[2],f'''
 <h2>4. Allez lentement</h2><p>En Pilates, on ne cherche pas la vitesse. Un mouvement lent et contrôlé fait davantage travailler qu'un mouvement rapide. Si c'est trop dur, prenez la version plus facile : c'est fait pour ça.</p>
 <h2>5. Cochez vos jours</h2><p>Notez chaque séance faite. Voir les jours cochés s'aligner donne envie de continuer. Vous en ratez une ? Vous reprenez le lendemain, sans culpabiliser.</p>
 <p><em>En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</em></p>
-<div class="enc"><div><b>La collection VAURE</b><p style="margin:4px 0 0;color:var(--doux);font-size:15px">Le cercle, les bandes, la brique, le petit ballon et la planche.</p></div><a class="btn" href="collection.html">Voir</a></div>
+<div class="enc"><div><b>La collection VAURE</b><p style="margin:4px 0 0;color:var(--doux);font-size:15px">Le cercle, les bandes, la brique et le petit ballon.</p></div><a class="btn" href="collection.html">Voir</a></div>
 </article></div>
 </main>''', on='jou')
 
@@ -697,7 +693,7 @@ page('compte.html','Mon compte','Connectez-vous pour suivre vos commandes et vos
   </div>
   <div class="rv"><span class="ex">Exemple : ce que vous verrez une fois connectée</span>
     <div class="cmd"><div class="h"><b>Commande n° 1001</b><small>Passée le 12 janvier</small></div>
-      <div class="it"><img src="{A}vaure-photo-piece-planche-rose.webp" alt=""><div><b style="color:var(--choco)">La planche 7 en 1</b><br><small style="margin:0">Rose, quantité 1, 119 €</small></div></div>
+      <div class="it"><img src="{A}vaure-photo-piece-cercle.webp" alt=""><div><b style="color:var(--choco)">Le cercle</b><br><small style="margin:0">Quantité 1</small></div></div>
       <div class="stp"><span class="on">Confirmée</span><span class="on">Expédiée</span><span class="on">En cours de livraison</span><span>Livrée</span></div>
       <a class="btn" href="#">Suivre mon colis</a>
     </div>
@@ -741,8 +737,8 @@ txt('retours.html','Retours et remboursements','30 jours pour','changer d\'avis.
 
 # ---------- FAQ
 FAQ=[('Les accessoires',[
- ("Comment sont vendus les accessoires ?","À l'unité : le cercle, les 3 bandes, la brique, le petit ballon et la planche 7 en 1. Vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu : celui que vous avez déjà suffit."),
- ("Combien coûtent-ils ?","La planche 7 en 1 coûte 119 €, payée une seule fois. Les prix des autres accessoires seront affichés sur leur fiche dès leur sortie."),
+ ("Comment sont vendus les accessoires ?","À l'unité : le cercle, les 3 bandes, la brique et le petit ballon. Vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu : celui que vous avez déjà suffit."),
+ ("Combien coûtent-ils ?","Chaque accessoire est payé une seule fois, sans abonnement. Les prix seront affichés sur chaque fiche dès la sortie."),
  ("J'ai un petit appartement, j'ai la place ?","Oui : la place d'un tapis suffit, et tout se range dans un placard."),
  ("On trouve des accessoires moins chers ailleurs. Pourquoi VAURE ?","Nous avons choisi les accessoires d'un cours de Pilates au sol, un par un. Et nous répondons à vos questions avant et après l'achat.")]),
 ('Le Pilates à la maison',[
@@ -757,8 +753,8 @@ page('faq.html','Questions fréquentes','Les réponses aux questions que l\'on s
 
 # ---------- recherche
 page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section class="ph1"><div class="w rv"><h1>Que <em>cherchez-vous ?</em></h1></div></section>
-<div class="w"><form class="sr" id="srf" action="recherche.html" role="search"><input type="search" name="q" id="srq" placeholder="Cercle, bandes, planche…" autocomplete="off" aria-label="Rechercher un accessoire"><button class="lien" style="background:none;border:0;color:var(--choco);cursor:pointer">Rechercher</button></form>
-<div class="sug2"><span>Suggestions</span><button type="button">Cercle</button><button type="button">Bandes</button><button type="button">Brique</button><button type="button">Ballon</button><button type="button">Planche</button><button type="button">Débuter</button></div>
+<div class="w"><form class="sr" id="srf" action="recherche.html" role="search"><input type="search" name="q" id="srq" placeholder="Cercle, bandes, brique…" autocomplete="off" aria-label="Rechercher un accessoire"><button class="lien" style="background:none;border:0;color:var(--choco);cursor:pointer">Rechercher</button></form>
+<div class="sug2"><span>Suggestions</span><button type="button">Cercle</button><button type="button">Bandes</button><button type="button">Brique</button><button type="button">Ballon</button><button type="button">Débuter</button></div>
 <p class="nbr" id="srn" role="status">Les 5 accessoires VAURE</p>
 <h2 class="vh">Résultats</h2><div class="cgrid" id="srg">{''.join(card(p) for p in PRODUITS)}</div>
 <div class="srv" id="srv" hidden><p>Aucun accessoire ne correspond. Essayez un autre mot, ou <a href="contact.html">écrivez-nous</a> : quelqu'un de l'équipe vous répond.</p></div></div></main>

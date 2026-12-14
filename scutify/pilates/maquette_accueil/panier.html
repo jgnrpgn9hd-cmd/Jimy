@@ -306,6 +306,7 @@ h1,h2,h3{letter-spacing:0}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{background:none;border:1px solid var(--beige);font:inherit;font-size:13px;letter-spacing:.08em;padding:9px 16px;color:var(--choco);cursor:pointer;transition:background .3s,border-color .3s}
 .chips button.on{background:var(--choco);border-color:var(--choco);color:var(--neige)}
+.flt .nbp{font-size:13px;letter-spacing:.06em;color:var(--doux)}
 .flt select{font:inherit;font-size:13px;color:var(--choco);border:0;background:none;letter-spacing:.06em}
 .gui{background:var(--creme);padding:110px 0 120px}
 .gui .gtp{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
@@ -331,7 +332,7 @@ h1,h2,h3{letter-spacing:0}
 .gui .r b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--choco);margin-bottom:8px}
 .gui .r p{color:var(--doux);font-size:15px;margin-bottom:12px}
 .gui .r .lien{color:var(--choco)}
-.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;padding-bottom:120px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px;padding-bottom:120px}
 .cgrid .pc.hide{display:none}
 .cgrid .pc .im{aspect-ratio:4/5}
 .tg2{position:absolute;top:12px;left:12px;background:var(--neige);color:var(--choco);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;z-index:2}
@@ -621,7 +622,7 @@ h1,h2,h3{letter-spacing:0}
 <div class="mm" id="mm"><div class="vo2" data-close></div><div class="pn">
   <button class="x" data-close aria-label="Fermer">×</button>
   <nav><a href="collection.html">La collection</a><a href="histoire.html">Notre histoire</a><a href="journal.html">Le journal</a><a href="contact.html">Contact</a></nav>
-  <a class="card" href="produit.html"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><span>Nouveau, 119 €</span></div></a>
+  <a class="card" href="collection.html"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt=""><div><b>La collection</b><span>Cercle, bandes, brique, ballon</span></div></a>
   <div class="pt"><a href="compte.html">Mon compte</a><a href="panier.html">Panier</a><a href="recherche.html">Rechercher</a><a href="faq.html">FAQ</a></div>
 </div></div>
 <div class="pa" id="pa" role="dialog" aria-modal="true" aria-label="Votre panier"><div class="vo2" data-close></div><div class="pn">
@@ -647,7 +648,7 @@ h1,h2,h3{letter-spacing:0}
 <footer class="ft"><div class="w">
   <div class="g">
     <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
-    <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
+    <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="collection.html#guide">Le guide pour choisir</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
@@ -725,6 +726,7 @@ function maj(){tk=false;var y=scrollY,H=D.documentElement.scrollHeight-innerHeig
   var ouvert=D.querySelector('.mm.on,.pa.on');
   if(!R&&!ouvert&&y>lim+120&&y>y0+4)hd.classList.add('hid');else if(y<y0-4||y<=lim||ouvert)hd.classList.remove('hid')}
  y0=y;
+ tit.forEach(function(h){if(!h.classList.contains('vu')&&h.getBoundingClientRect().top<innerHeight*.95)h.classList.add('vu')});
  phs.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   var c=Math.max(-.8,Math.min(.8,(r.top+r.height/2-innerHeight/2)/innerHeight));im.style.setProperty('--py',(c*-4).toFixed(2)+'%')})}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(maj)}},{passive:true});addEventListener('resize',maj);maj();

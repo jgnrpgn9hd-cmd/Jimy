@@ -94,6 +94,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -149,7 +153,7 @@ h2 em,h1 em{font-style:italic}
 .col{padding:120px 0 140px;background:var(--creme)}
 .col .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px}
 .col .top p{max-width:24em;color:var(--doux)}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .pc .im{aspect-ratio:1/1;background:#FAFAFA;overflow:hidden;position:relative}
 .pc .im img{object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .pc:hover .im img{transform:scale(1.045)}
@@ -277,8 +281,6 @@ h2 em,h1 em{font-style:italic}
   .ess{padding:80px 0}.ess .w{grid-template-columns:1fr;gap:40px}
   .col{padding:80px 0}.col .top{display:block;margin-bottom:36px}.col .top p{margin-top:14px}
   .grid{grid-template-columns:1fr 1fr;gap:14px}
-  .grid .pc:last-child{grid-column:1/-1}
-  .grid .pc:last-child .im{aspect-ratio:16/11}
   .pc h3{font-size:21px}.pc .d{font-size:13px}
   .pl{grid-template-columns:1fr;min-height:0}.pl .ph{aspect-ratio:1/1}.pl .rpx{aspect-ratio:1206/1507}.pl .tx{padding:60px 20px}
   .xp{padding:80px 0}.xp .w{grid-template-columns:1fr;gap:36px}.xp .ph{aspect-ratio:4/3}
@@ -325,6 +327,8 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
 
 
 
@@ -433,7 +437,7 @@ h1,h2,h3{letter-spacing:0}
 <div class="mm" id="mm"><div class="vo2" data-close></div><div class="pn">
   <button class="x" data-close aria-label="Fermer">×</button>
   <nav><a href="collection.html">La collection</a><a href="histoire.html">Notre histoire</a><a href="journal.html">Le journal</a><a href="contact.html">Contact</a></nav>
-  <a class="card" href="produit.html"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""><div><b>La planche 7 en 1</b><span>Nouveau, 119 €</span></div></a>
+  <a class="card" href="collection.html"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt=""><div><b>La collection</b><span>Cercle, bandes, brique, ballon</span></div></a>
   <div class="pt"><a href="compte.html">Mon compte</a><a href="panier.html">Panier</a><a href="recherche.html">Rechercher</a><a href="faq.html">FAQ</a></div>
 </div></div>
 <div class="pa" id="pa" role="dialog" aria-modal="true" aria-label="Votre panier"><div class="vo2" data-close></div><div class="pn">
@@ -446,7 +450,7 @@ h1,h2,h3{letter-spacing:0}
 
 <section class="hero">
   <div class="vd"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg"><source src="media/vaure-studio.mp4" type="video/mp4"></video>
-    <div class="hc"><a href="produit.html" class="hci"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt=""></a><div><a href="produit.html"><b>La planche 7 en 1</b></a><small>52 × 41 × 11,5 cm, 3 coloris</small><div class="hcr"><span>119&nbsp;€</span><button type="button" class="hcb" aria-label="Ajouter la planche 7 en 1 rose au panier">Ajouter</button></div></div></div></div>
+    </div>
   <div class="tx"><div class="in2">
     
     <h1>Le Pilates, <em>chez vous.</em></h1>
@@ -486,30 +490,8 @@ h1,h2,h3{letter-spacing:0}
     <a class="pc rv" href="produit-bandes.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Trois bandes élastiques"><span class="vo">Voir</span></div><h3>Les 3 bandes</h3><p class="d">Légère, moyenne, forte</p><p class="pr"><span>Prix à venir</span></p></a>
     <a class="pc rv" href="produit-brique.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="Brique de Pilates grise"><span class="vo">Voir</span></div><h3>La brique</h3><p class="d">22,8 × 15,2 × 7,2 cm, 180 g</p><p class="pr"><span>Prix à venir</span></p></a>
     <a class="pc rv" href="produit-ballon.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="Petit ballon gris"><span class="vo">Voir</span></div><h3>Le petit ballon</h3><p class="d">25 cm, tube de gonflage inclus</p><p class="pr"><span>Prix à venir</span></p></a>
-    <a class="pc rv" href="produit.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-planche-rose.webp" alt="Planche d'entraînement 7 en 1 rose"><span class="vo">Voir</span></div><h3>La planche 7 en 1</h3><p class="d">52 × 41 × 11,5 cm, 3 coloris</p><p class="pr">119 €</p></a>
   </div>
 </div></section>
-
-<section class="pl">
-  <figure class="ph rv rpx"><img src="../shopify/assets/vaure-photo-planche-salon-reperes.webp" alt="Planche 7 en 1 rose posée sur un tapis dans un salon, avec ses poignées et sa corde de résistance" loading="lazy">
-    <span class="rp" style="left:13%;top:22%"><i></i><b>Corde de résistance, incluse</b></span>
-    <span class="rp" style="left:32.8%;top:30%"><i></i><b>Encoches : mains serrées, écartées ou décalées</b></span>
-    <span class="rp" style="left:70%;top:42%"><i></i><b>Poignées à déplacer</b></span>
-  </figure>
-  <div class="tx rv">
-    
-    <h2>La planche <em>7 en 1.</em></h2>
-    <p>Les poignées se placent dans les encoches pour varier la position des mains. Elle est livrée avec une corde de résistance.</p>
-    <ul>
-      <li>Dimensions <span>52 × 41 × 11,5 cm</span></li>
-      <li>Inclus <span>Corde de résistance</span></li>
-      <li>Coloris <span class="dots"><i style="background:#E7B9C3"></i><i style="background:#8E7CC3"></i><i style="background:#1d1d1f"></i></span></li>
-    </ul>
-    <div class="px">119&nbsp;€</div>
-    <div class="bts"><a class="btn" href="produit.html">Choisir ma planche, 119&nbsp;€</a><a class="btn b2" href="collection.html">Voir la boutique</a></div>
-  </div>
-</section>
-
 <section class="xp"><div class="w">
   <div class="ph rv"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Ventre et taille d'une femme en mouvement, brassière vert clair"></div>
   <div><h2 class="rv">Le Pilates, <em>à votre façon.</em></h2><ol><li class="rv"><div><b>Payé une fois, rangé chez vous.</b><span>Pas d'abonnement : vos accessoires restent chez vous, prêts pour la prochaine séance.</span></div></li><li class="rv"><div><b>Quand vous voulez, même à 22&nbsp;h en pyjama.</b><span>Pas de créneau à réserver, pas de trajet.</span></div></li><li class="rv"><div><b>Seulement ce qui vous manque.</b><span>Chaque accessoire se vend seul. Après la séance, tout se range dans un placard.</span></div></li><li class="rv"><div><b>Les bases, à votre rythme.</b><span>La brique et le ballon aident à bien vous placer. Chez vous, personne ne vous regarde.</span></div></li></ol></div>
@@ -522,7 +504,7 @@ h1,h2,h3{letter-spacing:0}
 
 <section class="fq"><div class="w">
   <div class="in rv"><h2>Avant de <em>commander.</em></h2><p>Les réponses aux questions que l'on se pose avant de commencer. Une autre question ? Une vraie personne vous répond.</p><p style="margin-top:22px"><a href="faq.html">Toutes les questions</a> &nbsp;&nbsp;&nbsp;&nbsp; <a href="contact.html">Nous écrire</a></p></div>
-  <div class="rv"><details><summary>Comment sont vendus les accessoires ?</summary><p>À l'unité : le cercle, les 3 bandes, la brique, le petit ballon et la planche 7 en 1. Vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu : celui que vous avez déjà suffit.</p></details><details><summary>Je suis débutante, c'est pour moi ?</summary><p>Oui. Le cercle, la brique et le ballon servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi.</p></details><details><summary>J'ai un petit appartement, j'ai la place ?</summary><p>Oui : la place d'un tapis suffit, et tout se range dans un placard.</p></details><details><summary>Et si un accessoire ne me convient pas ?</summary><p>Vous avez 30 jours après réception pour le retourner, non utilisé, dans son emballage d'origine.</p></details></div>
+  <div class="rv"><details><summary>Comment sont vendus les accessoires ?</summary><p>À l'unité : le cercle, les 3 bandes, la brique et le petit ballon. Vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu : celui que vous avez déjà suffit.</p></details><details><summary>Je suis débutante, c'est pour moi ?</summary><p>Oui. Le cercle, la brique et le ballon servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi.</p></details><details><summary>J'ai un petit appartement, j'ai la place ?</summary><p>Oui : la place d'un tapis suffit, et tout se range dans un placard.</p></details><details><summary>Et si un accessoire ne me convient pas ?</summary><p>Vous avez 30 jours après réception pour le retourner, non utilisé, dans son emballage d'origine.</p></details></div>
 </div></section>
 
 <section class="nl"><div class="w rv">
@@ -536,7 +518,7 @@ h1,h2,h3{letter-spacing:0}
 <footer class="ft"><div class="w">
   <div class="g">
     <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
-    <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="produit.html">La planche 7 en 1</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
+    <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="collection.html#guide">Le guide pour choisir</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
@@ -585,7 +567,6 @@ els.forEach(function(e,i){if(e.classList.contains('pc'))e.style.transitionDelay=
 setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
 })();
 </script>
-<script>document.querySelectorAll('.hcb').forEach(function(b){b.onclick=function(){window.vaureAjout&&window.vaureAjout('Rose',1)}})</script>
 <script id="motionjs">(function(){
 var R=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var D=document,hd=D.querySelector('.hd'),home=D.body.classList.contains('home'),hero=D.querySelector('.hero');
@@ -623,6 +604,7 @@ function maj(){tk=false;var y=scrollY,H=D.documentElement.scrollHeight-innerHeig
   var ouvert=D.querySelector('.mm.on,.pa.on');
   if(!R&&!ouvert&&y>lim+120&&y>y0+4)hd.classList.add('hid');else if(y<y0-4||y<=lim||ouvert)hd.classList.remove('hid')}
  y0=y;
+ tit.forEach(function(h){if(!h.classList.contains('vu')&&h.getBoundingClientRect().top<innerHeight*.95)h.classList.add('vu')});
  phs.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   var c=Math.max(-.8,Math.min(.8,(r.top+r.height/2-innerHeight/2)/innerHeight));im.style.setProperty('--py',(c*-4).toFixed(2)+'%')})}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(maj)}},{passive:true});addEventListener('resize',maj);maj();

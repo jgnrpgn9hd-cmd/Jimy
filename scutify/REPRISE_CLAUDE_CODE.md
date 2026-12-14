@@ -1323,3 +1323,11 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Maquette : nouveaux fichiers `maquette_accueil/motion.css` et `motion.js`, injectés par gen.py dans toutes les pages (index.html compris) : transitions entre pages (View Transitions), barre de lecture, en-tête en verre dépoli qui se cache en descendant et revient en remontant, titres révélés mot par mot, arrivée animée de l'accueil (vidéo qui se recadre, texte puis carte produit), photos qui s'ouvrent en rideau + léger parallaxe, bandeau de réassurance qui défile, boutons à remplissage glissé, cartes qui se soulèvent, repères de la planche qui pulsent, compteur 20 %. Tout est coupé si « réduire les animations » est activé.
 - Typographie : espace fine insécable avant ? ! : ; » et après « sur toutes les pages (post-traitement en fin de gen.py).
 - Tests : allp, cart, sr, av2, axecc (contraste + titres) sans erreur. Artifact VaAVC v24.
+
+## 14/12/2026 (suite) : planche 7 en 1 retirée
+- Demande de la fondatrice : la planche fait « trop chinois », on la retire (pas d'image IA). Elle cherchera d'autres produits.
+- Shopify : brouillon « La planche 7 en 1 » (créé le jour même) supprimé. Les 4 autres brouillons inchangés.
+- Maquette principale : planche retirée de l'accueil (carte du héros, section avec repères, carte de la grille, passée à 4 colonnes), du menu mobile (carte « La collection » à la place), du pied de page (lien « Le guide pour choisir »), de la collection (filtres remplacés par « 4 accessoires, vendus à l'unité » + lien guide, grille 4 colonnes), du guide (3e carte = petit ballon, repère « haut du corps » retiré), de la FAQ, du journal, de la recherche et de l'exemple de commande du compte. produit.html supprimé. Les photos de la planche restent dans assets/ mais ne sont plus utilisées.
+- motion.js : sécurité qui affiche les titres dès qu'ils sont à l'écran.
+- La maquette best-of (maquette_bestof) contient encore la planche : non modifiée.
+- Tests allp, sr, av2, axecc sans erreur. Artifact VaAVC v25.

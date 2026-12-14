@@ -35,6 +35,7 @@ function maj(){tk=false;var y=scrollY,H=D.documentElement.scrollHeight-innerHeig
   var ouvert=D.querySelector('.mm.on,.pa.on');
   if(!R&&!ouvert&&y>lim+120&&y>y0+4)hd.classList.add('hid');else if(y<y0-4||y<=lim||ouvert)hd.classList.remove('hid')}
  y0=y;
+ tit.forEach(function(h){if(!h.classList.contains('vu')&&h.getBoundingClientRect().top<innerHeight*.95)h.classList.add('vu')});
  phs.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   var c=Math.max(-.8,Math.min(.8,(r.top+r.height/2-innerHeight/2)/innerHeight));im.style.setProperty('--py',(c*-4).toFixed(2)+'%')})}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(maj)}},{passive:true});addEventListener('resize',maj);maj();
