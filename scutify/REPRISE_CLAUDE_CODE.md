@@ -1361,3 +1361,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 ## 14/12/2026 (suite) : premier écran plein cadre
 - Demande : « ça fait pas fou le cadre dès le début ». Accueil sur ordinateur : fini le partage panneau clair / vidéo. La vidéo remplit l'écran dans un cadre arrondi (marge 12 px, coins 28 px), titre blanc en grand sur une ligne (em en #CDE8E9), bouton blanc, en-tête blanc par-dessus. Arrivée : le cadre s'ouvre depuis un petit rectangle à droite jusqu'au plein écran (1,6 s), puis le titre mot par mot, le texte, les boutons, la carte en verre ; le logo n'apparaît qu'une fois le cadre ouvert. Carte en verre en haut à droite entre 901 et 1199 px (compacte si l'écran est bas) pour ne jamais toucher le titre. Mobile inchangé. Règles dans verre.css.
 - allp sans erreur. Artifact VaAVC v30.
+
+## 14/12/2026 (suite) : verre liquide et arrondis partout
+- Maquette principale (motion.css / motion.js, toutes les pages) : boutons en pilule ; photos, cartes produits, galerie, vignettes arrondies (22 px ; la photo pleine largeur de la section sombre reste droite) ; ouverture des photos en rideau arrondi ; pastille de verre sur chaque carte produit avec la mesure clé (38 cm, 3 niveaux, 180 g, 25 cm) ; bouton « Voir » en pilule de verre ; panier en panneau de verre flottant (ordinateur) et menu en verre dépoli ; champs arrondis.
+- Best-of : ouverture en cadre arrondi qui s'ouvre jusqu'au plein écran, vidéo qui se recadre, bouton secondaire en verre, boutons et bouton d'en-tête en pilule, photos et cartes arrondies ; titre « Où en êtes-vous ? » avec l'italique sur « êtes-vous ».
+- cart.js est obsolète (il ajoutait la planche) ; allp, bo, rs sans erreur. Artifacts VaAVC v31, URkBo v9.

@@ -554,8 +554,8 @@ h1,h2,h3{letter-spacing:0}
 
 /* photos : ouverture en rideau puis léger parallaxe */
 .ph.rv,.ph.rv.on{opacity:1;transform:none}
-.mo .ph.rv{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.65,0,.2,1)}
-.mo .ph.rv.on{clip-path:inset(0 0 0 0)}
+.mo .ph.rv{clip-path:inset(100% 0 0 0 round var(--rr,22px));transition:clip-path 1.3s cubic-bezier(.65,0,.2,1)}
+.mo .ph.rv.on{clip-path:inset(0 0 0 0 round var(--rr,22px))}
 .ph.rv img{transform:translate3d(0,var(--py,0px),0) scale(1.12);transition:transform .1s linear;will-change:transform}
 
 /* bandeau qui défile */
@@ -610,6 +610,38 @@ h1,h2,h3{letter-spacing:0}
 /* panier et menu : fond flouté (verre) */
 .mm .vo2,.pa .vo2{background:rgba(12,38,45,.22);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2)}
 .mm .pn,.pa .pn{box-shadow:-30px 0 60px -30px rgba(12,38,45,.35)}
+
+
+/* ---------- verre liquide et arrondis, sur tout le site ---------- */
+:root{--rr:22px;--verre:rgba(255,255,255,.58);--verreb:rgba(255,255,255,.75)}
+.btn{border-radius:999px}
+.btn:before{border-radius:inherit}
+.ess .ph,.xp .ph,.ed .ph,.ph1 .ph,.fp .mn,.fp .ga img,.cv,.pc .im,.gui .c .im,.journal .ph,main .ph,.tr .nm img,.pa .it img,.mm .card img,.pr3 img{border-radius:var(--rr);overflow:hidden}
+.pc .im{border-radius:20px}
+.sg .ph{--rr:0;border-radius:0}
+.pa .it img,.mm .card img,.pr3 img,.tr .nm img{border-radius:12px}
+/* pastille de verre sur les cartes produits */
+.pc .im .gt{position:absolute;left:12px;top:12px;z-index:2;padding:6px 11px;border-radius:999px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--choco);
+ background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.4));-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px -8px rgba(23,78,92,.35),0 0 0 1px rgba(23,78,92,.06)}
+/* bouton « Voir » en verre */
+.pc .im .vo{left:12px;right:12px;bottom:12px;border-radius:999px;padding:11px;color:var(--choco);
+ background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.45));-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 24px -10px rgba(23,78,92,.4),0 0 0 1px rgba(23,78,92,.06);transform:translateY(calc(100% + 16px))}
+.pc:hover .im .vo{transform:none}
+.pc .im{background:linear-gradient(160deg,#F7FAFA,#EEF4F5)}
+/* panier et menu : panneaux en verre dépoli */
+.pa .pn,.mm .pn{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
+.pa .pn{border-radius:26px 0 0 26px}.mm .pn{border-radius:0 26px 26px 0}
+@media (min-width:600px){.pa .pn{top:10px;bottom:10px;right:10px;border-radius:26px;box-shadow:0 30px 80px -30px rgba(12,38,45,.5),inset 0 1px 0 rgba(255,255,255,.9)}.pa.on .pn{transform:none}.pa .pn{transform:translateX(calc(100% + 20px))}}
+/* questions fréquentes : cartes douces */
+details{transition:background .3s}
+/* champs et curseurs arrondis */
+input[type=email],input[type=text],input[type=search],textarea,select{border-radius:14px}
+.q2{border-radius:999px;overflow:hidden}
+/* la carte « collection » du menu */
+.mm .card{border-radius:18px;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(238,244,245,.7));box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(23,78,92,.06)}
+@media (prefers-reduced-motion:reduce){.pc .im .vo{transition:none}}
 </style>
 </head>
 <body>
@@ -699,6 +731,9 @@ setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
 <script>(function(){
 var R=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var D=document,hd=D.querySelector('.hd'),home=D.body.classList.contains('home'),hero=D.querySelector('.hero');
+/* pastilles de verre sur les cartes produits */
+var GT={cercle:'38 cm',bandes:'3 niveaux',brique:'180 g',ballon:'25 cm'};
+D.querySelectorAll('.pc').forEach(function(c){var h=c.getAttribute('href')||'',m=h.match(/produit-([a-z]+)/);if(!m||!GT[m[1]])return;var im=c.querySelector('.im');if(!im||im.querySelector('.gt'))return;var t=D.createElement('span');t.className='gt';t.textContent=GT[m[1]];im.appendChild(t)});
 /* barre de lecture */
 var pg=D.createElement('div');pg.className='prg';pg.setAttribute('aria-hidden','true');D.body.appendChild(pg);
 /* titres découpés en mots */

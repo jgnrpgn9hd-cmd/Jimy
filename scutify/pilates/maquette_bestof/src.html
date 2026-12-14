@@ -397,6 +397,16 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
 @media (max-width:900px){.hero{min-height:720px}}
 @media (max-width:900px) and (max-height:760px){.vr{top:76px;padding:11px 14px 10px}.vr .l1{display:none}.vr .nm2{margin-top:0}.vr .big{font-size:38px;height:38px;margin:0 0 8px}.vr .od,.vr .dg,.vr .dg i span{height:38px;line-height:38px}.vr .unt{font-size:17px;margin-top:4px}.vr .br{margin:5px 0 8px}}
 @media (prefers-reduced-motion:reduce){.vr .dg,.vr .dg i,.vr .br b,.vr:after{transition:none}.hero .vr_x{opacity:1;transform:none}}
+
+/* ouverture en cadre arrondi, verre, pilules */
+@media (min-width:901px){.hero{margin:0 12px 12px;border-radius:28px;height:calc(100vh - 126px);clip-path:inset(0 round 28px);animation:cadre 1.6s cubic-bezier(.7,0,.15,1) both}
+ @keyframes cadre{from{clip-path:inset(12% 8% 12% 48% round 28px)}to{clip-path:inset(0 round 28px)}}
+ .hero video,.hero .po{animation:zoomv 2.4s cubic-bezier(.2,.7,.2,1) both}@keyframes zoomv{from{transform:scale(1.14)}to{transform:none}}}
+@media (prefers-reduced-motion:reduce){.hero,.hero video,.hero .po{animation:none}}
+.btn,.cta{border-radius:999px}
+.pc .im,.ph{border-radius:20px;overflow:hidden}
+.hero .ph,.hero .vr .ph{border-radius:0}
+.hero .bt .btn.ln{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 </style>
 </head>
 <body>
@@ -521,7 +531,7 @@ footer.pd{background:var(--bleu);color:rgba(255,255,255,.85);padding:90px 0 0;ov
 <section class="pq" id="pourqui">
   <div class="src"><b>Idée : RYB.</b> « Pour qui c'est pensé » : 4 portraits de clientes, chacun mène au bon produit. Sur téléphone, on fait glisser.</div>
   <div class="w">
-    <div class="top rv"><h2>Où en êtes-<em>vous ?</em></h2><p>Débutante, petit appartement, reprise ou déjà en studio : chacune son point de départ.</p></div>
+    <div class="top rv"><h2>Où en <em>êtes-vous ?</em></h2><p>Débutante, petit appartement, reprise ou déjà en studio : chacune son point de départ.</p></div>
     <div class="g4">
       <a class="rv" href="#collection"><div class="ph"><img src="{{A}}vaure-photo-allongee-blanc.webp" alt="Femme allongée au sol en tenue blanche" loading="lazy"></div><h3>Vous débutez.</h3><p>Le cercle et la brique pour apprendre les bons placements.</p><span class="lien">Voir le cercle</span></a>
       <a class="rv" href="#collection"><div class="ph"><img src="{{A}}vaure-photo-tapis-roule-brun.webp" alt="Tapis que l'on déroule avant la séance" loading="lazy"></div><h3>Vous avez peu de place.</h3><p>Tout tient dans un placard, la séance sur la place d'un tapis.</p><span class="lien">Voir la collection</span></a>

@@ -12,7 +12,7 @@ Règles : vouvoiement comme sur le site, que des faits vrais (pas de promesse de
 | Collection (accueil et best-of) | La collection. | Quatre accessoires, rien de superflu. |
 | Avantages | Le Pilates, à votre façon. | Sans créneau, sans abonnement. |
 | FAQ (accueil) | Avant de commander. | Avant de vous lancer. |
-| Pour qui (best-of) | Pensé pour vous. | Où en êtes-vous ? |
+| Pour qui (best-of) | Pensé pour vous. | Où en êtes-vous ? (italique sur « êtes-vous ») |
 | Étapes (best-of) | Simple, vraiment. | De la commande à la première séance. |
 | Journal (best-of) | Le journal. | Lire, puis pratiquer. |
 | Newsletter | Entrez dans l'univers VAURE. | Une idée de séance, de temps en temps. |
