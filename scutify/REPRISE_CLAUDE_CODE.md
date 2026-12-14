@@ -1347,3 +1347,7 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - La carte était masquée sur les écrans de téléphone de moins de 760 px de haut (la plupart des iPhone dans Safari) : la fondatrice ne la voyait pas. Désormais toujours affichée, version compacte sur les écrans bas, et la vidéo d'accueil fait au moins 720 px de haut sur mobile pour que la carte ne touche pas le titre.
 - Classe .un renommée .unt (conflit avec l'ancien style de la section planche dans la best-of). Note de maquette de l'ouverture best-of mise à jour.
 - Artifacts VaAVC v28, URkBo v7.
+
+## 14/12/2026 (suite) : prix et marges
+- Demande : « pour les prix regarde la marge sur Pilates en France ». Relevé des catalogues publics de Refyn, Osmose Pilates et Fitcore (products.json), coûts Scutify repris d'Analyse_retours_Scutify.xlsx. Decathlon refuse les relevés automatiques (non contourné), Nature & Découvertes charge ses prix en JavaScript.
+- Analyse écrite dans `scutify/pilates/sourcing/PRIX_ET_MARGES.md` : prix « x 2 » des brouillons 25 à 50 % au-dessus du marché ; aux prix du marché, marge 4 à 12 € par vente avant pub. Recommandation : cercle 34,90, bandes 27,90, brique 24,90, ballon 19,90, les 4 ensemble 89,90 €, demander à Scutify un envoi groupé. Shopify non modifié en attendant la décision.
