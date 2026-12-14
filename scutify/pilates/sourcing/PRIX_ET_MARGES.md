@@ -68,7 +68,7 @@ Ces marques ne vendent pas des pièces : elles vendent un coffret, un programme 
 ### Les 5 leviers pour VAURE
 1. **Prix ronds, comme une marque** (et pas comme une boutique de dropshipping en ,90) : cercle 35 €, bandes 28 €, brique 25 €, petit ballon 20 €. Marges : 12,28 / 9,52 / 9,78 / 6,92 €.
 2. **Livraison payante sous un seuil** (comme Refyn) : 3,90 € sous 50 €, offerte au-dessus. Comme le coût Scutify contient déjà la livraison, ces 3,90 € s'ajoutent à la marge d'une pièce seule : cercle 16,10 €, bandes 13,34 €, brique 13,60 €, ballon 10,74 €. Et le seuil pousse à prendre une 2e pièce.
-3. **Le coffret « Les 4 essentiels » à 89 €, avec le programme de séances VAURE** (l'espace séances de la maquette) : marge 19,88 €. Moins cher que la somme des pièces (108 €), et le programme le distingue des kits à 49 € qui n'en ont pas.
+3. **Le coffret « Les 4 essentiels » à 89 €, avec le programme de séances VAURE** (l'espace séances de la maquette) : marge 19,88 €. Moins cher que la somme des pièces (108 €), et avec le programme il se compare aux coffrets de Refyn (74,90 €) et d'Atelier Core (79 €).
 4. **Un ajout au panier** : chaussettes antidérapantes (coût Scutify 11,80 €), vendues 14,90 à 24 € ailleurs. À 19,90 € : marge 7,70 €.
 5. **Le grand coffret, si le prix Scutify se confirme** : le kit beige 10 pièces est chiffré 457,84 €. Si c'est le prix de 10 kits (45,78 € le kit), il peut se vendre 119 à 129 € (Atelier Core 158 €, Fitcore 149,99 €, Refyn avec tapis 118,98 €) : marge de 70,84 à 80,64 € par vente. C'est de loin le meilleur levier. À confirmer avec Scutify en priorité.
 
