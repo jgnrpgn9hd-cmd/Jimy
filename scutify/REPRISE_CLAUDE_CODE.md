@@ -1342,3 +1342,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - to_shopify.py : section vbo-planche supprimée (fichier shopify_bestof/sections/vbo-planche.liquid retiré), réglage produit de l'ouverture retiré, script de la carte en verre ajouté au snippet vbo-base (découpe du JS corrigée), LISEZMOI mis à jour.
 - Maquette principale : fond flouté derrière le panier et le menu (motion.css). Artifact VaAVC v27.
 - Tests : allp, bo, rs, axe (best-of) sans erreur.
+
+## 14/12/2026 (suite) : carte en verre visible sur tous les téléphones
+- La carte était masquée sur les écrans de téléphone de moins de 760 px de haut (la plupart des iPhone dans Safari) : la fondatrice ne la voyait pas. Désormais toujours affichée, version compacte sur les écrans bas, et la vidéo d'accueil fait au moins 720 px de haut sur mobile pour que la carte ne touche pas le titre.
+- Classe .un renommée .unt (conflit avec l'ancien style de la section planche dans la best-of). Note de maquette de l'ouverture best-of mise à jour.
+- Artifacts VaAVC v28, URkBo v7.
