@@ -1,0 +1,32 @@
+<section class="av">
+  <div class="w">
+    <div class="top rv"><div><h2>{{ section.settings.titre }}</h2></div><p>{{ section.settings.texte }}</p></div>
+    <div class="car" id="car" tabindex="0" role="region" aria-label="Avis clientes">{{AVIS}}</div>
+    <div class="nav"><button type="button" data-d="-1" aria-label="Avis précédents">‹</button><button type="button" data-d="1" aria-label="Avis suivants">›</button></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE avis",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Elles en <em>parlent.</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Chaque avis vient d'une cliente qui a commandé. Nous les affichons tous, sans les modifier."
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE avis"
+    }
+  ]
+}
+{% endschema %}

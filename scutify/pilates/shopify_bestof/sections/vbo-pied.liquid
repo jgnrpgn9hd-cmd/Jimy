@@ -1,0 +1,66 @@
+<section class="nl">
+  <div class="w">
+    <div class="rv"><h2>{{ section.settings.titre }}</h2><p>{{ section.settings.texte }}</p></div>
+    <div class="rv">{% form 'customer', id: 'nlf' %}<input type="hidden" name="contact[tags]" value="newsletter"><input type="email" name="contact[email]" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" required><button type="submit">S'inscrire</button>{% endform %}<small>Désinscription en un clic, à tout moment.</small>{% if form.posted_successfully? %}<p class="ok" style="display:block">Merci, c'est noté.</p>{% endif %}</div>
+  </div>
+</section>
+<footer class="pd">
+  <div class="w">
+    <div class="cols">
+      <div class="ab"><p class="ft">Qui sommes-nous</p><p>VAURE vend les accessoires d'un cours de Pilates au sol, à l'unité. Pas de faux avis, pas de fausse promo, un prix, un seul.</p>
+        <div class="so"><a href="{{ section.settings.instagram | default: '#' }}" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a href="{{ section.settings.tiktok | default: '#' }}" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.5 5 4.5"/></svg></a><a href="{{ section.settings.pinterest | default: '#' }}" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 8.5c3-1 5 .8 4.3 3.4-.6 2.3-2.8 2.6-3.6 1.2M11.6 10.5 9.5 20"/></svg></a></div></div>
+      <div><p class="ft">Boutique</p><ul><li><a href="{{ routes.all_products_collection_url }}">Le cercle</a></li><li><a href="{{ routes.all_products_collection_url }}">Les 3 bandes</a></li><li><a href="{{ routes.all_products_collection_url }}">La brique</a></li><li><a href="{{ routes.all_products_collection_url }}">Le petit ballon</a></li></ul></div>
+      <div><p class="ft">Aide</p><ul><li><a href="/pages/suivre-ma-commande">Suivre ma commande</a></li><li><a href="/pages/livraison">Livraison</a></li><li><a href="/pages/retours">Retours</a></li><li><a href="/pages/faq">FAQ</a></li><li><a href="{{ routes.account_url }}">Mon compte</a></li></ul></div>
+      <div><p class="ft">VAURE</p><ul><li><a href="/pages/pourquoi-vaure">Notre histoire</a></li><li><a href="{{ routes.blogs_url }}">Le journal</a></li><li><a href="/pages/utilisation-et-entretien">Utilisation et entretien</a></li></ul></div>
+      <div class="ct"><p class="ft">Nous écrire</p><p>Une question sur un accessoire ou une commande ? Quelqu'un de l'équipe vous répond.</p><a class="btn cl" href="/pages/contact">Contact</a></div>
+    </div>
+    <div class="tr2">
+      <div><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 14h5l4 4v4h-9z"/><circle cx="8" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg>Livraison suivie</div>
+      <div><svg viewBox="0 0 32 32"><path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M6 6v5h5"/></svg>30 jours pour changer d'avis</div>
+      <div><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="17" rx="2"/><path d="M4 13h24"/></svg>Paiement sécurisé</div>
+      <div><svg viewBox="0 0 32 32"><path d="M5 7h22v15H13l-6 5v-5H5z"/></svg>Réponse par une vraie personne</div>
+    </div>
+    <div class="bas"><span>© {{ 'now' | date: '%Y' }} VAURE</span><span class="lg2"><a href="/pages/mentions-legales">Mentions légales</a><a href="/pages/cgv">CGV</a><a href="{{ shop.privacy_policy.url | default: "/policies/privacy-policy" }}">Confidentialité</a><a href="{{ shop.privacy_policy.url | default: "/policies/privacy-policy" }}">Cookies</a></span><button class="top-btn" type="button" onclick="scrollTo({top:0,behavior:'smooth'})">Haut de page</button></div>
+    <div class="geant" aria-hidden="true">{% render 'vbo-logo' %}</div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "VAURE pied de page",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Entrez dans <em>l'univers VAURE.</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Des idées de séances et les nouveautés. Un e-mail de temps en temps, pas plus."
+    },
+    {
+      "type": "url",
+      "id": "instagram",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "tiktok",
+      "label": "TikTok"
+    },
+    {
+      "type": "url",
+      "id": "pinterest",
+      "label": "Pinterest"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE pied de page"
+    }
+  ]
+}
+{% endschema %}
