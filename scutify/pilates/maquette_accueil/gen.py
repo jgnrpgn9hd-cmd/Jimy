@@ -91,7 +91,7 @@ EXTRA = '''
 .gui{background:var(--creme);padding:110px 0 120px}
 .gui .gtp{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
 .gui .gtp p{color:var(--doux);max-width:30em}
-.gui .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gui .g3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .gui .c{background:var(--neige);padding:34px 30px 30px;display:flex;flex-direction:column;color:var(--txt)}
 .gui .c h3{font-size:30px;margin-bottom:12px}
 .gui .c p{color:var(--doux);font-size:15px;margin-bottom:24px}
@@ -518,6 +518,7 @@ GUIDE = '''
     <a class="c rv" href="#tableau"><h3>Les bases.</h3><p>Le cercle et la brique accompagnent les mouvements du Pilates au sol. La brique sert d'appui quand un mouvement est encore difficile.</p><div class="im"><img src="{A}vaure-photo-piece-cercle.webp" alt="" loading="lazy"><img src="{A}vaure-photo-piece-brique.webp" alt="" loading="lazy"></div><span class="lien">Le cercle et la brique</span></a>
     <a class="c rv" href="produit-bandes.html"><h3>Plus de résistance.</h3><p>Les 3 bandes, de la plus légère à la plus forte, pour progresser petit à petit.</p><div class="im"><img src="{A}vaure-photo-piece-bandes.webp" alt="" loading="lazy"></div><span class="lien">Les 3 bandes</span></a>
     <a class="c rv" href="produit-ballon.html"><h3>Un peu d'instabilité.</h3><p>Le petit ballon, glissé sous le dos ou entre les genoux, fait travailler le centre du corps en douceur.</p><div class="im"><img src="{A}vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div><span class="lien">Le petit ballon</span></a>
+    <a class="c rv" href="produit-bracelets.html"><h3>Un peu plus de charge.</h3><p>Quand les bases deviennent faciles : 450 g aux chevilles, puis les poids dans les mains, puis l'anneau.</p><div class="im"><img src="{A}vaure-piece-bracelets-thelait.webp" alt="" loading="lazy"><img src="{A}vaure-piece-poids-1kg-grisvert.webp" alt="" loading="lazy"></div><span class="lien">Les bracelets lestés</span></a>
   </div>
   <h3 class="gst rv" id="tableau">Comparer les accessoires</h3>
   <div class="tab rv" role="table" aria-label="Comparatif des accessoires">
@@ -530,6 +531,7 @@ GUIDE = '''
     <div class="r rv"><b>Vous manquez de souplesse.</b><p>La brique : glissée sous le bassin, les mains ou la tête, elle rend le mouvement plus accessible.</p></div>
     <div class="r rv"><b>Vous voulez progresser.</b><p>Les 3 bandes : commencez avec la légère, passez à la suivante quand l'exercice devient facile.</p></div>
     <div class="r rv"><b>Vous ciblez le centre du corps.</b><p>Le petit ballon : sous le dos, il ajoute un peu d'instabilité et fait travailler le centre du corps en douceur.</p></div>
+    <div class="r rv"><b>Vous voulez plus de charge.</b><p>Les bracelets lestés : 450 g aux chevilles ou aux poignets, sans rien tenir dans les mains.</p></div>
     <div class="r rv"><b>Vous hésitez encore.</b><p>Écrivez-nous ce que vous cherchez : quelqu'un de l'équipe vous répond et vous conseille.</p><a class="lien" href="contact.html">Nous écrire</a></div>
   </div>
 </div></section>'''.replace('{A}', A).replace('{GLIGNES}', ''.join(gligne(p) for p in PRODUITS))
@@ -540,7 +542,7 @@ page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus
 <main>
 <section class="ph1"><div class="w rv"><h1>La <em>collection.</em></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
 <div class="w">
-  <div class="flt"><span class="nbp">{len(PRODUITS)} accessoires, vendus à l'unité</span><a class="lien" href="#guide">Le guide pour choisir</a></div>
+  <div class="flt"><span class="nbp">{len(PRODUITS)} accessoires</span><a class="lien" href="#guide">Le guide pour choisir</a></div>
   <h2 class="vh">Les accessoires</h2>
   <div class="cgrid">{cards}</div>
 </div>
@@ -796,9 +798,9 @@ txt('retours.html','Retours et remboursements','30 jours pour','changer d\'avis.
 # ---------- FAQ
 FAQ=[('Les accessoires',[
  ("Comment sont vendus les accessoires ?","À l'unité, sans lot ni abonnement : vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu : celui que vous avez déjà suffit."),
- ("Combien coûtent-ils ?","Chaque accessoire est payé une seule fois, sans abonnement. Les prix seront affichés sur chaque fiche dès la sortie."),
+ ("Combien coûtent-ils ?","Les bracelets lestés coûtent 59 € la paire, les poids 49 € (1 kg) ou 55 € (1,5 kg) la paire, l'anneau 99 € (5 lb) ou 109 € (8 lb). Les prix du cercle, des bandes, de la brique et du petit ballon seront affichés à leur sortie. Vous payez une fois, sans abonnement."),
  ("J'ai un petit appartement, j'ai la place ?","Oui : la place d'un tapis suffit, et tout se range dans un placard."),
- ("On trouve des accessoires moins chers ailleurs. Pourquoi VAURE ?","Nous avons choisi les accessoires d'un cours de Pilates au sol, un par un. Et nous répondons à vos questions avant et après l'achat.")]),
+ ("On trouve des accessoires moins chers ailleurs. Pourquoi VAURE ?","C'est vrai. Nous vendons peu de pièces, dans des coloris sobres qui restent dans un salon sans détonner, et nous répondons à vos questions avant et après l'achat. Si une pièce ne vous convient pas, vous avez 30 jours pour la renvoyer.")]),
 ('Le Pilates à la maison',[
  ("Je suis débutante, c'est pour moi ?","Oui. Le cercle, la brique et le ballon servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi."),
  ("Est-ce que ça remplace un cours en studio ?","Non, ce n'est pas le but. VAURE vous permet de pratiquer chez vous entre deux cours, ou quand le studio n'est pas possible.")]),

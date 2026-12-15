@@ -1496,3 +1496,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - motion.js : titres mot par mot, barre de lecture et défilé du bandeau désactivés (copie avant : scratchpad/motion.before_humain.js).
 - rw.js : suivi de la souris retiré. Classe d'animation renommée `rwa`, car `ch` entrait en conflit avec la section chiffre.
 - Tous les tests OK (contraste du panneau corrigé).
+
+## 15/12/2026 : FAQ et guide mis à jour pour la gamme lestée
+
+- FAQ « Combien coûtent-ils ? » : vrais prix des bracelets, des poids et de l'anneau ; les quatre premiers produits restent « affichés à leur sortie ».
+- FAQ « Moins cher ailleurs, pourquoi VAURE ? » : réponse franche (« C'est vrai. ») avec seulement des faits : peu de pièces, coloris sobres, réponses avant et après l'achat, 30 jours pour renvoyer.
+- Collection : 4e carte du guide « Un peu plus de charge » ; conseil « Vous voulez plus de charge » ; compteur « 7 accessoires » (sans « vendus à l'unité », puisque poids et bracelets vont par paire) ; bas des cartes du guide alignés.
+- Shopify toujours déconnecté (nouvelle connexion demandée).
