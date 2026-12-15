@@ -940,6 +940,13 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
 .rw-pn .lab{color:rgba(243,247,247,.82)}
 .gui .c .im{margin-top:auto}.gui .c .im img{aspect-ratio:1}
 .aide-t{margin:-14px 0 26px;font-size:14px;line-height:1.55;color:#5B6F73}
+/* histoire : la citation sur la photo du cours collectif */
+.hi .cit{position:relative;margin:0 calc(50% - 50vw) 110px;min-height:min(640px,72vw);display:grid;place-items:center;overflow:hidden;padding:80px 0}
+.hi .cit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 35%}
+.hi .cit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,34,.30) 0%,rgba(9,28,34,.72) 100%)}
+.hi .cit blockquote{position:relative;z-index:1;color:#fff;margin:0 auto;padding:0 24px}
+.hi .cit blockquote cite{color:rgba(255,255,255,.78)}
+@media(max-width:900px){.hi .cit{margin-bottom:64px;min-height:520px}.hi .cit img{object-position:42% 40%}}
 </style>
 </head>
 <body>
@@ -974,7 +981,7 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
     <div class="rv"><h2>La régularité avant tout</h2><p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p></div></div>
   <div class="bl"><div class="ph rv"><img src="../shopify/assets/vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
     <div class="rv"><h2>La découverte du Pilates</h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
-  <blockquote class="rv">« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote>
+  <figure class="cit rv"><img src="../shopify/assets/vaure-photo-cours-collectif-nb.webp" alt="Cours collectif en salle, en noir et blanc : une femme et des hommes accroupis, une barre au-dessus de la tête" loading="lazy"><blockquote>« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote></figure>
   <div class="bl"><div class="ph rv"><img src="../shopify/assets/vaure-photo-repos-sol.webp" alt="Femme allongée sur le côté, au repos sur le sol"></div>
     <div class="rv"><h2>Pourquoi VAURE</h2><p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
     <ul class="pr2"><li>Pas de promesse de silhouette : le Pilates travaille le tonus et la posture.</li><li>Les avis viennent de clientes qui ont commandé, et aucun compte à rebours ne vous presse.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul>

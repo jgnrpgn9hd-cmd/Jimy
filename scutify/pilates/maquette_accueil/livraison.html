@@ -940,6 +940,13 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
 .rw-pn .lab{color:rgba(243,247,247,.82)}
 .gui .c .im{margin-top:auto}.gui .c .im img{aspect-ratio:1}
 .aide-t{margin:-14px 0 26px;font-size:14px;line-height:1.55;color:#5B6F73}
+/* histoire : la citation sur la photo du cours collectif */
+.hi .cit{position:relative;margin:0 calc(50% - 50vw) 110px;min-height:min(640px,72vw);display:grid;place-items:center;overflow:hidden;padding:80px 0}
+.hi .cit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 35%}
+.hi .cit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,34,.30) 0%,rgba(9,28,34,.72) 100%)}
+.hi .cit blockquote{position:relative;z-index:1;color:#fff;margin:0 auto;padding:0 24px}
+.hi .cit blockquote cite{color:rgba(255,255,255,.78)}
+@media(max-width:900px){.hi .cit{margin-bottom:64px;min-height:520px}.hi .cit img{object-position:42% 40%}}
 </style>
 </head>
 <body>

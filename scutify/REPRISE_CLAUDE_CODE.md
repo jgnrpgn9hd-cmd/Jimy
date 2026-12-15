@@ -1511,3 +1511,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - « Les autres essentiels » : les produits de la même gamme d'abord (`LEST`).
 - Ligne de caractéristiques : sans les doublons (coloris déjà en pastilles, niveaux/poids déjà en cartes). L'accordéon « Caractéristiques » garde tout.
 - Tests OK.
+
+## 15/12/2026 : deux photos envoyées par l'utilisateur
+
+- `vaure-photo-tapis-roule-sac.webp` (femme, tapis roulé sous le bras, sac sur l'épaule) : accueil, section « La séance commence quand vous déroulez le tapis », à la place de gainage-vert (qui n'est plus utilisée sur l'accueil).
+- `vaure-photo-cours-collectif-nb.webp` (cours collectif en noir et blanc, barres au-dessus de la tête) : page Histoire, en pleine largeur derrière la citation « En studio, une séance coûte entre 25 et 35 € … » (figure `.cit`, CSS dans humain.css).
+- Les noms de fichiers d'origine ressemblent à ceux d'une banque d'images (style Freepik). Licence à vérifier avant le lancement : en licence gratuite, Freepik demande une mention de l'auteur ; la licence payante n'en demande pas. La première photo montre des écouteurs blancs (sans logo visible).
+- Tests OK.
