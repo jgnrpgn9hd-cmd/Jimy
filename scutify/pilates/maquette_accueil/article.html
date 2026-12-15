@@ -871,6 +871,17 @@ section{border-color:var(--ligne)}
 .home .ch .w{background:linear-gradient(120deg,#3F8287 0%,#256471 45%,#174E5C 100%);color:#fff;overflow:hidden}
 .home .ch .n,.home .ch p{color:#fff}
 .home .ch small{color:rgba(255,255,255,.8)}
+
+/* page FAQ : questions lisibles, en cartes claires */
+div.fq .acc{border:0}
+div.fq .acc details{border:1px solid var(--ligne);border-radius:18px;padding:0 24px;margin-bottom:10px;background:linear-gradient(180deg,#FFFFFF 0%,#F0F7F7 100%);transition:background .3s}
+div.fq .acc details[open]{background:#EAF3F4}
+div.fq .acc summary{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.005em;text-transform:none;color:var(--choco);padding:20px 0;gap:20px;align-items:center}
+div.fq .acc summary:after{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1px solid var(--ligne);font-family:var(--sans);font-size:18px;line-height:1}
+div.fq .acc details[open] summary:after{transform:none;content:"−"}
+div.fq .acc .ct{color:var(--doux)}
+div.fq>h2{margin-top:54px;margin-bottom:18px}
+@media (max-width:700px){div.fq .acc details{padding:0 18px}div.fq .acc summary{font-size:20px}}
 </style>
 </head>
 <body>
