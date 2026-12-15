@@ -10,7 +10,7 @@ PA_HTML = '''<div class="pa" id="pa" role="dialog" aria-modal="true" aria-label=
   <div class="ok" hidden role="status">Ajouté à votre panier.</div>
   <div class="li" data-lignes></div>
   <div class="vide" data-vide><p>Votre panier est vide pour le moment.</p><a class="lien" href="collection.html">Voir la collection</a></div>
-  <footer data-pied><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier</a><ul class="rass"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Sans abonnement</li></ul></footer>
+  <footer data-pied><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="commande.html">Commander</a><a class="lien pa-vp" href="panier.html">Voir le panier</a><ul class="rass"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Sans abonnement</li></ul></footer>
 </div></div>
 '''
 BASE = open('base.css').read()
@@ -474,10 +474,10 @@ FOOTER = '''
   <div class="g">
     <div><div class="logo">LOGO_SVG</div><p>Accessoires de Pilates pour pratiquer chez vous, vendus à l'unité.</p></div>
     <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="collection.html#guide">Comparer les accessoires</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
-    <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+    <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
-  <div class="bas"><span>© 2026 VAURE</span><span class="lgl"><span>Mentions légales</span><span>CGV</span><span>Confidentialité</span><span>Cookies</span></span></div>
+  <div class="bas"><span>© 2026 VAURE</span><span class="lgl"><a href="mentions.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a></span></div>
 </div></footer>
 '''
 
@@ -649,11 +649,11 @@ def fiche(p):
 </main>
 <section class="av" id="avis"><div class="w">
   <div class="rv"><h2>Vos avis <em>sur {p['nom'][0].lower()+p['nom'][1:]}.</em></h2>
-    <div class="sc"><span class="st5" style="color:var(--choco)" aria-hidden="true">★★★★★</span><span>{str(round(sum(a[2] for a in AVIS_EXEMPLE)/len(AVIS_EXEMPLE),1)).replace('.',',')}/5, {len(AVIS_EXEMPLE)} avis</span></div>
+    <p class="av0">Pas encore d'avis. La boutique ouvre bientôt.</p>
     <div class="vrf"><p class="vt">Des avis vérifiés</p><ul>
       <li>Seules les clientes qui ont commandé peuvent publier un avis. Tous sont publiés, sans modification.</li></ul></div>
     </div>
-  <div class="rv"><div class="ls">{''.join(f'<article class="rv1"><div class="h"><span class="n">{n}<small>{v}</small></span><span class="e" aria-label="{e} sur 5">{'★'*e}{'☆'*(5-e)}</span></div><span class="ok2"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.4"/></svg>Achat vérifié</span><h3>{t}</h3><p>{x}</p></article>' for n,v,e,t,x in AVIS_EXEMPLE)}</div>
+  <div class="rv"><div class="ls"></div>
     <details class="ecr" id="ecrire"><summary class="btn">Ajouter un avis</summary>
     <form class="fm" id="avf" novalidate>
       <label>Votre note<span class="not" role="radiogroup" aria-label="Votre note">{''.join(f'<button type="button" data-n="{i}" aria-label="{i} sur 5">★</button>' for i in range(1,6))}</span></label>
@@ -665,7 +665,7 @@ def fiche(p):
       <p class="err" hidden>Choisissez une note et remplissez les champs.</p>
       <button class="btn" type="submit">Envoyer mon avis</button>
     </form>
-    <p class="ok3" hidden role="status" tabindex="-1">Merci. Votre avis sera publié dès que votre commande est vérifiée, avec la mention « Achat vérifié ».</p></details>
+    <p class="ok3" hidden role="status" tabindex="-1">Merci. Dans cet aperçu, rien n'est envoyé. Sur la boutique, votre avis sera publié une fois votre commande vérifiée.</p></details>
   </div>
 </div></section>
 <script>(function(){{var nt=0,bs=document.querySelectorAll('.av .not button');bs.forEach(function(b){{b.onclick=function(){{nt=+b.dataset.n;bs.forEach(function(x){{x.classList.toggle('on',+x.dataset.n<=nt)}})}}}});
@@ -747,7 +747,7 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
 <div class="w hi">
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-debardeur-studio.webp" alt="Femme en débardeur noir, genou levé, en plein effort"></div>
     <div class="rv"><h2>La régularité <em>avant tout.</em></h2><p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p></div></div>
-  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis, le bras levé"></div>
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-dos-studio.webp" alt="Femme allongée dans un studio, en brassière blanche"></div>
     <div class="rv"><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
   <figure class="cit rv"><img src="{A}vaure-photo-cours-collectif-nb.webp" alt="Cours collectif en salle, en noir et blanc : une femme et des hommes accroupis, une barre au-dessus de la tête" loading="lazy"><blockquote>« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote></figure>
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-repos-sol.webp" alt="Femme allongée sur le côté, au repos sur le sol"></div>
@@ -796,7 +796,7 @@ page('panier.html','Panier','Votre panier VAURE.',f'''
 <div class="cp2" data-plein hidden>
   <table><thead><tr><th>Article</th><th>Quantité</th><th style="text-align:right">Total</th></tr></thead><tbody data-lignes></tbody></table>
   <aside class="rs"><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante, selon votre adresse.</small>
-  <a class="btn" href="#">Passer au paiement</a>
+  <a class="btn" href="commande.html">Passer commande</a>
   <ul><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement en une fois, pas d'abonnement</li></ul></aside>
 </div>
 <div class="pvide" data-vide><p>Votre panier est vide pour le moment.</p><a class="btn" href="collection.html">Voir la collection</a></div>
@@ -859,9 +859,54 @@ txt('retours.html','Retours et remboursements','30 jours pour','changer d\'avis.
 <h2>Remboursement</h2><p>Sous 14 jours après réception du retour, sur le moyen de paiement utilisé.</p>
 <h2>Article abîmé ou manquant</h2><p>Envoyez-nous une photo via le <a href="contact.html">formulaire de contact</a> : nous trouvons une solution rapidement.</p>''')
 
+# ---------- pages légales (texte à fournir par l'entreprise : aucune donnée personnelle dans le dépôt)
+_LEG="<p>Cette page sera remplie avec les informations de l'entreprise avant l'ouverture de la boutique.</p>"
+txt('mentions.html','Mentions légales','Mentions','légales.',"Les informations sur l'éditeur du site et son hébergeur.",'<h2>Éditeur</h2>'+_LEG+"<h2>Hébergement</h2><p>La boutique est hébergée par Shopify.</p>")
+txt('cgv.html','Conditions générales de vente','Conditions','de vente.',"Les règles de la commande, du paiement, de la livraison et des retours.","<h2>Commande et paiement</h2><p>Les prix sont affichés en euros. Le paiement se fait en une fois, sans abonnement.</p><h2>Livraison</h2><p>Voir la page <a href=\"livraison.html\">Livraison</a>.</p><h2>Retours</h2><p>Vous avez 30 jours après réception pour changer d'avis. Voir la page <a href=\"retours.html\">Retours</a>.</p><h2>Le reste</h2>"+_LEG)
+txt('confidentialite.html','Confidentialité','Vos','données.',"Ce que nous faisons de vos informations.","<p>Vos informations servent à préparer et livrer votre commande, et à vous écrire si vous vous inscrivez aux nouvelles. Elles ne sont jamais vendues.</p>"+_LEG)
+
+# ---------- commande : aperçu du tunnel d'achat (le vrai paiement se fait sur Shopify)
+page('commande.html','Commande',"Finaliser votre commande VAURE.",'''
+<main class="w cmd">
+<section class="ph1" style="text-align:left;padding-bottom:30px"><h1>Votre commande</h1></section>
+<div class="cmd-g" data-plein hidden>
+  <form class="cmd-f" novalidate>
+    <ol class="cmd-et" aria-label="Étapes"><li class="on">Coordonnées</li><li>Livraison</li><li>Paiement</li></ol>
+    <fieldset data-e="0"><legend>Vos coordonnées</legend>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <div class="cmd-2"><label>Prénom<input name="prenom" autocomplete="given-name" required></label><label>Nom<input name="nom" autocomplete="family-name" required></label></div>
+      <label>Téléphone (pour le transporteur)<input type="tel" name="tel" autocomplete="tel"></label>
+      <button class="btn" type="button" data-suiv>Continuer</button></fieldset>
+    <fieldset data-e="1" hidden><legend>Adresse de livraison</legend>
+      <label>Adresse<input name="adr" autocomplete="address-line1" required></label>
+      <label>Complément (facultatif)<input name="adr2" autocomplete="address-line2"></label>
+      <div class="cmd-2"><label>Code postal<input name="cp" autocomplete="postal-code" required></label><label>Ville<input name="ville" autocomplete="address-level2" required></label></div>
+      <label>Pays<select name="pays" autocomplete="country-name"><option>France</option><option>Belgique</option><option>Suisse</option><option>Luxembourg</option></select></label>
+      <p class="cmd-n">Livraison suivie, en un seul colis. Les frais sont calculés selon votre adresse, à l'étape du paiement.</p>
+      <div class="cmd-b"><button class="lien" type="button" data-prec>Retour</button><button class="btn" type="button" data-suiv>Continuer</button></div></fieldset>
+    <fieldset data-e="2" hidden><legend>Paiement</legend>
+      <p>Le paiement se fait sur la page de paiement sécurisé de Shopify.</p>
+      <p class="cmd-av" role="note">Ceci est un aperçu du site. Aucune commande n'est créée et aucun paiement n'est demandé ici.</p>
+      <div class="cmd-b"><button class="lien" type="button" data-prec>Retour</button><button class="btn" type="button" disabled>Payer sur Shopify</button></div></fieldset>
+  </form>
+  <aside class="cmd-r"><p class="cmd-h">Récapitulatif</p><div data-recap></div>
+    <div class="tt"><span>Sous-total</span><span class="st">0 €</span></div>
+    <div class="tt cmd-lv"><span>Livraison</span><span>Calculée au paiement</span></div>
+    <a class="lien" href="panier.html">Modifier le panier</a></aside>
+</div>
+<div class="pvide" data-vide><p>Votre panier est vide pour le moment.</p><a class="btn" href="collection.html">Voir la collection</a></div>
+</main>
+<script>(function(){var f=document.querySelector('.cmd-f');if(!f)return;var fs=f.querySelectorAll('fieldset'),et=f.querySelectorAll('.cmd-et li'),e=0;
+function va(n){fs.forEach(function(x,i){x.hidden=i!==n});et.forEach(function(x,i){x.classList.toggle('on',i===n);x.classList.toggle('fait',i<n)});e=n;var l=fs[n].querySelector('input,select');if(l)l.focus();window.scrollTo({top:0,behavior:'smooth'})}
+f.addEventListener('click',function(ev){var b=ev.target.closest('[data-suiv],[data-prec]');if(!b)return;
+if(b.hasAttribute('data-prec')){va(e-1);return}
+var bad=[].filter.call(fs[e].querySelectorAll('[required]'),function(i){return !i.checkValidity()});if(bad.length){bad[0].reportValidity();bad[0].focus();return}va(e+1)});
+var P=[];try{P=JSON.parse(localStorage.getItem('vaure_panier'))||[]}catch(x){}
+document.querySelector('[data-recap]').innerHTML=P.map(function(x){return '<div class="cmd-l"><span class="cmd-i"><img src="'+x.i+'" alt=""><i>'+x.q+'</i></span><div><b>'+x.n+'</b><small>'+(x.c||'')+'</small></div><span>'+(x.p*x.q)+'\u00a0€</span></div>'}).join('')})();</script>''')
+
 # ---------- FAQ
 FAQ=[('Les accessoires',[
- ("Comment sont vendus les accessoires ?","À l'unité, sans lot ni abonnement : vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu : celui que vous avez déjà suffit."),
+ ("Comment sont vendus les accessoires ?","À l'unité, sans abonnement : vous prenez seulement ce qui vous manque. Il existe aussi un kit, avec une pièce de chaque, à 580 €."),
  ("Combien coûtent-ils ?","Le petit ballon coûte 25 €, la brique 29 €, les 3 bandes 32 €, le cercle 39 €. Les bracelets lestés coûtent 59 € la paire. Les poids, la paire : 49 € (1 kg), 55 € (1,5 kg), 65 € (2 kg), 75 € (2,5 kg). L'anneau : 99 € (5 lb), 109 € (8 lb), 129 € (10 lb), 149 € (15 lb). Le tapis coûte 89 €, la barre ondulée 159 € (15 kg) ou 229 € (25 kg). Vous payez une fois, sans abonnement."),
  ("J'ai un petit appartement, j'ai la place ?","Oui : la place d'un tapis suffit, et tout se range dans un placard."),
  ("On trouve des accessoires moins chers ailleurs. Pourquoi VAURE ?","C'est vrai. Nous vendons peu de pièces, dans des coloris sobres qui restent dans un salon sans détonner, et nous répondons à vos questions avant et après l'achat. Si une pièce ne vous convient pas, vous avez 30 jours pour la renvoyer.")]),
@@ -1109,38 +1154,46 @@ def _tuile(p,k):
     prix=prix.replace('À partir de','Dès')
     return (f'<a class="lx-t lx-r" style="--d:{k*.08:.2f}s" href="{purl(p)}"><div class="im"><img class="a" src="{A}{a}" alt="{p["nom"]}" loading="lazy">{b}</div>'
             f'<div class="nf"><b>{p["nom"]}</b><span>{prix}</span></div></a>')
-def _slide(k,nom,img,lead,info,prix,href):
+def _slide(k,nom,img,lead,info,prix,href,aj=''):
     _ah='' if k==0 else ' aria-hidden="true"'
     return (f'<div class="ac-sl{" on" if k==0 else ""}" role="group" aria-roledescription="diapositive" aria-label="{nom}"{_ah}>'
             f'<div class="ac-sa"><h3>{nom}</h3><p>{info}</p></div>'
             f'<a class="ac-sm" href="{href}" tabindex="{0 if k==0 else -1}"><img src="{A}{img}" alt="" loading="lazy"></a>'
-            f'<div class="ac-sb"><p>{lead}</p><b>{prix}</b><a class="ac-pill ac-f" href="{href}" tabindex="{0 if k==0 else -1}">Voir la fiche</a></div></div>')
+            f'<div class="ac-sb"><p>{lead}</p><b>{prix}</b><div class="vh-ab">{aj}<a class="ac-pill ac-f" href="{href}" tabindex="{0 if k==0 else -1}">{"Voir la fiche" if not aj else "Détails"}</a></div></div></div>')
 _SLD=[_slide(0,'Le kit pour commencer','vaure-kit-beige.webp',"Une pièce de chaque accessoire, pour tout avoir dès la première séance.",'Neuf pièces, en beige ou en gris-vert',f'{KIT_PRIX}&nbsp;€','produit-kit.html')]
 for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon'):
     if _h in _P:
         _p=_P[_h]; _pr=(_p.get('prix_carte',_p['prix']) or '').replace('À partir de','Dès')
-        _SLD.append(_slide(len(_SLD),_p['nom'],_p['ph'],_p['lead'],_PETIT.get(_h,''),_pr.replace(' ','&nbsp;'),purl(_p)))
+        _aj=''
+        if not _p.get('coloris') and not _p.get('tailles') and _p.get('prix'):
+            _pv=''.join(ch for ch in _p['prix'] if ch.isdigit())
+            _aj=f'<button class="ac-pill vh-aj" type="button" data-h="{_h}" data-n="{_p["nom"]}" data-p="{_pv}" data-i="{A}{_p["ph"]}" tabindex="{0 if len(_SLD)==0 else -1}">Ajouter au panier</button>'
+        _SLD.append(_slide(len(_SLD),_p['nom'],_p['ph'],_p['lead'],_PETIT.get(_h,''),_pr.replace(' ','&nbsp;'),purl(_p),_aj))
 ACSLIDES=''.join(_SLD)
 _tous=[_P[h] for h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon') if h in _P]
 _n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix'}.get(len(PRODUITS),str(len(PRODUITS)))
-LUXE=f'''<section class="hero lx-h ac-h ac-ph2" aria-label="Accueil">
+LUXE=f'''<section class="hero lx-h vh-h" aria-label="Accueil">
   <div class="lx-hm"><img src="{A}vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer, dans un studio de Pilates lumineux" fetchpriority="high"></div>
-  <div class="ac-ht"><h1><span class="lx-l ac-pt"><span>Tout pour</span></span><span class="lx-l"><span>le Pilates</span></span><span class="lx-l"><span>chez vous</span></span></h1></div>
-  <ul class="ac-fx"><li><b>{len(PRODUITS)}</b><span>accessoires vendus un par un</span></li><li><b>30&nbsp;jours</b><span>pour changer d'avis</span></li><li><b>1</b><span>seul paiement, sans abonnement</span></li></ul>
-  <a class="ac-dec" href="#pourquoi">Découvrir</a>
+  <div class="lx-ht vh-ht">
+    <h1><span class="lx-l"><span>Le Pilates,</span></span><span class="lx-l"><span><em>chez vous</em></span></span></h1>
+    <p class="lx-ex">Les accessoires des cours de Pilates au sol, choisis un par un pour votre salon.</p>
+    <a class="vh-bt" href="collection.html">Découvrir la collection</a>
+  </div>
 </section>
 
-<section class="ac-pq" id="pourquoi" aria-labelledby="ac-pq-t"><div class="lx-w">
-  <div class="ac-hd lx-r"><h2 id="ac-pq-t">Le studio, chez vous</h2><p>Les accessoires d'un cours de Pilates au sol, pour pratiquer quand vous voulez.</p></div>
-  <div class="ac-g3">
-    <figure class="lx-r"><div class="lx-im"><img src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div><figcaption><b>À votre heure</b><span>Pas de créneau à réserver, pas de trajet.</span></figcaption></figure>
-    <figure class="lx-r" style="--d:.1s"><div class="lx-im ac-pr"><img src="{A}vaure-kit-grisvert.webp" alt="Les accessoires VAURE rangés à plat" loading="lazy"></div><figcaption><b>Le matériel des cours</b><span>Les pièces qu'on utilise en Pilates au sol.</span></figcaption></figure>
-    <figure class="lx-r" style="--d:.2s"><div class="lx-im"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" loading="lazy"></div><figcaption><b>Un seul paiement</b><span>Pas d'abonnement. Tout reste à vous.</span></figcaption></figure>
+<section class="vh-ph" id="philosophie" aria-labelledby="vh-ph-t"><div class="lx-w">
+  <div class="lx-im vh-ph-a"><img data-px src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div>
+  <div class="vh-ph-t lx-r">
+    <h2 id="vh-ph-t">Un tapis, quelques accessoires, et le salon devient un studio.</h2>
+    <p>VAURE veut rendre le Pilates simple à pratiquer chez soi. Nous réunissons les accessoires d'un cours au sol, et nous les choisissons un par un : la tenue en main, le poids, la couleur.</p>
+    <p>Vous les gardez chez vous. La séance commence quand vous voulez.</p>
+    <a class="lx-lien" href="histoire.html">Notre histoire</a>
   </div>
+  <div class="vh-ph-b lx-r" style="--d:.15s"><img src="{A}vaure-piece-tapis-beige.webp" alt="Le tapis VAURE beige, à moitié déroulé" loading="lazy"></div>
 </div></section>
 
-<section class="ac-sel" id="collection" aria-labelledby="ac-sel-t"><div class="lx-w">
-  <div class="ac-hd ac-c lx-r"><h2 id="ac-sel-t">Choisissez votre pièce</h2><p>Une pièce à la fois, ou le kit complet.</p><a class="ac-pill" href="collection.html">Tout voir</a></div>
+<section class="ac-sel vh-pr" id="collection" aria-labelledby="ac-sel-t"><div class="lx-w">
+  <div class="ac-hd ac-c lx-r"><h2 id="ac-sel-t">Nos produits</h2><p>Une pièce à la fois, ou le kit complet.</p><a class="ac-pill" href="collection.html">Tout voir</a></div>
   <div class="ac-car lx-r" role="region" aria-roledescription="carrousel" aria-label="Les produits">{ACSLIDES}
     <button class="ac-pv" type="button" aria-label="Produit précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="ac-nx" type="button" aria-label="Produit suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1148,30 +1201,60 @@ LUXE=f'''<section class="hero lx-h ac-h ac-ph2" aria-label="Accueil">
   </div>
 </div></section>
 
-<section class="ac-cm" aria-labelledby="ac-cm-t"><div class="lx-w">
-  <div class="ac-hd ac-c lx-r"><h2 id="ac-cm-t">De la commande à la séance</h2></div>
-  <div class="ac-zz">
-    <div class="ac-st lx-r"><div class="ac-si"><img src="{A}vaure-piece-anneau-8lb-beige.webp" alt="" loading="lazy"></div><div><h3>Vous choisissez</h3><p>Le poids et la couleur. Une pièce, ou le kit.</p></div></div>
-    <div class="ac-st lx-r"><div class="ac-si"><img src="{A}vaure-photo-piece-cercle.webp" alt="" loading="lazy"></div><div><h3>Vous recevez</h3><p>Livraison suivie, en un seul colis. Retour possible pendant 30 jours.</p></div></div>
-    <div class="ac-st lx-r"><div class="ac-si"><img src="{A}vaure-piece-tapis-menthe.webp" alt="" loading="lazy"></div><div><h3>Vous déroulez le tapis</h3><p>La séance commence. Chez vous, quand vous voulez.</p></div></div>
+<section class="vh-ex" aria-labelledby="vh-ex-t"><div class="lx-w">
+  <h2 id="vh-ex-t" class="vh-sr">L'expérience</h2>
+  <article class="vh-pi lx-r">
+    <div class="lx-im"><img data-px src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis, le bras levé" loading="lazy"></div>
+    <div class="vh-pt"><h3>Mouvement</h3><p>Des gestes lents et précis. Le cercle, les bandes et l'anneau ajoutent juste ce qu'il faut de résistance.</p></div>
+  </article>
+  <article class="vh-pi lx-r">
+    <div class="lx-im"><img data-px src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" loading="lazy"></div>
+    <div class="vh-pt"><h3>Équilibre</h3><p>On cherche la bonne position, du bassin aux épaules. La brique et le petit ballon aident à la trouver.</p></div>
+  </article>
+  <article class="vh-pi lx-r">
+    <div class="lx-im"><img data-px src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras, dehors" loading="lazy"></div>
+    <div class="vh-pt"><h3>Bien-être</h3><p>Un moment à vous, sur votre tapis. Sans trajet, sans horaire, sans abonnement.</p></div>
+  </article>
+</div></section>
+
+<section class="vh-un" aria-labelledby="vh-un-t"><div class="lx-w">
+  <div class="vh-un-g">
+    <div class="lx-im vh-u1"><img data-px src="{A}vaure-photo-tapis-roules.webp" alt="Tapis couleur chocolat roulés les uns contre les autres" loading="lazy"></div>
+    <div class="vh-u2 lx-r"><h2 id="vh-un-t">Beige, crème, chocolat.</h2><p>Des couleurs qui restent belles dans le salon quand la séance est finie.</p></div>
+    <div class="vh-u3 lx-im"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg" aria-hidden="true"><source src="media/vaure-studio.mp4" type="video/mp4"></video></div>
+    <div class="vh-u4 lx-im"><img src="{A}vaure-kit-beige.webp" alt="Le kit VAURE beige : tapis, anneau, poids, bracelets, barre, cercle, bandes, brique et ballon" loading="lazy"></div>
+    <div class="vh-u5 lx-r"><p>Le kit réunit une pièce de chaque. Neuf accessoires, en beige ou en gris-vert.</p><a class="lx-lien" href="produit-kit.html">Voir le kit, {KIT_PRIX}&nbsp;€</a></div>
   </div>
 </div></section>
 
-<section class="lx-vd" aria-label="Un studio vide, les tapis déroulés au sol"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg" aria-hidden="true"><source src="media/vaure-studio.mp4" type="video/mp4"></video><p class="lx-r">La séance commence quand vous déroulez le tapis</p></section>
+<section class="vh-pq" aria-labelledby="vh-pq-t"><div class="lx-w">
+  <h2 id="vh-pq-t" class="lx-r">Pourquoi VAURE</h2>
+  <ul class="vh-pq-l">
+    <li class="lx-r"><b>À l'unité</b><span>Vous prenez seulement ce qui vous manque.</span></li>
+    <li class="lx-r" style="--d:.08s"><b>Un seul paiement</b><span>Pas d'abonnement. Tout reste à vous.</span></li>
+    <li class="lx-r" style="--d:.16s"><b>Livraison suivie</b><span>En un seul colis, avec un numéro de suivi.</span></li>
+    <li class="lx-r" style="--d:.24s"><b>30 jours</b><span>Pour changer d'avis après réception.</span></li>
+  </ul>
+</div></section>
+
+<section class="vh-av" aria-labelledby="vh-av-t"><div class="lx-w lx-r">
+  <h2 id="vh-av-t">Vos avis</h2>
+  <p>La boutique ouvre bientôt. Les avis des clientes qui ont commandé s'afficheront ici, tous, sans modification.</p>
+</div></section>
 
 <section class="lx-nl" aria-labelledby="lx-nl-t"><div class="lx-w">
   <h2 id="lx-nl-t" class="lx-r">Une idée de séance, de temps en temps</h2>
   <p class="lx-r">Des exercices simples à refaire chez vous, et les nouveautés de la collection.</p>
   <form class="lx-r" novalidate><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button type="submit">S'inscrire</button></form>
-  <p class="ok" tabindex="-1">Merci, c'est noté.</p>
+  <p class="ok" tabindex="-1">Merci. Dans cet aperçu, rien n'est envoyé : l'inscription fonctionnera à l'ouverture de la boutique.</p>
   <small>Désinscription en un clic, à tout moment.</small>
 </div></section>
 
 '''
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
-s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+'</style>\n</head>',1)
-s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+'</script>\n</body>',1)
+s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+'</style>\n</head>',1)
+s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')
 
@@ -1185,3 +1268,45 @@ for _f in _gl3.glob('*.html'):
     _s=_s.replace('</head>','<style id="fin">'+open('fin.css').read()+open('mini.css').read()+'</style>\n</head>',1)
     open(_f,'w').write(_s)
 print('fin ok')
+
+
+# ---------- transitions de page, menu mobile animé, micro-interactions (toutes les pages)
+for _f in _gl3.glob('*.html'):
+    if _f in ('verre.html','tapis.html','phrase.html'): continue
+    _s=open(_f).read()
+    _s=_s.replace('<p class="fth">Aide</p>','<p class="fth">Service client</p>').replace('<span class="lgl"><span>Mentions légales</span><span>CGV</span><span>Confidentialité</span><span>Cookies</span></span>','<span class="lgl"><a href="mentions.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a></span>')
+    _s=_re.sub(r'<style id="trans">.*?</style>\n?','',_s,flags=_re.S); _s=_re.sub(r'<script id="transjs">.*?</script>\n?','',_s,flags=_re.S)
+    _s=_s.replace('</head>','<style id="trans">'+open('trans.css').read()+'</style>\n</head>',1)
+    _s=_s.replace('</body>','<script id="transjs">'+open('trans.js').read()+'</script>\n</body>',1)
+    open(_f,'w').write(_s)
+print('trans ok')
+
+# ---------- palette chocolat (cahier des charges 15/12) : blanc neige, beige, crème, chocolat, bois clair
+# Les tons bleu-vert de l'interface deviennent chocolat / beige / bois ; les vraies couleurs des produits ne bougent pas.
+import colorsys as _cs, glob as _gl4
+_GARDE={'B5D3CF','94C1CB','E4DDCB','1D1D1F','EEEAE2','A89482','EDE4D8','ECECEC'}
+_FIXE={'F1F3F2':'F4EFE8','E9EEED':'EFE8DE','FAFAFA':'FAF8F5','3FA3A9':'C9A87C','5FB3B8':'C9A87C','9CCBCE':'D9C3A3','5E9EA3':'A8865F'}
+def _choco(r,g,b):
+    h,l,s=_cs.rgb_to_hls(r/255,g/255,b/255)
+    if not (0.44<h<0.58 and s>0.05): return None
+    s2=min(s*1.15,0.34 if l<0.5 else 0.30)
+    l2=l*0.92 if l<0.5 else l
+    r2,g2,b2=_cs.hls_to_rgb(0.075,l2,s2)
+    return round(r2*255),round(g2*255),round(b2*255)
+def _hex(m):
+    x=m.group(1).upper()
+    if x in _GARDE: return m.group(0)
+    if x in _FIXE: return '#'+_FIXE[x]
+    c=_choco(int(x[0:2],16),int(x[2:4],16),int(x[4:6],16))
+    return m.group(0) if c is None else '#%02X%02X%02X'%c
+def _rgba(m):
+    c=_choco(int(m.group(1)),int(m.group(2)),int(m.group(3)))
+    return m.group(0) if c is None else 'rgba(%d,%d,%d,'%c
+for _f in _gl4.glob('*.html'):
+    if _f in ('verre.html','tapis.html','phrase.html'): continue
+    _s=open(_f).read()
+    # ne pas toucher aux pastilles produit (style="background:#...") ni aux données
+    _s=_re.sub(r'#([0-9A-Fa-f]{6})\b',_hex,_s)
+    _s=_re.sub(r'rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,',_rgba,_s)
+    open(_f,'w').write(_s)
+print('chocolat ok')
