@@ -29,3 +29,14 @@
 @media (prefers-reduced-motion:reduce){.une .ph img,.une .an{transition:none;transform:none;opacity:1}.une .an img{animation:none}}
 /* la vidéo du studio, plus bas */
 .xp .ph video{display:block;width:100%;height:100%;object-fit:cover}
+/* chiffre du renforcement musculaire, avec la photo en débardeur (16/12) */
+.ch .w{display:grid!important;grid-template-columns:minmax(260px,.85fr) auto 1fr;gap:0 56px;align-items:center;padding:0 64px 0 0!important}
+.ch .w>.ph{align-self:stretch;min-height:440px;margin:14px 0 14px 14px;border-radius:16px;position:relative;overflow:hidden}
+.ch .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.08);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.ch .w.on .ph img,.ch .w.vu .ph img{transform:none}
+@media (max-width:900px){
+ .ch .w{grid-template-columns:1fr;gap:0;padding:0 0 32px!important}
+ .ch .w>.ph{min-height:0;aspect-ratio:4/3;margin:10px 10px 28px}
+ .ch .w>.n,.ch .w>div:last-child{padding:0 24px}
+}
+@media (prefers-reduced-motion:reduce){.ch .ph img{transform:none;transition:none}}

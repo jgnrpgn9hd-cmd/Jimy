@@ -1526,3 +1526,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Phrase illustrée : cercle, brique, poids, bracelets ; mesures 38 cm / 22,8 cm / 1 kg / 450 g (« Le poids, vendu par paire », « Le bracelet, vendu par paire »). Nouvelle vignette recadrée shopify/assets/vaure-pil-bracelets.webp.
 - Tests : allp, sr, av2, axecc, rs, tp, rwt, var OK ; hero.js adapté (titre et anneau ne se touchent pas à 1440, 1024, 768, 390 px) ; pas de défilement horizontal.
 - Aperçu publié (version 56). Photo d'ouverture : licence Freepik toujours à vérifier.
+
+## 16/12 Photo « débardeur noir » sur l'accueil
+- Photo envoyée par Jairo (femme en débardeur noir, fond blanc studio) enregistrée en shopify/assets/vaure-photo-debardeur-studio.webp.
+- Placée dans la carte du chiffre sur le renforcement musculaire (section « ch ») : photo à gauche avec une marge bleue autour (sinon le fond blanc de la photo se confond avec la page), chiffre et phrase à droite ; sur téléphone, photo en haut. Légère entrée en zoom à l'apparition. Styles dans une.css.
+- Licence de la photo à confirmer (origine inconnue).
+- Tests allp, tp, hero, axecc OK. Aperçu version 57.

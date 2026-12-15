@@ -246,6 +246,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -475,6 +479,14 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
 
 
 
@@ -1280,6 +1292,17 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
 @media (prefers-reduced-motion:reduce){.une .ph img,.une .an{transition:none;transform:none;opacity:1}.une .an img{animation:none}}
 /* la vidéo du studio, plus bas */
 .xp .ph video{display:block;width:100%;height:100%;object-fit:cover}
+/* chiffre du renforcement musculaire, avec la photo en débardeur (16/12) */
+.ch .w{display:grid!important;grid-template-columns:minmax(260px,.85fr) auto 1fr;gap:0 56px;align-items:center;padding:0 64px 0 0!important}
+.ch .w>.ph{align-self:stretch;min-height:440px;margin:14px 0 14px 14px;border-radius:16px;position:relative;overflow:hidden}
+.ch .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.08);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.ch .w.on .ph img,.ch .w.vu .ph img{transform:none}
+@media (max-width:900px){
+ .ch .w{grid-template-columns:1fr;gap:0;padding:0 0 32px!important}
+ .ch .w>.ph{min-height:0;aspect-ratio:4/3;margin:10px 10px 28px}
+ .ch .w>.n,.ch .w>div:last-child{padding:0 24px}
+}
+@media (prefers-reduced-motion:reduce){.ch .ph img{transform:none;transition:none}}
 </style>
 </head>
 <body class="home">
@@ -1365,6 +1388,7 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
 </div></section>
 
 <section class="ch"><div class="w rv">
+  <div class="ph"><img src="../shopify/assets/vaure-photo-debardeur-studio.webp" alt="Femme en débardeur noir, genou levé, en plein effort" loading="lazy"></div>
   <div class="n">20 %</div>
   <div><p>des femmes font le renforcement musculaire recommandé, soit deux jours par semaine.</p><small>Sources : Santé publique France, Baromètre 2021 ; OMS, lignes directrices 2020</small></div>
 </div></section>
@@ -1389,6 +1413,8 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
   
   
   
