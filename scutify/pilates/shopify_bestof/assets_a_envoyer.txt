@@ -22,3 +22,7 @@ vaure-photo-tapis-fauteuil.webp
 vaure-photo-tapis-ombre.webp
 vaure-photo-tapis-roule-brun.webp
 vaure-studio-poster.jpg
+vaure-tapis-ballon.webp
+vaure-tapis-bandes.webp
+vaure-tapis-brique.webp
+vaure-tapis-cercle.webp

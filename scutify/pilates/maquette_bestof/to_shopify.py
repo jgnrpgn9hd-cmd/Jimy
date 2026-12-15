@@ -80,6 +80,7 @@ h=re.sub(r'<button type="button" class="add"[^>]*>Ajouter</button>',"{% render '
 h=h.replace('<span>119&nbsp;€</span>','<span>{% if section.settings.produit != blank %}{{ section.settings.produit.price | money }}{% else %}119&nbsp;€{% endif %}</span>')
 order.append(make('vbo-ouverture',h,'VAURE ouverture',[{"type":"video","id":"video","label":"Vidéo de fond"}]))
 order.append(make('vbo-garanties',clean(chunks[4]),'VAURE garanties'))
+order.append(make('vbo-phrase',clean(chunks[10]),'VAURE phrase illustrée'))
 h=clean(chunks[5]).replace('href="#fondateur"',f'href="{PAGES["histoire"]}"')
 order.append(make('vbo-manifeste',h,'VAURE manifeste'))
 order.append(make('vbo-chiffre',clean(chunks[6]),'VAURE chiffre'))

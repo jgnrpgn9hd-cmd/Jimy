@@ -16,6 +16,10 @@
       "type": "vbo-garanties",
       "settings": {}
     },
+    "vbo-phrase": {
+      "type": "vbo-phrase",
+      "settings": {}
+    },
     "vbo-manifeste": {
       "type": "vbo-manifeste",
       "settings": {}
@@ -66,6 +70,7 @@
     "vbo-entete",
     "vbo-ouverture",
     "vbo-garanties",
+    "vbo-phrase",
     "vbo-manifeste",
     "vbo-chiffre",
     "vbo-collection",

@@ -172,6 +172,8 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -401,6 +403,8 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
 
 
 
@@ -901,14 +905,14 @@ section{border-color:var(--ligne)}
 
 /* trois gestes : grande photo, carte en verre posée dessus */
 .home .sg{display:flex;align-items:center;justify-content:flex-end;position:relative;min-height:880px;padding:90px max(20px,calc((100vw - 1320px)/2 + 40px));overflow:hidden;background:#0E2F37}
-.home .sg .ph{position:absolute;inset:0;transform:none!important;opacity:1!important}
-.home .sg .ph img{width:100%;height:100%;object-fit:cover;object-position:28% 30%}
-.home .sg .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,47,55,0) 25%,rgba(14,47,55,.72) 100%)}
+.home .sg .ph{position:absolute;left:0;top:0;bottom:0;width:60%;transform:none!important;opacity:1!important}
+.home .sg .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.home .sg .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,47,55,0) 55%,#0E2F37 100%)}
 .home .sg .tx{position:relative;width:min(560px,100%);padding:52px 48px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 30px 80px rgba(0,0,0,.25)}
 .home .sg p{margin:20px 0 34px}
 @media (max-width:900px){
   .home .sg{display:block;min-height:0;padding:0 0 60px}
-  .home .sg .ph{position:relative;inset:auto;aspect-ratio:4/5}
+  .home .sg .ph{position:relative;inset:auto;width:auto;aspect-ratio:4/5}
   .home .sg .ph:after{background:linear-gradient(180deg,rgba(14,47,55,0) 55%,#0E2F37 100%)}
   .home .sg .tx{width:auto;margin:-150px 16px 0;padding:34px 24px;background:rgba(14,47,55,.55)}
 }
@@ -1039,6 +1043,7 @@ section{border-color:var(--ligne)}
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
   
   
   

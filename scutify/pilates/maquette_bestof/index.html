@@ -425,6 +425,26 @@ h2{letter-spacing:-.015em}
 .pc .pr{margin:12px 10px 0;padding-top:10px;border-top:1px solid var(--ligne);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .pc .qa{border-radius:999px;font-size:10.5px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .nl{background:var(--pale)!important;border-radius:28px;margin:0 12px 12px}
+
+/* idées Aiheal : phrase illustrée, mesures, FAQ sombre */
+.phr{padding:120px 0 110px;position:relative}
+.phr .ph1{max-width:21em;margin:0 auto;text-align:center;font-family:var(--serif);font-size:clamp(30px,3.4vw,50px);line-height:1.14;letter-spacing:-.012em;color:#6A8286}
+.phr .ph1 .f{color:var(--bleu)}
+.phr .pil{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.12em;width:1.9em;height:.92em;border-radius:99px;background:#DCEDEE;overflow:hidden;margin:0 .06em}
+.phr .pil img{height:82%;width:auto;max-width:86%;object-fit:contain}
+.phr .mes{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1120px;margin:90px auto 0}
+.phr .mes div{border-top:1px solid var(--trait);padding-top:20px}
+.phr .mes b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,58px);line-height:1;color:var(--bleu);letter-spacing:-.02em}
+.phr .mes span{display:block;margin-top:14px;font-size:14px;color:var(--doux)}
+.fq{background:linear-gradient(180deg,#1E5A69 0%,var(--bleu) 100%)!important;color:#fff}
+.fq h2 em{color:#9CCBCE}
+.fq h2,.fq summary{color:#fff}
+.fq p.i,.fq details p{color:rgba(255,255,255,.78)}
+.fq .btn.ln{color:#fff!important;border-color:rgba(255,255,255,.5)}
+.fq details,.fq details:first-child{border:1px solid rgba(255,255,255,.18);border-radius:18px;background:rgba(255,255,255,.05);margin-bottom:10px;padding:0 24px}
+.fq details[open]{background:rgba(255,255,255,.1)}
+.fq summary:after{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);font-size:18px;line-height:1}
+@media (max-width:700px){.phr{padding:80px 0 70px}.phr .ph1{font-size:29px}.phr .mes{grid-template-columns:1fr 1fr;gap:30px 18px;margin-top:60px}.fq details,.fq details:first-child{padding:0 18px}.fq summary{line-height:1.25}}
 </style>
 </head>
 <body>
@@ -503,6 +523,14 @@ h2{letter-spacing:-.015em}
     <div class="it"><svg viewBox="0 0 32 32"><path d="M5 7h22v15H13l-6 5v-5H5z"/></svg><div><b>Une vraie réponse</b><small>Par quelqu'un de l'équipe</small></div></div>
   </div>
 </section>
+
+<!-- 10. PHRASE ILLUSTRÉE -->
+<section class="phr">
+  <div class="src"><b>Idée : maquette Aiheal (Instagram).</b> Phrase centrée avec de petites photos glissées dans le texte, puis une rangée de chiffres sur filets fins.</div>
+  <div class="w rv">
+  <p class="ph1"><span class="f">Le cercle <span class="pil"><img src="../shopify/assets/vaure-tapis-cercle.webp" alt=""></span> se serre entre les genoux,</span> la brique <span class="pil"><img src="../shopify/assets/vaure-tapis-brique.webp" alt=""></span> se glisse sous le bassin, les bandes <span class="pil"><img src="../shopify/assets/vaure-tapis-bandes.webp" alt=""></span> se tendent entre les mains, le petit ballon <span class="pil"><img src="../shopify/assets/vaure-tapis-ballon.webp" alt=""></span> se cale dans le bas du dos.</p>
+  <div class="mes"><div><b>38&#8239;cm</b><span>Le cercle, avec deux poignées</span></div><div><b>3&nbsp;bandes</b><span>Légère, moyenne et forte</span></div><div><b>22,8&#8239;cm</b><span>La brique, sur 15,2&#8239;cm de large</span></div><div><b>25&#8239;cm</b><span>Le petit ballon, de diamètre</span></div></div>
+</div></section>
 
 <!-- 5. MANIFESTE -->
 <section class="mf">
@@ -603,7 +631,7 @@ h2{letter-spacing:-.015em}
 
 <!-- 13. FAQ -->
 <section class="fq">
-  <div class="src"><b>Idée : Fruggies, Gaia Core.</b> FAQ en deux colonnes : titre et contact à gauche, questions qui s'ouvrent à droite.</div>
+  <div class="src"><b>Idée : Fruggies, Gaia Core, Aiheal.</b> FAQ sur fond sombre en deux colonnes : titre et contact à gauche, questions qui s'ouvrent à droite.</div>
   <div class="w">
     <div class="rv"><h2>Vous hésitez <em>encore ?</em></h2><p class="i">Les réponses aux questions que l'on se pose avant de commencer. Une autre question ? Une vraie personne vous répond.</p><a class="btn ln" href="#" style="color:var(--bleu)">Nous écrire</a></div>
     <div class="rv">

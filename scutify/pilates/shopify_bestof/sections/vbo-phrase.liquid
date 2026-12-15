@@ -1,0 +1,38 @@
+<section class="phr">
+  <div class="w rv">
+  <p class="ph1"><span class="f">Le cercle <span class="pil"><img {%- if section.settings.image_1 != blank -%}src="{{ section.settings.image_1 | image_url: width: 1200 }}" srcset="{{ section.settings.image_1 | image_url: width: 400 }} 400w, {{ section.settings.image_1 | image_url: width: 800 }} 800w, {{ section.settings.image_1 | image_url: width: 1200 }} 1200w, {{ section.settings.image_1 | image_url: width: 1800 }} 1800w" sizes="(max-width: 749px) 100vw, 50vw" width="{{ section.settings.image_1.width }}" height="{{ section.settings.image_1.height }}"{%- else -%}src="{{ 'vaure-tapis-cercle.webp' | asset_url }}"{%- endif -%} alt=""></span> se serre entre les genoux,</span> la brique <span class="pil"><img {%- if section.settings.image_2 != blank -%}src="{{ section.settings.image_2 | image_url: width: 1200 }}" srcset="{{ section.settings.image_2 | image_url: width: 400 }} 400w, {{ section.settings.image_2 | image_url: width: 800 }} 800w, {{ section.settings.image_2 | image_url: width: 1200 }} 1200w, {{ section.settings.image_2 | image_url: width: 1800 }} 1800w" sizes="(max-width: 749px) 100vw, 50vw" width="{{ section.settings.image_2.width }}" height="{{ section.settings.image_2.height }}"{%- else -%}src="{{ 'vaure-tapis-brique.webp' | asset_url }}"{%- endif -%} alt=""></span> se glisse sous le bassin, les bandes <span class="pil"><img {%- if section.settings.image_3 != blank -%}src="{{ section.settings.image_3 | image_url: width: 1200 }}" srcset="{{ section.settings.image_3 | image_url: width: 400 }} 400w, {{ section.settings.image_3 | image_url: width: 800 }} 800w, {{ section.settings.image_3 | image_url: width: 1200 }} 1200w, {{ section.settings.image_3 | image_url: width: 1800 }} 1800w" sizes="(max-width: 749px) 100vw, 50vw" width="{{ section.settings.image_3.width }}" height="{{ section.settings.image_3.height }}"{%- else -%}src="{{ 'vaure-tapis-bandes.webp' | asset_url }}"{%- endif -%} alt=""></span> se tendent entre les mains, le petit ballon <span class="pil"><img {%- if section.settings.image_4 != blank -%}src="{{ section.settings.image_4 | image_url: width: 1200 }}" srcset="{{ section.settings.image_4 | image_url: width: 400 }} 400w, {{ section.settings.image_4 | image_url: width: 800 }} 800w, {{ section.settings.image_4 | image_url: width: 1200 }} 1200w, {{ section.settings.image_4 | image_url: width: 1800 }} 1800w" sizes="(max-width: 749px) 100vw, 50vw" width="{{ section.settings.image_4.width }}" height="{{ section.settings.image_4.height }}"{%- else -%}src="{{ 'vaure-tapis-ballon.webp' | asset_url }}"{%- endif -%} alt=""></span> se cale dans le bas du dos.</p>
+  <div class="mes"><div><b>38&#8239;cm</b><span>Le cercle, avec deux poignées</span></div><div><b>3&nbsp;bandes</b><span>Légère, moyenne et forte</span></div><div><b>22,8&#8239;cm</b><span>La brique, sur 15,2&#8239;cm de large</span></div><div><b>25&#8239;cm</b><span>Le petit ballon, de diamètre</span></div></div>
+</div></section>
+
+{% schema %}
+{
+  "name": "VAURE phrase illustrée",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image 4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE phrase illustrée"
+    }
+  ]
+}
+{% endschema %}
