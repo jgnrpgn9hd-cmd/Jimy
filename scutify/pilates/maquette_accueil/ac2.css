@@ -94,3 +94,20 @@
 @media (prefers-reduced-motion:reduce){.ac-sl,.ac-sm img,.ac-pg i,.ac-fx{transition:none}.ac-ht h1 .lx-l>span{transform:none}}
 .ac-g3 .ac-pr{background:var(--lx-tuile)}.ac-g3 .ac-pr img{object-fit:contain;padding:10%;mix-blend-mode:multiply;filter:brightness(1.035)}
 @media (max-width:900px){.ac-h .lx-hm img{object-position:34% 50%}.ac-g3 .lx-im{aspect-ratio:4/3}.ac-si{aspect-ratio:16/10}}
+/* ouverture claire, sans photo de personne : le tapis en grand */
+.ac-clair .lx-hm{background:#E9EEED}
+.ac-clair .lx-hm:after{display:none}
+.ac-clair .lx-hm img{left:auto;right:-4%;top:50%;width:68%;height:auto;aspect-ratio:1;transform:translateY(-50%) scale(1.06);object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.04);transition:transform 2.4s var(--lx-ease)}
+.hero.ac-clair.go .lx-hm img{transform:translateY(-50%) scale(1)}
+.hero.lx-h.ac-h.ac-clair .ac-ht h1,.ac-clair .ac-fx{color:var(--lx-ink)}
+.ac-clair .ac-ht{bottom:auto;top:50%;transform:translateY(-46%)}
+.ac-clair .ac-fx li{border-top-color:var(--lx-trait)}
+.ac-clair .ac-fx span{color:var(--lx-doux)}
+.ac-clair .ac-fx{right:auto;left:max(56px,calc((100vw - 1360px)/2 + 56px));bottom:64px;grid-template-columns:repeat(3,200px);gap:28px;width:auto}
+.home:has(.ac-clair) .hd:not(.fx),.home:has(.ac-clair) .hd:not(.fx) .ic,.home:has(.ac-clair) .hd:not(.fx) a{color:var(--lx-ink);text-shadow:none;--logoE:#3FA3A9}
+@media (max-width:900px){
+ .ac-clair .lx-hm img{right:-18%;top:auto;bottom:16%;width:120%;transform:none}
+ .hero.ac-clair.go .lx-hm img{transform:none}
+ .ac-clair .ac-ht{top:120px;transform:none}
+ .ac-clair .ac-fx{left:28px;right:28px;bottom:44px;grid-template-columns:repeat(3,1fr);gap:12px}
+}

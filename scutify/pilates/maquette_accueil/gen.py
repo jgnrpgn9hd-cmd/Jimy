@@ -1123,8 +1123,8 @@ for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','briqu
 ACSLIDES=''.join(_SLD)
 _tous=[_P[h] for h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon') if h in _P]
 _n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix'}.get(len(PRODUITS),str(len(PRODUITS)))
-LUXE=f'''<section class="hero lx-h ac-h" aria-label="Accueil">
-  <div class="lx-hm"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis, le bras levé" fetchpriority="high"></div>
+LUXE=f'''<section class="hero lx-h ac-h ac-clair" aria-label="Accueil">
+  <div class="lx-hm ac-obj"><img src="{A}vaure-piece-tapis-beige.webp" alt="Le tapis VAURE, à moitié déroulé" fetchpriority="high"></div>
   <div class="ac-ht"><h1><span class="lx-l ac-pt"><span>Tout pour</span></span><span class="lx-l"><span>le Pilates</span></span><span class="lx-l"><span>chez vous</span></span></h1></div>
   <ul class="ac-fx"><li><b>{len(PRODUITS)}</b><span>accessoires vendus un par un</span></li><li><b>30&nbsp;jours</b><span>pour changer d'avis</span></li><li><b>1</b><span>seul paiement, sans abonnement</span></li></ul>
   <a class="ac-dec" href="#pourquoi">Découvrir</a>
