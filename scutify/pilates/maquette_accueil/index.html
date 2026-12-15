@@ -140,6 +140,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -416,6 +420,10 @@ h1,h2,h3{letter-spacing:0}
 
 
 
+
+
+
+
 <script>document.documentElement.classList.add("mo")</script><style id="motion">/* ---------- couche d'animation (motion.css) ---------- */
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:vtO .35s ease both}
@@ -611,8 +619,29 @@ input[type=email],input[type=text],input[type=search],textarea,select{border-rad
 @media (min-width:901px) and (max-width:1199px){.home .hero .vr{top:100px;bottom:auto;right:36px;width:340px}}
 @media (min-width:901px) and (max-width:1199px) and (max-height:700px){.home .hero .vr{top:84px;padding:12px 16px}.home .hero .vr .l1,.home .hero .vr .l3{display:none}.home .hero .vr .nm2{margin-top:0}.home .hero .vr .br{margin-bottom:0}}
 </style>
+<style id="tapis">/* La collection posée sur un tapis, à l'échelle (183 × 61 cm) */
+.tapis{position:relative;aspect-ratio:3/1;max-width:1240px;margin:0 auto;border-radius:18px;background:#DCEBEC;box-shadow:0 3px 0 #C2D9DA,0 30px 60px -40px rgba(23,78,92,.45)}
+.tapis:before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.35;mix-blend-mode:multiply;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .66 0 0 0 0 .67 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.tapis .it{position:absolute;left:var(--x);top:var(--y);width:var(--w);display:flex;flex-direction:column;align-items:center;color:var(--choco);text-decoration:none}
+.tapis .it img{width:100%;height:auto;object-fit:contain;transform:rotate(var(--r));filter:drop-shadow(0 8px 10px rgba(23,78,92,.22));transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
+.tapis .it:hover img,.tapis .it:focus-visible img{transform:rotate(var(--r)) translateY(-6px);filter:drop-shadow(0 18px 18px rgba(23,78,92,.2))}
+.tapis .et{margin-top:14px;text-align:center;white-space:nowrap}
+.tapis .et b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.6vw,24px);line-height:1.1}
+.tapis .et small{display:block;margin-top:4px;font-family:var(--mono,ui-monospace);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
+.tapis-note{max-width:1240px;margin:18px auto 0;font-family:var(--mono,ui-monospace);font-size:11px;letter-spacing:.04em;color:var(--doux);text-align:center}
+.mo .tapis .it{opacity:0;transform:translateY(-18px)}
+.mo .tapis.vu .it{opacity:1;transform:none;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.mo .tapis.vu .it:nth-child(2){transition-delay:.12s}.mo .tapis.vu .it:nth-child(3){transition-delay:.24s}.mo .tapis.vu .it:nth-child(4){transition-delay:.36s}
+@media (max-width:900px){
+  .tapis{aspect-ratio:1/3;max-width:420px}
+  .tapis .it{left:var(--mx);top:var(--my);width:var(--mw)}
+  .tapis .et b{font-size:20px}
+  .tapis-note{text-align:left;max-width:420px}
+}
+@media (prefers-reduced-motion:reduce){.mo .tapis .it{opacity:1;transform:none;transition:none}}
+</style>
 <style id="epure">/* ===== Couche « épurée » : beaucoup d'air, petites étiquettes machine, grandes photos ===== */
-:root{--fond:#F7F6F2;--ligne:rgba(23,78,92,.16);--pale:#DCEDEE;--mono:'DM Mono',ui-monospace,Menlo,monospace}
+:root{--fond:#FFFFFF;--ligne:rgba(23,78,92,.16);--pale:#DCEDEE;--mono:'DM Mono',ui-monospace,Menlo,monospace}
 body{background:var(--fond)}
 ::selection{background:var(--pale);color:var(--choco)}
 
@@ -676,7 +705,7 @@ p{text-wrap:pretty}
 /* chiffre : panneau arrondi */
 .ch{border:0;padding:30px 0 120px;background:var(--fond)}
 .ch .w>*{position:relative}
-.ch .w{background:#EDEBE5;border-radius:26px;padding:56px 60px;max-width:1080px;justify-content:space-between}
+.ch .w{background:#EEF5F5;border-radius:26px;padding:56px 60px;max-width:1080px;justify-content:space-between}
 .ch .n{font-size:clamp(72px,8vw,124px)}
 .ch p{font-size:clamp(22px,2vw,30px)}
 .ch small{font-size:10.5px;letter-spacing:.04em}
@@ -706,7 +735,7 @@ p{text-wrap:pretty}
 /* pages intérieures */
 .fil,.lab,.acc summary{font-family:var(--mono);font-size:11px;letter-spacing:.08em}
 .hd.so{background:var(--fond);border-bottom-color:var(--ligne)}
-.hd.so.sc,.hd.fx{background:rgba(247,246,242,.78)}
+.hd.so.sc,.hd.fx{background:rgba(255,255,255,.8)}
 .pg,.fiche,.cl{background:var(--fond)}
 
 @media (max-width:900px){
@@ -729,7 +758,7 @@ p{text-wrap:pretty}
 .e404 .tx3 .n{color:#3F8287}
 
 /* ===== pages intérieures, même fond partout ===== */
-:root{--creme:#F7F6F2;--beige:#E6E3DC}
+:root{--creme:#FFFFFF;--beige:#E3EDEE}
 section{border-color:var(--ligne)}
 /* guide pour choisir : cartes au filet fin, photos en grand */
 .gui{border-top:1px solid var(--ligne)}
@@ -824,12 +853,13 @@ section{border-color:var(--ligne)}
     <div><h2>Quatre accessoires, <em>rien de superflu.</em></h2></div>
     <p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque. <a class="gl" href="collection.html#guide">Lire le guide pour choisir</a></p>
   </div>
-  <div class="grid">
-    <a class="pc rv" href="produit-cercle.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Cercle de Pilates noir"><span class="vo">Voir</span></div><h3>Le cercle</h3><p class="d">38 cm, deux poignées</p><p class="pr"><span>Prix à venir</span></p></a>
-    <a class="pc rv" href="produit-bandes.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Trois bandes élastiques"><span class="vo">Voir</span></div><h3>Les 3 bandes</h3><p class="d">Légère, moyenne, forte</p><p class="pr"><span>Prix à venir</span></p></a>
-    <a class="pc rv" href="produit-brique.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="Brique de Pilates grise"><span class="vo">Voir</span></div><h3>La brique</h3><p class="d">22,8 × 15,2 × 7,2 cm, 180 g</p><p class="pr"><span>Prix à venir</span></p></a>
-    <a class="pc rv" href="produit-ballon.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="Petit ballon gris"><span class="vo">Voir</span></div><h3>Le petit ballon</h3><p class="d">25 cm, tube de gonflage inclus</p><p class="pr"><span>Prix à venir</span></p></a>
-  </div>
+  <!--tapis--><div class="tapis" role="list" aria-label="Les quatre accessoires posés sur un tapis">
+  <a class="it" role="listitem" href="produit-cercle.html" style="--x:7%;--y:27%;--w:23%;--r:-5deg;--mx:6%;--my:3%;--mw:66%"><img src="../shopify/assets/vaure-tapis-cercle.webp" alt="Le cercle, posé sur le tapis"><span class="et"><b>Le cercle</b><small>38 cm, deux poignées</small></span></a>
+  <a class="it" role="listitem" href="produit-bandes.html" style="--x:36%;--y:19%;--w:17%;--r:4deg;--mx:40%;--my:28%;--mw:52%"><img src="../shopify/assets/vaure-tapis-bandes.webp" alt="Les 3 bandes, posées sur le tapis"><span class="et"><b>Les 3 bandes</b><small>Légère, moyenne, forte</small></span></a>
+  <a class="it" role="listitem" href="produit-brique.html" style="--x:58%;--y:37%;--w:14.2%;--r:-2deg;--mx:8%;--my:51%;--mw:43%"><img src="../shopify/assets/vaure-tapis-brique.webp" alt="La brique, posée sur le tapis"><span class="et"><b>La brique</b><small>22,8 × 15,2 × 7,2 cm</small></span></a>
+  <a class="it" role="listitem" href="produit-ballon.html" style="--x:80%;--y:23%;--w:13.7%;--r:0deg;--mx:50%;--my:74%;--mw:41%"><img src="../shopify/assets/vaure-tapis-ballon.webp" alt="Le petit ballon, posé sur le tapis"><span class="et"><b>Le petit ballon</b><small>25 cm</small></span></a>
+</div>
+<p class="tapis-note">Sur un tapis de 183 × 61 cm, comme le vôtre. Le cercle, la brique et le ballon y sont à leur taille réelle.</p><!--/tapis-->
 </div></section>
 <section class="xp"><div class="w">
   <div class="ph rv"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Ventre et taille d'une femme en mouvement, brassière vert clair"></div>
@@ -969,6 +999,9 @@ c.addEventListener('mouseenter',function(){clearInterval(t)});c.addEventListener
 c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
 c.addEventListener('pointerleave',function(){c.style.removeProperty('--mx');c.style.removeProperty('--my')});
 })();
+</script>
+<script id="tapisjs">(function(){var t=document.querySelector('.tapis');if(!t)return;if(!('IntersectionObserver' in window)){t.classList.add('vu');return}
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){t.classList.add('vu');o.disconnect()}})},{threshold:.25});o.observe(t)})();
 </script>
 </body>
 </html>

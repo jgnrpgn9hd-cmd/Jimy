@@ -851,3 +851,18 @@ for _f in _g.glob('*.html'):
     s=s.replace('</head>','<style id="epure">'+EPURE+'</style>\n</head>',1)
     open(_f,'w').write(s)
 print('epure ok')
+
+# ---------- accueil : la collection posée sur un tapis, à l'échelle
+s=open('index.html').read()
+s=_re.sub(r'<style id="tapis">.*?</style>\n?','',s,flags=_re.S)
+s=_re.sub(r'<script id="tapisjs">.*?</script>\n?','',s,flags=_re.S)
+s=_re.sub(r'<!--tapis-->.*?<!--/tapis-->','<!--TAPIS-->',s,flags=_re.S)
+_c=s.index('id="collection"');_g=s.find('<div class="grid">',_c)
+if _g>=0 and '<!--TAPIS-->' not in s:
+    _e=s.index('</div>\n</div></section>',_g)
+    s=s[:_g]+'<!--TAPIS-->'+s[_e+len('</div>'):]
+s=s.replace('<!--TAPIS-->',open('tapis.html').read().strip())
+s=s.replace('<style id="epure">','<style id="tapis">'+open('tapis.css').read()+'</style>\n<style id="epure">',1)
+s=s.replace('</body>','<script id="tapisjs">'+open('tapis.js').read()+'</script>\n</body>',1)
+open('index.html','w').write(s)
+print('tapis ok')

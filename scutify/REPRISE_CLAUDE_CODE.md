@@ -1381,3 +1381,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Texte alternatif des photos produits : « sur fond blanc » au lieu de « posée sur un tapis, dans le salon » (faux).
 - Photo `vaure-photo-piece-bandes.webp` : fond gris irrégulier uniformisé en #FAFAFA (original gardé dans le scratchpad).
 - Tests : allp, sr, av2, axecc, bo sans erreur. Artifacts : principal v34, best-of v11.
+
+## 15/12/2026 : module « antialgorithm » installé et appliqué
+- Installé depuis github.com/mankidev/antialgorithm (licence MIT, lu avant : consignes + scripts Python locaux, sans accès réseau) dans `.claude/skills/antialgorithm` (chargé aux prochaines sessions) et `~/.claude/skills` (session en cours). Images et traductions du README non copiées.
+- Les règles du projet passent avant le module (il le prévoit). Le module refuse le fond crème « par défaut » : retour au fond blanc pur de la palette (`--fond` et `--creme` = #FFFFFF, panneau du chiffre en lagon très pâle #EEF5F5).
+- Accueil : la grille de 4 cartes de la collection est remplacée par un tapis de 183 × 61 cm dessiné (lagon pâle, grain léger, épaisseur), avec les 4 accessoires posés dessus ; cercle, brique et ballon à leur taille réelle (bandes sans mesure connue, donc non annoncées à l'échelle). Vertical sur téléphone. Fichiers : `tapis.html`, `tapis.css`, `tapis.js`, injectés par la fin de gen.py ; détourages `shopify/assets/vaure-tapis-*.webp`.
+- Sauvegarde de l'accueil avant : scratchpad `index.before_tapis.html`. Tests allp, sr, av2, axecc sans erreur. Artifact principal v35.
