@@ -1568,3 +1568,24 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Nouvelles images shopify/assets/vaure-piece-{anneau-10lb|15lb, poids-2kg|25kg, barre-15kg|25kg}-{noir,grisvert,beige}.webp et vaure-piece-tapis-{beige,blanc,menthe}.webp (scratchpad decoupe2.py / decoupe3.py, depuis les images du devis).
 - À confirmer avec Scutify : la barre est annoncée 15 kg et 25 kg dans le devis, mais l'étiquette des photos dit 磅 (livre). Le site suit le devis : à vérifier avant la mise en ligne. Le tapis n'a qu'une photo de couleur (pas de vraie photo produit).
 - Tests : allp, sr, av2, axecc, rs, var OK ; nouveau test lxt.js (9 tuiles, liens, images, pas de défilement horizontal, lettre) OK à 1440, 1024 et 390 px ; panier : barre 25 kg → 229 €, cercle → 39 €. Anciens tests tp.js, hero.js, rwt.js n'ont plus d'objet (sections retirées). Aperçu version 60.
+
+## 2026-12-15 — Produits créés dans Shopify « Ma boutique » (brouillons)
+
+- 9 produits créés avec `productSet`, statut **DRAFT** (invisibles tant qu'ils ne sont pas passés en Actif et publiés sur la Boutique en ligne).
+- Prix de vente et coût d'achat (devis Scutify, livraison incluse) renseignés sur chaque variante ; stock non suivi, vente continue.
+- Images : copiées par Shopify depuis les fichiers du dépôt (raw GitHub, commit 23c0081), toutes READY.
+- Aucun avis client envoyé à Shopify (les avis d'exemple restent uniquement dans la maquette).
+
+| Produit | Handle | Variantes | Prix | ID |
+|---|---|---|---|---|
+| L'anneau | anneau | 12 (5/8/10/15 lb × 3 coloris) | 99 / 109 / 129 / 149 € | 11474118017361 |
+| Les poids | poids | 12 (1/1,5/2/2,5 kg × 3 coloris) | 49 / 55 / 65 / 75 € | 11474119721297 |
+| Les bracelets lestés | bracelets | 2 (Blanc, Thé au lait) | 59 € | 11474115428689 |
+| La barre ondulée | barre-ondulee | 6 (15/25 kg × 3 coloris) | 159 / 229 € | 11474116444497 |
+| Le tapis | tapis | 3 (Beige, Blanc, Bleu menthe) | 89 € | 11474115461457 |
+| Le cercle | cercle | 1 | 39 € | 11474111693137 |
+| Les 3 bandes | bandes | 1 | 32 € | 11474111725905 |
+| La brique | brique | 1 | 29 € | 11474111758673 |
+| Le petit ballon | ballon | 1 | 25 € | 11474110677329 |
+
+À confirmer avant de passer en Actif : barre en kg ou en lb (le devis dit kg, l'étiquette photo dit 磅), sens de « lb » pour l'anneau, vraie photo du tapis, licences photos.
