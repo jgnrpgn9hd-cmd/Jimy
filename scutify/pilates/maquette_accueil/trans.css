@@ -14,3 +14,11 @@ body.vh-out{opacity:0;transition:opacity .28s ease}
  .mm.on .pn nav a:nth-child(2){animation-delay:.06s}.mm.on .pn nav a:nth-child(3){animation-delay:.12s}.mm.on .pn nav a:nth-child(4){animation-delay:.18s}
 }
 @keyframes vhMm{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+/* deux polices seulement : Instrument Serif (titres) et Jost (texte, menus, boutons) */
+:root{--mono:'Jost',sans-serif}
+.hd nav a,.ic .t,.ft .fth,.ft .bas,.btn,.lien,.fil,.lab,.acc summary,.mm .pt a,.fm label{letter-spacing:.12em}
+.hd nav a,.ic .t{font-weight:400;font-size:12px}
+button,input,select,textarea,.x{font-family:'Jost',sans-serif}
+/* pas de rouge : les messages d'erreur restent en chocolat */
+.err,.av .err,p.err{color:#5A3E2B!important;border-color:#C9A87C!important}

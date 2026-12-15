@@ -221,7 +221,7 @@ EXTRA = '''
 .av .ok2{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#287A80;margin-top:6px}
 .av .ok2 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4}
 .av .aide{display:block;font-size:12.5px;color:var(--doux);margin-top:6px}
-.av .err{color:#9B2C2C;font-size:14px}
+.av .err{color:#5A3E2B;font-size:14px}
 .av .ok3{background:var(--creme);color:var(--choco);padding:22px 24px;font-size:15px}
 .av .ecr{margin-top:30px;scroll-margin-top:100px}
 
@@ -327,7 +327,7 @@ PRODUITS = [
   dict(h='bracelets', nom='Les bracelets lestés', ph='vaure-piece-bracelets-blanc.webp', d='La paire, 450 g chacun', prix='59 €', type='acc', genre='ils',
        ey='Accessoire de Pilates', lead="Deux bracelets de 450 g à enrouler autour des poignets ou des chevilles. Vos mains restent libres.",
        img='vaure-piece-bracelets-{c}.webp', coloris=[('Blanc','#EEEAE2','blanc'),('Thé au lait','#A89482','thelait')],
-       car=[('Contenu','La paire'),('Poids','450 g chacun')]),
+       car=[('Contenu','La paire'),('Poids','450 g chacun'),('Coloris','Blanc, thé au lait')]),
   dict(h='barre', nom='La barre ondulée', ph='vaure-piece-barre-15kg-grisvert.webp', d='15 kg ou 25 kg, trois coloris', prix='159 €', prix_carte='À partir de 159 €', type='acc', genre='elle',
        ey='Accessoire de Pilates', lead="Une barre lestée à la forme ondulée, à tenir à deux mains. Deux poids, 15 kg et 25 kg, et trois coloris.",
        img='vaure-piece-barre-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('15 kg',159,'15kg'),('25 kg',229,'25kg')], tlab='Poids',
@@ -335,7 +335,7 @@ PRODUITS = [
   dict(h='tapis', nom='Le tapis', ph='vaure-piece-tapis-beige.webp', d="183 × 68 cm, 5 mm d'épaisseur", prix='89 €', type='acc', genre='il',
        ey='Accessoire de Pilates', lead="Un tapis de 183 × 68 cm et 5 mm d'épaisseur, pour les exercices au sol. Trois coloris.",
        img='vaure-piece-tapis-{c}.webp', coloris=[('Beige','#EDE4D8','beige'),('Blanc','#ECECEC','blanc'),('Bleu menthe','#94C1CB','menthe')],
-       car=[('Dimensions','183 × 68 cm'),('Épaisseur','5 mm')]),
+       car=[('Dimensions','183 × 68 cm'),('Épaisseur','5 mm'),('Coloris','Beige, blanc, bleu menthe')]),
 ]
 
 # Ordre d'affichage : les pièces lestées, puis le tapis, puis les bases
@@ -1014,7 +1014,7 @@ for _f in _g.glob('*.html'):
     if _f.startswith('rendu'): continue
     s=open(_f).read()
     s=_re.sub(r'<style id="epure">.*?</style>\n?','',s,flags=_re.S)
-    s=s.replace('family=Jost:wght@300;400;500&display','family=Jost:wght@300;400;500&family=DM+Mono:wght@400&display')
+    s=s.replace('family=Jost:wght@300;400;500&display','family=Jost:wght@300;400;500&display')
     s=s.replace('</head>','<style id="epure">'+EPURE+'</style>\n</head>',1)
     open(_f,'w').write(s)
 print('epure ok')

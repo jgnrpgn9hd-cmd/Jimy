@@ -1625,3 +1625,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Toutes les pages : fondu à l'ouverture et au changement de page, menu mobile animé, boutons qui s'enfoncent au clic (trans.css, trans.js). Mouvements coupés si « réduire les animations ».
 - FAQ corrigée : le tapis est vendu, le kit existe.
 - Tests : pages, recherche, avis, variantes, kit, liens (25, aucun mort), carrousel, tunnel de commande d/m, pas de défilement horizontal.
+
+## Cohérence totale couleurs, polices, caractéristiques (15/12/2026)
+- Deux polices seulement sur tout le site : Instrument Serif (titres) et Jost (texte, menus, boutons, pied de page). DM Mono et Arial supprimés (variable --mono = Jost, import Google Fonts retiré, aussi dans accueil.base.htm).
+- Plus aucun rouge : messages d'erreur en chocolat avec trait bois clair.
+- Contrôle automatique de toutes les pages : les seules couleurs hors palette sont les pastilles des vrais coloris produits (gris-vert, bleu menthe), gardées volontairement.
+- Caractéristiques : ajout des coloris des bracelets (blanc, thé au lait) et du tapis (beige, blanc, bleu menthe).

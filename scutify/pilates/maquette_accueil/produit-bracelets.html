@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 1000%22 role=%22img%22 aria-label=%22VAURE%22%3E%3Crect width=%221000%22 height=%221000%22 rx=%22220.0%22 fill=%22%231E1712%22/%3E%3Cg fill=%22%23FFFFFF%22%3E%3Crect x=%22389.6%22 y=%22270.0%22 width=%22257.6%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22467.9%22 width=%22180.3%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22665.8%22 width=%22257.6%22 height=%2264.2%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Deux bracelets de 450 g à enrouler autour des poignets ou des chevilles. Vos mains restent libres.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("mo")</script><style>
 :root{
   --neige:#FFFFFF;--beige:#F0E9E3;--creme:#F7F4F2;--choco:#473323;--bois:#A8865F;
@@ -448,7 +448,7 @@ h1,h2,h3{letter-spacing:0}
 .av .ok2{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#684B33;margin-top:6px}
 .av .ok2 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4}
 .av .aide{display:block;font-size:12.5px;color:var(--doux);margin-top:6px}
-.av .err{color:#9B2C2C;font-size:14px}
+.av .err{color:#5A3E2B;font-size:14px}
 .av .ok3{background:var(--creme);color:var(--choco);padding:22px 24px;font-size:15px}
 .av .ecr{margin-top:30px;scroll-margin-top:100px}
 
@@ -1135,6 +1135,14 @@ body.vh-out{opacity:0;transition:opacity .28s ease}
  .mm.on .pn nav a:nth-child(2){animation-delay:.06s}.mm.on .pn nav a:nth-child(3){animation-delay:.12s}.mm.on .pn nav a:nth-child(4){animation-delay:.18s}
 }
 @keyframes vhMm{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+/* deux polices seulement : Instrument Serif (titres) et Jost (texte, menus, boutons) */
+:root{--mono:'Jost',sans-serif}
+.hd nav a,.ic .t,.ft .fth,.ft .bas,.btn,.lien,.fil,.lab,.acc summary,.mm .pt a,.fm label{letter-spacing:.12em}
+.hd nav a,.ic .t{font-weight:400;font-size:12px}
+button,input,select,textarea,.x{font-family:'Jost',sans-serif}
+/* pas de rouge : les messages d'erreur restent en chocolat */
+.err,.av .err,p.err{color:#5A3E2B!important;border-color:#C9A87C!important}
 </style>
 </head>
 <body>
@@ -1177,7 +1185,7 @@ body.vh-out{opacity:0;transition:opacity .28s ease}
       <p class="ras1">Livraison suivie. Retour sous 30 jours.</p>
       <div class="acc">
         <details open><summary>Description</summary><div class="ct"><p>Deux bracelets de 450 g chacun, à enrouler autour des poignets ou des chevilles. Deux coloris : blanc ou thé au lait.</p><p>Ils ajoutent un peu de poids à des mouvements que vous faites déjà, comme les levées de jambe ou les cercles de bras. Vos mains restent libres.</p></div></details>
-        <details><summary>Caractéristiques</summary><div class="ct"><dl><dt>Contenu</dt><dd>La paire</dd><dt>Poids</dt><dd>450 g chacun</dd></dl></div></details>
+        <details><summary>Caractéristiques</summary><div class="ct"><dl><dt>Contenu</dt><dd>La paire</dd><dt>Poids</dt><dd>450 g chacun</dd><dt>Coloris</dt><dd>Blanc, thé au lait</dd></dl></div></details>
         <details><summary>Trois exercices pour commencer</summary><div class="ct"><ol class="ex1"><li><b>Levée de jambe sur le côté</b> Allongée sur le côté, un bracelet à chaque cheville. Montez la jambe du dessus en expirant, redescendez sans la poser. 12 fois de chaque côté.</li><li><b>Cercles de bras</b> Debout, un bracelet à chaque poignet, bras ouverts à hauteur d'épaules. Petits cercles vers l'avant, puis vers l'arrière. 15 fois dans chaque sens.</li><li><b>Pont, une jambe tendue</b> Sur le dos, genoux pliés, bracelets aux chevilles. Montez le bassin, tendez une jambe, reposez-la. 6 fois de chaque côté.</li></ol><p>Commencez toujours par un échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</p></div></details>
         <details><summary>Entretien</summary><div class="ct">Un chiffon humide suffit.</div></details>
         <details><summary>Livraison et retours</summary><div class="ct">Livraison suivie, en un seul colis. Vous avez 30 jours après réception pour changer d'avis. <a href="livraison.html" style="border-bottom:1px solid">En savoir plus</a></div></details>
