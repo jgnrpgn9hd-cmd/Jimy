@@ -1126,3 +1126,13 @@ s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+'</style>\n</h
 s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')
+
+# ---------- fin : pages intérieures alignées sur l'accueil (fin.css)
+import glob as _gl3
+for _f in _gl3.glob('*.html'):
+    if _f in ('verre.html','tapis.html','phrase.html'): continue
+    _s=open(_f).read()
+    _s=_re.sub(r'<style id="fin">.*?</style>\n?','',_s,flags=_re.S)
+    _s=_s.replace('</head>','<style id="fin">'+open('fin.css').read()+'</style>\n</head>',1)
+    open(_f,'w').write(_s)
+print('fin ok')
