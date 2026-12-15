@@ -1503,3 +1503,11 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - FAQ « Moins cher ailleurs, pourquoi VAURE ? » : réponse franche (« C'est vrai. ») avec seulement des faits : peu de pièces, coloris sobres, réponses avant et après l'achat, 30 jours pour renvoyer.
 - Collection : 4e carte du guide « Un peu plus de charge » ; conseil « Vous voulez plus de charge » ; compteur « 7 accessoires » (sans « vendus à l'unité », puisque poids et bracelets vont par paire) ; bas des cartes du guide alignés.
 - Shopify toujours déconnecté (nouvelle connexion demandée).
+
+## 15/12/2026 : ordre des produits, aide au choix, doublons retirés
+
+- `PRODUITS.sort(...)` juste après la liste : les produits avec prix d'abord, la gamme lestée du plus léger au plus lourd (bracelets, poids, anneau), puis les quatre de base. S'applique à la collection, au carrousel, au guide, à la recherche et à la page 404.
+- Fiches : champ `aide` affiché sous les cartes de taille (anneau : « Commencez par 5 lb » ; poids : « commencez par 1 kg… »). Classe `.aide-t` dans humain.css.
+- « Les autres essentiels » : les produits de la même gamme d'abord (`LEST`).
+- Ligne de caractéristiques : sans les doublons (coloris déjà en pastilles, niveaux/poids déjà en cartes). L'accordéon « Caractéristiques » garde tout.
+- Tests OK.

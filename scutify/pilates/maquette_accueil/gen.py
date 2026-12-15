@@ -315,17 +315,21 @@ PRODUITS = [
        car=[('Diamètre','25 cm'),('Inclus','Tube de gonflage')]),
   dict(h='anneau', nom="L'anneau", ph='vaure-piece-anneau-5lb-grisvert.webp', d='5 lb ou 8 lb, trois coloris', prix='99 €', prix_carte='À partir de 99 €', type='acc', genre='il',
        ey='Accessoire de Pilates', lead="Un anneau à tenir à deux mains pendant les exercices. Deux niveaux, 5 lb et 8 lb, et trois coloris.",
-       img='vaure-piece-anneau-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('5 lb',99,'5lb'),('8 lb',109,'8lb')], tlab='Niveau',
+       img='vaure-piece-anneau-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('5 lb',99,'5lb'),('8 lb',109,'8lb')], tlab='Niveau', aide="Première fois avec un anneau de ce type ? Commencez par 5 lb.",
        car=[('Niveaux','5 lb ou 8 lb'),('Coloris','Noir, gris-vert, beige')]),
   dict(h='poids', nom='Les poids', ph='vaure-piece-poids-1kg-beige.webp', d='La paire, 1 kg ou 1,5 kg chacun', prix='49 €', prix_carte='À partir de 49 €', type='acc', genre='ils',
        ey='Accessoire de Pilates', lead="Deux petits poids de même valeur, 1 kg ou 1,5 kg chacun, à tenir en main pendant les exercices de bras.",
-       img='vaure-piece-poids-{t}-{c}.webp', coloris=[('Beige', '#E4DDCB', 'beige'), ('Gris-vert', '#B5D3CF', 'grisvert'), ('Noir', '#1d1d1f', 'noir')], tailles=[('1 kg',49,'1kg'),('1,5 kg',55,'15kg')], tlab='Poids',
+       img='vaure-piece-poids-{t}-{c}.webp', coloris=[('Beige', '#E4DDCB', 'beige'), ('Gris-vert', '#B5D3CF', 'grisvert'), ('Noir', '#1d1d1f', 'noir')], tailles=[('1 kg',49,'1kg'),('1,5 kg',55,'15kg')], tlab='Poids', aide="En Pilates, on reste léger : commencez par 1 kg, passez à 1,5 kg quand le geste devient facile.",
        car=[('Contenu','La paire'),('Poids','1 kg ou 1,5 kg chacun')]),
   dict(h='bracelets', nom='Les bracelets lestés', ph='vaure-piece-bracelets-blanc.webp', d='La paire, 450 g chacun', prix='59 €', type='acc', genre='ils',
        ey='Accessoire de Pilates', lead="Deux bracelets de 450 g à enrouler autour des poignets ou des chevilles. Vos mains restent libres.",
        img='vaure-piece-bracelets-{c}.webp', coloris=[('Blanc','#EEEAE2','blanc'),('Thé au lait','#A89482','thelait')],
        car=[('Contenu','La paire'),('Poids','450 g chacun')]),
 ]
+
+# Les produits qui ont un prix passent en premier (ordre stable)
+PRODUITS.sort(key=lambda p: (p['prix'] is None, ['bracelets','poids','anneau'].index(p['h']) if p['h'] in ('bracelets','poids','anneau') else 0))
+LEST=('anneau','poids','bracelets')
 
 # Textes détaillés des fiches (usage général du Pilates, pas de caractéristique inventée)
 INFOS = {
@@ -553,7 +557,7 @@ page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus
 
 # ---------- fiches produits
 def fiche(p):
-    autres = ''.join(card(q, cls='pc rv') for q in PRODUITS if q['h']!=p['h'])
+    autres = ''.join(card(q, cls='pc rv') for q in sorted([q for q in PRODUITS if q['h']!=p['h']], key=lambda q: (q['h'] in LEST)!=(p['h'] in LEST)))
     dl = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k,v in p['car'])
     if p['h']=='planche':
         imgs=[('Rose','vaure-photo-piece-planche-rose.webp','#E7B9C3'),('Violet','vaure-photo-piece-planche-violet.webp','#8E7CC3'),('Noir','vaure-photo-piece-planche-noir.webp','#1d1d1f'),('','vaure-photo-planche-salon.webp','')]
@@ -568,7 +572,7 @@ def fiche(p):
     if len(imgs)>1:
         sw = '<div class="lab">Coloris : <b id="cn">'+imgs[0][0]+'</b></div><div class="sw">'+''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" data-n="{n}" style="background:{c}" aria-label="{n}"></button>' for i,(n,f,c) in enumerate(imgs) if c)+'</div>'
     if p.get('tailles'):
-        sw = f'<div class="lab">{p["tlab"]} : <b id="tn">{p["tailles"][0][0]}</b></div><div class="tl">'+''.join(f'<button type="button" class="{"on" if i==0 else ""}" data-t="{k}" data-n="{n}" data-p="{v}"><b>{n}</b><span>{v}&nbsp;€</span></button>' for i,(n,v,k) in enumerate(p['tailles']))+'</div>'+sw
+        sw = f'<div class="lab">{p["tlab"]} : <b id="tn">{p["tailles"][0][0]}</b></div><div class="tl">'+''.join(f'<button type="button" class="{"on" if i==0 else ""}" data-t="{k}" data-n="{n}" data-p="{v}"><b>{n}</b><span>{v}&nbsp;€</span></button>' for i,(n,v,k) in enumerate(p['tailles']))+'</div>'+(f'<p class="aide-t">{p["aide"]}</p>' if p.get('aide') else '')+sw
     if p['prix']:
         prix = f'<div class="px" id="pxv">{p["prix"]}</div><small>Un seul paiement, pas d\'abonnement.</small>'
         ach = '<div class="ach" id="ach" data-h="'+p['h']+'" data-n="'+p['nom'].replace('"','&quot;')+'" data-p="'+str((p['tailles'][0][1]) if p.get('tailles') else int(''.join(ch for ch in p['prix'] if ch.isdigit())))+'"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier, '+p['prix'].replace(' ','&nbsp;')+'</button></div>'
@@ -594,7 +598,7 @@ def fiche(p):
       <h1>{p["nom"]}.</h1>
       {prix}
       <p class="lead">{p["lead"]}</p>
-      <dl class="spx">{"".join("<div><dt>"+k+"</dt><dd>"+v+"</dd></div>" for k,v in p["car"])}</dl>
+      {(lambda L: '<dl class="spx">'+"".join("<div><dt>"+k+"</dt><dd>"+v+"</dd></div>" for k,v in L)+'</dl>' if L else '')([(k,v) for k,v in p["car"] if not (k=='Coloris' and p.get('coloris')) and not (p.get('tailles') and k in ('Niveaux','Poids'))])}
       {sw}
       {ach}
       <ul class="ras"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé, en une fois</li></ul>
