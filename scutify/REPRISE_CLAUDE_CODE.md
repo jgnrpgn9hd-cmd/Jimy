@@ -1418,3 +1418,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Accueil : titre d'ouverture sur deux lignes, nouveau texte dessous (les 4 accessoires « qu'un studio vous prête pendant le cours »), collection « Tout tient sur votre tapis. », avantages « La séance commence quand vous déroulez le tapis. ». Best-of : même ouverture, collection « Le reste, pièce par pièce. ».
 - Vidéo refaite (17 s) : première image = tapis vide + « Vous avez le tapis. », fin sur la même phrase. Scènes de prix retirées.
 - HOOKS_VAURE.md (section 0) et video_promo/A_LIRE.md à jour. Artifacts : principal v41, best-of v14.
+
+## 15/12/2026 : idées reprises d'une maquette vue sur Instagram (Aiheal)
+- Seulement les mécaniques, aucun texte, photo ni couleur reprise.
+- Accueil : nouvelle phrase centrée sous le bandeau, avec les 4 accessoires détourés glissés dans le texte en petites pastilles (« Le cercle se serre entre les genoux, la brique se glisse sous le bassin… »). Fichiers `phrase.html` + `nuit.css`.
+- Accueil : la FAQ passe sur fond bleu VAURE en dégradé, questions en cartes arrondies avec un rond +/−, et elle se prolonge dans le pied de page (la newsletter passe avant elle).
+- Toutes les pages : le nom VAURE en très grand, sur toute la largeur, dans le pied de page.
+- Injection en fin de gen.py (bloc « phrase illustrée, FAQ sombre, nom géant »). Tests OK. Artifact principal v42.

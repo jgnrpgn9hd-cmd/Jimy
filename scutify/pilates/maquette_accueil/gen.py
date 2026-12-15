@@ -872,3 +872,27 @@ s=s.replace('<style id="epure">','<style id="tapis">'+open('tapis.css').read()+'
 s=s.replace('</body>','<script id="tapisjs">'+open('tapis.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('tapis ok')
+
+# ---------- phrase illustrée, FAQ sombre, nom géant dans le pied
+NUIT=open('nuit.css').read()
+import glob as _gl
+for _f in _gl.glob('*.html'):
+    if _f.startswith('rendu') or _f in ('phrase.html','tapis.html','verre.html'): continue
+    s=open(_f).read()
+    s=_re.sub(r'<style id="nuit">.*?</style>\n?','',s,flags=_re.S)
+    s=_re.sub(r'<div class="geant".*?<!--/geant-->','',s,flags=_re.S)
+    s=s.replace('</head>','<style id="nuit">'+NUIT+'</style>\n</head>',1)
+    _m=_re.search(r'<svg class="lg".*?</svg>',s,flags=_re.S)
+    if _m and '<div class="bas">' in s:
+        _svg=_m.group(0).replace('class="lg"','aria-hidden="true"').replace(' role="img" aria-label="VAURE"','').replace('var(--logoE,#3FA3A9)','#5FB3B8')
+        s=s.replace('<div class="bas">','<div class="geant" aria-hidden="true">'+_svg+'</div><!--/geant-->\n  <div class="bas">',1)
+    if _f=='index.html':
+        s=_re.sub(r'<!--phr-->.*?<!--/phr-->\n?','',s,flags=_re.S)
+        _b=s.index('<section class="ess"')
+        s=s[:_b]+'<!--phr-->'+open('phrase.html').read().strip()+'<!--/phr-->\n'+s[_b:]
+        _nl=_re.search(r'<section class="nl">.*?</section>\n*',s,flags=_re.S)
+        if _nl and s.index('<section class="fq">')<_nl.start():
+            blk=_nl.group(0); s=s[:_nl.start()]+s[_nl.end():]
+            _q=s.index('<section class="fq">'); s=s[:_q]+blk+s[_q:]
+    open(_f,'w').write(s)
+print('nuit ok')

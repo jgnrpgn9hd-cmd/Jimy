@@ -1,0 +1,26 @@
+/* phrase centrée, petites photos glissées dans le texte */
+.phr{padding:120px 0 110px}
+.phr .ph1{max-width:21em;margin:0 auto;text-align:center;font-family:var(--serif);font-size:clamp(30px,3.4vw,50px);line-height:1.14;letter-spacing:-.012em;color:#6A8286}
+.phr .ph1 .f{color:var(--choco)}
+.phr .pil{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.12em;width:1.9em;height:.92em;border-radius:99px;background:var(--pale);overflow:hidden;margin:0 .06em}
+.phr .pil img{height:82%;width:auto;max-width:86%;object-fit:contain}
+@media (max-width:700px){.phr{padding:80px 0 70px}.phr .ph1{font-size:29px}}
+
+/* questions sur fond sombre, qui se prolonge dans le pied de page */
+.home .fq{background:linear-gradient(180deg,#1E5A69 0%,var(--choco) 100%);color:#fff;border:0;padding:120px 0 100px}
+.home .fq h2,.home .fq summary{color:#fff}
+.home .fq .in p{color:rgba(255,255,255,.72)}
+.home .fq .in a{color:#fff}
+.home .fq details,.home .fq details:first-child{border:1px solid rgba(255,255,255,.18)!important;border-radius:18px;background:rgba(255,255,255,.05);margin-bottom:10px;padding:0 24px;transition:background .3s}
+.home .fq details[open]{background:rgba(255,255,255,.1)}
+.home .fq details p{color:rgba(255,255,255,.78)}
+.home .fq summary:after{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);font-size:18px;line-height:1}
+.home .fq details[open] summary:after{content:"−"}
+.home .ft{border-radius:0;margin-top:0}
+
+/* le nom en très grand, coupé par les bords */
+.ft .geant{margin:70px 0 0 calc(50% - 50vw);width:100vw;display:flex;justify-content:center;overflow:hidden;color:#fff;pointer-events:none}
+.ft .geant svg{width:106vw;flex:0 0 106vw;height:auto;opacity:.92}
+.ft{overflow:hidden}
+.ft .geant svg+svg{display:none}
+@media (max-width:700px){.home .fq{padding:80px 0 70px}.home .fq details,.home .fq details:first-child{padding:0 18px}.home .fq summary{line-height:1.25}.ft .geant{margin-top:46px}}

@@ -812,6 +812,33 @@ section{border-color:var(--ligne)}
 .home .hero h1 em{display:block}
 @media (min-width:901px){.home .hero h1{font-size:clamp(56px,6.2vw,108px);max-width:none}}
 </style>
+<style id="nuit">/* phrase centrée, petites photos glissées dans le texte */
+.phr{padding:120px 0 110px}
+.phr .ph1{max-width:21em;margin:0 auto;text-align:center;font-family:var(--serif);font-size:clamp(30px,3.4vw,50px);line-height:1.14;letter-spacing:-.012em;color:#6A8286}
+.phr .ph1 .f{color:var(--choco)}
+.phr .pil{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.12em;width:1.9em;height:.92em;border-radius:99px;background:var(--pale);overflow:hidden;margin:0 .06em}
+.phr .pil img{height:82%;width:auto;max-width:86%;object-fit:contain}
+@media (max-width:700px){.phr{padding:80px 0 70px}.phr .ph1{font-size:29px}}
+
+/* questions sur fond sombre, qui se prolonge dans le pied de page */
+.home .fq{background:linear-gradient(180deg,#1E5A69 0%,var(--choco) 100%);color:#fff;border:0;padding:120px 0 100px}
+.home .fq h2,.home .fq summary{color:#fff}
+.home .fq .in p{color:rgba(255,255,255,.72)}
+.home .fq .in a{color:#fff}
+.home .fq details,.home .fq details:first-child{border:1px solid rgba(255,255,255,.18)!important;border-radius:18px;background:rgba(255,255,255,.05);margin-bottom:10px;padding:0 24px;transition:background .3s}
+.home .fq details[open]{background:rgba(255,255,255,.1)}
+.home .fq details p{color:rgba(255,255,255,.78)}
+.home .fq summary:after{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);font-size:18px;line-height:1}
+.home .fq details[open] summary:after{content:"−"}
+.home .ft{border-radius:0;margin-top:0}
+
+/* le nom en très grand, coupé par les bords */
+.ft .geant{margin:70px 0 0 calc(50% - 50vw);width:100vw;display:flex;justify-content:center;overflow:hidden;color:#fff;pointer-events:none}
+.ft .geant svg{width:106vw;flex:0 0 106vw;height:auto;opacity:.92}
+.ft{overflow:hidden}
+.ft .geant svg+svg{display:none}
+@media (max-width:700px){.home .fq{padding:80px 0 70px}.home .fq details,.home .fq details:first-child{padding:0 18px}.home .fq summary{line-height:1.25}.ft .geant{margin-top:46px}}
+</style>
 </head>
 <body>
 <header class="hd so"><div class="w">
@@ -849,6 +876,7 @@ section{border-color:var(--ligne)}
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  <div class="geant" aria-hidden="true"><svg aria-hidden="true" viewBox="-2 0 417.2 100"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="#5FB3B8"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><!--/geant-->
   <div class="bas"><span>© 2026 VAURE</span><span class="lgl"><span>Mentions légales</span><span>CGV</span><span>Confidentialité</span><span>Cookies</span></span></div>
 </div></footer>
 
