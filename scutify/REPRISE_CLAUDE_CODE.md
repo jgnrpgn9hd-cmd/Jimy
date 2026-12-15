@@ -1428,3 +1428,14 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Suite (« Reprend tout ») : sous la phrase illustrée, une rangée des 4 vraies mesures avec filets fins (38 cm, 3 bandes, 22,8 cm, 25 cm). « Trois gestes » passe en grande photo plein cadre avec une carte en verre posée dessus. Les 4 avantages deviennent des cartes claires en dégradé (2 × 2). Le chiffre 18 % passe sur une carte en dégradé bleu. Non repris car faux chez VAURE : chiffres gonflés, médecins, témoignages avec photo, formules d'abonnement. Tests OK. Artifact principal v43.
 - Best-of : phrase illustrée + rangée de mesures (nouvelle région « 10. PHRASE ILLUSTRÉE », section Shopify `vbo-phrase`), FAQ sur fond sombre en cartes arrondies. Les 4 détourés ajoutés au bundle. Artifact best-of v15. Accueil : la photo de « Trois gestes » occupe la gauche (60 %) avec un fondu vers le bleu nuit, la carte en verre à droite ; la silhouette se lit mieux. Artifact principal v44.
 - Page FAQ : les questions passent de petites capitales machine à des titres en serif dans des cartes claires arrondies, rond +/− comme sur l'accueil (règles `div.fq .acc` dans nuit.css). Artifact principal v45.
+
+## 15/12/2026 : le site s'ouvre à d'autres produits
+- La gamme va s'agrandir : tous les textes qui disaient « les 4 » ou listaient les 4 produits comme la gamme complète sont réécrits.
+  - Ouverture : « Les accessoires qu'un studio de Pilates vous prête pendant le cours, vendus un par un. Prenez seulement ce qui vous manque. »
+  - Titre du tapis : « Sur votre tapis, à taille réelle. » + bouton « Voir toute la collection ».
+  - FAQ (accueil, page FAQ, best-of) : « À l'unité, sans lot ni abonnement… ».
+  - Bloc panier vide : « Tous les accessoires, vendus à l'unité. ».
+  - Collection : nombre d'accessoires calculé depuis PRODUITS.
+- Shopify : la liste « Boutique » du pied de page boucle sur les produits de la boutique (8 max + « Toute la collection »).
+- Nouveau guide `scutify/pilates/AJOUTER_UN_PRODUIT.md`.
+- Artifacts : principal v46, best-of v16.

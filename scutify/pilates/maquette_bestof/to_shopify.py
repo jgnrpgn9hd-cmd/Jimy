@@ -107,6 +107,8 @@ h=re.sub(r'<form id="nlf">(.*?)</form>',lambda m:"{% form 'customer', id: 'nlf' 
 h=h.replace('<p class="ok" id="nlok">Merci, c\'est noté.</p>','{% if form.posted_successfully? %}<p class="ok" style="display:block">Merci, c\'est noté.</p>{% endif %}')
 h=h.replace('{% form \'customer\', id: \'nlf\' %}','{% form \'customer\', id: \'nlf\' %}').replace('{% endform %}</div>','{% if form.posted_successfully? %}<p class="ok" style="display:block">Merci, c\'est noté.</p>{% endif %}{% endform %}</div>',1) if False else h
 h=h.replace('{{LOGO}}',"{% render 'vbo-logo' %}")
+# liste Boutique du pied : les produits de la boutique, quel que soit leur nombre
+h=re.sub(r'<ul class="bq">.*?</ul>','<ul class="bq">{%- for p in collections.all.products limit: 8 -%}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{%- endfor -%}<li><a href="'+ALL+'">Toute la collection</a></li></ul>',h,flags=re.S)
 links={'Le cercle':ALL,'Les 3 bandes':ALL,'La brique':ALL,'Le petit ballon':ALL,'Suivre ma commande':PAGES['suivi'],'Livraison':PAGES['livraison'],'Retours':PAGES['retours'],'FAQ':PAGES['faq'],'Mon compte':'{{ routes.account_url }}','Notre histoire':PAGES['histoire'],'Le journal':'{{ routes.blogs_url }}','Utilisation et entretien':PAGES['entretien'],'Mentions légales':'/pages/mentions-legales','CGV':'/pages/cgv','Confidentialité':'{{ shop.privacy_policy.url | default: "/policies/privacy-policy" }}','Cookies':'{{ shop.privacy_policy.url | default: "/policies/privacy-policy" }}'}
 for k,v in links.items(): h=h.replace(f'<a href="#">{k}</a>',f'<a href="{v}">{k}</a>')
 h=h.replace('<a class="btn cl" href="#">Contact</a>',f'<a class="btn cl" href="{PAGES["contact"]}">Contact</a>')

@@ -18,3 +18,4 @@
   .tapis-note{text-align:left;max-width:420px}
 }
 @media (prefers-reduced-motion:reduce){.mo .tapis .it{opacity:1;transform:none;transition:none}}
+.tapis-tout{text-align:center;margin-top:34px}

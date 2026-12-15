@@ -501,7 +501,7 @@ page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus
 <main>
 <section class="ph1"><div class="w rv"><h1>La <em>collection.</em></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
 <div class="w">
-  <div class="flt"><span class="nbp">4 accessoires, vendus à l'unité</span><a class="lien" href="#guide">Le guide pour choisir</a></div>
+  <div class="flt"><span class="nbp">{len(PRODUITS)} accessoires, vendus à l'unité</span><a class="lien" href="#guide">Le guide pour choisir</a></div>
   <h2 class="vh">Les accessoires</h2>
   <div class="cgrid">{cards}</div>
 </div>
@@ -667,7 +667,7 @@ page('article.html',u[1],u[2],f'''
 <h2>4. Allez lentement</h2><p>En Pilates, on ne cherche pas la vitesse. Un mouvement lent et contrôlé fait davantage travailler qu'un mouvement rapide. Si c'est trop dur, prenez la version plus facile : c'est fait pour ça.</p>
 <h2>5. Cochez vos jours</h2><p>Notez chaque séance faite. Voir les jours cochés s'aligner donne envie de continuer. Vous en ratez une ? Vous reprenez le lendemain, sans culpabiliser.</p>
 <p><em>En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</em></p>
-<div class="enc"><div><b>La collection VAURE</b><p style="margin:4px 0 0;color:var(--doux);font-size:15px">Le cercle, les bandes, la brique et le petit ballon.</p></div><a class="btn" href="collection.html">Voir</a></div>
+<div class="enc"><div><b>La collection VAURE</b><p style="margin:4px 0 0;color:var(--doux);font-size:15px">Tous les accessoires, vendus à l'unité.</p></div><a class="btn" href="collection.html">Voir</a></div>
 </article></div>
 </main>''', on='jou')
 
@@ -743,7 +743,7 @@ txt('retours.html','Retours et remboursements','30 jours pour','changer d\'avis.
 
 # ---------- FAQ
 FAQ=[('Les accessoires',[
- ("Comment sont vendus les accessoires ?","À l'unité : le cercle, les 3 bandes, la brique et le petit ballon. Vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu : celui que vous avez déjà suffit."),
+ ("Comment sont vendus les accessoires ?","À l'unité, sans lot ni abonnement : vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu : celui que vous avez déjà suffit."),
  ("Combien coûtent-ils ?","Chaque accessoire est payé une seule fois, sans abonnement. Les prix seront affichés sur chaque fiche dès la sortie."),
  ("J'ai un petit appartement, j'ai la place ?","Oui : la place d'un tapis suffit, et tout se range dans un placard."),
  ("On trouve des accessoires moins chers ailleurs. Pourquoi VAURE ?","Nous avons choisi les accessoires d'un cours de Pilates au sol, un par un. Et nous répondons à vos questions avant et après l'achat.")]),
