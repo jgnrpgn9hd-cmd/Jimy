@@ -24,3 +24,36 @@
 .ft{overflow:hidden}
 .ft .geant svg+svg{display:none}
 @media (max-width:700px){.home .fq{padding:80px 0 70px}.home .fq details,.home .fq details:first-child{padding:0 18px}.home .fq summary{line-height:1.25}.ft .geant{margin-top:46px}}
+
+/* rangée de mesures, filets fins */
+.phr .mes{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1120px;margin:90px auto 0}
+.phr .mes div{border-top:1px solid var(--ligne);padding-top:20px}
+.phr .mes b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,58px);line-height:1;color:var(--choco);letter-spacing:-.02em}
+.phr .mes span{display:block;margin-top:14px;font-size:14px;color:var(--doux)}
+@media (max-width:700px){.phr .mes{grid-template-columns:1fr 1fr;gap:30px 18px;margin-top:60px}}
+
+/* trois gestes : grande photo, carte en verre posée dessus */
+.home .sg{display:flex;align-items:center;justify-content:flex-end;position:relative;min-height:880px;padding:90px max(20px,calc((100vw - 1320px)/2 + 40px));overflow:hidden;background:#0E2F37}
+.home .sg .ph{position:absolute;inset:0;transform:none!important;opacity:1!important}
+.home .sg .ph img{width:100%;height:100%;object-fit:cover;object-position:28% 30%}
+.home .sg .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,47,55,0) 25%,rgba(14,47,55,.72) 100%)}
+.home .sg .tx{position:relative;width:min(560px,100%);padding:52px 48px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.home .sg p{margin:20px 0 34px}
+@media (max-width:900px){
+  .home .sg{display:block;min-height:0;padding:0 0 60px}
+  .home .sg .ph{position:relative;inset:auto;aspect-ratio:4/5}
+  .home .sg .ph:after{background:linear-gradient(180deg,rgba(14,47,55,0) 55%,#0E2F37 100%)}
+  .home .sg .tx{width:auto;margin:-150px 16px 0;padding:34px 24px;background:rgba(14,47,55,.55)}
+}
+
+/* avantages : cartes claires en dégradé */
+.home .xp{background:var(--fond)}
+.home .xp ol{border:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.home .xp li{border:1px solid var(--ligne);border-radius:22px;padding:28px 26px 30px;background:linear-gradient(180deg,#FFFFFF 0%,#E9F3F4 100%)}
+.home .xp li b{font-size:24px;margin-bottom:10px}
+@media (max-width:900px){.home .xp ol{grid-template-columns:1fr}}
+
+/* le chiffre : carte en dégradé bleu */
+.home .ch .w{background:linear-gradient(120deg,#3F8287 0%,#256471 45%,#174E5C 100%);color:#fff;overflow:hidden}
+.home .ch .n,.home .ch p{color:#fff}
+.home .ch small{color:rgba(255,255,255,.8)}

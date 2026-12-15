@@ -1425,3 +1425,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Accueil : la FAQ passe sur fond bleu VAURE en dégradé, questions en cartes arrondies avec un rond +/−, et elle se prolonge dans le pied de page (la newsletter passe avant elle).
 - Toutes les pages : le nom VAURE en très grand, sur toute la largeur, dans le pied de page.
 - Injection en fin de gen.py (bloc « phrase illustrée, FAQ sombre, nom géant »). Tests OK. Artifact principal v42.
+- Suite (« Reprend tout ») : sous la phrase illustrée, une rangée des 4 vraies mesures avec filets fins (38 cm, 3 bandes, 22,8 cm, 25 cm). « Trois gestes » passe en grande photo plein cadre avec une carte en verre posée dessus. Les 4 avantages deviennent des cartes claires en dégradé (2 × 2). Le chiffre 18 % passe sur une carte en dégradé bleu. Non repris car faux chez VAURE : chiffres gonflés, médecins, témoignages avec photo, formules d'abonnement. Tests OK. Artifact principal v43.
