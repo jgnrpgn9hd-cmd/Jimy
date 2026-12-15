@@ -751,7 +751,7 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
     <div class="rv"><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
   <figure class="cit rv"><img src="{A}vaure-photo-cours-collectif-nb.webp" alt="Cours collectif en salle, en noir et blanc : une femme et des hommes accroupis, une barre au-dessus de la tête" loading="lazy"><blockquote>« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote></figure>
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-repos-sol.webp" alt="Femme allongée sur le côté, au repos sur le sol"></div>
-    <div class="rv"><h2>Pourquoi <em>VAURE.</em></h2><p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
+    <div class="rv"><h2>Pourquoi j'ai créé VAURE</h2><p>Pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
     <ul class="pr2"><li>Pas de promesse de silhouette : le Pilates travaille le tonus et la posture.</li><li>Les avis viennent de clientes qui ont commandé, et aucun compte à rebours ne vous presse.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul>
     <p style="margin-top:22px;font-family:var(--serif);font-size:22px;color:var(--choco)">Léo, fondateur de VAURE</p></div></div>
   <div class="rv" style="text-align:center"><h2>Commencez par <em>celui qui vous manque.</em></h2><p style="margin:16px auto 30px;color:var(--doux)">Les accessoires d'un cours de Pilates au sol, vendus à l'unité.</p><a class="btn" href="collection.html">Voir la collection</a></div>
@@ -802,7 +802,7 @@ page('panier.html','Panier','Votre panier VAURE.',f'''
 <div class="pvide" data-vide><p>Votre panier est vide pour le moment.</p><a class="btn" href="collection.html">Voir la collection</a></div>
 </main>
 <section class="cp col"><div class="w"><div class="top rv"><div><h2>Les autres <em>essentiels.</em></h2></div></div>
-<div class="grid">{''.join(card(q) for q in PRODUITS[:4])}</div></div></section>''')
+<div class="cgrid">{''.join(vcard(q) for q in PRODUITS[:4])}</div></div></section>''')
 
 # ---------- contact
 page('compte.html','Mon compte','Connectez-vous pour suivre vos commandes et vos colis.',f'''
@@ -924,7 +924,7 @@ page('faq.html','Questions fréquentes','Les réponses aux questions que l\'on s
 page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section class="ph1"><div class="w rv"><h1>Que <em>cherchez-vous ?</em></h1></div></section>
 <div class="w"><form class="sr" id="srf" action="recherche.html" role="search"><input type="search" name="q" id="srq" placeholder="Cercle, bandes, brique…" autocomplete="off" aria-label="Rechercher un accessoire"><button class="lien" style="background:none;border:0;color:var(--choco);cursor:pointer">Rechercher</button></form>
 <div class="sug2"><span>Suggestions</span><button type="button">Cercle</button><button type="button">Bandes</button><button type="button">Brique</button><button type="button">Ballon</button><button type="button">Débuter</button></div>
-<p class="nbr" id="srn" role="status">Les 5 accessoires VAURE</p>
+<p class="nbr" id="srn" role="status">Tous les accessoires VAURE</p>
 <h2 class="vh">Résultats</h2><div class="cgrid" id="srg">{''.join(card(p) for p in PRODUITS)}</div>
 <div class="srv" id="srv" hidden><p>Aucun accessoire ne correspond. Essayez un autre mot, ou <a href="contact.html">écrivez-nous</a> : quelqu'un de l'équipe vous répond.</p></div></div></main>
 <script>
@@ -933,7 +933,7 @@ var q=document.getElementById('srq'),n=document.getElementById('srn'),v=document
 function nm(t){{return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}}
 function kw(c){{var h=c.getAttribute('href');for(var k in K)if(h.indexOf(k)>=0||(k==='planche'&&h==='produit.html'))return K[k];return ''}}
 function f(){{var t=nm(q.value.trim()),k=0;cs.forEach(function(c){{var ok=!t||nm(kw(c)+' '+c.textContent).indexOf(t)>=0;c.hidden=!ok;if(ok)k++}});
-n.textContent=t?(k+(k>1?' résultats':' résultat')+' pour « '+q.value.trim()+' »'):'Les 5 accessoires VAURE';v.hidden=k>0;n.hidden=k===0}}
+n.textContent=t?(k+(k>1?' résultats':' résultat')+' pour « '+q.value.trim()+' »'):'Tous les accessoires VAURE';v.hidden=k>0;n.hidden=k===0}}
 var p=new URLSearchParams(location.search).get('q');if(p)q.value=p;f();
 q.addEventListener('input',f);document.getElementById('srf').addEventListener('submit',function(e){{e.preventDefault();f()}});
 document.querySelectorAll('.sug2 button').forEach(function(b){{b.onclick=function(){{q.value=b.textContent;f();q.focus()}}}});}})();
@@ -1172,27 +1172,42 @@ for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','briqu
 ACSLIDES=''.join(_SLD)
 _tous=[_P[h] for h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon') if h in _P]
 _n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix'}.get(len(PRODUITS),str(len(PRODUITS)))
-LUXE=f'''<section class="hero lx-h vh-h vh-sp" aria-label="Accueil">
+_FQ=[q for _,l in FAQ for q in l]
+_FQ=[q for q in _FQ if q[0].startswith(('Comment sont vendus','J\'ai un petit','Je suis débutante','Et si un accessoire'))][:4]
+def _ic(f,alt=''): return f'<span class="v3-in"><img src="{A}{f}" alt="{alt}"></span>'
+LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
   <div class="lx-hm"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" fetchpriority="high"></div>
-  <div class="lx-ht vh-ht">
-    <h1><span class="lx-l"><span>Le Pilates,</span></span><span class="lx-l"><span><em>chez vous</em></span></span></h1>
-    <p class="lx-ex">Les accessoires des cours de Pilates au sol, choisis un par un pour votre salon.</p>
-    <a class="vh-bt" href="collection.html">Découvrir la collection</a>
+  <div class="lx-ht v3-ht">
+    <h1><span class="lx-l"><span><em>Le Pilates,</em></span></span><span class="lx-l"><span>chez vous</span></span></h1>
   </div>
+  <p class="v3-sub lx-ex">Les accessoires des cours de Pilates au sol, choisis un par un pour votre salon.</p>
+  <ul class="v3-ch">
+    <li><b>{len(PRODUITS)}</b><span>accessoires, vendus un par un</span></li>
+    <li><b>30 j</b><span>pour changer d'avis</span></li>
+    <li><b>1</b><span>seul paiement, sans abonnement</span></li>
+  </ul>
+  <a class="v3-dec" href="collection.html">Découvrir la collection<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></i></a>
 </section>
 
-<section class="vh-ph" id="philosophie" aria-labelledby="vh-ph-t"><div class="lx-w">
-  <div class="lx-im vh-ph-a"><img data-px src="{A}vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer, dans un studio de Pilates lumineux" loading="lazy"></div>
-  <div class="vh-ph-t lx-r">
-    <h2 id="vh-ph-t">Un tapis, quelques accessoires, et le salon devient un studio.</h2>
-    <p>VAURE veut rendre le Pilates simple à pratiquer chez soi. Nous réunissons les accessoires d'un cours au sol, et nous les choisissons un par un : la tenue en main, le poids, la couleur.</p>
-    <p>Vous les gardez chez vous. La séance commence quand vous voulez.</p>
-    <a class="lx-lien" href="histoire.html">Notre histoire</a>
-  </div>
-  <div class="vh-ph-b lx-r" style="--d:.15s"><img src="{A}vaure-piece-tapis-beige.webp" alt="Le tapis VAURE beige, à moitié déroulé" loading="lazy"></div>
+<section class="v3-int" aria-label="VAURE en bref"><div class="lx-w">
+  <p class="v3-big lx-r">Le matériel des cours de Pilates {_ic('vaure-piece-anneau-5lb-grisvert.webp')} rangé chez vous, pour pratiquer {_ic('vaure-piece-tapis-menthe.webp')} à l'heure qui vous va.</p>
+  <ul class="v3-st">
+    <li class="lx-r"><b>{len(PRODUITS)}</b><span>Accessoires</span><small>Tapis, anneau, poids, bracelets, barre, cercle, bandes, brique, ballon.</small></li>
+    <li class="lx-r" style="--d:.08s"><b>{KIT_PRIX}&nbsp;€</b><span>Le kit complet</span><small>Une pièce de chaque, en beige ou en gris-vert.</small></li>
+    <li class="lx-r" style="--d:.16s"><b>30 jours</b><span>Pour changer d'avis</span><small>Après réception, sur tous les accessoires.</small></li>
+  </ul>
 </div></section>
 
-<section class="ac-sel vh-pr" id="collection" aria-labelledby="ac-sel-t"><div class="lx-w">
+<section class="v3-pq" aria-labelledby="v3-pq-t"><div class="lx-w">
+  <div class="v3-hd lx-r"><h2 id="v3-pq-t">Pourquoi VAURE</h2><p>On s'occupe du matériel. Vous n'avez plus qu'à dérouler le tapis.</p></div>
+  <div class="v3-g3">
+    <figure class="lx-r"><div class="v3-im"><img data-px src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div><figcaption><b>À votre heure</b><span>Pas de créneau à réserver, pas de trajet.</span></figcaption></figure>
+    <figure class="lx-r" style="--d:.08s"><div class="v3-im v3-pr"><img src="{A}vaure-kit-grisvert.webp" alt="Les accessoires VAURE rangés à plat, en gris-vert" loading="lazy"></div><figcaption><b>Le matériel des cours</b><span>Les pièces qu'on utilise en Pilates au sol.</span></figcaption></figure>
+    <figure class="lx-r" style="--d:.16s"><div class="v3-im"><img data-px src="{A}vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer" loading="lazy"></div><figcaption><b>Un seul paiement</b><span>Pas d'abonnement. Tout reste à vous.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="ac-sel v3-pr2" id="collection" aria-labelledby="ac-sel-t"><div class="lx-w">
   <div class="ac-hd ac-c lx-r"><h2 id="ac-sel-t">Nos produits</h2><p>Une pièce à la fois, ou le kit complet.</p><a class="ac-pill" href="collection.html">Tout voir</a></div>
   <div class="ac-car lx-r" role="region" aria-roledescription="carrousel" aria-label="Les produits">{ACSLIDES}
     <button class="ac-pv" type="button" aria-label="Produit précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1201,45 +1216,28 @@ LUXE=f'''<section class="hero lx-h vh-h vh-sp" aria-label="Accueil">
   </div>
 </div></section>
 
-<section class="vh-ex" aria-labelledby="vh-ex-t"><div class="lx-w">
-  <h2 id="vh-ex-t" class="vh-sr">L'expérience</h2>
-  <article class="vh-pi lx-r">
-    <div class="lx-im"><img data-px src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis, le bras levé" loading="lazy"></div>
-    <div class="vh-pt"><h3>Mouvement</h3><p>Des gestes lents et précis. Le cercle, les bandes et l'anneau ajoutent juste ce qu'il faut de résistance.</p></div>
-  </article>
-  <article class="vh-pi lx-r">
-    <div class="lx-im"><img data-px src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div>
-    <div class="vh-pt"><h3>Équilibre</h3><p>On cherche la bonne position, du bassin aux épaules. La brique et le petit ballon aident à la trouver.</p></div>
-  </article>
-  <article class="vh-pi lx-r">
-    <div class="lx-im"><img data-px src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras, dehors" loading="lazy"></div>
-    <div class="vh-pt"><h3>Bien-être</h3><p>Un moment à vous, sur votre tapis. Sans trajet, sans horaire, sans abonnement.</p></div>
-  </article>
-</div></section>
-
-<section class="vh-un" aria-labelledby="vh-un-t"><div class="lx-w">
-  <div class="vh-un-g">
-    <div class="lx-im vh-u1"><img data-px src="{A}vaure-photo-tapis-roules.webp" alt="Tapis couleur chocolat roulés les uns contre les autres" loading="lazy"></div>
-    <div class="vh-u2 lx-r"><h2 id="vh-un-t">Beige, crème, chocolat.</h2><p>Des couleurs qui restent belles dans le salon quand la séance est finie.</p></div>
-    <div class="vh-u3 lx-im"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg" aria-hidden="true"><source src="media/vaure-studio.mp4" type="video/mp4"></video></div>
-    <div class="vh-u4 lx-im"><img src="{A}vaure-kit-beige.webp" alt="Le kit VAURE beige : tapis, anneau, poids, bracelets, barre, cercle, bandes, brique et ballon" loading="lazy"></div>
-    <div class="vh-u5 lx-r"><p>Le kit réunit une pièce de chaque. Neuf accessoires, en beige ou en gris-vert.</p><a class="lx-lien" href="produit-kit.html">Voir le kit, {KIT_PRIX}&nbsp;€</a></div>
+<section class="v3-cm" aria-labelledby="v3-cm-t"><div class="lx-w">
+  <div class="v3-hd v3-c lx-r"><h2 id="v3-cm-t">De la commande à la séance</h2><p>Trois moments, et le salon devient un studio.</p></div>
+  <div class="v3-zz">
+    <div class="v3-sp lx-r"><div class="v3-tx"><h3>Vous choisissez</h3><p>Le poids et la couleur. Une pièce, ou le kit.</p></div><div class="v3-si"><img src="{A}vaure-piece-anneau-8lb-beige.webp" alt="" loading="lazy"></div></div>
+    <div class="v3-sp lx-r"><div class="v3-tx"><h3>Vous recevez</h3><p>Livraison suivie, en un seul colis. Retour possible pendant 30 jours.</p></div><div class="v3-si"><img src="{A}vaure-photo-piece-cercle.webp" alt="" loading="lazy"></div></div>
+    <div class="v3-sp lx-r"><div class="v3-tx"><h3>Vous déroulez le tapis</h3><p>La séance commence. Chez vous, quand vous voulez.</p></div><div class="v3-si"><img src="{A}vaure-piece-tapis-menthe.webp" alt="" loading="lazy"></div></div>
   </div>
+  <p class="v3-c lx-r"><a class="ac-pill v3-dk" href="collection.html">Voir la collection</a></p>
 </div></section>
 
-<section class="vh-pq" aria-labelledby="vh-pq-t"><div class="lx-w">
-  <h2 id="vh-pq-t" class="lx-r">Pourquoi VAURE</h2>
-  <ul class="vh-pq-l">
-    <li class="lx-r"><b>À l'unité</b><span>Vous prenez seulement ce qui vous manque.</span></li>
-    <li class="lx-r" style="--d:.08s"><b>Un seul paiement</b><span>Pas d'abonnement. Tout reste à vous.</span></li>
-    <li class="lx-r" style="--d:.16s"><b>Livraison suivie</b><span>En un seul colis, avec un numéro de suivi.</span></li>
-    <li class="lx-r" style="--d:.24s"><b>30 jours</b><span>Pour changer d'avis après réception.</span></li>
-  </ul>
-</div></section>
-
-<section class="vh-av" aria-labelledby="vh-av-t"><div class="lx-w lx-r">
-  <h2 id="vh-av-t">Vos avis</h2>
-  <p>La boutique ouvre bientôt. Les avis des clientes qui ont commandé s'afficheront ici, tous, sans modification.</p>
+<section class="v3-ex" aria-labelledby="v3-ex-t"><div class="lx-w">
+  <h2 id="v3-ex-t" class="lx-r">L'expérience VAURE</h2>
+  <div class="v3-cards">
+    <article class="lx-r"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis" loading="lazy"><div><h3>Mouvement</h3><p>Des gestes lents et précis. Le cercle, les bandes et l'anneau ajoutent juste ce qu'il faut de résistance.</p></div></article>
+    <article class="lx-r" style="--d:.08s"><img src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"><div><h3>Équilibre</h3><p>On cherche la bonne position, du bassin aux épaules. La brique et le petit ballon aident à la trouver.</p></div></article>
+    <article class="lx-r" style="--d:.16s"><img src="{A}vaure-photo-tapis-roules.webp" alt="Tapis roulés les uns contre les autres" loading="lazy"><div><h3>Bien-être</h3><p>Un moment à vous, sur votre tapis. Sans trajet, sans horaire, sans abonnement.</p></div></article>
+  </div>
+  <div class="v3-fq">
+    <div class="v3-fq-h lx-r"><h2>Vos questions</h2><a class="ac-pill v3-cl" href="faq.html">Toutes les réponses</a></div>
+    <div class="v3-fq-l lx-r">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in _FQ)}</div>
+  </div>
+  <p class="v3-av lx-r">Vos avis : la boutique ouvre bientôt. Les avis des clientes qui ont commandé s'afficheront ici, tous, sans modification.</p>
 </div></section>
 
 <section class="lx-nl" aria-labelledby="lx-nl-t"><div class="lx-w">
@@ -1253,7 +1251,7 @@ LUXE=f'''<section class="hero lx-h vh-h vh-sp" aria-label="Accueil">
 '''
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
-s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+'</style>\n</head>',1)
+s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('v3.css').read()+'</style>\n</head>',1)
 s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')

@@ -22,3 +22,12 @@ body.vh-out{opacity:0;transition:opacity .28s ease}
 button,input,select,textarea,.x{font-family:'Jost',sans-serif}
 /* pas de rouge : les messages d'erreur restent en chocolat */
 .err,.av .err,p.err{color:#174E5C!important;border-color:#5E9EA3!important}
+
+/* une seule règle partout : coins doux, boutons en pilule (comme les références) */
+.btn,.vh-bt,.ac-pill,.nl button,.fm .btn,.cmd-f .btn{border-radius:999px!important}
+main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.cmd-r,.pa .it img{border-radius:16px}
+.ft{border-radius:28px 28px 0 0}
+.ga .mn,.ga .mn img,.ga .th button,.ga .th img,.kit-im,.kit-im img,.kl img,.v3-si,.pc .im{border-radius:16px;overflow:hidden}
+.tl button,.qt,.sw button{border-radius:999px!important}
+.fm input,.fm textarea,.fm select,.cmd-f input,.cmd-f select{border-radius:12px}
+.acc,.v3-fq-l{border-radius:0}

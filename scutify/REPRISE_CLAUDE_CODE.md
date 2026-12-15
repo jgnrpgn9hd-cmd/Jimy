@@ -1640,3 +1640,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 ## Nouvelle ouverture de l'accueil (15/12/2026)
 - L'utilisateur n'aimait pas la photo du studio en plein écran (floue, chargée). Ouverture partagée : à gauche le titre « Le Pilates, chez vous » en bleu sur fond clair, à droite la photo dos-etire en grand (nette, 1206×1799). Sur iPhone : photo en haut (50 % de l'écran), titre et bouton visibles sans défiler.
 - Échange des photos pour garder chaque photo une seule fois : studio-coach passe dans « Philosophie », allongee-blanc dans « Équilibre ».
+
+## Accueil v3 sur le modèle des références Instagram (15/12/2026)
+- Références envoyées : site de location de yacht, Aiheal, Movara. On reprend la mécanique, pas les textes ni les images : grande carte d'ouverture arrondie, pastilles en verre avec chiffres vrais (9 accessoires, 30 jours, 1 paiement), bouton « Découvrir la collection » en encoche, grande phrase avec petites images dans le texte, chiffres sous filet (9, 580 €, 30 jours), trois cartes photo arrondies, carrousel produits sur carte bleu pâle, étapes en zigzag reliées par une ligne, bloc bleu nuit avec trois grandes cartes (Mouvement, Équilibre, Bien-être) puis les questions en accordéon, nom géant dans le pied de page.
+- Ouverture ordinateur : photo dos-etire sur la moitié droite, fondu bleu vers le texte. iPhone : photo plein cadre, pastilles en ligne.
+- Tout le site suit la même règle : coins doux (16 à 22 px) sur photos et cartes, boutons et choix de taille en pilule. Le nom géant du pied de page est remis.
+- Fichier v3.css (accueil) ; trans.css (règles communes). Sauvegarde de la version d'avant dans le bloc-notes de session.
+- Notre histoire : titre « Pourquoi j'ai créé VAURE » (évite le doublon avec l'accueil). Recherche : « Tous les accessoires VAURE » au lieu de « Les 5 ». Panier : suggestions avec les nouvelles cartes.
