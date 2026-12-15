@@ -802,6 +802,11 @@ section{border-color:var(--ligne)}
   .col .top .gl{display:table;margin:12px auto 0}
 }
 @media (max-width:600px){.cgrid .pc .pr:after{display:none}}
+/* formulaires : champs encadrés, étiquettes machine */
+.fm label{font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.fm input,.fm textarea,.fm select{font-family:var(--sans);font-size:16px;letter-spacing:0;border:1px solid var(--ligne);border-radius:14px;background:#fff;padding:14px 16px;transition:border-color .3s,box-shadow .3s}
+.fm input:focus,.fm textarea:focus,.fm select:focus{border-color:var(--choco);box-shadow:0 0 0 3px rgba(23,78,92,.08)}
+.fm .btn{font-family:var(--mono)}
 </style>
 </head>
 <body>

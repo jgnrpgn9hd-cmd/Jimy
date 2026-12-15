@@ -1411,3 +1411,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Textes hors des zones couvertes par l'interface Instagram/TikTok. Couverture `apercu_reel_collection.jpg`. Notice et légende dans `video_promo/A_LIRE.md` ; HOOKS_VAURE.md mis à jour.
 - Téléphone : icône « compte » retirée de l'en-tête (elle reste dans le menu), lien « Lire le guide pour choisir » sur sa propre ligne sous le texte de la collection. Artifact principal v38.
 - motion.js : le découpage des titres en mots ne coupe plus sur les espaces insécables (« 22 h » se coupait en fin de ligne). Collection sur téléphone : « Voir la fiche » retiré des petites cartes (la carte entière est un lien).
+- Formulaires (contact, compte, avis) : champs encadrés arrondis au lieu d'un trait bas arrondi, étiquettes en DM Mono, contour bleu au focus. Artifact principal v40.
