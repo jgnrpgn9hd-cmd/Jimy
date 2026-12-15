@@ -342,6 +342,14 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -571,6 +579,22 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1808,6 +1832,30 @@ body.home{background:#fff}
  .vh-pq-l b{font-size:24px}
  .vh-av{padding:80px 0 20px}
 }
+
+/* ouverture partagée : texte sur fond clair, grande photo verticale à droite */
+.hero.lx-h.vh-sp{background:var(--vh-creme)}
+.vh-sp .lx-hm{left:auto;width:50%;}
+.vh-sp .lx-hm:after{display:none}
+.vh-sp .lx-hm img{object-position:60% 50%}
+.vh-sp .vh-ht{top:50%;bottom:auto;transform:translateY(-42%);max-width:calc(50% - 80px)}
+.hero.lx-h.vh-sp h1{color:var(--vh-choco);font-size:clamp(58px,6.8vw,118px)}
+.vh-sp .lx-ex{color:var(--vh-doux)}
+.lx-h .vh-sp .vh-ht a.vh-bt,.vh-sp .vh-ht a.vh-bt{background:var(--vh-choco);color:#fff}
+.vh-sp .vh-ht a.vh-bt:hover{background:#0f3540}
+.home:has(.vh-sp) .hd:not(.fx),.home:has(.vh-sp) .hd:not(.fx) .ic,.home:has(.vh-sp) .hd:not(.fx) a{color:var(--vh-choco);text-shadow:none}
+@media (max-width:900px){
+ .hero.lx-h.vh-sp{height:auto;min-height:0;padding-top:72px}
+ .vh-sp .lx-hm{position:relative;width:auto;height:64vh;height:64svh;margin:0 12px}
+ .vh-sp .vh-ht{position:relative;left:auto;right:auto;top:auto;transform:none;max-width:none;padding:34px 22px 46px}
+ .hero.lx-h.vh-sp h1{font-size:clamp(50px,14vw,72px)}
+ .vh-sp .lx-ex{max-width:none}
+}
+.hero.lx-h.vh-sp h1 em,.hero.lx-h.vh-sp h1 span{color:var(--vh-choco)}
+.hero.lx-h.vh-sp .vh-ht .lx-ex{color:var(--vh-doux)}
+.vh-sp .lx-hm img{object-position:50% 30%}
+@media (min-width:901px){.home:has(.vh-sp) .hd:not(.fx) .ic,.home:has(.vh-sp) .hd:not(.fx) .ic a,.home:has(.vh-sp) .hd:not(.fx) .ic button{color:#fff}}
+@media (max-width:900px){.vh-sp .lx-hm{height:50vh;height:50svh}.vh-sp .vh-ht{padding:26px 22px 40px}.vh-sp .vh-ht a.vh-bt{margin-top:22px}.vh-sp .lx-ex{margin-top:12px}}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -2027,8 +2075,8 @@ button,input,select,textarea,.x{font-family:'Jost',sans-serif}
   <footer data-pied><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="commande.html">Commander</a><a class="lien pa-vp" href="panier.html">Voir le panier</a><ul class="rass"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Sans abonnement</li></ul></footer>
 </div></div>
 
-<section class="hero lx-h vh-h" aria-label="Accueil">
-  <div class="lx-hm"><img src="../shopify/assets/vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer, dans un studio de Pilates lumineux" fetchpriority="high"></div>
+<section class="hero lx-h vh-h vh-sp" aria-label="Accueil">
+  <div class="lx-hm"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" fetchpriority="high"></div>
   <div class="lx-ht vh-ht">
     <h1><span class="lx-l"><span>Le Pilates,</span></span><span class="lx-l"><span><em>chez vous</em></span></span></h1>
     <p class="lx-ex">Les accessoires des cours de Pilates au sol, choisis un par un pour votre salon.</p>
@@ -2037,7 +2085,7 @@ button,input,select,textarea,.x{font-family:'Jost',sans-serif}
 </section>
 
 <section class="vh-ph" id="philosophie" aria-labelledby="vh-ph-t"><div class="lx-w">
-  <div class="lx-im vh-ph-a"><img data-px src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div>
+  <div class="lx-im vh-ph-a"><img data-px src="../shopify/assets/vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer, dans un studio de Pilates lumineux" loading="lazy"></div>
   <div class="vh-ph-t lx-r">
     <h2 id="vh-ph-t">Un tapis, quelques accessoires, et le salon devient un studio.</h2>
     <p>VAURE veut rendre le Pilates simple à pratiquer chez soi. Nous réunissons les accessoires d'un cours au sol, et nous les choisissons un par un : la tenue en main, le poids, la couleur.</p>
@@ -2063,7 +2111,7 @@ button,input,select,textarea,.x{font-family:'Jost',sans-serif}
     <div class="vh-pt"><h3>Mouvement</h3><p>Des gestes lents et précis. Le cercle, les bandes et l'anneau ajoutent juste ce qu'il faut de résistance.</p></div>
   </article>
   <article class="vh-pi lx-r">
-    <div class="lx-im"><img data-px src="../shopify/assets/vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" loading="lazy"></div>
+    <div class="lx-im"><img data-px src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div>
     <div class="vh-pt"><h3>Équilibre</h3><p>On cherche la bonne position, du bassin aux épaules. La brique et le petit ballon aident à la trouver.</p></div>
   </article>
   <article class="vh-pi lx-r">
@@ -2112,6 +2160,10 @@ button,input,select,textarea,.x{font-family:'Jost',sans-serif}
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
+  
   
   
   

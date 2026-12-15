@@ -1172,8 +1172,8 @@ for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','briqu
 ACSLIDES=''.join(_SLD)
 _tous=[_P[h] for h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon') if h in _P]
 _n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix'}.get(len(PRODUITS),str(len(PRODUITS)))
-LUXE=f'''<section class="hero lx-h vh-h" aria-label="Accueil">
-  <div class="lx-hm"><img src="{A}vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer, dans un studio de Pilates lumineux" fetchpriority="high"></div>
+LUXE=f'''<section class="hero lx-h vh-h vh-sp" aria-label="Accueil">
+  <div class="lx-hm"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" fetchpriority="high"></div>
   <div class="lx-ht vh-ht">
     <h1><span class="lx-l"><span>Le Pilates,</span></span><span class="lx-l"><span><em>chez vous</em></span></span></h1>
     <p class="lx-ex">Les accessoires des cours de Pilates au sol, choisis un par un pour votre salon.</p>
@@ -1182,7 +1182,7 @@ LUXE=f'''<section class="hero lx-h vh-h" aria-label="Accueil">
 </section>
 
 <section class="vh-ph" id="philosophie" aria-labelledby="vh-ph-t"><div class="lx-w">
-  <div class="lx-im vh-ph-a"><img data-px src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div>
+  <div class="lx-im vh-ph-a"><img data-px src="{A}vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer, dans un studio de Pilates lumineux" loading="lazy"></div>
   <div class="vh-ph-t lx-r">
     <h2 id="vh-ph-t">Un tapis, quelques accessoires, et le salon devient un studio.</h2>
     <p>VAURE veut rendre le Pilates simple à pratiquer chez soi. Nous réunissons les accessoires d'un cours au sol, et nous les choisissons un par un : la tenue en main, le poids, la couleur.</p>
@@ -1208,7 +1208,7 @@ LUXE=f'''<section class="hero lx-h vh-h" aria-label="Accueil">
     <div class="vh-pt"><h3>Mouvement</h3><p>Des gestes lents et précis. Le cercle, les bandes et l'anneau ajoutent juste ce qu'il faut de résistance.</p></div>
   </article>
   <article class="vh-pi lx-r">
-    <div class="lx-im"><img data-px src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" loading="lazy"></div>
+    <div class="lx-im"><img data-px src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div>
     <div class="vh-pt"><h3>Équilibre</h3><p>On cherche la bonne position, du bassin aux épaules. La brique et le petit ballon aident à la trouver.</p></div>
   </article>
   <article class="vh-pi lx-r">

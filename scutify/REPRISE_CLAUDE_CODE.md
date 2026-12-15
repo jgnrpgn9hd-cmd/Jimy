@@ -1636,3 +1636,7 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - La palette chocolat est désactivée (bloc gardé dans gen.py sous « if False », réactivable). Couleurs revenues : encre #163F49, bleu #174E5C, bleu clair #5E9EA3, tuile #F1F3F2, beige bleuté #E3EDEE, blanc.
 - vh.css, trans.css, mini.css (commande) et les pastilles « exemple » de compte repassés dans ces bleus.
 - On garde tout le reste : accueil en 9 sections, deux polices (Instrument Serif, Jost), pas de rouge, tunnel de commande, pas de faux avis, coloris dans les caractéristiques.
+
+## Nouvelle ouverture de l'accueil (15/12/2026)
+- L'utilisateur n'aimait pas la photo du studio en plein écran (floue, chargée). Ouverture partagée : à gauche le titre « Le Pilates, chez vous » en bleu sur fond clair, à droite la photo dos-etire en grand (nette, 1206×1799). Sur iPhone : photo en haut (50 % de l'écran), titre et bouton visibles sans défiler.
+- Échange des photos pour garder chaque photo une seule fois : studio-coach passe dans « Philosophie », allongee-blanc dans « Équilibre ».
