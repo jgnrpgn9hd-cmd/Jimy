@@ -1404,3 +1404,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - `emails/emails_vaure.md` réécrit : « vous », signé Léo, 4 accessoires à l'unité, plus de kit 8 pièces ni de défi 30 jours. E-mails : bienvenue (lettre du site), J-3, jour J (prix en [CROCHETS]), « Une idée de séance » (exemple avec l'exercice déjà publié sur la fiche du cercle), demande d'avis à 14 jours. Liens Shopify inconnus laissés en [CROCHETS].
 - `emails/email_bienvenue.html` refait : fond blanc, #174E5C, bouton pilule, logo PNG `vaure_logo_email.png` (le SVG ne s'affiche pas dans Gmail). Aperçus `email_bienvenue.png` et `email_bienvenue_telephone.png`. Ancienne version gardée dans le scratchpad.
 - `video_promo/A_LIRE.md` : les teasers sont périmés (« tu », défi 30 jours), à ne pas publier.
+
+## 15/12/2026 : nouvelle vidéo verticale
+- `video_promo/vaure_reel_collection.mp4` (1080 × 1920, 21 s, sans son), fabriquée depuis `video_promo/promo3.html` image par image (Playwright + ffmpeg, script scratchpad `rv.js`). Accroches n° 1 et 2, tapis à l'échelle, gros plan sur chaque accessoire avec sa vraie mesure, « Vendus à l'unité », logo.
+- Seulement les photos produits détourées + texte : aucune photo d'ambiance (origines mélangées, certaines générées par IA).
+- Textes hors des zones couvertes par l'interface Instagram/TikTok. Couverture `apercu_reel_collection.jpg`. Notice et légende dans `video_promo/A_LIRE.md` ; HOOKS_VAURE.md mis à jour.

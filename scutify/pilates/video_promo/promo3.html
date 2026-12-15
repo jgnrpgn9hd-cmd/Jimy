@@ -1,0 +1,77 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<title>VAURE, vidéo verticale</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400&family=DM+Mono:wght@400&display=block" rel="stylesheet">
+<style>
+:root{--c:#174E5C;--t:#1D3A42;--d:#4F666B;--mat:#DCEBEC}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+body{position:relative;font-family:Jost,sans-serif;color:var(--t)}
+.L{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity}
+.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--d)}
+.serif{font-family:'Instrument Serif',serif;color:var(--c);line-height:.98;letter-spacing:-.02em}
+.serif em{font-style:italic}
+.w{display:inline-block;will-change:transform,opacity}
+#mat{position:absolute;left:330px;top:330px;width:420px;height:1260px;border-radius:26px;background:var(--mat);box-shadow:0 5px 0 #C2D9DA;overflow:visible}
+#mat:before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .66 0 0 0 0 .67 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.it{position:absolute;display:flex;flex-direction:column;align-items:center}
+.it img{display:block;width:100%;filter:drop-shadow(0 14px 16px rgba(23,78,92,.25))}
+.it b{font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;color:var(--c);margin-top:14px;white-space:nowrap;line-height:1}
+.it small{font-family:'DM Mono',monospace;font-size:21px;letter-spacing:.06em;text-transform:uppercase;color:var(--d);margin-top:8px;white-space:nowrap}
+#logo{position:absolute;left:50%;top:760px;width:520px;margin-left:-260px;color:var(--c)}
+#logo svg{width:100%;height:auto;display:block}
+.sl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.sl .pn{position:absolute;left:110px;top:400px;width:860px;height:860px;border-radius:44px;background:#F3F8F8;display:flex;align-items:center;justify-content:center}
+.sl .pn img{width:74%;filter:drop-shadow(0 30px 30px rgba(23,78,92,.22))}
+.sl .nm{position:absolute;left:0;right:0;top:1320px;text-align:center;font-family:'Instrument Serif',serif;font-size:120px;color:var(--c);line-height:1;letter-spacing:-.02em}
+.sl .ms{position:absolute;left:0;right:0;top:1470px;text-align:center;font-family:'DM Mono',monospace;font-size:30px;letter-spacing:.08em;text-transform:uppercase;color:var(--d)}
+</style></head><body>
+
+<div class="L mono" id="a1" style="top:700px;font-size:30px">Une séance de Pilates en studio</div>
+<div class="L serif" id="a2" style="top:780px;font-size:190px"><span class="w">25</span> <span class="w">à</span> <span class="w">35&nbsp;€.</span></div>
+
+<div class="L serif" id="b1" style="top:640px;font-size:104px"><span class="w">Le</span> <span class="w">studio</span> <span class="w">se</span> <span class="w">paie</span><br><span class="w">à</span> <span class="w">chaque</span> <span class="w">séance.</span></div>
+<div class="L serif" id="b2" style="top:1010px;font-size:104px"><em><span class="w">Le</span> <span class="w">matériel,</span><br><span class="w">une</span> <span class="w">seule</span> <span class="w">fois.</span></em></div>
+
+<div class="L serif" id="c1" style="top:190px;font-size:92px"><span class="w">Sur</span> <span class="w">la</span> <span class="w">place</span> <span class="w">d'un</span> <span class="w"><em>tapis.</em></span></div>
+<div id="mat">
+  <div class="it" id="i1" style="left:22px;top:56px;width:289px"><img src="../shopify/assets/vaure-tapis-cercle.webp" alt=""><b>Le cercle</b><small>38 cm</small></div>
+  <div class="it" id="i2" style="left:190px;top:360px;width:207px"><img src="../shopify/assets/vaure-tapis-bandes.webp" alt=""><b>Les 3 bandes</b><small>3 résistances</small></div>
+  <div class="it" id="i3" style="left:30px;top:640px;width:179px"><img src="../shopify/assets/vaure-tapis-brique.webp" alt=""><b>La brique</b><small>180 g</small></div>
+  <div class="it" id="i4" style="left:212px;top:900px;width:172px"><img src="../shopify/assets/vaure-tapis-ballon.webp" alt=""><b>Le petit ballon</b><small>25 cm</small></div>
+</div>
+<div class="L mono" id="c2" style="top:1630px;font-size:22px">Votre tapis, 183 × 61 cm.<br>Cercle, brique et ballon à l'échelle.</div>
+
+<div class="sl" id="s1"><div class="pn"><img src="../shopify/assets/vaure-tapis-cercle.webp" alt=""></div><div class="nm">Le cercle</div><div class="ms">38 cm, deux poignées</div></div>
+<div class="sl" id="s2"><div class="pn"><img src="../shopify/assets/vaure-tapis-bandes.webp" alt=""></div><div class="nm">Les 3 bandes</div><div class="ms">Légère, moyenne, forte</div></div>
+<div class="sl" id="s3"><div class="pn"><img src="../shopify/assets/vaure-tapis-brique.webp" alt=""></div><div class="nm">La brique</div><div class="ms">22,8 × 15,2 × 7,2 cm</div></div>
+<div class="sl" id="s4"><div class="pn"><img src="../shopify/assets/vaure-tapis-ballon.webp" alt=""></div><div class="nm">Le petit ballon</div><div class="ms">25 cm, tube de gonflage inclus</div></div>
+<div class="L serif" id="d1" style="top:700px;font-size:140px"><span class="w">Vendus</span><br><span class="w"><em>à</em></span> <span class="w"><em>l'unité.</em></span></div>
+<div class="L" id="d2" style="top:1060px;font-size:40px;font-weight:300;color:var(--d)">Prenez seulement celui qui vous manque.</div>
+
+<div id="logo"><svg viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div>
+<div class="L serif" id="e1" style="top:960px;font-size:88px"><span class="w">Le</span> <span class="w">Pilates,</span> <span class="w"><em>chez</em></span> <span class="w"><em>vous.</em></span></div>
+<div class="L mono" id="e2" style="top:1120px;font-size:30px">vaure.fr</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+function cl(x){return x<0?0:x>1?1:x}
+function pr(t,a,b){return cl((t-a)/(b-a))}
+function eo(x){return 1-Math.pow(1-x,3)}
+function eio(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function show(el,t,a,b,dy){var p=eo(pr(t,a,a+.55)),q=eio(pr(t,b,b+.4));el.style.opacity=p*(1-q);el.style.transform='translateY('+((1-p)*(dy||40)-q*30)+'px)'}
+function words(id,t,a,b,step){var ws=$(id).querySelectorAll('.w');ws.forEach(function(w,i){var s=a+i*(step||.07);var p=eo(pr(t,s,s+.6)),q=eio(pr(t,b,b+.4));w.style.opacity=p*(1-q);w.style.transform='translateY('+((1-p)*60-q*30)+'px)';w.style.filter='blur('+((1-p)*8)+'px)'})}
+function drop(el,t,a,b,rot){var p=pr(t,a,a+.7),e=eo(p),q=eio(pr(t,b,b+.5));el.style.opacity=cl(p*2)*(1-q);el.style.transform='translateY('+((1-e)*-140)+'px) rotate('+(rot*(1-e*.4))+'deg) scale('+(1+(1-e)*.06)+')'}
+window.setT=function(t){
+  show($('a1'),t,-.3,2.55,20); words('a2',t,.1,2.5,.1);
+  words('b1',t,2.95,4.95,.06); words('b2',t,3.85,4.95,.08);
+  words('c1',t,5.25,10.3,.07);
+  var m=eo(pr(t,5.2,6.0)),mq=eio(pr(t,10.3,10.9));var M=$('mat');M.style.opacity=cl(m*1.5)*(1-mq);M.style.transform='translateY('+((1-m)*500)+'px) scale('+(1-mq*.08)+')';
+  drop($('i1'),t,6.0,10.3,-6);drop($('i2'),t,6.65,10.3,5);drop($('i3'),t,7.3,10.3,-3);drop($('i4'),t,7.95,10.3,2);
+  show($('c2'),t,8.7,10.3,16);
+  for(var k=0;k<4;k++){var a=10.55+k*1.25,S=$('s'+(k+1)),pi=eio(pr(t,a,a+.6)),po=k<3?eio(pr(t,a+1.25,a+1.85)):0;S.style.opacity=(k==0?eo(pr(t,a,a+.4)):(t>=a?1:0))*(k==3?1-eio(pr(t,15.05,15.4)):1);S.style.transform='translateX('+((1-pi)*1080-po*1080)+'px)';S.querySelector('img').style.transform='scale('+(1.08-.08*eo(pr(t,a,a+1.2)))+')';S.querySelector('.ms').style.opacity=eo(pr(t,a+.35,a+.75))}
+  words('d1',t,15.4,17.4,.1); show($('d2'),t,16.0,17.4,20);
+  var l=eo(pr(t,17.6,18.45));$('logo').style.opacity=l;$('logo').style.transform='translateY('+((1-l)*30)+'px)';$('logo').style.clipPath='inset(0 '+((1-l)*100)+'% 0 0)';
+  words('e1',t,18.15,99,.08); show($('e2'),t,18.75,99,16);
+};
+window.setT(0);
+</script></body></html>

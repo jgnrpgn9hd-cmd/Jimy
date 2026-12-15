@@ -53,4 +53,4 @@ Pourquoi : les anciens titres parlaient de la marque (« l'univers VAURE », « 
 - n° 7 (pas souple) : lève le frein n° 1 des débutantes.
 
 ## 4. À corriger dans les anciens supports
-- `video_promo/promo.html` et `promo2.html`, et `emails/emails_vaure.md` : ils tutoient (« Ton studio chez toi ») et parlent du kit et du défi 30 jours, alors que le site vouvoie et vend à l'unité. À réécrire avant de les utiliser.
+- Fait le 15/12 : `emails/emails_vaure.md` réécrit (« vous », à l'unité) et nouvelle vidéo `video_promo/vaure_reel_collection.mp4` (accroches n° 1 et 2). Les anciens teasers `promo.html` et `promo2.html` restent périmés.
