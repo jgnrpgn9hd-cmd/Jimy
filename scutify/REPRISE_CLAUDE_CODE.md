@@ -1631,3 +1631,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Plus aucun rouge : messages d'erreur en chocolat avec trait bois clair.
 - Contrôle automatique de toutes les pages : les seules couleurs hors palette sont les pastilles des vrais coloris produits (gris-vert, bleu menthe), gardées volontairement.
 - Caractéristiques : ajout des coloris des bracelets (blanc, thé au lait) et du tapis (beige, blanc, bleu menthe).
+
+## Retour au bleu VAURE (15/12/2026, demande de l'utilisateur)
+- La palette chocolat est désactivée (bloc gardé dans gen.py sous « if False », réactivable). Couleurs revenues : encre #163F49, bleu #174E5C, bleu clair #5E9EA3, tuile #F1F3F2, beige bleuté #E3EDEE, blanc.
+- vh.css, trans.css, mini.css (commande) et les pastilles « exemple » de compte repassés dans ces bleus.
+- On garde tout le reste : accueil en 9 sections, deux polices (Instrument Serif, Jost), pas de rouge, tunnel de commande, pas de faux avis, coloris dans les caractéristiques.

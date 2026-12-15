@@ -21,4 +21,4 @@ body.vh-out{opacity:0;transition:opacity .28s ease}
 .hd nav a,.ic .t{font-weight:400;font-size:12px}
 button,input,select,textarea,.x{font-family:'Jost',sans-serif}
 /* pas de rouge : les messages d'erreur restent en chocolat */
-.err,.av .err,p.err{color:#5A3E2B!important;border-color:#C9A87C!important}
+.err,.av .err,p.err{color:#174E5C!important;border-color:#5E9EA3!important}

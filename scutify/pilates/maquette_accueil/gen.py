@@ -203,7 +203,7 @@ EXTRA = '''
 .av .fm .not button.on{color:var(--choco)}
 .av .ok{display:none;color:var(--choco);font-size:15px;margin-top:6px}
 @media (max-width:900px){.av{padding:70px 0}.av .w{grid-template-columns:1fr;gap:30px}.av .vide{padding:28px 22px}}
-.av .ex{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#FCE9C8;color:#7A4B00;padding:5px 10px;margin-top:18px}
+.av .ex{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#E3EDEE;color:#174E5C;padding:5px 10px;margin-top:18px}
 .av .ls{display:grid;gap:0;border-top:1px solid var(--beige)}
 .av .rv1{padding:26px 0;border-bottom:1px solid var(--beige)}
 .av .rv1 .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
@@ -235,7 +235,7 @@ EXTRA = '''
 .cpt .ou{display:flex;align-items:center;gap:14px;color:var(--doux);font-size:13px;margin:8px 0 18px}.cpt .ou:before,.cpt .ou:after{content:"";flex:1;height:1px;background:var(--beige)}
 .cpt .fm .btn{width:100%;justify-content:center}
 .cpt small{display:block;color:var(--doux);font-size:13px;margin-top:14px}
-.cpt .ex{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#FCE9C8;color:#7A4B00;padding:5px 10px}
+.cpt .ex{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#E3EDEE;color:#174E5C;padding:5px 10px}
 .cpt .cmd{border:1px solid var(--beige);padding:30px;margin-top:18px}
 .cpt .cmd .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--choco)}
 .cpt .cmd .h small{margin:0}
@@ -1281,32 +1281,35 @@ for _f in _gl3.glob('*.html'):
     open(_f,'w').write(_s)
 print('trans ok')
 
-# ---------- palette chocolat (cahier des charges 15/12) : blanc neige, beige, crème, chocolat, bois clair
-# Les tons bleu-vert de l'interface deviennent chocolat / beige / bois ; les vraies couleurs des produits ne bougent pas.
-import colorsys as _cs, glob as _gl4
-_GARDE={'B5D3CF','94C1CB','E4DDCB','1D1D1F','EEEAE2','A89482','EDE4D8','ECECEC'}
-_FIXE={'F1F3F2':'F4EFE8','E9EEED':'EFE8DE','FAFAFA':'FAF8F5','3FA3A9':'C9A87C','5FB3B8':'C9A87C','9CCBCE':'D9C3A3','5E9EA3':'A8865F'}
-def _choco(r,g,b):
-    h,l,s=_cs.rgb_to_hls(r/255,g/255,b/255)
-    if not (0.44<h<0.58 and s>0.05): return None
-    s2=min(s*1.15,0.34 if l<0.5 else 0.30)
-    l2=l*0.92 if l<0.5 else l
-    r2,g2,b2=_cs.hls_to_rgb(0.075,l2,s2)
-    return round(r2*255),round(g2*255),round(b2*255)
-def _hex(m):
-    x=m.group(1).upper()
-    if x in _GARDE: return m.group(0)
-    if x in _FIXE: return '#'+_FIXE[x]
-    c=_choco(int(x[0:2],16),int(x[2:4],16),int(x[4:6],16))
-    return m.group(0) if c is None else '#%02X%02X%02X'%c
-def _rgba(m):
-    c=_choco(int(m.group(1)),int(m.group(2)),int(m.group(3)))
-    return m.group(0) if c is None else 'rgba(%d,%d,%d,'%c
-for _f in _gl4.glob('*.html'):
-    if _f in ('verre.html','tapis.html','phrase.html'): continue
-    _s=open(_f).read()
-    # ne pas toucher aux pastilles produit (style="background:#...") ni aux données
-    _s=_re.sub(r'#([0-9A-Fa-f]{6})\b',_hex,_s)
-    _s=_re.sub(r'rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,',_rgba,_s)
-    open(_f,'w').write(_s)
-print('chocolat ok')
+# palette chocolat désactivée le 15/12 à la demande : retour au bleu VAURE
+if False:  # palette chocolat désactivée
+    # ---------- palette chocolat (cahier des charges 15/12) : blanc neige, beige, crème, chocolat, bois clair
+    # Les tons bleu-vert de l'interface deviennent chocolat / beige / bois ; les vraies couleurs des produits ne bougent pas.
+    import colorsys as _cs, glob as _gl4
+    _GARDE={'B5D3CF','94C1CB','E4DDCB','1D1D1F','EEEAE2','A89482','EDE4D8','ECECEC'}
+    _FIXE={'F1F3F2':'F4EFE8','E9EEED':'EFE8DE','FAFAFA':'FAF8F5','3FA3A9':'C9A87C','5FB3B8':'C9A87C','9CCBCE':'D9C3A3','5E9EA3':'A8865F'}
+    def _choco(r,g,b):
+        h,l,s=_cs.rgb_to_hls(r/255,g/255,b/255)
+        if not (0.44<h<0.58 and s>0.05): return None
+        s2=min(s*1.15,0.34 if l<0.5 else 0.30)
+        l2=l*0.92 if l<0.5 else l
+        r2,g2,b2=_cs.hls_to_rgb(0.075,l2,s2)
+        return round(r2*255),round(g2*255),round(b2*255)
+    def _hex(m):
+        x=m.group(1).upper()
+        if x in _GARDE: return m.group(0)
+        if x in _FIXE: return '#'+_FIXE[x]
+        c=_choco(int(x[0:2],16),int(x[2:4],16),int(x[4:6],16))
+        return m.group(0) if c is None else '#%02X%02X%02X'%c
+    def _rgba(m):
+        c=_choco(int(m.group(1)),int(m.group(2)),int(m.group(3)))
+        return m.group(0) if c is None else 'rgba(%d,%d,%d,'%c
+    for _f in _gl4.glob('*.html'):
+        if _f in ('verre.html','tapis.html','phrase.html'): continue
+        _s=open(_f).read()
+        # ne pas toucher aux pastilles produit (style="background:#...") ni aux données
+        _s=_re.sub(r'#([0-9A-Fa-f]{6})\b',_hex,_s)
+        _s=_re.sub(r'rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,',_rgba,_s)
+        open(_f,'w').write(_s)
+    print('chocolat ok')
+    

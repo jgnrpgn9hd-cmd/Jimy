@@ -1,11 +1,11 @@
-/* VAURE — accueil en 9 sections (blanc neige, beige naturel, crème, chocolat profond, bois clair) */
-:root{--vh-neige:#FBFAF7;--vh-creme:#F5EFE6;--vh-beige:#E6DACA;--vh-bois:#C9A87C;--vh-choco:#3B2A1D;--vh-doux:#6F6053}
+/* VAURE — accueil en 9 sections, palette bleue VAURE */
+:root{--vh-neige:#FFFFFF;--vh-creme:#F1F3F2;--vh-beige:#E3EDEE;--vh-bois:#5E9EA3;--vh-choco:#163F49;--vh-doux:#5C7177}
 .home{background:var(--vh-neige)}
 .vh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* 1. ouverture */
-.hero.lx-h.vh-h{background:#2a1f17}
-.vh-h .lx-hm:after{background:linear-gradient(to top,rgba(36,25,17,.55),rgba(36,25,17,0) 55%),linear-gradient(to bottom,rgba(36,25,17,.28),rgba(36,25,17,0) 20%)}
+.hero.lx-h.vh-h{background:#0f2a31}
+.vh-h .lx-hm:after{background:linear-gradient(to top,rgba(10,28,32,.55),rgba(10,28,32,0) 55%),linear-gradient(to bottom,rgba(10,28,32,.28),rgba(10,28,32,0) 20%)}
 .vh-h .lx-hm img{object-position:30% 42%}
 .lx-h .vh-ht{left:max(40px,calc((100vw - 1360px)/2 + 40px));right:auto;top:auto;bottom:11vh;transform:none;max-width:760px}
 .hero.lx-h.vh-h h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,8.4vw,140px);line-height:.94;letter-spacing:-.02em}
@@ -30,7 +30,7 @@
 .vh-pr{background:var(--vh-creme)}
 .vh-ab{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .vh-aj{background:var(--vh-choco);color:#fff;border:0;cursor:pointer;transition:background-color .3s,transform .25s}
-.vh-aj:hover{background:#2a1d13}
+.vh-aj:hover{background:#0f3540}
 
 /* 4. l'expérience */
 .vh-ex{padding:150px 0 40px}
@@ -63,7 +63,7 @@
 .vh-pq{padding:120px 0;background:var(--vh-beige)}
 .vh-pq h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.3vw,54px);color:var(--vh-choco);margin:0 0 56px}
 .vh-pq-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.vh-pq-l li{padding:26px 28px 6px 0;border-top:1px solid rgba(59,42,29,.25)}
+.vh-pq-l li{padding:26px 28px 6px 0;border-top:1px solid rgba(22,63,73,.22)}
 .vh-pq-l li+li{padding-left:28px}
 .vh-pq-l b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--vh-choco);margin-bottom:10px}
 .vh-pq-l span{font:300 15.5px/1.6 'Jost',sans-serif;color:var(--vh-doux)}
