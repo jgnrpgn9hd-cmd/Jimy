@@ -152,3 +152,7 @@ section{border-color:var(--ligne)}
   .mt-t img{width:var(--wm);left:10%}
   .mt p{padding-right:20px}.mt p b{font-size:21px}
 }
+@media (max-width:900px){
+  .hd .ic a[href="compte.html"]{display:none}
+  .col .top .gl{display:table;margin:12px auto 0}
+}

@@ -1409,3 +1409,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - `video_promo/vaure_reel_collection.mp4` (1080 × 1920, 21 s, sans son), fabriquée depuis `video_promo/promo3.html` image par image (Playwright + ffmpeg, script scratchpad `rv.js`). Accroches n° 1 et 2, tapis à l'échelle, gros plan sur chaque accessoire avec sa vraie mesure, « Vendus à l'unité », logo.
 - Seulement les photos produits détourées + texte : aucune photo d'ambiance (origines mélangées, certaines générées par IA).
 - Textes hors des zones couvertes par l'interface Instagram/TikTok. Couverture `apercu_reel_collection.jpg`. Notice et légende dans `video_promo/A_LIRE.md` ; HOOKS_VAURE.md mis à jour.
+- Téléphone : icône « compte » retirée de l'en-tête (elle reste dans le menu), lien « Lire le guide pour choisir » sur sa propre ligne sous le texte de la collection. Artifact principal v38.
