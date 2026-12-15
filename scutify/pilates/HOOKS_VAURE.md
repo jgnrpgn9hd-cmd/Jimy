@@ -2,7 +2,26 @@
 
 Règles : vouvoiement comme sur le site, que des faits vrais (pas de promesse de résultat sur le corps, pas de faux avis, pas de « -50 % »), pas d'émoji, une idée par accroche, lisible en moins de 2 secondes à l'écran.
 
-## 1. Sur le site (appliquées le 14/12/2026)
+## 0. L'accroche principale (15/12/2026)
+
+**« Vous avez le tapis. Voici le reste. »**
+
+Pourquoi celle-ci : le prix du studio, toutes les marques de sport à la maison le disent. Ce qui n'appartient qu'à VAURE : le tapis n'est pas vendu, parce que la cliente en a déjà un. Tout le reste (cercle, bandes, brique, ballon) est ce qui lui manque. La phrase part de ce qu'elle possède, pas de ce qu'on veut lui vendre.
+
+Appliquée :
+- Ouverture du site (principal et best-of), sur deux lignes.
+- Début et fin de la vidéo `video_promo/vaure_reel_collection.mp4` : tapis vide à la première image, puis les accessoires s'y posent.
+
+Autres titres changés le même jour :
+| Section | Avant | Après | Pourquoi |
+|---|---|---|---|
+| Texte sous le titre d'ouverture | Un cours en studio coûte 25 à 35 €… | Le cercle, les bandes, la brique et le petit ballon : ce qu'un studio de Pilates vous prête pendant le cours. Ici, chacun se vend seul. | Dit ce qu'on vend, avec les vrais noms. |
+| Collection (accueil) | Quatre accessoires, rien de superflu. | Tout tient sur votre tapis. | « Rien de superflu » irait à n'importe quel produit ; le titre décrit ce qu'on voit (le tapis à l'échelle). |
+| Collection (best-of) | Quatre accessoires, rien de superflu. | Le reste, pièce par pièce. | Suite directe de l'ouverture. |
+| Avantages | Sans créneau, sans abonnement. | La séance commence quand vous déroulez le tapis. | Un geste que la cliente fait vraiment, au lieu de deux « sans » en miroir. |
+| Fin de la vidéo | Vendus à l'unité. | Chacun se vend seul. | Plus parlé. |
+
+## 1. Sur le site (appliquées le 14/12/2026, en partie remplacées le 15/12)
 
 | Section | Avant | Après |
 |---|---|---|
@@ -48,6 +67,7 @@ Pourquoi : les anciens titres parlaient de la marque (« l'univers VAURE », « 
 14. « Je suis Léo, j'ai créé VAURE. Voilà pourquoi. »
 
 ## 3. Les 3 à tester en premier
+- Nouvelle n° 1 (15/12) : « Vous avez le tapis. Voici le reste. » (plan : le tapis vide, puis les accessoires qui s'y posent). La vidéo actuelle.
 - n° 1 (le prix du studio) : la comparaison est immédiate et vraie.
 - n° 5 (22 h en pyjama) : une image que tout le monde reconnaît.
 - n° 7 (pas souple) : lève le frein n° 1 des débutantes.

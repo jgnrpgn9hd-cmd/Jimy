@@ -162,3 +162,7 @@ section{border-color:var(--ligne)}
 .fm input,.fm textarea,.fm select{font-family:var(--sans);font-size:16px;letter-spacing:0;border:1px solid var(--ligne);border-radius:14px;background:#fff;padding:14px 16px;transition:border-color .3s,box-shadow .3s}
 .fm input:focus,.fm textarea:focus,.fm select:focus{border-color:var(--choco);box-shadow:0 0 0 3px rgba(23,78,92,.08)}
 .fm .btn{font-family:var(--mono)}
+/* titre d'ouverture sur deux lignes */
+.home .hero h1{white-space:normal}
+.home .hero h1 em{display:block}
+@media (min-width:901px){.home .hero h1{font-size:clamp(56px,6.2vw,108px);max-width:none}}

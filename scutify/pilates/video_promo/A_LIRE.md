@@ -1,15 +1,14 @@
 # Vidéos VAURE
 
 ## À utiliser : `vaure_reel_collection.mp4`
-- Format vertical 1080 × 1920, 21 secondes, sans son (ajoutez une musique dans Instagram ou TikTok au moment de publier).
+- Format vertical 1080 × 1920, 17 secondes, sans son (ajoutez une musique dans Instagram ou TikTok au moment de publier).
 - Fabriquée à partir de `promo3.html` (animation image par image). Aucune image générée par IA : seulement les photos des produits détourées, le tapis dessiné et du texte.
 - Déroulé :
-  1. « Une séance de Pilates en studio : 25 à 35 €. » (accroche n° 1 de `HOOKS_VAURE.md`)
-  2. « Le studio se paie à chaque séance. Le matériel, une seule fois. » (accroche n° 2)
-  3. Le tapis de 183 × 61 cm, les 4 accessoires se posent dessus ; cercle, brique et ballon à l'échelle.
-  4. Gros plan sur chaque accessoire avec sa vraie mesure.
-  5. « Vendus à l'unité. Prenez seulement celui qui vous manque. »
-  6. Logo, « Le Pilates, chez vous. », vaure.fr
+  1. Première image : le tapis vide et « Vous avez le tapis. », puis « Voici le reste. » (accroche principale de `HOOKS_VAURE.md`)
+  2. Les 4 accessoires se posent sur le tapis de 183 × 61 cm ; cercle, brique et ballon à l'échelle.
+  3. Gros plan sur chaque accessoire avec sa vraie mesure.
+  4. « Chacun se vend seul. Prenez seulement celui qui vous manque. »
+  5. Logo, « Vous avez le tapis. Voici le reste. », vaure.fr
 - Les textes restent hors des zones couvertes par les boutons d'Instagram et de TikTok (haut et bas de l'écran).
 - Image de couverture conseillée : `apercu_reel_collection.jpg` (le tapis complet).
 

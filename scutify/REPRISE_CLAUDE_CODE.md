@@ -1412,3 +1412,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Téléphone : icône « compte » retirée de l'en-tête (elle reste dans le menu), lien « Lire le guide pour choisir » sur sa propre ligne sous le texte de la collection. Artifact principal v38.
 - motion.js : le découpage des titres en mots ne coupe plus sur les espaces insécables (« 22 h » se coupait en fin de ligne). Collection sur téléphone : « Voir la fiche » retiré des petites cartes (la carte entière est un lien).
 - Formulaires (contact, compte, avis) : champs encadrés arrondis au lieu d'un trait bas arrondi, étiquettes en DM Mono, contour bleu au focus. Artifact principal v40.
+
+## 15/12/2026 : nouvelle accroche « Vous avez le tapis. Voici le reste. »
+- Avec antialgorithm : l'accroche « prix du studio » est celle de toutes les marques de sport à la maison ; celle-ci part d'un fait propre à VAURE (le tapis n'est pas vendu, la cliente l'a déjà).
+- Accueil : titre d'ouverture sur deux lignes, nouveau texte dessous (les 4 accessoires « qu'un studio vous prête pendant le cours »), collection « Tout tient sur votre tapis. », avantages « La séance commence quand vous déroulez le tapis. ». Best-of : même ouverture, collection « Le reste, pièce par pièce. ».
+- Vidéo refaite (17 s) : première image = tapis vide + « Vous avez le tapis. », fin sur la même phrase. Scènes de prix retirées.
+- HOOKS_VAURE.md (section 0) et video_promo/A_LIRE.md à jour. Artifacts : principal v41, best-of v14.
