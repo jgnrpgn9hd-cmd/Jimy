@@ -996,3 +996,20 @@ s=s.replace('</head>','<style id="lest">'+open('lest.css').read()+'</style>\n</h
 s=s.replace('</body>','<script id="rwjs">'+open('rw.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('lest ok')
+
+# ---------- moins « modèle » : titres sans fin en italique ni point final (sauf l'accroche), feuille humain.css
+import glob as _gl2
+for _f in _gl2.glob('*.html'):
+    if _f in ('verre.html','tapis.html','phrase.html'): continue
+    _s=open(_f).read()
+    def _tt(m):
+        t=m.group(0)
+        if 'Voici le reste' in t: return t
+        t=t.replace('<em>','').replace('</em>','')
+        t=_re.sub(r'(?<!\.)\.(\s*</h[123]>)$',r'\1',t)
+        return t
+    _s=_re.sub(r'<h([123])\b[^>]*>(?:(?!</h\1>).)*</h\1>',_tt,_s,flags=_re.S)
+    _s=_re.sub(r'<style id="humain">.*?</style>','',_s,flags=_re.S)
+    _s=_s.replace('</head>','<style id="humain">'+open('humain.css').read()+'</style>\n</head>',1)
+    open(_f,'w').write(_s)
+print('humain ok')

@@ -1483,3 +1483,16 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
   - « même à 22 h en pyjama » → « même à 22 h » ;
   - « Chez vous, personne ne vous regarde » → « Vous prenez le temps qu'il faut ».
 - Tous les tests OK.
+
+## 15/12/2026 : « Faut pas que ça fasse IA »
+
+- Titres : plus de moule « phrase + fin en italique + point final » (il y en avait plus de 40). Retiré partout par un bloc final de gen.py (idempotent), sauf l'accroche « Vous avez le tapis. Voici le reste. ».
+- Nouvelle feuille `humain.css` injectée en dernier sur toutes les pages :
+  - descriptions et prix des cartes en phrase normale (plus de petites capitales espacées) ;
+  - pastilles en verre des cartes supprimées (elles répétaient la description) ;
+  - bandeau sous l'accueil fixe et centré, au lieu du défilé ;
+  - encart en verre « 38 cm » de la photo d'accueil masqué (faux tableau de bord) ;
+  - vitrine plus sobre : panneau plein sans flou, plus de contour lumineux devant le produit, flottement très léger, simple fondu au changement.
+- motion.js : titres mot par mot, barre de lecture et défilé du bandeau désactivés (copie avant : scratchpad/motion.before_humain.js).
+- rw.js : suivi de la souris retiré. Classe d'animation renommée `rwa`, car `ch` entrait en conflit avec la section chiffre.
+- Tous les tests OK (contraste du panneau corrigé).

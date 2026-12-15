@@ -58,7 +58,7 @@
 .rw-big span{display:inline-block;transform:translate(calc(var(--mx) * -14px),calc(var(--my) * -10px));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .rw-it.on{transform:translate(calc(-50% + var(--mx) * 12px),calc(-50% + var(--my) * 8px)) scale(1)}
 @keyframes rwT{from{opacity:0;transform:translateY(22%);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.rw-big.ch span{animation:rwT .9s cubic-bezier(.2,.7,.2,1) both}
-.rw-pn.ch>*{animation:rwT .7s cubic-bezier(.2,.7,.2,1) both}
-.rw-pn.ch>*:nth-child(2){animation-delay:.05s}.rw-pn.ch>*:nth-child(3){animation-delay:.1s}.rw-pn.ch>*:nth-child(n+4){animation-delay:.15s}
-@media(prefers-reduced-motion:reduce){.rw-it.on img,.rw-big.ch span,.rw-pn.ch>*{animation:none}.rw-big span{transform:none}}
+.rw-big.rwa span{animation:rwT .9s cubic-bezier(.2,.7,.2,1) both}
+.rw-pn.rwa>*{animation:rwT .7s cubic-bezier(.2,.7,.2,1) both}
+.rw-pn.rwa>*:nth-child(2){animation-delay:.05s}.rw-pn.rwa>*:nth-child(3){animation-delay:.1s}.rw-pn.rwa>*:nth-child(n+4){animation-delay:.15s}
+@media(prefers-reduced-motion:reduce){.rw-it.on img,.rw-big.rwa span,.rw-pn.rwa>*{animation:none}.rw-big span{transform:none}}

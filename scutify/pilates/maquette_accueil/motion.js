@@ -3,20 +3,20 @@ var R=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var D=document,hd=D.querySelector('.hd'),home=D.body.classList.contains('home'),hero=D.querySelector('.hero');
 /* pastilles de verre sur les cartes produits */
 var GT={cercle:'38 cm',bandes:'3 niveaux',brique:'180 g',ballon:'25 cm',anneau:'5 ou 8 lb',poids:'La paire',bracelets:'450 g'};
-D.querySelectorAll('.pc').forEach(function(c){var h=c.getAttribute('href')||'',m=h.match(/produit-([a-z]+)/);if(!m||!GT[m[1]])return;var im=c.querySelector('.im');if(!im||im.querySelector('.gt'))return;var t=D.createElement('span');t.className='gt';t.textContent=GT[m[1]];im.appendChild(t)});
+
 /* barre de lecture */
-var pg=D.createElement('div');pg.className='prg';pg.setAttribute('aria-hidden','true');D.body.appendChild(pg);
+var pg=D.createElement('div');
 /* titres découpés en mots */
 function decoupe(el){var i=0;(function w(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
  if(c.nodeType===3){var f=D.createDocumentFragment();c.textContent.split(/([ \t\n\r]+)/).forEach(function(t){if(!t)return;
   if(/^[ \t\n\r]+$/.test(t)){f.appendChild(D.createTextNode(t));return}
   var o=D.createElement('span');o.className='wm';var s=D.createElement('span');s.style.setProperty('--i',i++);s.textContent=t;o.appendChild(s);f.appendChild(o)});
   n.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR')w(c)})})(el);el.classList.add('spl')}
-var tit=R?[]:Array.prototype.slice.call(D.querySelectorAll('h1, main h2, section h2, .tx h2, .tx3 h1')).filter(function(h){return !h.closest('.pa,.mm,details,.ft')&&!h.classList.contains('vh')});
+var tit=true?[]:Array.prototype.slice.call(D.querySelectorAll('h1, main h2, section h2, .tx h2, .tx3 h1')).filter(function(h){return !h.closest('.pa,.mm,details,.ft')&&!h.classList.contains('vh')});
 tit.forEach(decoupe);
 /* bandeau défilant */
 var bd=D.querySelector('.bd .w');
-if(bd&&!R){var sp=bd.innerHTML;bd.parentNode.classList.add('mq');bd.innerHTML='<div class="tk">'+sp+sp+sp+sp+'</div>';
+if(false&&bd&&!R){var sp=bd.innerHTML;bd.parentNode.classList.add('mq');bd.innerHTML='<div class="tk">'+sp+sp+sp+sp+'</div>';
  bd.querySelectorAll('.tk span').forEach(function(s,i){if(i>=4)s.setAttribute('aria-hidden','true')})}
 /* apparitions */
 var vus=tit.concat(Array.prototype.slice.call(D.querySelectorAll('.rpx,.ch .n')));

@@ -1,0 +1,18 @@
+/* moins « modèle » : textes de cartes en phrase normale, pas en petites capitales espacées */
+.pc .d{font-family:var(--sans,'Jost',sans-serif);text-transform:none;letter-spacing:0;font-size:14px;color:#5B6F73}
+.pc .pr{font-family:var(--sans,'Jost',sans-serif);text-transform:none;letter-spacing:0;font-size:15px}
+.pc .gt{display:none}
+/* vitrine : plus sobre */
+.rw-big.fr{display:none}
+.rw-pn{background:#1B5664;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:rgba(255,255,255,.1)}
+.rw-pn .kg,.rw-r button{font-family:var(--sans,'Jost',sans-serif);letter-spacing:0;font-size:13px}
+.rw-pn .lab{font-family:var(--sans,'Jost',sans-serif);text-transform:none;letter-spacing:0;font-size:13px}
+@keyframes rwF{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.rw-it.on img{animation-duration:9s}
+.rw-big.rwa span,.rw-pn.rwa>*{animation-duration:.5s}
+.rw-big.rwa span{animation-name:rwT2}
+@keyframes rwT2{from{opacity:0}to{opacity:1}}
+.bd{font-family:var(--sans,'Jost',sans-serif);text-transform:none;letter-spacing:0;font-size:14px}
+.bd .w{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 44px}
+.hero .vr{display:none!important}
+.rw-pn .lab{color:rgba(243,247,247,.82)}
