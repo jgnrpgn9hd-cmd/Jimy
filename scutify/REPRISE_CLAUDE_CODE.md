@@ -1441,3 +1441,6 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Artifacts : principal v46, best-of v16.
 - Fiches produits : les caractéristiques (`car` dans PRODUITS) s'affichent sous la description en rangée de mesures (étiquette DM Mono, valeur en serif, filets fins), avant le bouton. Automatique pour tout nouveau produit. Artifact principal v47.
 - Accueil : sous le tapis, rangée « Toute la collection » générée depuis PRODUITS (cartes, flèches rondes qui n'apparaissent que si ça déborde, défilement aimanté, « Tout voir »). Fichier `car.js`, bloc « rangée Toute la collection » en fin de gen.py. Le bouton « Voir toute la collection » sous le tapis est remplacé par cette rangée. Étiquette en verre « La place d'un tapis suffit. » sur la photo « Chez vous… ». Artifact principal v48.
+
+## 15/12/2026 : devis Scutify comparé au marché
+- Nouveau devis Scutify (poids, bracelets, anneaux lestés, barre ondulée, tapis) comparé aux prix publics : `scutify/pilates/COMPARAISON_MARCHE_DEVIS_SCUTIFY.md`. Conclusion : prix d'achat égaux ou supérieurs aux prix de vente du marché ; demander des prix par quantité. Aucune donnée personnelle du devis copiée.
