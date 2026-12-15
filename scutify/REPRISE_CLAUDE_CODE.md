@@ -1472,3 +1472,14 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Repris d'Aiheal (cartes de formules) : sur les fiches, le choix de taille ou de poids se fait par cartes (taille + prix) ; la carte choisie prend le dégradé #5E9EA3 → #174E5C.
 - Non repris, faute de fait vrai : chiffres clés (10+, 1 200+…), médecins, portraits de clientes. Aucune personne ni aucun chiffre inventé.
 - Artefact v50.
+
+## 15/12/2026 : animations et textes pour un public aisé de 22 à 40 ans
+
+- Vitrine : le produit flotte doucement (6,5 s) et suit la souris en profondeur (le chiffre géant part dans l'autre sens) ; au changement, le chiffre et le panneau apparaissent en glissant avec un léger flou. Désactivé si l'utilisatrice réduit les animations ; parallaxe seulement avec une souris.
+- Cartes produits : au survol, un autre coloris apparaît (produits avec `coloris`), comme chez les marques haut de gamme.
+- Textes de l'accueil (index.html, copie avant changement : scratchpad/index.before_textes.html) :
+  - accroche : « Le cercle, la brique, les poids : ce que le studio vous prête pendant le cours. Ici, chaque pièce se vend seule et reste chez vous. »
+  - FAQ « Comment sont vendus les accessoires ? » mise à jour (poids et bracelets par paire) ;
+  - « même à 22 h en pyjama » → « même à 22 h » ;
+  - « Chez vous, personne ne vous regarde » → « Vous prenez le temps qu'il faut ».
+- Tous les tests OK.

@@ -51,3 +51,14 @@
 @media(prefers-reduced-motion:reduce){.rw-it,.rw-r i{transition:none}}
 .rw-big{color:rgba(156,203,206,.14);-webkit-text-stroke:0}
 .rw-big.fr{z-index:3;color:transparent;-webkit-text-stroke:1px rgba(214,236,238,.45)}
+/* flottement et profondeur */
+@keyframes rwF{0%,100%{transform:translateY(-6px)}50%{transform:translateY(8px)}}
+.rw-it.on img{animation:rwF 6.5s ease-in-out infinite}
+.rw-sc{--mx:0;--my:0}
+.rw-big span{display:inline-block;transform:translate(calc(var(--mx) * -14px),calc(var(--my) * -10px));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.rw-it.on{transform:translate(calc(-50% + var(--mx) * 12px),calc(-50% + var(--my) * 8px)) scale(1)}
+@keyframes rwT{from{opacity:0;transform:translateY(22%);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.rw-big.ch span{animation:rwT .9s cubic-bezier(.2,.7,.2,1) both}
+.rw-pn.ch>*{animation:rwT .7s cubic-bezier(.2,.7,.2,1) both}
+.rw-pn.ch>*:nth-child(2){animation-delay:.05s}.rw-pn.ch>*:nth-child(3){animation-delay:.1s}.rw-pn.ch>*:nth-child(n+4){animation-delay:.15s}
+@media(prefers-reduced-motion:reduce){.rw-it.on img,.rw-big.ch span,.rw-pn.ch>*{animation:none}.rw-big span{transform:none}}

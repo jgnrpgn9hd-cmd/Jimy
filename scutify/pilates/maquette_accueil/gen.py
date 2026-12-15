@@ -498,7 +498,13 @@ def card(p, tag=True, cls='pc rv'):
     img = p.get('ph_grid', p['ph'])
     t = '<span class="tg2">Nouveau</span>' if (tag and p['h']=='planche') else ''
     prix = p.get('prix_carte', p['prix']) or '<span>Prix à venir</span>'
-    return f'<a class="{cls}" data-type="{p["type"]}" href="{purl(p)}"><div class="im">{t}<img src="{A}{img}" alt="{p["nom"]}"><span class="vo">Voir</span></div><h3>{p["nom"]}</h3><p class="d">{p["d"]}</p><p class="pr">{prix}</p></a>'
+    alt=''
+    if p.get('coloris') and len(p['coloris'])>1:
+        _t0=p['tailles'][0][2] if p.get('tailles') else ''
+        _f=[p['img'].format(t=_t0,c=k) for n,c,k in p['coloris']]
+        _a=next((f for f in _f if f!=img),None)
+        if _a: alt=f'<img class="alt" src="{A}{_a}" alt="" loading="lazy" aria-hidden="true">'
+    return f'<a class="{cls}" data-type="{p["type"]}" href="{purl(p)}"><div class="im">{t}<img src="{A}{img}" alt="{p["nom"]}">{alt}<span class="vo">Voir</span></div><h3>{p["nom"]}</h3><p class="d">{p["d"]}</p><p class="pr">{prix}</p></a>'
 
 
 SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.', 'anneau': "Ajouter de l'effort aux bras, aux épaules et au centre du corps.", 'poids': 'Un peu de charge dans les mains pendant les exercices de bras.', 'bracelets': 'Un peu de charge aux poignets ou aux chevilles, mains libres.'}
