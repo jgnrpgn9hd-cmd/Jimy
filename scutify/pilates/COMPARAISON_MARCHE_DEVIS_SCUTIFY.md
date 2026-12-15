@@ -117,3 +117,37 @@ Les moins mauvais sont :
 - les anneaux de 5 et 8 lb, sous réserve de ce que « lb » veut dire.
 
 À demander en plus à Scutify : le prix d'une commande de plusieurs produits envoyés dans un même colis. La livraison ne devrait être comptée qu'une fois.
+
+## Avec le statut d'auto-entrepreneur (cotisations d'environ 12 % du chiffre d'affaires, pas de TVA)
+
+Hypothèses du calcul :
+- pas de TVA à reverser (franchise de TVA, tant que le seuil n'est pas dépassé) ;
+- environ 12 % de cotisations sur chaque vente ;
+- environ 2 % de frais de paiement ;
+- livraison offerte à la cliente ;
+- publicité et retours non comptés.
+
+| Produit | Achat (livré) | Prix de vente | Cotisations | Reste par vente | Part du prix |
+|---|---|---|---|---|---|
+| Poids 1 kg (paire) | 27,21 € | 39 € | 4,68 € | 6,3 € | 16 % |
+| Poids 1,5 kg (paire) | 33,21 € | 45 € | 5,40 € | 5,5 € | 12 % |
+| Poids 2 kg (paire) | 38,93 € | 49 € | 5,88 € | 3,2 € | 7 % |
+| Poids 2,5 kg (paire) | 45,05 € | 55 € | 6,60 € | 2,2 € | 4 % |
+| Bracelets lestés | 30,04 € | 45 € | 5,40 € | 8,7 € | 19 % |
+| Anneau 5 lb | 52,55 € | 79 € | 9,48 € | 15,4 € | 19 % |
+| Anneau 8 lb | 62,49 € | 89 € | 10,68 € | 14,0 € | 16 % |
+| Anneau 10 lb | 80,08 € | 99 € | 11,88 € | 5,1 € | 5 % |
+| Anneau 15 lb | 102,82 € | 119 € | 14,28 € | −0,5 € | 0 % |
+| Barre « 15 » | 103,10 € | 129 € | 15,48 € | 7,8 € | 6 % |
+| Barre « 25 » | 166,18 € | 179 € | 21,48 € | −12,2 € | −7 % |
+| Tapis | 56,50 € | 69 € | 8,28 € | 2,8 € | 4 % |
+
+Prix d'achat livré maximum pour garder environ 35 % du prix de vente, avant publicité (achat ≤ 51 % du prix de vente) :
+
+| Prix de vente | Achat livré maximum |
+|---|---|
+| 39 € | 20 € |
+| 45 € | 23 € |
+| 79 € | 40 € |
+| 89 € | 45 € |
+| 129 € | 66 € |
