@@ -74,3 +74,7 @@
 .tl button span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;opacity:.75}
 .tl button:hover{border-color:var(--choco)}
 .tl button.on{background:linear-gradient(150deg,#5E9EA3 0%,#174E5C 100%);color:#fff;border-color:transparent;box-shadow:0 18px 36px -18px rgba(23,78,92,.6)}
+/* 4 tailles : une rangée sur ordinateur, 2 × 2 sur téléphone */
+.tl:has(>button:nth-of-type(4)){grid-template-columns:repeat(4,1fr)}
+.tl:has(>button:nth-of-type(4)) button b{font-size:22px}
+@media (max-width:600px){.tl:has(>button:nth-of-type(4)){grid-template-columns:repeat(2,1fr)}}

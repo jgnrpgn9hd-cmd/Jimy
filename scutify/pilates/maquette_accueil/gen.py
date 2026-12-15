@@ -2,6 +2,9 @@
 # menu mobile et panier latéral communs. Lancer : python3 gen.py
 import re, html
 A = '../shopify/assets/'
+# accueil : on repart de la version complète (avant la mise en page « luxe »), voir le dernier bloc
+import os as _os, shutil as _sh
+if _os.path.exists('accueil.base.htm'): _sh.copyfile('accueil.base.htm','index.html')
 PA_HTML = '''<div class="pa" id="pa" role="dialog" aria-modal="true" aria-label="Votre panier"><div class="vo2" data-close></div><div class="pn">
   <header><b>Votre panier<span class="cnt"></span></b><button class="x" data-close aria-label="Fermer le panier">×</button></header>
   <div class="ok" hidden role="status">Ajouté à votre panier.</div>
@@ -301,34 +304,43 @@ EXTRA = '''
 '''
 
 PRODUITS = [
-  dict(h='cercle', nom='Le cercle', ph='vaure-photo-piece-cercle.webp', d='38 cm, deux poignées', prix=None, type='acc',
+  dict(h='cercle', nom='Le cercle', ph='vaure-photo-piece-cercle.webp', d='38 cm, deux poignées', prix='39 €', type='acc',
        ey='Accessoire de Pilates au sol', lead="Un cercle avec une poignée de chaque côté, à serrer entre les mains, les genoux ou les chevilles.",
        car=[('Diamètre','38 cm'),('Poignées','2')]),
-  dict(h='bandes', nom='Les 3 bandes', ph='vaure-photo-piece-bandes.webp', d='Légère, moyenne, forte', prix=None, type='acc',
+  dict(h='bandes', nom='Les 3 bandes', ph='vaure-photo-piece-bandes.webp', d='Légère, moyenne, forte', prix='32 €', type='acc',
        ey='Accessoire de Pilates au sol', lead="Trois bandes élastiques de résistances différentes. Vous commencez par la légère, puis vous passez à la suivante quand c'est le moment.",
        car=[('Contenu','Lot de 3'),('Résistances','Légère, moyenne, forte')]),
-  dict(h='brique', nom='La brique', ph='vaure-photo-piece-brique.webp', d='22,8 × 15,2 × 7,2 cm, 180 g', prix=None, type='acc',
+  dict(h='brique', nom='La brique', ph='vaure-photo-piece-brique.webp', d='22,8 × 15,2 × 7,2 cm, 180 g', prix='29 €', type='acc',
        ey='Accessoire de Pilates au sol', lead="Une brique légère pour vous caler et bien vous placer pendant les exercices, ou pour rendre un mouvement plus accessible.",
        car=[('Dimensions','22,8 × 15,2 × 7,2 cm'),('Poids','180 g')]),
-  dict(h='ballon', nom='Le petit ballon', ph='vaure-photo-piece-ballon.webp', d='25 cm, tube de gonflage inclus', prix=None, type='acc',
+  dict(h='ballon', nom='Le petit ballon', ph='vaure-photo-piece-ballon.webp', d='25 cm, tube de gonflage inclus', prix='25 €', type='acc',
        ey='Accessoire de Pilates au sol', lead="Un petit ballon à glisser sous le dos, entre les genoux ou sous les mains. Il est livré avec son tube de gonflage.",
        car=[('Diamètre','25 cm'),('Inclus','Tube de gonflage')]),
-  dict(h='anneau', nom="L'anneau", ph='vaure-piece-anneau-5lb-grisvert.webp', d='5 lb ou 8 lb, trois coloris', prix='99 €', prix_carte='À partir de 99 €', type='acc', genre='il',
-       ey='Accessoire de Pilates', lead="Un anneau à tenir à deux mains pendant les exercices. Deux niveaux, 5 lb et 8 lb, et trois coloris.",
-       img='vaure-piece-anneau-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('5 lb',99,'5lb'),('8 lb',109,'8lb')], tlab='Niveau', aide="Première fois avec un anneau de ce type ? Commencez par 5 lb.",
-       car=[('Niveaux','5 lb ou 8 lb'),('Coloris','Noir, gris-vert, beige')]),
-  dict(h='poids', nom='Les poids', ph='vaure-piece-poids-1kg-beige.webp', d='La paire, 1 kg ou 1,5 kg chacun', prix='49 €', prix_carte='À partir de 49 €', type='acc', genre='ils',
-       ey='Accessoire de Pilates', lead="Deux petits poids de même valeur, 1 kg ou 1,5 kg chacun, à tenir en main pendant les exercices de bras.",
-       img='vaure-piece-poids-{t}-{c}.webp', coloris=[('Beige', '#E4DDCB', 'beige'), ('Gris-vert', '#B5D3CF', 'grisvert'), ('Noir', '#1d1d1f', 'noir')], tailles=[('1 kg',49,'1kg'),('1,5 kg',55,'15kg')], tlab='Poids', aide="En Pilates, on reste léger : commencez par 1 kg, passez à 1,5 kg quand le geste devient facile.",
-       car=[('Contenu','La paire'),('Poids','1 kg ou 1,5 kg chacun')]),
+  dict(h='anneau', nom="L'anneau", ph='vaure-piece-anneau-5lb-grisvert.webp', d='5, 8, 10 ou 15 lb, trois coloris', prix='99 €', prix_carte='À partir de 99 €', type='acc', genre='il',
+       ey='Accessoire de Pilates', lead="Un anneau à tenir à deux mains pendant les exercices. Quatre niveaux, de 5 à 15 lb, et trois coloris.",
+       img='vaure-piece-anneau-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('5 lb',99,'5lb'),('8 lb',109,'8lb'),('10 lb',129,'10lb'),('15 lb',149,'15lb')], tlab='Niveau', aide="Première fois avec un anneau de ce type ? Commencez par 5 lb.",
+       car=[('Niveaux','5, 8, 10 ou 15 lb'),('Coloris','Noir, gris-vert, beige')]),
+  dict(h='poids', nom='Les poids', ph='vaure-piece-poids-1kg-beige.webp', d='La paire, de 1 à 2,5 kg chacun', prix='49 €', prix_carte='À partir de 49 €', type='acc', genre='ils',
+       ey='Accessoire de Pilates', lead="Deux poids de même valeur, de 1 à 2,5 kg chacun, à tenir en main pendant les exercices de bras.",
+       img='vaure-piece-poids-{t}-{c}.webp', coloris=[('Beige', '#E4DDCB', 'beige'), ('Gris-vert', '#B5D3CF', 'grisvert'), ('Noir', '#1d1d1f', 'noir')], tailles=[('1 kg',49,'1kg'),('1,5 kg',55,'15kg'),('2 kg',65,'2kg'),('2,5 kg',75,'25kg')], tlab='Poids', aide="En Pilates, on reste léger : commencez par 1 kg, passez à 1,5 kg quand le geste devient facile.",
+       car=[('Contenu','La paire'),('Poids','1 ; 1,5 ; 2 ou 2,5 kg chacun')]),
   dict(h='bracelets', nom='Les bracelets lestés', ph='vaure-piece-bracelets-blanc.webp', d='La paire, 450 g chacun', prix='59 €', type='acc', genre='ils',
        ey='Accessoire de Pilates', lead="Deux bracelets de 450 g à enrouler autour des poignets ou des chevilles. Vos mains restent libres.",
        img='vaure-piece-bracelets-{c}.webp', coloris=[('Blanc','#EEEAE2','blanc'),('Thé au lait','#A89482','thelait')],
        car=[('Contenu','La paire'),('Poids','450 g chacun')]),
+  dict(h='barre', nom='La barre ondulée', ph='vaure-piece-barre-15kg-grisvert.webp', d='15 kg ou 25 kg, trois coloris', prix='159 €', prix_carte='À partir de 159 €', type='acc', genre='elle',
+       ey='Accessoire de Pilates', lead="Une barre lestée à la forme ondulée, à tenir à deux mains. Deux poids, 15 kg et 25 kg, et trois coloris.",
+       img='vaure-piece-barre-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('15 kg',159,'15kg'),('25 kg',229,'25kg')], tlab='Poids',
+       car=[('Poids','15 kg ou 25 kg'),('Coloris','Noir, gris-vert, beige')]),
+  dict(h='tapis', nom='Le tapis', ph='vaure-piece-tapis-beige.webp', d="183 × 68 cm, 5 mm d'épaisseur", prix='89 €', type='acc', genre='il',
+       ey='Accessoire de Pilates', lead="Un tapis de 183 × 68 cm et 5 mm d'épaisseur, pour les exercices au sol. Trois coloris.",
+       img='vaure-piece-tapis-{c}.webp', coloris=[('Beige','#EDE4D8','beige'),('Blanc','#ECECEC','blanc'),('Bleu menthe','#94C1CB','menthe')],
+       car=[('Dimensions','183 × 68 cm'),('Épaisseur','5 mm')]),
 ]
 
-# Les produits qui ont un prix passent en premier (ordre stable)
-PRODUITS.sort(key=lambda p: (p['prix'] is None, ['bracelets','poids','anneau'].index(p['h']) if p['h'] in ('bracelets','poids','anneau') else 0))
+# Ordre d'affichage : les pièces lestées, puis le tapis, puis les bases
+_ORDRE=['anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon']
+PRODUITS.sort(key=lambda p: _ORDRE.index(p['h']) if p['h'] in _ORDRE else 99)
 LEST=('anneau','poids','bracelets')
 
 # Textes détaillés des fiches (usage général du Pilates, pas de caractéristique inventée)
@@ -362,14 +374,14 @@ INFOS = {
        ("Serrage entre les genoux","Sur le dos, genoux pliés, ballon entre les genoux. Serrez en expirant, relâchez en inspirant. 10 fois."),
        ("Étirement du dos","Allongée, ballon sous le haut du dos, bras ouverts. Respirez profondément pendant 1 minute.")]),
  'anneau': dict(
-   desc=["Un anneau à tenir à deux mains, entre les genoux ou devant la poitrine selon l'exercice. Il existe en deux niveaux, 5 lb et 8 lb, et en trois coloris : noir, gris-vert et beige.",
+   desc=["Un anneau à tenir à deux mains, entre les genoux ou devant la poitrine selon l'exercice. Il existe en quatre niveaux, 5, 8, 10 et 15 lb, et en trois coloris : noir, gris-vert et beige.",
          "Il ajoute de l'effort à des mouvements que vous connaissez déjà. Les bras, les épaules et le centre du corps travaillent davantage, sans changer d'exercice."],
    pour=["Ajouter de l'effort aux bras et aux épaules","Varier les exercices que vous connaissez déjà","Pratiquer debout comme au sol"],
    ex=[("Cercles de bras","Debout, l'anneau tenu à deux mains devant la poitrine, bras presque tendus. Dessinez de petits cercles lents. 10 dans chaque sens."),
        ("Rotation du buste","Assise, jambes tendues, l'anneau devant vous. Tournez le buste d'un côté en expirant, revenez au centre. 8 fois de chaque côté."),
        ("Bras au-dessus de la tête","Debout, montez l'anneau au-dessus de la tête en expirant, redescendez à hauteur de poitrine. 10 fois.")]),
  'poids': dict(
-   desc=["Deux poids de même valeur, 1 kg ou 1,5 kg chacun, de forme allongée et arrondie. Trois coloris : noir, gris-vert et beige.",
+   desc=["Deux poids de même valeur, 1 ; 1,5 ; 2 ou 2,5 kg chacun, de forme allongée et arrondie. Trois coloris : noir, gris-vert et beige.",
          "En Pilates, on les garde légers : le but est de tenir le geste longtemps et proprement, pas de soulever lourd. Commencez par 1 kg."],
    pour=["Travailler les bras pendant les exercices au sol","Débuter à 1 kg, passer à 1,5 kg ensuite","Les séances debout, courtes et régulières"],
    ex=[("Ouverture des bras","Allongée sur le dos, un poids dans chaque main, bras tendus au-dessus de la poitrine. Ouvrez les bras sur les côtés en inspirant, refermez en expirant. 10 fois."),
@@ -382,6 +394,20 @@ INFOS = {
    ex=[("Levée de jambe sur le côté","Allongée sur le côté, un bracelet à chaque cheville. Montez la jambe du dessus en expirant, redescendez sans la poser. 12 fois de chaque côté."),
        ("Cercles de bras","Debout, un bracelet à chaque poignet, bras ouverts à hauteur d'épaules. Petits cercles vers l'avant, puis vers l'arrière. 15 fois dans chaque sens."),
        ("Pont, une jambe tendue","Sur le dos, genoux pliés, bracelets aux chevilles. Montez le bassin, tendez une jambe, reposez-la. 6 fois de chaque côté.")]),
+ 'barre': dict(
+   desc=["Une barre lestée à la forme ondulée, en 15 kg ou 25 kg. Trois coloris : noir, gris-vert et beige.",
+         "Les creux de la barre donnent plusieurs prises pour les mains, plus serrées ou plus écartées. Elle ajoute de la charge aux mouvements debout et au sol."],
+   pour=["Ajouter de la charge aux exercices debout","Varier la prise des mains","Les pratiquantes déjà à l'aise avec les poids"],
+   ex=[("Montée au-dessus de la tête","Debout, la barre tenue à deux mains devant les cuisses. Montez-la au-dessus de la tête en expirant, redescendez lentement. 8 fois."),
+       ("Rotation du buste","Debout, la barre posée sur le haut du dos, mains écartées. Tournez le buste d'un côté puis de l'autre, le bassin reste face à vous. 8 fois de chaque côté."),
+       ("Pont, barre sur le bassin","Sur le dos, genoux pliés, la barre posée sur le bassin et tenue à deux mains. Montez le bassin en expirant, redescendez. 10 fois.")]),
+ 'tapis': dict(
+   desc=["Un tapis de 183 × 68 cm et 5 mm d'épaisseur, pour les exercices au sol. Trois coloris : beige, blanc et bleu menthe.",
+         "Il est assez long pour s'allonger entièrement et assez large pour les exercices sur le côté. Il se roule pour se ranger."],
+   pour=["Tous les exercices au sol","Un endroit à vous pour la séance, même dans un petit salon","Accompagner le cercle, la brique et les poids"],
+   ex=[("Respiration allongée","Sur le dos, genoux pliés, mains sur les côtes. Inspirez par le nez, expirez longuement par la bouche. 1 minute."),
+       ("Enroulé du dos","Assise, genoux pliés. Descendez le dos vers le tapis vertèbre par vertèbre en expirant, remontez. 6 fois."),
+       ("Levée de jambe sur le côté","Allongée sur le côté, la tête sur le bras. Montez la jambe du dessus en expirant, redescendez. 12 fois de chaque côté.")]),
  'planche': dict(
    desc=["La planche 7 en 1 mesure 52 × 41 × 11,5 cm et existe en rose, violet ou noir. Les poignées se placent dans les encoches de la planche : selon l'endroit, vos mains sont plus serrées, plus écartées ou décalées.",
          "Changer la position des mains change les muscles qui travaillent le plus : bras, épaules, poitrine ou dos. Elle est livrée avec une corde de résistance pour ajouter des exercices de tirage."],
@@ -511,7 +537,7 @@ def card(p, tag=True, cls='pc rv'):
     return f'<a class="{cls}" data-type="{p["type"]}" href="{purl(p)}"><div class="im">{t}<img src="{A}{img}" alt="{p["nom"]}">{alt}<span class="vo">Voir</span></div><h3>{p["nom"]}</h3><p class="d">{p["d"]}</p><p class="pr">{prix}</p></a>'
 
 
-SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.', 'anneau': "Ajouter de l'effort aux bras, aux épaules et au centre du corps.", 'poids': 'Un peu de charge dans les mains pendant les exercices de bras.', 'bracelets': 'Un peu de charge aux poignets ou aux chevilles, mains libres.'}
+SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.', 'anneau': "Ajouter de l'effort aux bras, aux épaules et au centre du corps.", 'poids': 'Un peu de charge dans les mains pendant les exercices de bras.', 'bracelets': 'Un peu de charge aux poignets ou aux chevilles, mains libres.', 'barre': 'De la charge à deux mains, debout ou au sol.', 'tapis': 'Un endroit à vous pour tous les exercices au sol.'}
 def gligne(p):
     prix = p.get('prix_carte', p['prix']) or 'Prix à venir'
     return f'<a class="tr rv" role="row" href="{purl(p)}"><span role="cell" class="nm"><img src="{A}{p["ph"]}" alt="" loading="lazy"><b>{p["nom"]}</b></span><span role="cell" data-l="À quoi il sert">{SERT[p["h"]]}</span><span role="cell" data-l="Idéal pour">{INFOS[p["h"]]["pour"][0]}</span><span role="cell" data-l="En bref">{p["d"]}</span><span role="cell" class="px">{prix}</span></a>'
@@ -613,7 +639,7 @@ def fiche(p):
   </div>
 {mtapis}</main>
 <section class="bu"><div class="w">
-  <div class="rv"><h2>À quoi <em>{ {"il":"il sert","ils":"ils servent"}.get(p.get("genre"), "il sert" if p["h"] in ("cercle","ballon") else "elle sert" if p["h"] in ("brique","planche") else "elles servent")}.</em></h2>
+  <div class="rv"><h2>À quoi <em>{ {"il":"il sert","ils":"ils servent","elle":"elle sert"}.get(p.get("genre"), "il sert" if p["h"] in ("cercle","ballon") else "elle sert" if p["h"] in ("brique","planche") else "elles servent")}.</em></h2>
     <ul>{"".join("<li>"+t+"</li>" for t in INFOS[p["h"]]["pour"])}</ul></div>
   <div class="rv"><h2>Trois exercices <em>pour commencer.</em></h2>
     <ol>{"".join("<li><b>"+a+"</b><span>"+b+"</span></li>" for a,b in INFOS[p["h"]]["ex"])}</ol>
@@ -685,9 +711,9 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
 <main>
 <section class="ph1"><div class="w rv"><h1>VAURE, le Pilates <em>chez soi.</em></h1></div></section>
 <div class="w hi">
-  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis"></div>
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-debardeur-studio.webp" alt="Femme en débardeur noir, genou levé, en plein effort"></div>
     <div class="rv"><h2>La régularité <em>avant tout.</em></h2><p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p></div></div>
-  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève dans un studio de Pilates"></div>
     <div class="rv"><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
   <figure class="cit rv"><img src="{A}vaure-photo-cours-collectif-nb.webp" alt="Cours collectif en salle, en noir et blanc : une femme et des hommes accroupis, une barre au-dessus de la tête" loading="lazy"><blockquote>« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote></figure>
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-repos-sol.webp" alt="Femme allongée sur le côté, au repos sur le sol"></div>
@@ -802,7 +828,7 @@ txt('retours.html','Retours et remboursements','30 jours pour','changer d\'avis.
 # ---------- FAQ
 FAQ=[('Les accessoires',[
  ("Comment sont vendus les accessoires ?","À l'unité, sans lot ni abonnement : vous prenez seulement ce qui vous manque. Le tapis n'est pas vendu : celui que vous avez déjà suffit."),
- ("Combien coûtent-ils ?","Les bracelets lestés coûtent 59 € la paire, les poids 49 € (1 kg) ou 55 € (1,5 kg) la paire, l'anneau 99 € (5 lb) ou 109 € (8 lb). Les prix du cercle, des bandes, de la brique et du petit ballon seront affichés à leur sortie. Vous payez une fois, sans abonnement."),
+ ("Combien coûtent-ils ?","Le petit ballon coûte 25 €, la brique 29 €, les 3 bandes 32 €, le cercle 39 €. Les bracelets lestés coûtent 59 € la paire. Les poids, la paire : 49 € (1 kg), 55 € (1,5 kg), 65 € (2 kg), 75 € (2,5 kg). L'anneau : 99 € (5 lb), 109 € (8 lb), 129 € (10 lb), 149 € (15 lb). Le tapis coûte 89 €, la barre ondulée 159 € (15 kg) ou 229 € (25 kg). Vous payez une fois, sans abonnement."),
  ("J'ai un petit appartement, j'ai la place ?","Oui : la place d'un tapis suffit, et tout se range dans un placard."),
  ("On trouve des accessoires moins chers ailleurs. Pourquoi VAURE ?","C'est vrai. Nous vendons peu de pièces, dans des coloris sobres qui restent dans un salon sans détonner, et nous répondons à vos questions avant et après l'achat. Si une pièce ne vous convient pas, vous avez 30 jours pour la renvoyer.")]),
 ('Le Pilates à la maison',[
@@ -823,7 +849,7 @@ page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section cla
 <h2 class="vh">Résultats</h2><div class="cgrid" id="srg">{''.join(card(p) for p in PRODUITS)}</div>
 <div class="srv" id="srv" hidden><p>Aucun accessoire ne correspond. Essayez un autre mot, ou <a href="contact.html">écrivez-nous</a> : quelqu'un de l'équipe vous répond.</p></div></div></main>
 <script>
-(function(){{var K={{'cercle':'anneau magic circle debuter','bandes':'elastique elastiques resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','anneau':'ring cercle lb poids','poids':'haltere halteres kg lest','bracelets':'lest lestes cheville poignet poids','planche':'board reformer resistance corde rose violet noir'}};
+(function(){{var K={{'cercle':'anneau magic circle debuter','bandes':'elastique elastiques resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','anneau':'ring cercle lb poids','poids':'haltere halteres kg lest','bracelets':'lest lestes cheville poignet poids','barre':'bar ondulee lestee kg poids','tapis':'mat sol yoga','planche':'board reformer resistance corde rose violet noir'}};
 var q=document.getElementById('srq'),n=document.getElementById('srn'),v=document.getElementById('srv'),cs=[].slice.call(document.querySelectorAll('#srg .pc'));
 function nm(t){{return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}}
 function kw(c){{var h=c.getAttribute('href');for(var k in K)if(h.indexOf(k)>=0||(k==='planche'&&h==='produit.html'))return K[k];return ''}}
@@ -1026,3 +1052,77 @@ s=s.replace('</head>','<style id="une">'+open('une.css').read()+'</style>\n</hea
 s=s.replace('</body>','<script id="unejs">'+open('une.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('une ok')
+
+# ---------- accueil épuré « luxe » (16/12) : remplace toutes les sections de l'accueil, garde en-tête, menus, panier, pied
+# La version complète d'avant est gardée dans accueil.base.htm ; elle sert de point de départ au prochain lancement.
+_sh.copyfile('index.html','accueil.base.htm')
+s=open('index.html').read()
+for _id in ('lest','une','tapis'):
+    s=_re.sub(r'<style id="'+_id+r'">.*?</style>\n?','',s,flags=_re.S)
+for _id in ('tapisjs','carjs','rwjs','unejs'):
+    s=_re.sub(r'<script id="'+_id+r'">.*?</script>\n?','',s,flags=_re.S)
+_P={p['h']:p for p in PRODUITS}
+_PETIT={'anneau':'5, 8, 10 ou 15 lb','poids':'La paire, de 1 à 2,5 kg','bracelets':'La paire, 450 g chacun','barre':'15 kg ou 25 kg',
+        'tapis':'183 × 68 cm, 5 mm','cercle':'38 cm, deux poignées','bandes':'Légère, moyenne et forte','brique':'22,8 × 15,2 cm','ballon':'25 cm de diamètre'}
+def _tuile(p,k):
+    a=p['ph']; b=''
+    if p.get('coloris') and len(p['coloris'])>1:
+        _t0=p['tailles'][0][2] if p.get('tailles') else ''
+        _f=[p['img'].format(t=_t0,c=c) for n,h,c in p['coloris']]
+        _x=next((f for f in _f if f!=a),None)
+        if _x: b=f'<img class="b" src="{A}{_x}" alt="" loading="lazy" aria-hidden="true">'
+    prix=p.get('prix_carte',p['prix']) or 'Prix à venir'
+    prix=prix.replace('À partir de','Dès')
+    return (f'<a class="lx-t lx-r" style="--d:{k*.08:.2f}s" href="{purl(p)}"><div class="im"><img class="a" src="{A}{a}" alt="{p["nom"]}" loading="lazy">{b}</div>'
+            f'<div class="nf"><b>{p["nom"]}</b><span>{prix}</span></div><small>{_PETIT.get(p["h"],"")}</small></a>')
+_tous=[_P[h] for h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon') if h in _P]
+_n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix'}.get(len(PRODUITS),str(len(PRODUITS)))
+LUXE=f'''<section class="hero lx-h" aria-label="Accueil">
+  <div class="lx-hm"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis, le bras levé" fetchpriority="high"></div>
+  <div class="lx-ht"><h1><span class="lx-l"><span>Tout pour le Pilates,</span></span> <span class="lx-l"><span>chez vous</span></span></h1><p class="lx-ex">Le tapis, le cercle, les poids, l'anneau.</p><a href="#collection">Voir les produits</a></div>
+</section>
+
+<section class="lx-in"><div class="lx-w"><p class="lx-r">{_n} accessoires de Pilates, vendus un par un. Vous prenez seulement ce qui vous manque.</p></div></section>
+
+<section class="lx-col" id="collection" aria-labelledby="lx-col-t"><div class="lx-w">
+  <div class="lx-hd lx-r"><h2 id="lx-col-t">La collection</h2><a class="lx-lien" href="collection.html">Tout voir</a></div>
+  <div class="lx-g3">{"".join(_tuile(p,k%3) for k,p in enumerate(_tous))}</div>
+</div></section>
+
+<section class="lx-ed"><div class="lx-w">
+  <div class="lx-im"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" loading="lazy"></div>
+  <div class="lx-tx"><h2 class="lx-r">Un seul paiement, rien à réserver</h2><p class="lx-r" style="--d:.1s">Pas d'abonnement, pas de créneau. Vos accessoires restent chez vous, prêts pour la prochaine séance, même à 22&nbsp;h.</p><a class="lx-lien lx-r" style="--d:.2s" href="histoire.html">Notre histoire</a></div>
+</div></section>
+
+<section class="lx-vd" aria-label="Un studio vide, les tapis déroulés au sol"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg" aria-hidden="true"><source src="media/vaure-studio.mp4" type="video/mp4"></video><p class="lx-r">La séance commence quand vous déroulez le tapis</p></section>
+
+<section class="lx-gd" aria-labelledby="lx-gd-t"><div class="lx-w">
+  <h2 id="lx-gd-t" class="lx-r">Par où commencer</h2>
+  <div class="lx-g3t">
+    <div class="lx-r"><h3>Les bases</h3><p>Le cercle se serre entre les genoux ou les mains. La brique sert d'appui quand un mouvement est encore difficile.</p><a href="produit-cercle.html">Le cercle</a><a href="produit-brique.html">La brique</a></div>
+    <div class="lx-r" style="--d:.1s"><h3>Plus de résistance</h3><p>Les trois bandes, de la plus légère à la plus forte, pour progresser petit à petit. Le petit ballon se glisse sous le dos ou entre les genoux.</p><a href="produit-bandes.html">Les bandes</a><a href="produit-ballon.html">Le petit ballon</a></div>
+    <div class="lx-r" style="--d:.2s"><h3>Un peu de charge</h3><p>Quand les bases deviennent faciles : 450&nbsp;g aux chevilles, puis les poids dans les mains, puis l'anneau.</p><a href="produit-bracelets.html">Les bracelets</a><a href="produit-poids.html">Les poids</a><a href="produit-anneau.html">L'anneau</a></div>
+  </div>
+</div></section>
+
+<section class="lx-sv" aria-label="Livraison, retours et paiement"><div class="lx-w">
+  <div><b>Livraison suivie</b><span>Vous suivez votre colis jusqu'à la livraison.</span></div>
+  <div><b>Retour sous 30 jours</b><span>Une pièce ne vous convient pas : vous la renvoyez.</span></div>
+  <div><b>Paiement en une fois</b><span>Pas d'abonnement, rien à renouveler.</span></div>
+</div></section>
+
+<section class="lx-nl" aria-labelledby="lx-nl-t"><div class="lx-w">
+  <h2 id="lx-nl-t" class="lx-r">Une idée de séance, de temps en temps</h2>
+  <p class="lx-r">Des exercices simples à refaire chez vous, et les nouveautés de la collection.</p>
+  <form class="lx-r" novalidate><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button type="submit">S'inscrire</button></form>
+  <p class="ok" tabindex="-1">Merci, c'est noté.</p>
+  <small>Désinscription en un clic, à tout moment.</small>
+</div></section>
+
+'''
+_a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
+s=s[:_a]+LUXE+s[_b:]
+s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+'</style>\n</head>',1)
+s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+'</script>\n</body>',1)
+open('index.html','w').write(s)
+print('luxe ok')

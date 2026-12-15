@@ -1543,3 +1543,28 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Placée dans le bloc « Une idée de séance, de temps en temps » : photo à gauche, texte et formulaire à droite (téléphone : photo en haut). Une professeure qui corrige une posture illustre ce que promet l'e-mail. Léger zoom à l'apparition. Styles dans une.css.
 - La photo montre un reformer (machine que VAURE ne vend pas) : elle reste hors des pages produits pour ne pas laisser croire qu'elle est vendue.
 - Licence à confirmer (nom de fichier type Freepik).
+
+## 16/12 Accueil refait en épuré (références haut de gamme) + tous les produits du devis avec prix
+- Demande : l'accueil faisait « Wish / dropshipping », « has-been ». Références regardées : RYB (reformers italiens haut de gamme), Atelier Core. Repris d'eux seulement la façon de faire : grandes photos, produits sur fond gris très doux, peu de texte, beaucoup de blanc, mouvements lents.
+- Nouvel accueil (bloc « luxe » en fin de gen.py, luxe.css, luxe.js). Toutes les anciennes sections de l'accueil sont remplacées :
+  - ouverture plein écran (photo gainage latéral), titre « Tout pour le Pilates, chez vous », exemple « Le tapis, le cercle, les poids, l'anneau. », lien « Voir les produits » ;
+  - phrase « Neuf accessoires de Pilates, vendus un par un. Vous prenez seulement ce qui vous manque. » ;
+  - grille des 9 produits avec prix (3 colonnes, 2 sur téléphone), seconde photo/coloris au survol ;
+  - récit « Un seul paiement, rien à réserver » (photo dos étiré, se dévoile au défilement) ;
+  - bande vidéo du studio avec « La séance commence quand vous déroulez le tapis » ;
+  - « Par où commencer » en trois colonnes ; services (livraison suivie, retour 30 jours, paiement en une fois) ; lettre d'information simple.
+  - Animations : photo d'ouverture qui se resserre puis parallaxe lente, lignes du titre qui montent, images qui se dévoilent du bas, textes en fondu, survol des produits.
+- Fonctionnement de gen.py : la version complète d'avant est gardée dans maquette_accueil/accueil.base.htm ; gen.py repart de ce fichier à chaque lancement, puis le bloc « luxe » remplace les sections (entre `<section class="hero">` et `<footer class="ft">`).
+- Une photo = une page : histoire.html reçoit la photo en débardeur (« La régularité ») et la photo du studio avec la professeure (« La découverte du Pilates ») à la place du gainage latéral et du dos en studio.
+- Produits (devis Scutify du 15/12) et prix (auto-entrepreneur, arrondis comme une marque) :
+  - anneau 5 lb 99 €, 8 lb 109 €, 10 lb 129 €, 15 lb 149 € ;
+  - poids, la paire : 1 kg 49 €, 1,5 kg 55 €, 2 kg 65 €, 2,5 kg 75 € ;
+  - bracelets lestés 59 € ;
+  - nouvelle barre ondulée : 15 kg 159 €, 25 kg 229 € ;
+  - nouveau tapis 183 × 68 cm, 5 mm : 89 € (beige, blanc, bleu menthe) ;
+  - cercle 39 €, 3 bandes 32 €, brique 29 €, petit ballon 25 € (avant : « Prix à venir »).
+  - Reste par vente estimé (après achat livré, 12 % de cotisations, 2 % de paiement, avant pub) : anneau 10 lb ~31 €, 15 lb ~25 €, poids 2 kg ~16 €, 2,5 kg ~19 €, barre 15 ~34 €, 25 ~31 €, tapis ~20 €, cercle ~11 €, bandes ~10 €, brique ~10 €, ballon ~9 €.
+- FAQ « Combien coûtent-ils ? » donne tous les prix. Grille des tailles : 4 tailles sur une rangée (2 × 2 sur téléphone).
+- Nouvelles images shopify/assets/vaure-piece-{anneau-10lb|15lb, poids-2kg|25kg, barre-15kg|25kg}-{noir,grisvert,beige}.webp et vaure-piece-tapis-{beige,blanc,menthe}.webp (scratchpad decoupe2.py / decoupe3.py, depuis les images du devis).
+- À confirmer avec Scutify : la barre est annoncée 15 kg et 25 kg dans le devis, mais l'étiquette des photos dit 磅 (livre). Le site suit le devis : à vérifier avant la mise en ligne. Le tapis n'a qu'une photo de couleur (pas de vraie photo produit).
+- Tests : allp, sr, av2, axecc, rs, var OK ; nouveau test lxt.js (9 tuiles, liens, images, pas de défilement horizontal, lettre) OK à 1440, 1024 et 390 px ; panier : barre 25 kg → 229 €, cercle → 39 €. Anciens tests tp.js, hero.js, rwt.js n'ont plus d'objet (sections retirées). Aperçu version 60.

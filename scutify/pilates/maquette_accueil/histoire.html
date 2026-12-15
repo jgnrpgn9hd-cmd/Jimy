@@ -244,6 +244,10 @@ h1,h2,h3{letter-spacing:0}
 .tl button span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;opacity:.75}
 .tl button:hover{border-color:var(--choco)}
 .tl button.on{background:linear-gradient(150deg,#5E9EA3 0%,#174E5C 100%);color:#fff;border-color:transparent;box-shadow:0 18px 36px -18px rgba(23,78,92,.6)}
+/* 4 tailles : une rangée sur ordinateur, 2 × 2 sur téléphone */
+.tl:has(>button:nth-of-type(4)){grid-template-columns:repeat(4,1fr)}
+.tl:has(>button:nth-of-type(4)) button b{font-size:22px}
+@media (max-width:600px){.tl:has(>button:nth-of-type(4)){grid-template-columns:repeat(2,1fr)}}
 
 /* logo */
 .logo .lg{display:block;height:20px;width:auto}
@@ -977,9 +981,9 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
 <main>
 <section class="ph1"><div class="w rv"><h1>VAURE, le Pilates chez soi</h1></div></section>
 <div class="w hi">
-  <div class="bl"><div class="ph rv"><img src="../shopify/assets/vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis"></div>
+  <div class="bl"><div class="ph rv"><img src="../shopify/assets/vaure-photo-debardeur-studio.webp" alt="Femme en débardeur noir, genou levé, en plein effort"></div>
     <div class="rv"><h2>La régularité avant tout</h2><p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p></div></div>
-  <div class="bl"><div class="ph rv"><img src="../shopify/assets/vaure-photo-dos-studio.webp" alt="Femme en position de gainage, vue de côté"></div>
+  <div class="bl"><div class="ph rv"><img src="../shopify/assets/vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève dans un studio de Pilates"></div>
     <div class="rv"><h2>La découverte du Pilates</h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
   <figure class="cit rv"><img src="../shopify/assets/vaure-photo-cours-collectif-nb.webp" alt="Cours collectif en salle, en noir et blanc : une femme et des hommes accroupis, une barre au-dessus de la tête" loading="lazy"><blockquote>« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote></figure>
   <div class="bl"><div class="ph rv"><img src="../shopify/assets/vaure-photo-repos-sol.webp" alt="Femme allongée sur le côté, au repos sur le sol"></div>
