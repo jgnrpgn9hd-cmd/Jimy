@@ -1463,3 +1463,12 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Photos anneau/poids/bracelets refaites (`/tmp/.../decoupe.py`, non versionné) : détourage depuis les images du devis, agrandissement x2 doux, ombre portée légère, fond #FAFAFA identique aux autres fiches.
 - Accueil : nouvelle section `.lst` (lest.css, bloc « lest » en fin de gen.py), insérée avant `.xp`. Les trois produits rangés sur une ligne du plus léger au plus exigeant : 450 g, 1 kg, 1,5 kg, 5 lb ou 8 lb. Fond bleu nuit, tuiles claires, défilement horizontal sur mobile (scroll-padding pour garder la marge de 20 px).
 - Demande de l'utilisateur : garder les avis d'exemple mais retirer l'encadré jaune « Avis d'exemple : maquette, à retirer au lancement ». Fait dans la maquette uniquement. Les avis restent inventés : ils ne doivent JAMAIS partir sur Shopify ni sur le site en ligne (avis faux interdits, pratique commerciale trompeuse).
+
+## 15/12/2026 : vitrine interactive (références Aiheal, Movara, LAYR)
+
+- Repris de LAYR (vidéo) et de Movara : produit détouré devant un mot géant. Pour VAURE, le mot géant est le poids du produit (« 450 g », « 1 kg », « 1,5 kg », « 5 lb »), en deux couches : remplissage pâle derrière le produit, contour clair devant.
+- La section `.lst` de l'accueil devient une vitrine : produit actif en grand, voisins flous sur les côtés, panneau en verre (poids, nom, phrase, coloris, prix, « Ajouter au panier », « Voir la fiche »), ligne du plus léger au plus exigeant servant de navigation (points cliquables, flèches, glissement au doigt, flèches du clavier). Fichiers : `lest.css`, `rw.js`, bloc « lest » de gen.py. Ajout au panier depuis l'accueil avec la même clé que les fiches.
+- Détourages transparents `shopify/assets/vaure-detoure-*.webp` (script `scratchpad/detoure.py`, non versionné : érosion, couleur des bords reprise de l'intérieur, alpha lissé).
+- Repris d'Aiheal (cartes de formules) : sur les fiches, le choix de taille ou de poids se fait par cartes (taille + prix) ; la carte choisie prend le dégradé #5E9EA3 → #174E5C.
+- Non repris, faute de fait vrai : chiffres clés (10+, 1 200+…), médecins, portraits de clientes. Aucune personne ni aucun chiffre inventé.
+- Artefact v50.

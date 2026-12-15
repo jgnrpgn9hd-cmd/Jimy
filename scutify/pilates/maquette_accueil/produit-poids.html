@@ -238,10 +238,12 @@ h1,h2,h3{letter-spacing:0}
 .bu .nb2{margin-top:22px;font-size:13.5px;color:var(--doux)}
 .acc .ct p{margin:0 0 12px}.acc .ct p:last-child{margin:0}
 @media(max-width:900px){.bu{padding:70px 0}.bu .w{grid-template-columns:1fr;gap:56px}}
-.tl{display:flex;gap:10px;margin:0 0 26px}
-.tl button{min-width:76px;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(23,78,92,.25);background:transparent;color:var(--choco);font:inherit;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 26px}
+.tl button{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:16px 18px;border-radius:18px;border:1px solid rgba(23,78,92,.18);background:#F6F9F9;color:var(--choco);font:inherit;cursor:pointer;text-align:left;transition:background .35s,color .35s,border-color .35s,box-shadow .35s}
+.tl button b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1}
+.tl button span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;opacity:.75}
 .tl button:hover{border-color:var(--choco)}
-.tl button.on{background:var(--choco);color:#fff;border-color:var(--choco)}
+.tl button.on{background:linear-gradient(150deg,#5E9EA3 0%,#174E5C 100%);color:#fff;border-color:transparent;box-shadow:0 18px 36px -18px rgba(23,78,92,.6)}
 
 /* logo */
 .logo .lg{display:block;height:20px;width:auto}
@@ -950,7 +952,7 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
       <div class="px" id="pxv">49 €</div><small>Un seul paiement, pas d'abonnement.</small>
       <p class="lead">Deux petits poids de même valeur, 1 kg ou 1,5 kg chacun, à tenir en main pendant les exercices de bras.</p>
       <dl class="spx"><div><dt>Contenu</dt><dd>La paire</dd></div><div><dt>Poids</dt><dd>1 kg ou 1,5 kg chacun</dd></div></dl>
-      <div class="lab">Poids : <b id="tn">1 kg</b></div><div class="tl"><button type="button" class="on" data-t="1kg" data-n="1 kg" data-p="49">1 kg</button><button type="button" class="" data-t="15kg" data-n="1,5 kg" data-p="55">1,5 kg</button></div><div class="lab">Coloris : <b id="cn">Beige</b></div><div class="sw"><button class="on" data-i="0" data-n="Beige" style="background:#E4DDCB" aria-label="Beige"></button><button class="" data-i="1" data-n="Gris-vert" style="background:#B5D3CF" aria-label="Gris-vert"></button><button class="" data-i="2" data-n="Noir" style="background:#1d1d1f" aria-label="Noir"></button></div>
+      <div class="lab">Poids : <b id="tn">1 kg</b></div><div class="tl"><button type="button" class="on" data-t="1kg" data-n="1 kg" data-p="49"><b>1 kg</b><span>49&nbsp;€</span></button><button type="button" class="" data-t="15kg" data-n="1,5 kg" data-p="55"><b>1,5 kg</b><span>55&nbsp;€</span></button></div><div class="lab">Coloris : <b id="cn">Beige</b></div><div class="sw"><button class="on" data-i="0" data-n="Beige" style="background:#E4DDCB" aria-label="Beige"></button><button class="" data-i="1" data-n="Gris-vert" style="background:#B5D3CF" aria-label="Gris-vert"></button><button class="" data-i="2" data-n="Noir" style="background:#1d1d1f" aria-label="Noir"></button></div>
       <div class="ach" id="ach" data-h="poids" data-n="Les poids" data-p="49"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier, 49&nbsp;€</button></div>
       <ul class="ras"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé, en une fois</li></ul>
       <div class="acc">

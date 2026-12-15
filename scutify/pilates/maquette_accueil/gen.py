@@ -560,7 +560,7 @@ def fiche(p):
     if len(imgs)>1:
         sw = '<div class="lab">Coloris : <b id="cn">'+imgs[0][0]+'</b></div><div class="sw">'+''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" data-n="{n}" style="background:{c}" aria-label="{n}"></button>' for i,(n,f,c) in enumerate(imgs) if c)+'</div>'
     if p.get('tailles'):
-        sw = f'<div class="lab">{p["tlab"]} : <b id="tn">{p["tailles"][0][0]}</b></div><div class="tl">'+''.join(f'<button type="button" class="{"on" if i==0 else ""}" data-t="{k}" data-n="{n}" data-p="{v}">{n}</button>' for i,(n,v,k) in enumerate(p['tailles']))+'</div>'+sw
+        sw = f'<div class="lab">{p["tlab"]} : <b id="tn">{p["tailles"][0][0]}</b></div><div class="tl">'+''.join(f'<button type="button" class="{"on" if i==0 else ""}" data-t="{k}" data-n="{n}" data-p="{v}"><b>{n}</b><span>{v}&nbsp;€</span></button>' for i,(n,v,k) in enumerate(p['tailles']))+'</div>'+sw
     if p['prix']:
         prix = f'<div class="px" id="pxv">{p["prix"]}</div><small>Un seul paiement, pas d\'abonnement.</small>'
         ach = '<div class="ach" id="ach" data-h="'+p['h']+'" data-n="'+p['nom'].replace('"','&quot;')+'" data-p="'+str((p['tailles'][0][1]) if p.get('tailles') else int(''.join(ch for ch in p['prix'] if ch.isdigit())))+'"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier, '+p['prix'].replace(' ','&nbsp;')+'</button></div>'
@@ -961,20 +961,32 @@ s=s.replace('</body>','<script id="carjs">'+open('car.js').read()+'</script>\n</
 open('index.html','w').write(s)
 print('car ok')
 
-# ---------- accueil : la gamme lestée, rangée du plus léger au plus exigeant
+import html as _html
+# ---------- accueil : la gamme lestée, vitrine du plus léger au plus exigeant
+import json as _json
 s=open('index.html').read()
 s=_re.sub(r'<!--lst-->.*?<!--/lst-->\n?','',s,flags=_re.S)
 s=_re.sub(r'<style id="lest">.*?</style>','',s,flags=_re.S)
-_L=[('produit-bracelets.html','vaure-piece-bracelets-thelait.webp','450 g','Les bracelets lestés','Aux chevilles ou aux poignets, la paire.','59 €'),
-    ('produit-poids.html','vaure-piece-poids-1kg-grisvert.webp','1 kg','Les poids','Un dans chaque main, la paire.','49 €'),
-    ('produit-poids.html','vaure-piece-poids-15kg-beige.webp','1,5 kg','Les poids','Le cran au-dessus, même forme.','55 €'),
-    ('produit-anneau.html','vaure-piece-anneau-5lb-noir.webp','5 lb ou 8 lb',"L'anneau",'Tenu à deux mains, debout ou au sol.','À partir de 99 €')]
+s=_re.sub(r'<script id="rwjs">.*?</script>\n?','',s,flags=_re.S)
+_C3=[['Gris-vert','#B5D3CF','grisvert'],['Beige','#E4DDCB','beige'],['Noir','#1d1d1f','noir']]
+_RW=[dict(h='bracelets',n='Les bracelets lestés',kg='450 g chacun',big='450<i> g</i>',d="À enrouler autour des chevilles ou des poignets. Vos mains restent libres. Vendus par paire.",p=59,pl='59 €',t='',u='produit-bracelets.html',img='vaure-detoure-bracelets-{c}.webp',th='vaure-piece-bracelets-{c}.webp',col=[['Thé au lait','#A89482','thelait'],['Blanc','#EEEAE2','blanc']]),
+     dict(h='poids',n='Les poids',kg='1 kg chacun',big='1<i> kg</i>',d="Un dans chaque main pendant les exercices de bras. Vendus par paire.",p=49,pl='49 €',t='1 kg',u='produit-poids.html',img='vaure-detoure-poids-1kg-{c}.webp',th='vaure-piece-poids-1kg-{c}.webp',col=_C3),
+     dict(h='poids',n='Les poids',kg='1,5 kg chacun',big='1,5<i> kg</i>',d="Le cran au-dessus, même forme. Quand 1 kg devient facile. Vendus par paire.",p=55,pl='55 €',t='1,5 kg',u='produit-poids.html',img='vaure-detoure-poids-15kg-{c}.webp',th='vaure-piece-poids-15kg-{c}.webp',col=[_C3[1],_C3[0],_C3[2]]),
+     dict(h='anneau',n="L'anneau",kg='5 lb ou 8 lb',big='5<i> lb</i>',d="Tenu à deux mains, debout ou au sol. Le niveau 8 lb se choisit sur sa fiche.",p=99,pl='99 €',t='5 lb',u='produit-anneau.html',img='vaure-detoure-anneau-5lb-{c}.webp',th='vaure-piece-anneau-5lb-{c}.webp',col=[_C3[2],_C3[0],_C3[1]])]
+_ch='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg>'
 _lst=('<!--lst--><section class="lst" aria-labelledby="lst-t"><div class="w"><div class="lt-h rv"><h2 id="lst-t">Un peu plus lourd, <em>quand vous êtes prête.</em></h2>'
   '<p>Les mêmes exercices, avec un peu de charge en plus. On commence par 450 g aux chevilles, on passe aux poids, puis à l\'anneau.</p></div>'
-  '<ol class="rv" aria-label="Du plus léger au plus exigeant">'
-  +''.join(f'<li><span class="kg">{k}</span><a href="{u}"><div class="tu"><img src="{A}{i}" alt="{n}, {k}" loading="lazy"></div><h3>{n}</h3><p class="u">{d}</p><div class="px">{px}</div></a></li>' for u,i,k,n,d,px in _L)
-  +'</ol><div class="bas rv"><a class="lien" href="collection.html">Toute la collection</a></div></div></section><!--/lst-->\n')
+  '<div class="rw rv" id="rw" tabindex="-1" data-a="'+A+'" data-items="'+_html.escape(_json.dumps(_RW,ensure_ascii=False))+'">'
+  '<div class="rw-sc"><div class="rw-big" aria-hidden="true"></div><div class="rw-big fr" aria-hidden="true"></div>'
+  +''.join(f'<div class="rw-it"><img src="{A}{d["img"].replace("{c}",d["col"][0][2])}" alt="{d["n"]}, {d["kg"]}" loading="lazy"></div>' for d in _RW)
+  +'</div><div class="rw-pn" aria-live="polite"><div class="kg"></div><h3></h3><p></p><div class="lab">Coloris : <span class="cn"></span></div><div class="rw-sw"></div>'
+  '<div class="rw-ac"><span class="px"></span><a class="btn" href="#">Ajouter au panier</a></div><a class="lien" href="#">Voir la fiche</a></div>'
+  '</div><div class="rw-nav rv"><button type="button" data-c="-1" aria-label="Plus léger">'+_ch+'</button>'
+  '<div class="rw-r" role="group" aria-label="Du plus léger au plus exigeant"><i></i>'+''.join(f'<button type="button">{d["kg"].replace(" chacun","").replace("5 lb ou 8 lb","5 ou 8 lb")}</button>' for d in _RW)+'</div>'
+  '<button type="button" data-c="1" aria-label="Plus exigeant" style="transform:scaleX(-1)">'+_ch+'</button></div>'
+  '</div></section><!--/lst-->\n')
 s=s.replace('<section class="xp"',_lst+'<section class="xp"',1)
 s=s.replace('</head>','<style id="lest">'+open('lest.css').read()+'</style>\n</head>',1)
+s=s.replace('</body>','<script id="rwjs">'+open('rw.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('lest ok')
