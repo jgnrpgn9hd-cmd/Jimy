@@ -1440,3 +1440,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Nouveau guide `scutify/pilates/AJOUTER_UN_PRODUIT.md`.
 - Artifacts : principal v46, best-of v16.
 - Fiches produits : les caractéristiques (`car` dans PRODUITS) s'affichent sous la description en rangée de mesures (étiquette DM Mono, valeur en serif, filets fins), avant le bouton. Automatique pour tout nouveau produit. Artifact principal v47.
+- Accueil : sous le tapis, rangée « Toute la collection » générée depuis PRODUITS (cartes, flèches rondes qui n'apparaissent que si ça déborde, défilement aimanté, « Tout voir »). Fichier `car.js`, bloc « rangée Toute la collection » en fin de gen.py. Le bouton « Voir toute la collection » sous le tapis est remplacé par cette rangée. Étiquette en verre « La place d'un tapis suffit. » sur la photo « Chez vous… ». Artifact principal v48.

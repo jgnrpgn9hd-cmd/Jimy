@@ -897,3 +897,21 @@ for _f in _gl.glob('*.html'):
             _q=s.index('<section class="fq">'); s=s[:_q]+blk+s[_q:]
     open(_f,'w').write(s)
 print('nuit ok')
+
+# ---------- accueil : rangée « Toute la collection » (suit PRODUITS) + étiquette en verre
+s=open('index.html').read()
+s=_re.sub(r'<!--car-->.*?<!--/car-->\n?','',s,flags=_re.S)
+_ch='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg>'
+_car=('<!--car--><div class="car rv"><div class="car-h"><h3>Toute la <em>collection.</em></h3><div class="car-n">'
+  '<button type="button" aria-label="Accessoires précédents" data-c="-1">'+_ch+'</button>'
+  '<button type="button" aria-label="Accessoires suivants" data-c="1" style="transform:scaleX(-1)">'+_ch+'</button>'
+  '<a class="lien" href="collection.html">Tout voir</a></div></div>'
+  '<div class="car-r" id="carr">'+''.join(card(p,cls='pc') for p in PRODUITS)+'</div></div><!--/car-->')
+s=s.replace('<!--/tapis-->','<!--/tapis-->\n'+_car,1)
+s=_re.sub(r'<span class="chip">.*?</span>','',s)
+_i=s.index('vaure-photo-allongee-blanc.webp'); _j=s.index('</div>',_i)
+s=s[:_j]+'<span class="chip">La place d\'un tapis suffit.</span>'+s[_j:]
+s=_re.sub(r'<script id="carjs">.*?</script>\n?','',s,flags=_re.S)
+s=s.replace('</body>','<script id="carjs">'+open('car.js').read()+'</script>\n</body>',1)
+open('index.html','w').write(s)
+print('car ok')
