@@ -899,9 +899,7 @@ s=_re.sub(r'<style id="verre">.*?</style>','',s,flags=_re.S)
 s=_re.sub(r'<script id="verrejs">.*?</script>\n?','',s,flags=_re.S)
 s=_re.sub(r'\s*<div class="vr".*?<!--/vr-->','',s,flags=_re.S)
 s=s.replace('</head>','<style id="verre">'+open('verre.css').read()+'</style>\n</head>',1)
-_v=s.index('<div class="vd">');_v=s.index('</video>',_v)+len('</video>')
-s=s[:_v]+'\n    '+open('verre.html').read().strip()+'<!--/vr-->'+s[_v:]
-s=s.replace('</body>','<script id="verrejs">'+open('verre.js').read()+'</script>\n</body>',1)
+# (16/12) plus de vidéo ni de carte en verre dans l'accueil : voir le bloc « une »
 open('index.html','w').write(s)
 print('verre ok')
 
@@ -997,7 +995,7 @@ _lst=('<!--lst--><section class="lst" aria-labelledby="lst-t"><div class="w"><di
   '<div class="rw-r" role="group" aria-label="Du plus léger au plus exigeant"><i></i>'+''.join(f'<button type="button">{d["kg"].replace(" chacun","").replace("5 lb ou 8 lb","5 ou 8 lb")}</button>' for d in _RW)+'</div>'
   '<button type="button" data-c="1" aria-label="Plus exigeant" style="transform:scaleX(-1)">'+_ch+'</button></div>'
   '</div></section><!--/lst-->\n')
-s=s.replace('<section class="xp"',_lst+'<section class="xp"',1)
+s=s.replace('<section class="ess"',_lst+'<section class="ess"',1)
 s=s.replace('</head>','<style id="lest">'+open('lest.css').read()+'</style>\n</head>',1)
 s=s.replace('</body>','<script id="rwjs">'+open('rw.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
@@ -1019,3 +1017,12 @@ for _f in _gl2.glob('*.html'):
     _s=_s.replace('</head>','<style id="humain">'+open('humain.css').read()+'</style>\n</head>',1)
     open(_f,'w').write(_s)
 print('humain ok')
+
+# ---------- accueil : ouverture photo + anneau, vidéo déplacée dans « La séance commence » (une.css, une.js)
+s=open('index.html').read()
+s=_re.sub(r'<style id="une">.*?</style>\n?','',s,flags=_re.S)
+s=_re.sub(r'<script id="unejs">.*?</script>\n?','',s,flags=_re.S)
+s=s.replace('</head>','<style id="une">'+open('une.css').read()+'</style>\n</head>',1)
+s=s.replace('</body>','<script id="unejs">'+open('une.js').read()+'</script>\n</body>',1)
+open('index.html','w').write(s)
+print('une ok')

@@ -1518,3 +1518,11 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - `vaure-photo-cours-collectif-nb.webp` (cours collectif en noir et blanc, barres au-dessus de la tête) : page Histoire, en pleine largeur derrière la citation « En studio, une séance coûte entre 25 et 35 € … » (figure `.cit`, CSS dans humain.css).
 - Les noms de fichiers d'origine ressemblent à ceux d'une banque d'images (style Freepik). Licence à vérifier avant le lancement : en licence gratuite, Freepik demande une mention de l'auteur ; la licence payante n'en demande pas. La première photo montre des écouteurs blancs (sans logo visible).
 - Tests OK.
+
+## 16/12 Page d'accueil : ouverture sans vidéo, vitrine remontée
+- Ouverture : la vidéo du studio est remplacée par la photo envoyée (femme au tapis roulé, vaure-photo-tapis-roule-sac.webp) à droite, fond bleu canard à gauche avec le titre. L'anneau détouré flotte au bord de la photo, à côté du tapis qu'elle tient, et mène à sa fiche (« L'anneau, dès 99 € »). Animations : la carte s'ouvre, la photo se resserre, l'anneau entre puis flotte lentement, léger décalage de la photo au défilement. Rien ne bouge si l'appareil demande moins d'animations. Fichiers maquette_accueil/une.css et une.js, injectés par le dernier bloc de gen.py (« une »). Le bloc « verre » n'insère plus la carte en verre ni son script.
+- La vidéo du studio est déplacée dans « La séance commence quand vous déroulez le tapis » (à la place de la photo, qui n'apparaît donc qu'une fois).
+- Vitrine des produits lestés remontée juste après la phrase illustrée (avant « ess ») : les produits à acheter arrivent en 3e section.
+- Phrase illustrée : cercle, brique, poids, bracelets ; mesures 38 cm / 22,8 cm / 1 kg / 450 g (« Le poids, vendu par paire », « Le bracelet, vendu par paire »). Nouvelle vignette recadrée shopify/assets/vaure-pil-bracelets.webp.
+- Tests : allp, sr, av2, axecc, rs, tp, rwt, var OK ; hero.js adapté (titre et anneau ne se touchent pas à 1440, 1024, 768, 390 px) ; pas de défilement horizontal.
+- Aperçu publié (version 56). Photo d'ouverture : licence Freepik toujours à vérifier.
