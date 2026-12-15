@@ -1399,3 +1399,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Best-of : mêmes corrections (fondateur et pied), reprises dans shopify_bestof.
 - Gardés volontairement : les titres validés (« Sans créneau, sans abonnement. »…), « Trois gestes » (lié aux trois traits du E).
 - Tests allp, sr, bo sans erreur. Artifacts : principal v37, best-of v13.
+
+## 15/12/2026 : e-mails réécrits
+- `emails/emails_vaure.md` réécrit : « vous », signé Léo, 4 accessoires à l'unité, plus de kit 8 pièces ni de défi 30 jours. E-mails : bienvenue (lettre du site), J-3, jour J (prix en [CROCHETS]), « Une idée de séance » (exemple avec l'exercice déjà publié sur la fiche du cercle), demande d'avis à 14 jours. Liens Shopify inconnus laissés en [CROCHETS].
+- `emails/email_bienvenue.html` refait : fond blanc, #174E5C, bouton pilule, logo PNG `vaure_logo_email.png` (le SVG ne s'affiche pas dans Gmail). Aperçus `email_bienvenue.png` et `email_bienvenue_telephone.png`. Ancienne version gardée dans le scratchpad.
+- `video_promo/A_LIRE.md` : les teasers sont périmés (« tu », défi 30 jours), à ne pas publier.

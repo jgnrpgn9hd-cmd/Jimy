@@ -1,127 +1,115 @@
 # E-mails VAURE : prêts à coller dans Shopify Email
 
-Ton : « tu », phrases courtes, concret, jamais de promesse de résultat ou de kilos. Un seul bouton par e-mail.
-Couleurs du modèle : fond crème #F4ECE2, texte chocolat #2B1710, bouton vert fluo #2EF27A (texte du bouton en #2B1710).
+Ton : « vous », phrases courtes, faits vrais seulement. Jamais de promesse de silhouette, de kilos ou de résultat médical. Un seul bouton par e-mail.
+Couleurs du modèle : fond blanc #FFFFFF, texte #1D3A42, titres et bouton #174E5C (texte du bouton en blanc), filets #E3EDEE.
+Polices : titres en Instrument Serif si l'outil la propose, sinon Georgia ; texte en Jost, sinon Arial.
+
+Ce qui est vendu : le cercle, les 3 bandes, la brique et le petit ballon, à l'unité. Le tapis n'est pas vendu.
+Les crochets [COMME CECI] sont à remplacer avant l'envoi. Ne rien annoncer qui n'existe pas encore (prix, code de réduction, date).
 
 ---
 
-## 1. Bienvenue dans la liste d'attente
-**Quand :** tout de suite après l'inscription (clientes avec l'étiquette `liste-attente-vaure-pilates`).
-**Objet :** C'est noté, tu es sur la liste
-**Aperçu :** Tu seras prévenue avant tout le monde.
+## 1. Bienvenue
+**Quand :** tout de suite après l'inscription à la lettre du site (formulaire « Une idée de séance, de temps en temps »).
+**Objet :** C'est noté.
+**Aperçu :** Un e-mail de temps en temps, avec un exercice à refaire chez vous.
 
-Salut,
+Bonjour,
 
-Merci de t'être inscrite. Tu fais partie des premières à rejoindre VAURE, et tu seras prévenue avant tout le monde le jour du lancement.
+Merci pour votre inscription. Vous recevrez un e-mail de temps en temps : un exercice simple à refaire chez vous, et les nouveautés de la collection quand il y en a.
 
-Pour rappel, le kit, c'est :
-- un tapis, un cercle, un petit ballon, 3 bandes, une brique, 2 sliders et un rouleau ;
-- un défi de 30 jours, 15 minutes par jour ;
-- puis une séance chaque jour, toute l'année.
+Si vous ne savez pas par quel accessoire commencer, le guide les compare un par un : à quoi chacun sert, et pour qui.
 
-En attendant, tu peux regarder le programme semaine par semaine.
+**[Lire le guide pour choisir]** → [LIEN DU GUIDE POUR CHOISIR]
 
-**[Voir le défi 30 jours]** → /pages/le-defi-30-jours
+Léo, pour VAURE
 
-À très vite,
-L'équipe VAURE
-
-*Tu peux te désinscrire à tout moment avec le lien en bas de cet e-mail.*
+*Vous recevez cet e-mail parce que vous vous êtes inscrite sur vaure.fr. Désinscription en un clic avec le lien en bas.*
 
 ---
 
 ## 2. Trois jours avant le lancement
-**Quand :** J-3, envoi manuel à l'étiquette `liste-attente-vaure-pilates`.
-**Objet :** Dans 3 jours, on lance VAURE
-**Aperçu :** Ce qu'il y a dans le coffret, pièce par pièce.
+**Quand :** J-3, envoi manuel aux abonnées de la lettre.
+**Objet :** VAURE ouvre le [JOUR DU LANCEMENT]
+**Aperçu :** Quatre accessoires, vendus à l'unité.
 
-Salut,
+Bonjour,
 
-Le kit VAURE arrive dans 3 jours. Comme tu es sur la liste, tu le sauras en premier.
+Le [JOUR DU LANCEMENT] à [HEURE], les accessoires VAURE seront en vente sur vaure.fr :
 
-Petit tour du coffret :
-- **Le tapis** : ta zone de séance, partout.
-- **Le cercle** : il résiste quand tu le presses.
-- **Le petit ballon** : pour le gainage.
-- **Les 3 bandes** : trois résistances pour progresser.
-- **La brique, les sliders, le rouleau** : pour bien te placer, glisser et récupérer.
+- **Le cercle**, 38 cm, avec une poignée de chaque côté.
+- **Les 3 bandes**, légère, moyenne et forte.
+- **La brique**, 22,8 × 15,2 × 7,2 cm, 180 g.
+- **Le petit ballon**, 25 cm, livré avec son tube de gonflage.
 
-Rendez-vous [JOUR DU LANCEMENT] à [HEURE].
+Chacun se vend seul. Le tapis que vous avez déjà suffit.
 
-L'équipe VAURE
+Léo, pour VAURE
 
 ---
 
 ## 3. Le jour du lancement
-**Quand :** jour J, envoi manuel à l'étiquette `liste-attente-vaure-pilates`.
-**Objet :** C'est ouvert : le kit VAURE est disponible
-**Aperçu :** Le défi 30 jours commence quand tu veux.
+**Quand :** jour J, envoi manuel aux abonnées de la lettre.
+**Objet :** Les accessoires VAURE sont en vente
+**Aperçu :** Prenez seulement celui qui vous manque.
 
-Salut,
+Bonjour,
 
-C'est le grand jour : le kit VAURE est disponible.
+C'est ouvert. Le cercle est à [PRIX], les 3 bandes à [PRIX], la brique à [PRIX] et le petit ballon à [PRIX]. Livraison suivie, et 30 jours après réception pour changer d'avis.
 
-Tout le matériel d'un studio de Pilates et un programme guidé, pour 15 minutes par jour chez toi. Tu as 30 jours après réception pour changer d'avis.
+**[Voir la collection]** → /collections/all
 
-**[Découvrir le kit]** → /products/kit-pilates-vaure
+Léo, pour VAURE
 
-Merci d'avoir attendu avec nous,
-L'équipe VAURE
-
-*Option si tu veux remercier la liste d'attente : un code de réduction réservé (par exemple 10 %), à créer dans Shopify > Réductions avant l'envoi. Ne l'annonce que s'il existe vraiment.*
+*Code de réduction pour les abonnées : seulement s'il existe vraiment dans Shopify > Réductions. Sinon, ne rien écrire.*
 
 ---
 
-## 4. Tes séances de la semaine (modèle à réutiliser)
-**Quand :** chaque lundi matin, aux clientes qui ont acheté le kit (un seul e-mail par semaine, pas un par jour : on ne veut pas les saouler).
-**Objet :** Ta semaine VAURE : 7 séances de 15 minutes
-**Aperçu :** Le programme du lundi au dimanche.
+## 4. Une idée de séance (modèle à réutiliser)
+**Quand :** une fois par mois au plus, aux abonnées de la lettre. C'est ce que promet le formulaire du site : « un e-mail de temps en temps, pas plus ».
+**Objet :** [NOM DE L'EXERCICE], avec [ACCESSOIRE]
+**Aperçu :** [UNE PHRASE SUR LA POSITION DE DÉPART]
 
-Salut,
+Exemple rempli, avec un exercice déjà publié sur la fiche du cercle :
 
-Voici ta semaine. Une séance de 15 minutes par jour :
+**Objet :** Le serrage entre les genoux, avec le cercle
+**Aperçu :** Allongée sur le dos, genoux pliés.
 
-- **Lundi** : [SÉANCE] · avec [ACCESSOIRES]
-- **Mardi** : [SÉANCE] · avec [ACCESSOIRES]
-- **Mercredi** : [SÉANCE] · avec [ACCESSOIRES]
-- **Jeudi** : [SÉANCE] · avec [ACCESSOIRES]
-- **Vendredi** : [SÉANCE] · avec [ACCESSOIRES]
-- **Samedi** : [SÉANCE] · avec [ACCESSOIRES]
-- **Dimanche** : récupération douce sur le rouleau
+Bonjour,
 
-Tu en rates une ? Pas grave, reprends le lendemain.
+Allongez-vous sur le dos, genoux pliés, le cercle entre les genoux. Serrez doucement en expirant, relâchez en inspirant. 10 fois.
 
-**[Voir mes séances]** → [LIEN DE L'ESPACE SÉANCES]
+**[Voir les autres exercices du cercle]** → [LIEN DE LA FICHE DU CERCLE]
 
-Bonne séance,
-L'équipe VAURE
+Léo, pour VAURE
+
+*En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.*
 
 ---
 
 ## 5. Demande d'avis
-**Quand :** 14 jours après la livraison (automatisation « après commande » ou application d'avis).
-**Objet :** Alors, ces premières séances ?
-**Aperçu :** Ton avis aide les prochaines à se lancer.
+**Quand :** 14 jours après la livraison (application d'avis, par exemple Judge.me, version gratuite).
+**Objet :** Votre avis sur [PRODUIT]
+**Aperçu :** Deux lignes suffisent.
 
-Salut,
+Bonjour,
 
-Ça fait deux semaines que ton kit VAURE est arrivé. Tu en es où du défi ?
-
-Si tu as 1 minute, dis-nous ce que tu en penses. Un avis honnête, même court, aide énormément les femmes qui hésitent encore à se lancer.
+Votre [PRODUIT] est arrivé il y a deux semaines. Deux lignes sur ce qui vous plaît, ou pas, aident celles qui hésitent encore.
 
 **[Donner mon avis]** → [LIEN DE L'APPLICATION D'AVIS]
 
-Et si quelque chose ne va pas, réponds simplement à cet e-mail : on s'en occupe.
+Si quelque chose ne va pas, répondez à cet e-mail : je m'en occupe.
 
-L'équipe VAURE
+Léo, pour VAURE
 
 ---
 
 ## Mise en place dans Shopify (à faire une fois)
-1. **Application :** installe **Shopify Email** (gratuite jusqu'à 10 000 e-mails par mois).
-2. **E-mail 1 (bienvenue) :** Marketing > Automatisations > Créer > « Accueillir un nouvel abonné ». Ajoute la condition « le client a l'étiquette `liste-attente-vaure-pilates` », colle le texte, mets le bouton vert fluo, active.
-3. **E-mails 2 et 3 :** Marketing > Créer une campagne > Shopify Email. Destinataires : segment « clients avec l'étiquette `liste-attente-vaure-pilates` ». Programme l'envoi.
-4. **E-mail 4 :** une campagne chaque lundi, segment « a acheté le Kit Pilates VAURE ». Duplique la précédente et change seulement les 7 séances.
-5. **E-mail 5 :** avec une application d'avis (par exemple Judge.me, version gratuite) qui envoie la demande automatiquement après la livraison. Colle ce texte à la place du texte par défaut.
+1. **Application :** installez **Shopify Email** (gratuite jusqu'à 10 000 e-mails par mois).
+2. **E-mail 1 :** Marketing > Automatisations > Créer > « Accueillir un nouvel abonné ». Collez le texte, mettez le bouton en #174E5C, activez.
+3. **E-mails 2 et 3 :** Marketing > Créer une campagne > Shopify Email. Destinataires : les abonnées à la lettre. Programmez l'envoi.
+4. **E-mail 4 :** dupliquez la campagne précédente et changez seulement l'exercice. Les exercices déjà écrits sont sur les fiches produits (« Trois exercices pour commencer »).
+5. **E-mail 5 :** dans l'application d'avis, remplacez le texte par défaut par celui-ci.
 
-Règle d'or : **ne jamais écrire de faux avis, de faux compte à rebours ou de fausse promotion** dans ces e-mails.
+À ne jamais écrire dans ces e-mails : faux avis, faux compte à rebours, fausse promotion, promesse de silhouette.
+L'ancienne version (« tu », kit de 8 pièces, défi 30 jours) est remplacée : ces offres n'existent plus.
