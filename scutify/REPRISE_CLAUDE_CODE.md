@@ -1387,3 +1387,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Les règles du projet passent avant le module (il le prévoit). Le module refuse le fond crème « par défaut » : retour au fond blanc pur de la palette (`--fond` et `--creme` = #FFFFFF, panneau du chiffre en lagon très pâle #EEF5F5).
 - Accueil : la grille de 4 cartes de la collection est remplacée par un tapis de 183 × 61 cm dessiné (lagon pâle, grain léger, épaisseur), avec les 4 accessoires posés dessus ; cercle, brique et ballon à leur taille réelle (bandes sans mesure connue, donc non annoncées à l'échelle). Vertical sur téléphone. Fichiers : `tapis.html`, `tapis.css`, `tapis.js`, injectés par la fin de gen.py ; détourages `shopify/assets/vaure-tapis-*.webp`.
 - Sauvegarde de l'accueil avant : scratchpad `index.before_tapis.html`. Tests allp, sr, av2, axecc sans erreur. Artifact principal v35.
+
+## 15/12/2026 : taille réelle sur les fiches produits
+- gen.py : bloc `.mt` après la fiche (cercle, brique, ballon) : l'accessoire posé sur un tapis de 183 × 61 cm, à l'échelle, avec sa mesure. Pas de bloc pour les bandes (mesures inconnues). Sur téléphone, on voit la moitié du tapis (91,5 cm), coupée par le bord, pour garder l'accessoire lisible. CSS dans `epure.css`.
+- Best-of : fond blanc pur (`--fond:#FFFFFF`), comme la maquette principale.
+- Tests allp, sr, av2, axecc, bo sans erreur. Artifacts : principal v36, best-of v12.

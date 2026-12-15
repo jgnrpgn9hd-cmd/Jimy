@@ -138,3 +138,17 @@ section{border-color:var(--ligne)}
   .ga .mn{border-radius:0;border-width:0 0 1px}
   .gui .c .im img:only-child{aspect-ratio:16/9}
 }
+
+/* fiche produit : l'accessoire posé sur un tapis, à l'échelle */
+.mt{margin:0 0 110px;display:grid;grid-template-columns:1fr;gap:18px}
+.mt-t{position:relative;aspect-ratio:3/1;border-radius:18px;background:#DCEBEC;box-shadow:0 3px 0 #C2D9DA;overflow:hidden}
+.mt-t img{position:absolute;left:9%;top:50%;width:var(--w);height:auto;transform:translateY(-50%);filter:drop-shadow(0 8px 10px rgba(23,78,92,.22))}
+.mt p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;align-items:baseline}
+.mt p b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--choco);text-transform:none;letter-spacing:0}
+.mt p small{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--doux)}
+@media (max-width:900px){
+  .mt{margin:0 -20px 70px;padding-left:20px}
+  .mt-t{aspect-ratio:1.5/1;border-radius:16px 0 0 16px}
+  .mt-t img{width:var(--wm);left:10%}
+  .mt p{padding-right:20px}.mt p b{font-size:21px}
+}

@@ -532,6 +532,12 @@ def fiche(p):
     conseil = "Posez la planche sur un sol plat et stable. Changez la position des poignées entre deux exercices, jamais pendant." if p['h']=='planche' else "Commencez toujours par un échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer."
     entretien = "Un chiffon humide suffit. Gardez le ballon loin des objets pointus et des sources de chaleur." if p['h']=='ballon' else "Un chiffon humide suffit."
     bar = f'<div class="bar" id="bar"><img id="bi" src="{A}{imgs[0][1]}" alt=""><div><b>{p["nom"]}</b>{p["prix"] or "Prix à venir"}{", <span id=bc>Rose</span>" if len(imgs)>1 else ""}</div>' + (f'<a class="btn" href="#" id="add2">Ajouter, {p["prix"]}</a>' if p['prix'] else '<a class="btn" href="contact.html">Me prévenir</a>') + '</div>'
+    _T={'cercle':(42,'38 cm de diamètre'),'brique':(26,'22,8 cm de long, 15,2 cm de large'),'ballon':(25,'25 cm de diamètre')}
+    if p['h'] in _T:
+        _cm,_txt=_T[p['h']]
+        mtapis=f'<section class="mt rv" aria-label="Taille sur un tapis"><div class="mt-t" style="--w:{_cm/183*100:.2f}%;--wm:{_cm/91.5*100:.2f}%"><img src="{A}vaure-tapis-{p["h"]}.webp" alt="{p["nom"]} posé sur un tapis, à sa taille réelle"></div><p><b>{p["nom"]}, sur un tapis de 183 × 61 cm.</b><small>{_txt}. Dessiné à l\'échelle.</small></p></section>'
+    else:
+        mtapis=''
     body=f'''
 <main class="w">
   <div class="fil"><a href="index.html">Accueil</a> / <a href="collection.html">La collection</a> / {p["nom"]}</div>
@@ -554,7 +560,7 @@ def fiche(p):
       </div>
     </div>
   </div>
-</main>
+{mtapis}</main>
 <section class="bu"><div class="w">
   <div class="rv"><h2>À quoi <em>{"il sert" if p["h"] in ("cercle","ballon") else "elle sert" if p["h"] in ("brique","planche") else "elles servent"}.</em></h2>
     <ul>{"".join("<li>"+t+"</li>" for t in INFOS[p["h"]]["pour"])}</ul></div>
