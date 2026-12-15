@@ -477,8 +477,8 @@ GUIDE = '''
   <div class="gtp rv"><h2>Le guide <em>pour choisir.</em></h2><p>Chaque accessoire a son rôle. Voici à quoi sert chacun, pour qui il est fait, et par où commencer. Vous pourrez toujours compléter plus tard.</p></div>
   <div class="g3">
     <a class="c rv" href="#tableau"><h3>Les bases.</h3><p>Le cercle et la brique accompagnent les mouvements du Pilates au sol. La brique sert d'appui quand un mouvement est encore difficile.</p><div class="im"><img src="{A}vaure-photo-piece-cercle.webp" alt="" loading="lazy"><img src="{A}vaure-photo-piece-brique.webp" alt="" loading="lazy"></div><span class="lien">Le cercle et la brique</span></a>
-    <a class="c rv" href="#tableau"><h3>Plus de résistance.</h3><p>Les 3 bandes, de la plus légère à la plus forte, pour progresser petit à petit.</p><div class="im"><img src="{A}vaure-photo-piece-bandes.webp" alt="" loading="lazy"><img src="{A}vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div><span class="lien">Les bandes et le ballon</span></a>
-    <a class="c rv" href="produit-ballon.html"><h3>Un peu d'instabilité.</h3><p>Le petit ballon, glissé sous le dos ou entre les genoux, fait travailler le centre du corps en douceur.</p><div class="im"><img src="{A}vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div></a>
+    <a class="c rv" href="produit-bandes.html"><h3>Plus de résistance.</h3><p>Les 3 bandes, de la plus légère à la plus forte, pour progresser petit à petit.</p><div class="im"><img src="{A}vaure-photo-piece-bandes.webp" alt="" loading="lazy"></div><span class="lien">Les 3 bandes</span></a>
+    <a class="c rv" href="produit-ballon.html"><h3>Un peu d'instabilité.</h3><p>Le petit ballon, glissé sous le dos ou entre les genoux, fait travailler le centre du corps en douceur.</p><div class="im"><img src="{A}vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div><span class="lien">Le petit ballon</span></a>
   </div>
   <h3 class="gst rv" id="tableau">Comparer les accessoires</h3>
   <div class="tab rv" role="table" aria-label="Comparatif des accessoires">
@@ -519,7 +519,7 @@ def fiche(p):
     else:
         imgs=[('',p['ph'],'')]
     th = ''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" aria-label="{n or p["nom"]+' en situation'}"><img src="{A}{f}" alt=""></button>' for i,(n,f,c) in enumerate(imgs)) if len(imgs)>1 else ''
-    mn = ''.join(f'<img class="{"on" if i==0 else ""}" src="{A}{f}" alt="{p["nom"]} {n.lower() if n else 'posée sur un tapis, dans le salon'}">' for i,(n,f,c) in enumerate(imgs))
+    mn = ''.join(f'<img class="{"on" if i==0 else ""}" src="{A}{f}" alt="{p["nom"]} {n.lower() if n else 'sur fond blanc'}">' for i,(n,f,c) in enumerate(imgs))
     sw = ''
     if len(imgs)>1:
         sw = '<div class="lab">Coloris : <b id="cn">Rose</b></div><div class="sw">'+''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" data-n="{n}" style="background:{c}" aria-label="{n}"></button>' for i,(n,f,c) in enumerate(imgs) if c)+'</div>'

@@ -1374,3 +1374,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Chiffre 20 % dans un panneau arrondi, lettre d'information dans un panneau lagon pâle, menu téléphone lagon pâle avec grands liens serif.
 - Best-of : même couche dans `src.html` (`<style id="epure">`), reprise par `to_shopify.py` dans vbo-base.
 - Tests : allp, sr, av2, axecc, bo, rs sans erreur. Artifacts : principal v32, best-of v10.
+
+## 15/12/2026 : style épuré sur les pages intérieures
+- `epure.css` : même fond blanc cassé partout (`--creme` = fond), cartes du guide au filet fin avec photos en grand, tableau comparatif en cadre arrondi, fiche produit avec grande photo dans un cadre fin (1,45fr), « Les autres essentiels » sur 3 colonnes centrées.
+- Guide (gen.py) : la carte « Plus de résistance » ne montrait pas que les bandes (ballon en trop, lien « Les bandes et le ballon ») ; elle mène maintenant à la fiche des bandes. La carte du ballon a son lien.
+- Texte alternatif des photos produits : « sur fond blanc » au lieu de « posée sur un tapis, dans le salon » (faux).
+- Photo `vaure-photo-piece-bandes.webp` : fond gris irrégulier uniformisé en #FAFAFA (original gardé dans le scratchpad).
+- Tests : allp, sr, av2, axecc, bo sans erreur. Artifacts : principal v34, best-of v11.

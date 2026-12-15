@@ -136,6 +136,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -365,6 +369,10 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
 
 
 
@@ -719,6 +727,30 @@ p{text-wrap:pretty}
   .mm nav a{font-size:34px}
 }
 .e404 .tx3 .n{color:#3F8287}
+
+/* ===== pages intérieures, même fond partout ===== */
+:root{--creme:#F7F6F2;--beige:#E6E3DC}
+section{border-color:var(--ligne)}
+/* guide pour choisir : cartes au filet fin, photos en grand */
+.gui{border-top:1px solid var(--ligne)}
+.gui .c{border:1px solid var(--ligne);border-radius:18px;padding:26px 24px 24px;transition:border-color .4s,box-shadow .6s}
+.gui .c:hover{border-color:var(--choco);box-shadow:0 24px 50px -30px rgba(23,78,92,.35)}
+.gui .c h3{font-size:28px}
+.gui .c .im{gap:8px;margin:24px 0 20px}
+.gui .c .im img{flex:1 1 0;min-width:0;width:0;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px}
+.gui .c .im img:only-child{aspect-ratio:2/1}
+.gui .tab{border:1px solid var(--ligne);border-radius:18px;overflow:hidden}
+.gui .tab .th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+/* fiche produit : grande photo dans un cadre fin */
+.fp{grid-template-columns:1.45fr 1fr;gap:64px}
+.ga .mn{border:1px solid var(--ligne);border-radius:22px;background:#FAFAFA}
+.ga .mn img{object-fit:contain}
+.cp .grid{grid-template-columns:repeat(3,1fr);max-width:980px;margin:0 auto}
+@media (max-width:900px){
+  .fp{grid-template-columns:1fr;gap:28px}
+  .ga .mn{border-radius:0;border-width:0 0 1px}
+  .gui .c .im img:only-child{aspect-ratio:16/9}
+}
 </style>
 </head>
 <body class="home">
