@@ -882,6 +882,13 @@ div.fq .acc details[open] summary:after{transform:none;content:"−"}
 div.fq .acc .ct{color:var(--doux)}
 div.fq>h2{margin-top:54px;margin-bottom:18px}
 @media (max-width:700px){div.fq .acc details{padding:0 18px}div.fq .acc summary{font-size:20px}}
+
+/* fiche : les vraies mesures visibles d'un coup d'œil */
+.spx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:6px 0 26px}
+.spx div{border-top:1px solid var(--ligne);padding:14px 0 4px}
+.spx dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
+.spx dd{margin:6px 0 0;font-family:var(--serif);font-size:30px;line-height:1.05;letter-spacing:-.01em;color:var(--choco)}
+@media (max-width:700px){.spx dd{font-size:25px}}
 </style>
 </head>
 <body>
@@ -918,6 +925,7 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
       <h1>Le petit ballon.</h1>
       <div class="px" style="font-size:24px;color:var(--doux)">Prix à venir</div><small>Bientôt disponible.</small>
       <p class="lead">Un petit ballon à glisser sous le dos, entre les genoux ou sous les mains. Il est livré avec son tube de gonflage.</p>
+      <dl class="spx"><div><dt>Diamètre</dt><dd>25 cm</dd></div><div><dt>Inclus</dt><dd>Tube de gonflage</dd></div></dl>
       
       <div class="ach" id="ach" style="grid-template-columns:1fr"><a class="btn" href="contact.html" style="justify-content:center;background:var(--neige);color:var(--choco);border:1px solid var(--choco)">Me prévenir de sa sortie</a></div>
       <ul class="ras"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé, en une fois</li></ul>

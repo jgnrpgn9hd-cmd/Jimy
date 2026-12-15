@@ -548,6 +548,7 @@ def fiche(p):
       <h1>{p["nom"]}.</h1>
       {prix}
       <p class="lead">{p["lead"]}</p>
+      <dl class="spx">{"".join("<div><dt>"+k+"</dt><dd>"+v+"</dd></div>" for k,v in p["car"])}</dl>
       {sw}
       {ach}
       <ul class="ras"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé, en une fois</li></ul>

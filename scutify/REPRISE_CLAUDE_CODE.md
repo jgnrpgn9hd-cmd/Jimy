@@ -1439,3 +1439,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Shopify : la liste « Boutique » du pied de page boucle sur les produits de la boutique (8 max + « Toute la collection »).
 - Nouveau guide `scutify/pilates/AJOUTER_UN_PRODUIT.md`.
 - Artifacts : principal v46, best-of v16.
+- Fiches produits : les caractéristiques (`car` dans PRODUITS) s'affichent sous la description en rangée de mesures (étiquette DM Mono, valeur en serif, filets fins), avant le bouton. Automatique pour tout nouveau produit. Artifact principal v47.
