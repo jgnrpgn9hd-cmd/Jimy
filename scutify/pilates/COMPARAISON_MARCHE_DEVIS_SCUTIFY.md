@@ -85,3 +85,35 @@ Coût de revient maximum à obtenir :
 - Pays d'expédition, et frais de douane pour les colis de plus de 150 €.
 - Photos sans étiquettes, avec droit d'utilisation. Échantillon. Logo VAURE possible.
 - Question précédente toujours ouverte : 457,84 €, c'est pour un seul kit ou pour dix ? Et les prix du cercle, des bandes, de la brique et du ballon ?
+
+## Correction : prix à l'unité, livraison chez la cliente comprise (dropshipping)
+
+Les prix Scutify comprennent l'envoi chez la cliente. La comparaison avec les prix de vente reste valable, mais le calcul juste est celui-ci : ce qu'il reste par commande, au prix qu'on pourrait afficher.
+
+Hypothèses du calcul :
+- livraison offerte à la cliente ;
+- frais de paiement d'environ 2 % ;
+- publicité et retours **non comptés** : c'est avec ce qui reste qu'il faut les payer.
+
+| Produit | Achat (livré) | Prix de vente possible | Reste par vente, sans TVA à reverser | Part du prix | Reste si VAURE reverse la TVA (20 %) |
+|---|---|---|---|---|---|
+| Poids 1 kg (paire) | 27,21 € | 39 € | 11,0 € | 28 % | 4,5 € |
+| Poids 1,5 kg (paire) | 33,21 € | 45 € | 10,9 € | 24 % | 3,4 € |
+| Poids 2 kg (paire) | 38,93 € | 49 € | 9,1 € | 19 % | 0,9 € |
+| Poids 2,5 kg (paire) | 45,05 € | 55 € | 8,9 € | 16 % | −0,3 € |
+| Bracelets lestés | 30,04 € | 45 € | 14,1 € | 31 % | 6,6 € |
+| Anneau 5 lb | 52,55 € | 79 € | 24,9 € | 31 % | 11,7 € |
+| Anneau 8 lb | 62,49 € | 89 € | 24,7 € | 28 % | 9,9 € |
+| Anneau 10 lb | 80,08 € | 99 € | 16,9 € | 17 % | 0,4 € |
+| Anneau 15 lb | 102,82 € | 119 € | 13,8 € | 12 % | −6,0 € |
+| Barre « 15 » | 103,10 € | 129 € | 23,3 € | 18 % | 1,8 € |
+| Barre « 25 » | 166,18 € | 179 € | 9,2 € | 5 % | −20,6 € |
+| Tapis | 56,50 € | 69 € | 11,1 € | 16 % | −0,4 € |
+
+Les prix de vente retenus sont déjà en haut du marché, au niveau des marques connues.
+
+Les moins mauvais sont :
+- les bracelets lestés ;
+- les anneaux de 5 et 8 lb, sous réserve de ce que « lb » veut dire.
+
+À demander en plus à Scutify : le prix d'une commande de plusieurs produits envoyés dans un même colis. La livraison ne devrait être comptée qu'une fois.

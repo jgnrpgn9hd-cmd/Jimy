@@ -1444,3 +1444,4 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 
 ## 15/12/2026 : devis Scutify comparé au marché
 - Nouveau devis Scutify (poids, bracelets, anneaux lestés, barre ondulée, tapis) comparé aux prix publics : `scutify/pilates/COMPARAISON_MARCHE_DEVIS_SCUTIFY.md`. Conclusion : prix d'achat égaux ou supérieurs aux prix de vente du marché ; demander des prix par quantité. Aucune donnée personnelle du devis copiée.
+- Précision de l'utilisateur : prix Scutify à l'unité, livraison chez la cliente comprise (dropshipping). Ajout du calcul « reste par vente » dans COMPARAISON_MARCHE_DEVIS_SCUTIFY.md.
