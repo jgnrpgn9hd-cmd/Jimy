@@ -409,7 +409,7 @@ def header(on=''):
 FOOTER = '''
 <footer class="ft"><div class="w">
   <div class="g">
-    <div><div class="logo">LOGO_SVG</div><p>Accessoires de Pilates pour pratiquer chez vous. Pas de faux avis, pas de fausse promo : un prix, un seul.</p></div>
+    <div><div class="logo">LOGO_SVG</div><p>Accessoires de Pilates pour pratiquer chez vous, vendus à l'unité.</p></div>
     <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="collection.html#guide">Le guide pour choisir</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
@@ -634,9 +634,9 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
   <blockquote class="rv">« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote>
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-repos-sol.webp" alt="Femme allongée sur le côté, au repos sur le sol"></div>
     <div class="rv"><h2>Pourquoi <em>VAURE.</em></h2><p>J'ai créé VAURE pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p>
-    <ul class="pr2"><li>Pas de promesse miracle : on parle de tonus, de posture et de bien-être.</li><li>Pas de faux avis, pas de fausse promotion, pas de faux compte à rebours.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul>
+    <ul class="pr2"><li>Pas de promesse de silhouette : le Pilates travaille le tonus et la posture.</li><li>Les avis viennent de clientes qui ont commandé, et aucun compte à rebours ne vous presse.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul>
     <p style="margin-top:22px;font-family:var(--serif);font-size:22px;color:var(--choco)">Léo, fondateur de VAURE</p></div></div>
-  <div class="rv" style="text-align:center"><h2>Et si on commençait <em>ensemble ?</em></h2><p style="margin:16px auto 30px;color:var(--doux)">Les accessoires d'un cours de Pilates au sol, vendus à l'unité.</p><a class="btn" href="collection.html">Voir la collection</a></div>
+  <div class="rv" style="text-align:center"><h2>Commencez par <em>celui qui vous manque.</em></h2><p style="margin:16px auto 30px;color:var(--doux)">Les accessoires d'un cours de Pilates au sol, vendus à l'unité.</p><a class="btn" href="collection.html">Voir la collection</a></div>
 </div>
 </main>''', on='his')
 

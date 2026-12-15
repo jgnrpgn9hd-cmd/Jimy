@@ -1392,3 +1392,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - gen.py : bloc `.mt` après la fiche (cercle, brique, ballon) : l'accessoire posé sur un tapis de 183 × 61 cm, à l'échelle, avec sa mesure. Pas de bloc pour les bandes (mesures inconnues). Sur téléphone, on voit la moitié du tapis (91,5 cm), coupée par le bord, pour garder l'accessoire lisible. CSS dans `epure.css`.
 - Best-of : fond blanc pur (`--fond:#FFFFFF`), comme la maquette principale.
 - Tests allp, sr, av2, axecc, bo sans erreur. Artifacts : principal v36, best-of v12.
+
+## 15/12/2026 : relecture des textes avec antialgorithm
+- Pied de page (toutes les pages et best-of) : « Pas de faux avis, pas de fausse promo : un prix, un seul. » → « vendus à l'unité » (série de trois par habitude ; « un prix » alors que les prix sont à venir).
+- Notre histoire : « Pas de promesse miracle : tonus, posture, bien-être » → « Pas de promesse de silhouette : le Pilates travaille le tonus et la posture. » ; « Pas de faux avis, pas de fausse promotion, pas de faux compte à rebours » → « Les avis viennent de clientes qui ont commandé, et aucun compte à rebours ne vous presse. » ; titre « Et si on commençait ensemble ? » (question d'accroche) → « Commencez par celui qui vous manque. »
+- Best-of : mêmes corrections (fondateur et pied), reprises dans shopify_bestof.
+- Gardés volontairement : les titres validés (« Sans créneau, sans abonnement. »…), « Trois gestes » (lié aux trois traits du E).
+- Tests allp, sr, bo sans erreur. Artifacts : principal v37, best-of v13.
