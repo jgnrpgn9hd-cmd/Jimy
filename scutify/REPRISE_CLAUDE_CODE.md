@@ -1589,3 +1589,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 | Le petit ballon | ballon | 1 | 25 € | 11474110677329 |
 
 À confirmer avant de passer en Actif : barre en kg ou en lb (le devis dit kg, l'étiquette photo dit 磅), sens de « lb » pour l'anneau, vraie photo du tapis, licences photos.
+
+## 2026-12-15 — Site minimaliste, collection par poids, kit pour commencer
+
+- Pages intérieures alignées sur l'accueil (`fin.css` + `mini.css`, injectés par le dernier bloc de gen.py) : coins droits, cartes sans cadre, boutons plats, plus de dégradés ni d'ombres.
+- Collection : une carte par poids (16 cartes : anneau 5/8/10/15 lb, poids 1/1,5/2/2,5 kg, barre 15/25 kg, puis les pièces uniques), chacune avec ses pastilles de couleur (survol = image du coloris, clic = fiche avec `?t=` et `?c=`). Les fiches lisent `?t=` (taille) et `?c=` (coloris).
+- Kit pour commencer (`produit-kit.html`) : une pièce de chaque (tapis, anneau 5 lb, poids 1 kg, bracelets, barre 15 kg, cercle, bandes, brique, ballon) = 580 €, somme exacte des prix à l'unité (aucune remise inventée). Deux coloris : beige (tapis beige, bracelets thé au lait) et gris-vert (tapis bleu menthe, bracelets blancs). Bloc kit sur la collection et sur l'accueil.
+- Images : `vaure-kit-beige.webp` / `vaure-kit-grisvert.webp` composées à plat à partir des vraies pièces détourées (`shopify/compo_kit.py`). Tapis : dessin d'un tapis à moitié déroulé aux couleurs du devis (`shopify/dessin_tapis.py`) — ce n'est pas une photo, une vraie photo reste à obtenir de Scutify.

@@ -1,6 +1,6 @@
 import numpy as np
 from PIL import Image, ImageFilter, ImageDraw
-COL={'beige':(222,212,194),'blanc':(236,234,229),'menthe':(170,206,196)}
+COL={'beige':(237,228,216),'blanc':(236,236,236),'menthe':(148,193,203)}
 S=2;C=1600*S
 def render(rgb):
     base=np.array(rgb,float)/255

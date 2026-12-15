@@ -567,14 +567,38 @@ GUIDE = '''
 </div></section>'''.replace('{A}', A).replace('{GLIGNES}', ''.join(gligne(p) for p in PRODUITS))
 
 # ---------- collection
-cards = ''.join(card(p) for p in PRODUITS)
+def _pxn(p): return int(''.join(ch for ch in p['prix'] if ch.isdigit()))
+def vcard(p,t=None):
+    nom=p['nom']+(' '+t[0] if t else '')
+    prix=t[1] if t else _pxn(p)
+    href=purl(p)+(f'?t={t[2]}' if t else '')
+    cols=p.get('coloris') or []
+    fs=[p['img'].format(t=(t[2] if t else ''),c=c) for n,h,c in cols] or [p['ph']]
+    dots=''.join(f'<i class="{"on" if i==0 else ""}" style="--c:{h}" data-i="{i}" data-s="{A}{fs[i]}" title="{n}"></i>' for i,(n,h,c) in enumerate(cols)) if len(cols)>1 else ''
+    return (f'<a class="pv rv" data-type="{p["type"]}" href="{href}"><div class="im"><img src="{A}{fs[0]}" alt="{nom}" loading="lazy"></div>'
+            f'<div class="nf"><b>{nom}</b><span>{prix}&nbsp;€</span></div><div class="dt"'+(f' aria-label="{len(cols)} coloris">{dots}' if dots else '>')+'</div></a>')
+VCARTES=[]
+for _p in PRODUITS:
+    if _p.get('tailles'): VCARTES+= [vcard(_p,_t) for _t in _p['tailles']]
+    else: VCARTES.append(vcard(_p))
+_KP={p['h']:p for p in PRODUITS}
+def _kitl(h):
+    p=_KP[h]; t=p['tailles'][0] if p.get('tailles') else None
+    return (p['nom']+(' '+t[0] if t else ''), t[1] if t else _pxn(p), h, t)
+KIT=[_kitl(h) for h in ('tapis','anneau','poids','bracelets','barre','cercle','bandes','brique','ballon') if h in _KP]
+KIT_PRIX=sum(x[1] for x in KIT)
+KITBLOC=f'''<section class="kit rv"><a class="kit-im" href="produit-kit.html"><img src="{A}vaure-kit-beige.webp" alt="Les neuf pièces du kit, rangées à plat" loading="lazy"></a>
+<div class="kit-tx"><h2>Le kit pour commencer</h2><p>Une pièce de chaque accessoire, pour tout avoir chez vous dès la première séance.</p><p class="kit-px">{KIT_PRIX}&nbsp;€</p><small>Neuf pièces, en beige ou en gris-vert.</small><a class="lx-lien" href="produit-kit.html">Voir le kit</a></div></section>'''
+DOTJS="<script>document.querySelectorAll('.pv .dt i').forEach(function(d){var a=d.closest('.pv'),im=a.querySelector('.im img');d.addEventListener('mouseenter',function(){im.src=d.dataset.s;a.querySelectorAll('.dt i').forEach(function(x){x.classList.toggle('on',x===d)})});d.addEventListener('click',function(e){e.preventDefault();var h=a.getAttribute('href');location.href=h+(h.indexOf('?')<0?'?':'&')+'c='+d.dataset.i})})</script>"
+cards = ''.join(VCARTES)
 page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus à l\'unité.',f'''
 <main>
 <section class="ph1"><div class="w rv"><h1>La <em>collection.</em></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
 <div class="w">
-  <div class="flt"><span class="nbp">{len(PRODUITS)} accessoires</span><a class="lien" href="#guide">Le guide pour choisir</a></div>
+  {KITBLOC}
+  <div class="flt"><span class="nbp">{len(VCARTES)} produits</span><a class="lien" href="#guide">Le guide pour choisir</a></div>
   <h2 class="vh">Les accessoires</h2>
-  <div class="cgrid">{cards}</div>
+  <div class="cgrid">{cards}</div>{DOTJS}
 </div>
 {GUIDE}
 </main>
@@ -703,8 +727,48 @@ new IntersectionObserver(function(es){{bar.classList.toggle('on',!es[0].isInters
 }})();
 </script>
 '''
+    body+="<script>(function(){var u=new URLSearchParams(location.search),t=u.get('t'),c=u.get('c');if(t){var b=document.querySelector('.tl button[data-t=\\''+t+'\\']');if(b)b.click()}if(c){var w=document.querySelector('.sw button[data-i=\\''+c+'\\']');if(w)w.click()}})()</script>"
     page(purl(p), p['nom'], p['lead'], body, on='col')
 for p in PRODUITS: fiche(p)
+
+# ---------- le kit pour commencer : une pièce de chaque
+_KC={'beige':{'tapis':'beige','anneau':'beige','poids':'beige','bracelets':'thelait','barre':'beige'},
+     'grisvert':{'tapis':'menthe','anneau':'grisvert','poids':'grisvert','bracelets':'blanc','barre':'grisvert'}}
+def _kimg(h,t,amb):
+    p=_KP[h]
+    if not p.get('img'): return p['ph']
+    return p['img'].format(t=(t[2] if t else ''),c=_KC[amb][h])
+def _kcol(h,amb):
+    p=_KP[h]
+    if not p.get('coloris'): return ''
+    return next(n for n,x,k in p['coloris'] if k==_KC[amb][h])
+_klignes=''.join(f'<li><img src="{A}{_kimg(h,t,"beige")}" data-beige="{A}{_kimg(h,t,"beige")}" data-grisvert="{A}{_kimg(h,t,"grisvert")}" alt=""><div><b>{n}</b><small data-beige="{_kcol(h,"beige")}" data-grisvert="{_kcol(h,"grisvert")}">{_kcol(h,"beige")}</small></div><a href="{purl(_KP[h])}{"?t="+t[2] if t else ""}">{v}&nbsp;€</a></li>' for n,v,h,t in KIT)
+_kbody=f'''
+<main class="w">
+  <div class="fil"><a href="index.html">Accueil</a> / <a href="collection.html">La collection</a> / Le kit pour commencer</div>
+  <div class="fp kitp">
+    <div class="ga"><div class="mn" style="grid-column:1/-1"><img class="on" src="{A}vaure-kit-beige.webp" alt="Les neuf pièces du kit en beige, rangées à plat"><img src="{A}vaure-kit-grisvert.webp" alt="Les neuf pièces du kit en gris-vert, rangées à plat"></div></div>
+    <div class="in">
+      <h1>Le kit pour commencer</h1>
+      <div class="px" id="pxv">{KIT_PRIX}&nbsp;€</div><small>Un seul paiement, pas d'abonnement.</small>
+      <p class="lead">Une pièce de chaque accessoire. Vous avez tout chez vous dès la première séance, et vous ajoutez de la charge quand vous êtes prête.</p>
+      <div class="lab">Coloris : <b id="cn">Beige</b></div><div class="sw"><button class="on" data-i="0" data-k="beige" data-n="Beige" style="background:#E4DDCB" aria-label="Beige"></button><button data-i="1" data-k="grisvert" data-n="Gris-vert" style="background:#B5D3CF" aria-label="Gris-vert"></button></div>
+      <div class="ach" id="ach"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier, {KIT_PRIX}&nbsp;€</button></div>
+      <ul class="ras"><li>Livraison suivie, en un seul colis</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé, en une fois</li></ul>
+      <h2 class="kt">Dans le kit</h2>
+      <ul class="kl">{_klignes}</ul>
+      <p class="ktot"><span>Neuf pièces</span><b>{KIT_PRIX}&nbsp;€</b></p>
+    </div>
+  </div>
+</main>
+<script>(function(){{var imgs=document.querySelectorAll('.mn img'),sw=document.querySelectorAll('.sw button'),q=1,amb='beige';
+sw.forEach(function(b,i){{b.onclick=function(){{amb=b.dataset.k;sw.forEach(function(x){{x.classList.toggle('on',x===b)}});imgs.forEach(function(e,k){{e.classList.toggle('on',k===i)}});document.getElementById('cn').textContent=b.dataset.n;
+document.querySelectorAll('.kl [data-beige]').forEach(function(e){{var v=e.getAttribute('data-'+amb);if(e.tagName==='IMG')e.src=v;else e.textContent=v}})}}}});
+document.querySelectorAll('[data-q]').forEach(function(b){{b.onclick=function(){{q=Math.max(1,q+(+b.dataset.q));document.getElementById('q').textContent=q}}}});
+document.getElementById('add').onclick=function(){{var c=document.getElementById('cn').textContent,im=document.querySelector('.mn img.on');window.vaureAjout({{k:'kit-'+amb,n:'Le kit pour commencer',c:c,p:{KIT_PRIX},i:im.getAttribute('src')}},q)}};
+var u=new URLSearchParams(location.search).get('c');if(u&&sw[+u])sw[+u].click()}})()</script>
+'''
+page('produit-kit.html','Le kit pour commencer',f'Une pièce de chaque accessoire de Pilates VAURE : {KIT_PRIX} €.',_kbody,on='col')
 
 # ---------- histoire
 page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo, son fondateur.",f'''
@@ -1089,6 +1153,8 @@ LUXE=f'''<section class="hero lx-h" aria-label="Accueil">
   <div class="lx-g3">{"".join(_tuile(p,k%3) for k,p in enumerate(_tous))}</div>
 </div></section>
 
+<section class="lx-kit"><div class="lx-w">{KITBLOC}</div></section>
+
 <section class="lx-ed"><div class="lx-w">
   <div class="lx-im"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" loading="lazy"></div>
   <div class="lx-tx"><h2 class="lx-r">Un seul paiement, rien à réserver</h2><p class="lx-r" style="--d:.1s">Pas d'abonnement, pas de créneau. Vos accessoires restent chez vous, prêts pour la prochaine séance, même à 22&nbsp;h.</p><a class="lx-lien lx-r" style="--d:.2s" href="histoire.html">Notre histoire</a></div>
@@ -1133,6 +1199,6 @@ for _f in _gl3.glob('*.html'):
     if _f in ('verre.html','tapis.html','phrase.html'): continue
     _s=open(_f).read()
     _s=_re.sub(r'<style id="fin">.*?</style>\n?','',_s,flags=_re.S)
-    _s=_s.replace('</head>','<style id="fin">'+open('fin.css').read()+'</style>\n</head>',1)
+    _s=_s.replace('</head>','<style id="fin">'+open('fin.css').read()+open('mini.css').read()+'</style>\n</head>',1)
     open(_f,'w').write(_s)
 print('fin ok')

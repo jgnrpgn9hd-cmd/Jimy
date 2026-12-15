@@ -995,6 +995,48 @@ div.fq .acc summary:after{border:0;width:auto}
 }
 .gui .c .im{background:var(--lx-tuile);border-radius:0!important;overflow:hidden}
 .gui .c .im img{background:none}
+/* mini : collection par poids, kit, finitions minimalistes */
+.cgrid:has(>.pv){grid-template-columns:repeat(4,1fr);gap:56px 20px}
+.pv{display:block;color:var(--lx-ink);text-decoration:none}
+.pv .im{position:relative;aspect-ratio:4/5;background:var(--lx-tuile);overflow:hidden}
+.pv .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14%;mix-blend-mode:multiply;filter:brightness(1.035);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.pv:hover .im img{transform:scale(1.03)}
+.pv .im img[src*="-barre-"]{padding:0 2%}
+.pv .nf{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font:400 14px/1.4 'Jost',sans-serif}
+.pv .nf b{font-weight:400}
+.pv .nf span{color:var(--lx-doux);white-space:nowrap}
+.pv .dt{display:flex;gap:8px;margin-top:10px;min-height:12px}
+.pv .dt i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);outline:1px solid transparent;outline-offset:2px;cursor:pointer;transition:outline-color .25s}
+.pv .dt i.on{outline-color:var(--lx-ink)}
+/* kit */
+.kit{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;margin:0 0 96px}
+.kit-im{display:block;background:var(--lx-tuile);aspect-ratio:1;overflow:hidden}
+.kit-im img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.035);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.kit-im:hover img{transform:scale(1.025)}
+.kit-tx h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.2vw,48px);line-height:1.05;color:var(--lx-ink);margin:0 0 20px}
+.kit-tx p{font:300 16px/1.7 'Jost',sans-serif;color:var(--lx-doux);max-width:26em;margin:0}
+.kit-tx .kit-px{font:400 22px/1 'Jost',sans-serif;color:var(--lx-ink);margin:28px 0 8px}
+.kit-tx small{display:block;font:300 13.5px/1.5 'Jost',sans-serif;color:var(--lx-doux);margin-bottom:30px}
+.kit-tx .lx-lien,.lx-kit .lx-lien{color:var(--lx-ink);font:400 14px/1.9 'Jost',sans-serif;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.lx-kit{padding:0 0 140px}
+.lx-kit .kit{margin:0}
+.kitp .mn img{object-fit:contain}
+.kt{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--lx-ink);margin:46px 0 6px}
+.kl{list-style:none;margin:0;padding:0}
+.kl li{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--lx-trait)}
+.kl img{width:52px;height:52px;object-fit:contain;background:var(--lx-tuile);mix-blend-mode:multiply;padding:6px}
+.kl b{display:block;font:400 14.5px/1.35 'Jost',sans-serif;color:var(--lx-ink)}
+.kl small{font:300 13px/1.4 'Jost',sans-serif;color:var(--lx-doux)}
+.kl a{font:400 14px/1 'Jost',sans-serif;color:var(--lx-doux);text-decoration:none}
+.kl a:hover{color:var(--lx-ink)}
+.ktot{display:flex;justify-content:space-between;margin:16px 0 0;font:400 15px/1.4 'Jost',sans-serif;color:var(--lx-ink)}
+.ktot b{font-weight:400}
+@media (max-width:900px){
+ .cgrid:has(>.pv){grid-template-columns:1fr 1fr;gap:34px 12px}
+ .pv .nf{flex-direction:column;gap:2px;font-size:13.5px}
+ .kit{grid-template-columns:1fr;gap:28px;margin-bottom:64px}
+ .lx-kit{padding-bottom:90px}
+}
 </style>
 </head>
 <body>
@@ -1109,7 +1151,7 @@ var bar=document.getElementById('bar'),ach=document.getElementById('ach');
 new IntersectionObserver(function(es){bar.classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}).observe(ach);
 })();
 </script>
-
+<script>(function(){var u=new URLSearchParams(location.search),t=u.get('t'),c=u.get('c');if(t){var b=document.querySelector('.tl button[data-t=\''+t+'\']');if(b)b.click()}if(c){var w=document.querySelector('.sw button[data-i=\''+c+'\']');if(w)w.click()}})()</script>
 <footer class="ft"><div class="w">
   <div class="g">
     <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous, vendus à l'unité.</p></div>
