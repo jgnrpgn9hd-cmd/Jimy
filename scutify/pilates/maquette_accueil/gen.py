@@ -747,7 +747,7 @@ page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo,
 <div class="w hi">
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-debardeur-studio.webp" alt="Femme en débardeur noir, genou levé, en plein effort"></div>
     <div class="rv"><h2>La régularité <em>avant tout.</em></h2><p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p></div></div>
-  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève dans un studio de Pilates"></div>
+  <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis, le bras levé"></div>
     <div class="rv"><h2>La découverte <em>du Pilates.</em></h2><p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p></div></div>
   <figure class="cit rv"><img src="{A}vaure-photo-cours-collectif-nb.webp" alt="Cours collectif en salle, en noir et blanc : une femme et des hommes accroupis, une barre au-dessus de la tête" loading="lazy"><blockquote>« En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie. »<cite>Ce qui bloquait</cite></blockquote></figure>
   <div class="bl"><div class="ph rv"><img src="{A}vaure-photo-repos-sol.webp" alt="Femme allongée sur le côté, au repos sur le sol"></div>
@@ -1123,8 +1123,8 @@ for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','briqu
 ACSLIDES=''.join(_SLD)
 _tous=[_P[h] for h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon') if h in _P]
 _n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix'}.get(len(PRODUITS),str(len(PRODUITS)))
-LUXE=f'''<section class="hero lx-h ac-h ac-clair" aria-label="Accueil">
-  <div class="lx-hm ac-obj"><img src="{A}vaure-piece-tapis-beige.webp" alt="Le tapis VAURE, à moitié déroulé" fetchpriority="high"></div>
+LUXE=f'''<section class="hero lx-h ac-h ac-ph2" aria-label="Accueil">
+  <div class="lx-hm"><img src="{A}vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer, dans un studio de Pilates lumineux" fetchpriority="high"></div>
   <div class="ac-ht"><h1><span class="lx-l ac-pt"><span>Tout pour</span></span><span class="lx-l"><span>le Pilates</span></span><span class="lx-l"><span>chez vous</span></span></h1></div>
   <ul class="ac-fx"><li><b>{len(PRODUITS)}</b><span>accessoires vendus un par un</span></li><li><b>30&nbsp;jours</b><span>pour changer d'avis</span></li><li><b>1</b><span>seul paiement, sans abonnement</span></li></ul>
   <a class="ac-dec" href="#pourquoi">Découvrir</a>

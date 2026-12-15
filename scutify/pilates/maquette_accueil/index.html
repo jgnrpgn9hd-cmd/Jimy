@@ -308,6 +308,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -537,6 +541,14 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
 
 
 
@@ -1588,6 +1600,12 @@ body.home{background:#fff}
  .ac-clair .ac-ht{top:120px;transform:none}
  .ac-clair .ac-fx{left:28px;right:28px;bottom:44px;grid-template-columns:repeat(3,1fr);gap:12px}
 }
+/* ouverture photo : cours sur reformer (photo envoyée par le fondateur) */
+.ac-ph2 .lx-hm img{object-position:30% 40%}
+.ac-ph2 .lx-hm:after{background:linear-gradient(to bottom,rgba(8,26,31,.42) 0,rgba(8,26,31,0) 24%),linear-gradient(to top,rgba(8,26,31,.62) 0,rgba(8,26,31,.18) 45%,rgba(8,26,31,0) 70%)}
+.ac-ph2 .ac-ht{bottom:clamp(150px,20vh,210px)}
+.ac-ph2 .ac-fx{right:auto;left:max(56px,calc((100vw - 1360px)/2 + 56px));bottom:64px;grid-template-columns:repeat(3,200px);gap:28px;width:auto}
+@media (max-width:900px){.ac-ph2 .lx-hm img{object-position:47% 50%}.ac-ph2 .ac-ht{bottom:150px}.ac-ph2 .ac-fx{left:28px;right:28px;bottom:44px;grid-template-columns:repeat(3,1fr);gap:12px}}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -1753,8 +1771,8 @@ div.fq .acc summary:after{border:0;width:auto}
   <footer data-pied><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier</a><ul class="rass"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Sans abonnement</li></ul></footer>
 </div></div>
 
-<section class="hero lx-h ac-h ac-clair" aria-label="Accueil">
-  <div class="lx-hm ac-obj"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="Le tapis VAURE, à moitié déroulé" fetchpriority="high"></div>
+<section class="hero lx-h ac-h ac-ph2" aria-label="Accueil">
+  <div class="lx-hm"><img src="../shopify/assets/vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer, dans un studio de Pilates lumineux" fetchpriority="high"></div>
   <div class="ac-ht"><h1><span class="lx-l ac-pt"><span>Tout pour</span></span><span class="lx-l"><span>le Pilates</span></span><span class="lx-l"><span>chez vous</span></span></h1></div>
   <ul class="ac-fx"><li><b>9</b><span>accessoires vendus un par un</span></li><li><b>30&nbsp;jours</b><span>pour changer d'avis</span></li><li><b>1</b><span>seul paiement, sans abonnement</span></li></ul>
   <a class="ac-dec" href="#pourquoi">Découvrir</a>
@@ -1804,6 +1822,8 @@ div.fq .acc summary:after{border:0;width:auto}
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
   
   
   
