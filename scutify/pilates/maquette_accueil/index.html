@@ -300,6 +300,12 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -529,6 +535,18 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1451,6 +1469,102 @@ body.home{background:#fff}
 @media (prefers-reduced-motion:reduce){
  .lx-r,.lx-im,.lx-im img,.lx-h .lx-hm img,.lx-h .lx-l>span,.lx-h .lx-ex,.lx-h .lx-ht a{transition:none!important;transform:none!important;opacity:1!important;clip-path:none!important}
 }
+/* accueil construit comme une page de marque : grande ouverture, le pourquoi, puis un produit à la fois */
+.hero.lx-h.ac-h{background:#fff;height:calc(100svh - 0px);min-height:640px;padding:0}
+.ac-h .lx-hm{inset:12px 12px 12px 12px;border-radius:22px}
+.ac-h .lx-hm:after{background:linear-gradient(to bottom,rgba(8,26,31,.38) 0,rgba(8,26,31,0) 26%),linear-gradient(to right,rgba(8,26,31,.5),rgba(8,26,31,.05) 62%)}
+.ac-h .lx-hm img{object-position:62% 50%}
+.ac-ht{position:absolute;left:max(56px,calc((100vw - 1360px)/2 + 56px));bottom:clamp(110px,16vh,170px);z-index:2;color:#fff}
+.hero.lx-h.ac-h .ac-ht h1{margin:0;font:500 clamp(58px,9.6vw,168px)/.86 'Jost',sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:#fff}
+.ac-ht h1 .lx-l{display:block;overflow:hidden;padding-bottom:.04em}
+.ac-ht h1 .lx-l>span{display:block;transform:translateY(105%);transition:transform 1.4s var(--lx-ease)}
+.hero.go .ac-ht h1 .lx-l>span{transform:none}
+.hero.go .ac-ht h1 .lx-l:nth-child(2)>span{transition-delay:.1s}
+.hero.go .ac-ht h1 .lx-l:nth-child(3)>span{transition-delay:.2s}
+.hero.lx-h.ac-h .ac-ht h1 .ac-pt{font:400 italic clamp(34px,4.2vw,72px)/1.1 var(--serif);text-transform:none;letter-spacing:0;margin-bottom:.06em}
+.ac-fx{position:absolute;right:max(56px,calc((100vw - 1360px)/2 + 56px));bottom:clamp(110px,16vh,170px);z-index:2;list-style:none;margin:0;padding:0;display:grid;gap:22px;width:210px;color:#fff;opacity:0;transition:opacity 1.2s ease .9s}
+.hero.go .ac-fx{opacity:1}
+.ac-fx li{border-top:1px solid rgba(255,255,255,.45);padding-top:12px}
+.ac-fx b{display:block;font:400 30px/1 var(--serif)}
+.ac-fx span{display:block;margin-top:6px;font:300 13px/1.4 'Jost',sans-serif;color:rgba(255,255,255,.86)}
+.ac-dec{position:absolute;left:50%;bottom:12px;transform:translate(-50%,50%);z-index:3;background:#fff;color:var(--lx-ink);font:400 12px/1 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:20px 44px;border-radius:999px;box-shadow:0 0 0 10px #fff;text-decoration:none;transition:background .4s,color .4s}
+.ac-dec:hover{background:var(--lx-ink);color:#fff}
+.ac-hd{margin:0 0 56px}
+.ac-hd h2{font:400 clamp(40px,4.4vw,72px)/1 var(--serif);letter-spacing:-.01em;color:var(--lx-ink);margin:0}
+.ac-hd p{font:300 16px/1.6 'Jost',sans-serif;color:var(--lx-doux);margin:16px 0 0;max-width:30em}
+.ac-hd.ac-c{text-align:center}.ac-hd.ac-c p{margin-left:auto;margin-right:auto}
+.ac-pill{display:inline-block;margin-top:26px;padding:14px 28px;border:1px solid var(--lx-ink);border-radius:999px;color:var(--lx-ink);font:400 11.5px/1 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .4s,color .4s}
+.ac-pill:hover,.ac-pill.ac-f{background:var(--lx-ink);color:#fff}
+.ac-pill.ac-f:hover{background:#0f3540}
+/* le pourquoi */
+.ac-pq{padding:170px 0 150px}
+.ac-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ac-g3 figure{margin:0}
+.ac-g3 .lx-im{aspect-ratio:4/5;overflow:hidden;border-radius:14px}
+.ac-g3 img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--lx-ease)}
+.ac-g3 figure:hover img{transform:scale(1.04)}
+.ac-g3 figcaption{margin-top:18px}
+.ac-g3 figcaption b{display:block;font:400 22px/1.2 var(--serif);color:var(--lx-ink)}
+.ac-g3 figcaption span{display:block;margin-top:6px;font:300 14.5px/1.5 'Jost',sans-serif;color:var(--lx-doux)}
+/* un produit à la fois */
+.ac-sel{padding:40px 0 160px}
+.ac-car{position:relative;display:grid;min-height:560px}
+.ac-sl{grid-area:1/1;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:48px;align-items:center;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.ac-sl.on{opacity:1;visibility:visible;transition:opacity .8s ease}
+.ac-sa h3{font:400 clamp(30px,2.8vw,44px)/1.05 var(--serif);color:var(--lx-ink);margin:0}
+.ac-sa p{font:300 14.5px/1.5 'Jost',sans-serif;color:var(--lx-doux);margin:14px 0 0}
+.ac-sm{display:block;aspect-ratio:1;background:var(--lx-tuile);border-radius:18px;overflow:hidden}
+.ac-sm img{width:100%;height:100%;object-fit:contain;padding:12%;mix-blend-mode:multiply;filter:brightness(1.035);transform:scale(.96);transition:transform 1.4s var(--lx-ease)}
+.ac-sl.on .ac-sm img{transform:none}
+.ac-sm img[src*="-barre-"]{padding:0 4%}
+.ac-sm img[src*="vaure-kit-"]{padding:5%}
+.ac-sb p{font:300 15px/1.65 'Jost',sans-serif;color:var(--lx-doux);margin:0;max-width:20em}
+.ac-sb b{display:block;font:400 30px/1 var(--serif);color:var(--lx-ink);margin:26px 0 0}
+.ac-pv,.ac-nx{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid var(--lx-trait);background:#fff;color:var(--lx-ink);display:grid;place-items:center;cursor:pointer;z-index:2;transition:background .3s,color .3s}
+.ac-pv{left:calc(33.3% - 8px)}.ac-nx{right:calc(33.3% - 8px)}
+.ac-pv:hover,.ac-nx:hover{background:var(--lx-ink);color:#fff}
+.ac-pv svg,.ac-nx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.ac-pg{position:absolute;left:0;right:0;bottom:-56px;height:1px;background:var(--lx-trait)}
+.ac-pg i{position:absolute;left:0;top:0;height:1px;background:var(--lx-ink);width:10%;transition:transform .8s var(--lx-ease)}
+/* de la commande à la séance */
+.ac-cm{padding:60px 0 170px}
+.ac-zz{max-width:1040px;margin:0 auto;display:grid;gap:30px;position:relative}
+.ac-zz:before{content:"";position:absolute;left:50%;top:6%;bottom:6%;width:1px;background:var(--lx-trait)}
+.ac-st{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.ac-st:nth-child(even) .ac-si{order:2}
+.ac-st:nth-child(even)>div:last-child{text-align:right}
+.ac-st:nth-child(even) p{margin-left:auto}
+.ac-si{aspect-ratio:3/2;background:var(--lx-tuile);border-radius:16px;overflow:hidden}
+.ac-si img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:multiply;filter:brightness(1.035)}
+.ac-st h3{font:400 clamp(28px,2.4vw,38px)/1.05 var(--serif);color:var(--lx-ink);margin:0}
+.ac-st p{font:300 15.5px/1.65 'Jost',sans-serif;color:var(--lx-doux);margin:12px 0 0;max-width:22em}
+@media (max-width:900px){
+ .ac-h .lx-hm{inset:8px;border-radius:16px}
+ .ac-ht{left:28px;right:28px;bottom:150px}
+ .hero.lx-h.ac-h .ac-ht h1{font-size:clamp(50px,14.5vw,90px)}
+ .ac-fx{left:28px;right:28px;bottom:44px;width:auto;grid-template-columns:repeat(3,1fr);gap:12px}
+ .ac-fx b{font-size:22px}.ac-fx span{font-size:11.5px}
+ .ac-dec{bottom:8px;padding:17px 36px}
+ .ac-pq{padding:110px 0 100px}
+ .ac-g3{grid-template-columns:1fr;gap:40px}
+ .ac-hd{margin-bottom:40px}
+ .ac-car{min-height:0}
+ .ac-sl{grid-template-columns:1fr;gap:22px;text-align:left}
+ .ac-sm{order:-1}
+ .ac-pv,.ac-nx{top:calc((100vw - 40px)/2);left:auto}
+ .ac-pv{left:10px}.ac-nx{right:10px}
+ .ac-pg{bottom:-36px}
+ .ac-sel{padding-bottom:120px}
+ .ac-zz:before{display:none}
+ .ac-st{grid-template-columns:1fr;gap:18px}
+ .ac-st:nth-child(even) .ac-si{order:0}
+ .ac-st:nth-child(even)>div:last-child{text-align:left}
+ .ac-st:nth-child(even) p{margin-left:0}
+ .ac-cm{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){.ac-sl,.ac-sm img,.ac-pg i,.ac-fx{transition:none}.ac-ht h1 .lx-l>span{transform:none}}
+.ac-g3 .ac-pr{background:var(--lx-tuile)}.ac-g3 .ac-pr img{object-fit:contain;padding:10%;mix-blend-mode:multiply;filter:brightness(1.035)}
+@media (max-width:900px){.ac-h .lx-hm img{object-position:34% 50%}.ac-g3 .lx-im{aspect-ratio:4/3}.ac-si{aspect-ratio:16/10}}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -1616,33 +1730,41 @@ div.fq .acc summary:after{border:0;width:auto}
   <footer data-pied><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="panier.html">Voir le panier</a><ul class="rass"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Sans abonnement</li></ul></footer>
 </div></div>
 
-<section class="hero lx-h" aria-label="Accueil">
+<section class="hero lx-h ac-h" aria-label="Accueil">
   <div class="lx-hm"><img src="../shopify/assets/vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis, le bras levé" fetchpriority="high"></div>
-  <div class="lx-ht"><h1><span class="lx-l"><span>Tout pour le Pilates,</span></span> <span class="lx-l"><span>chez vous</span></span></h1><p class="lx-ex">Le tapis, le cercle, les poids, l'anneau.</p><a href="#collection">Voir les produits</a></div>
+  <div class="ac-ht"><h1><span class="lx-l ac-pt"><span>Tout pour</span></span><span class="lx-l"><span>le Pilates</span></span><span class="lx-l"><span>chez vous</span></span></h1></div>
+  <ul class="ac-fx"><li><b>9</b><span>accessoires vendus un par un</span></li><li><b>30&nbsp;jours</b><span>pour changer d'avis</span></li><li><b>1</b><span>seul paiement, sans abonnement</span></li></ul>
+  <a class="ac-dec" href="#pourquoi">Découvrir</a>
 </section>
 
-<section class="lx-in"><div class="lx-w"><p class="lx-r">Neuf accessoires de Pilates, vendus un par un. Vous prenez seulement ce qui vous manque.</p></div></section>
-
-<section class="lx-col" id="collection" aria-labelledby="lx-col-t"><div class="lx-w">
-  <div class="lx-hd lx-r"><h2 id="lx-col-t">La collection</h2><a class="lx-lien" href="collection.html">Tout voir</a></div>
-  <div class="lx-g3"><a class="lx-t lx-r" style="--d:0.00s" href="produit-anneau.html"><div class="im"><img class="a" src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-anneau-5lb-beige.webp" alt="" loading="lazy" aria-hidden="true"></div><div class="nf"><b>L'anneau</b><span>Dès 99 €</span></div></a><a class="lx-t lx-r" style="--d:0.08s" href="produit-poids.html"><div class="im"><img class="a" src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="Les poids" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-poids-1kg-grisvert.webp" alt="" loading="lazy" aria-hidden="true"></div><div class="nf"><b>Les poids</b><span>Dès 49 €</span></div></a><a class="lx-t lx-r" style="--d:0.16s" href="produit-bracelets.html"><div class="im"><img class="a" src="../shopify/assets/vaure-piece-bracelets-blanc.webp" alt="Les bracelets lestés" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-bracelets-thelait.webp" alt="" loading="lazy" aria-hidden="true"></div><div class="nf"><b>Les bracelets lestés</b><span>59 €</span></div></a><a class="lx-t lx-r" style="--d:0.00s" href="produit-barre.html"><div class="im"><img class="a" src="../shopify/assets/vaure-piece-barre-15kg-grisvert.webp" alt="La barre ondulée" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-barre-15kg-beige.webp" alt="" loading="lazy" aria-hidden="true"></div><div class="nf"><b>La barre ondulée</b><span>Dès 159 €</span></div></a><a class="lx-t lx-r" style="--d:0.08s" href="produit-tapis.html"><div class="im"><img class="a" src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="Le tapis" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-tapis-blanc.webp" alt="" loading="lazy" aria-hidden="true"></div><div class="nf"><b>Le tapis</b><span>89 €</span></div></a><a class="lx-t lx-r" style="--d:0.16s" href="produit-cercle.html"><div class="im"><img class="a" src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Le cercle" loading="lazy"></div><div class="nf"><b>Le cercle</b><span>39 €</span></div></a><a class="lx-t lx-r" style="--d:0.00s" href="produit-bandes.html"><div class="im"><img class="a" src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Les 3 bandes" loading="lazy"></div><div class="nf"><b>Les 3 bandes</b><span>32 €</span></div></a><a class="lx-t lx-r" style="--d:0.08s" href="produit-brique.html"><div class="im"><img class="a" src="../shopify/assets/vaure-photo-piece-brique.webp" alt="La brique" loading="lazy"></div><div class="nf"><b>La brique</b><span>29 €</span></div></a><a class="lx-t lx-r" style="--d:0.16s" href="produit-ballon.html"><div class="im"><img class="a" src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="Le petit ballon" loading="lazy"></div><div class="nf"><b>Le petit ballon</b><span>25 €</span></div></a></div>
+<section class="ac-pq" id="pourquoi" aria-labelledby="ac-pq-t"><div class="lx-w">
+  <div class="ac-hd lx-r"><h2 id="ac-pq-t">Le studio, chez vous</h2><p>Les accessoires d'un cours de Pilates au sol, pour pratiquer quand vous voulez.</p></div>
+  <div class="ac-g3">
+    <figure class="lx-r"><div class="lx-im"><img src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div><figcaption><b>À votre heure</b><span>Pas de créneau à réserver, pas de trajet.</span></figcaption></figure>
+    <figure class="lx-r" style="--d:.1s"><div class="lx-im ac-pr"><img src="../shopify/assets/vaure-kit-grisvert.webp" alt="Les accessoires VAURE rangés à plat" loading="lazy"></div><figcaption><b>Le matériel des cours</b><span>Les pièces qu'on utilise en Pilates au sol.</span></figcaption></figure>
+    <figure class="lx-r" style="--d:.2s"><div class="lx-im"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" loading="lazy"></div><figcaption><b>Un seul paiement</b><span>Pas d'abonnement. Tout reste à vous.</span></figcaption></figure>
+  </div>
 </div></section>
 
-<section class="lx-kit"><div class="lx-w"><section class="kit rv"><a class="kit-im" href="produit-kit.html"><img src="../shopify/assets/vaure-kit-beige.webp" alt="Les neuf pièces du kit, rangées à plat" loading="lazy"></a>
-<div class="kit-tx"><h2>Le kit pour commencer</h2><p>Une pièce de chaque accessoire, pour tout avoir chez vous dès la première séance.</p><p class="kit-px">580&nbsp;€</p><small>Neuf pièces, en beige ou en gris-vert.</small><a class="lx-lien" href="produit-kit.html">Voir le kit</a></div></section></div></section>
+<section class="ac-sel" id="collection" aria-labelledby="ac-sel-t"><div class="lx-w">
+  <div class="ac-hd ac-c lx-r"><h2 id="ac-sel-t">Choisissez votre pièce</h2><p>Une pièce à la fois, ou le kit complet.</p><a class="ac-pill" href="collection.html">Tout voir</a></div>
+  <div class="ac-car lx-r" role="region" aria-roledescription="carrousel" aria-label="Les produits"><div class="ac-sl on" role="group" aria-roledescription="diapositive" aria-label="Le kit pour commencer"><div class="ac-sa"><h3>Le kit pour commencer</h3><p>Neuf pièces, en beige ou en gris-vert</p></div><a class="ac-sm" href="produit-kit.html" tabindex="0"><img src="../shopify/assets/vaure-kit-beige.webp" alt="" loading="lazy"></a><div class="ac-sb"><p>Une pièce de chaque accessoire, pour tout avoir dès la première séance.</p><b>580&nbsp;€</b><a class="ac-pill ac-f" href="produit-kit.html" tabindex="0">Voir la fiche</a></div></div><div class="ac-sl" role="group" aria-roledescription="diapositive" aria-label="L'anneau" aria-hidden="true"><div class="ac-sa"><h3>L'anneau</h3><p>5, 8, 10 ou 15 lb</p></div><a class="ac-sm" href="produit-anneau.html" tabindex="-1"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="" loading="lazy"></a><div class="ac-sb"><p>Un anneau à tenir à deux mains pendant les exercices. Quatre niveaux, de 5 à 15 lb, et trois coloris.</p><b>Dès&nbsp;99&nbsp;€</b><a class="ac-pill ac-f" href="produit-anneau.html" tabindex="-1">Voir la fiche</a></div></div><div class="ac-sl" role="group" aria-roledescription="diapositive" aria-label="Les poids" aria-hidden="true"><div class="ac-sa"><h3>Les poids</h3><p>La paire, de 1 à 2,5 kg</p></div><a class="ac-sm" href="produit-poids.html" tabindex="-1"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="" loading="lazy"></a><div class="ac-sb"><p>Deux poids de même valeur, de 1 à 2,5 kg chacun, à tenir en main pendant les exercices de bras.</p><b>Dès&nbsp;49&nbsp;€</b><a class="ac-pill ac-f" href="produit-poids.html" tabindex="-1">Voir la fiche</a></div></div><div class="ac-sl" role="group" aria-roledescription="diapositive" aria-label="Les bracelets lestés" aria-hidden="true"><div class="ac-sa"><h3>Les bracelets lestés</h3><p>La paire, 450 g chacun</p></div><a class="ac-sm" href="produit-bracelets.html" tabindex="-1"><img src="../shopify/assets/vaure-piece-bracelets-blanc.webp" alt="" loading="lazy"></a><div class="ac-sb"><p>Deux bracelets de 450 g à enrouler autour des poignets ou des chevilles. Vos mains restent libres.</p><b>59&nbsp;€</b><a class="ac-pill ac-f" href="produit-bracelets.html" tabindex="-1">Voir la fiche</a></div></div><div class="ac-sl" role="group" aria-roledescription="diapositive" aria-label="La barre ondulée" aria-hidden="true"><div class="ac-sa"><h3>La barre ondulée</h3><p>15 kg ou 25 kg</p></div><a class="ac-sm" href="produit-barre.html" tabindex="-1"><img src="../shopify/assets/vaure-piece-barre-15kg-grisvert.webp" alt="" loading="lazy"></a><div class="ac-sb"><p>Une barre lestée à la forme ondulée, à tenir à deux mains. Deux poids, 15 kg et 25 kg, et trois coloris.</p><b>Dès&nbsp;159&nbsp;€</b><a class="ac-pill ac-f" href="produit-barre.html" tabindex="-1">Voir la fiche</a></div></div><div class="ac-sl" role="group" aria-roledescription="diapositive" aria-label="Le tapis" aria-hidden="true"><div class="ac-sa"><h3>Le tapis</h3><p>183 × 68 cm, 5 mm</p></div><a class="ac-sm" href="produit-tapis.html" tabindex="-1"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="" loading="lazy"></a><div class="ac-sb"><p>Un tapis de 183 × 68 cm et 5 mm d'épaisseur, pour les exercices au sol. Trois coloris.</p><b>89&nbsp;€</b><a class="ac-pill ac-f" href="produit-tapis.html" tabindex="-1">Voir la fiche</a></div></div><div class="ac-sl" role="group" aria-roledescription="diapositive" aria-label="Le cercle" aria-hidden="true"><div class="ac-sa"><h3>Le cercle</h3><p>38 cm, deux poignées</p></div><a class="ac-sm" href="produit-cercle.html" tabindex="-1"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="" loading="lazy"></a><div class="ac-sb"><p>Un cercle avec une poignée de chaque côté, à serrer entre les mains, les genoux ou les chevilles.</p><b>39&nbsp;€</b><a class="ac-pill ac-f" href="produit-cercle.html" tabindex="-1">Voir la fiche</a></div></div><div class="ac-sl" role="group" aria-roledescription="diapositive" aria-label="Les 3 bandes" aria-hidden="true"><div class="ac-sa"><h3>Les 3 bandes</h3><p>Légère, moyenne et forte</p></div><a class="ac-sm" href="produit-bandes.html" tabindex="-1"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="" loading="lazy"></a><div class="ac-sb"><p>Trois bandes élastiques de résistances différentes. Vous commencez par la légère, puis vous passez à la suivante quand c'est le moment.</p><b>32&nbsp;€</b><a class="ac-pill ac-f" href="produit-bandes.html" tabindex="-1">Voir la fiche</a></div></div><div class="ac-sl" role="group" aria-roledescription="diapositive" aria-label="La brique" aria-hidden="true"><div class="ac-sa"><h3>La brique</h3><p>22,8 × 15,2 cm</p></div><a class="ac-sm" href="produit-brique.html" tabindex="-1"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="" loading="lazy"></a><div class="ac-sb"><p>Une brique légère pour vous caler et bien vous placer pendant les exercices, ou pour rendre un mouvement plus accessible.</p><b>29&nbsp;€</b><a class="ac-pill ac-f" href="produit-brique.html" tabindex="-1">Voir la fiche</a></div></div><div class="ac-sl" role="group" aria-roledescription="diapositive" aria-label="Le petit ballon" aria-hidden="true"><div class="ac-sa"><h3>Le petit ballon</h3><p>25 cm de diamètre</p></div><a class="ac-sm" href="produit-ballon.html" tabindex="-1"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" loading="lazy"></a><div class="ac-sb"><p>Un petit ballon à glisser sous le dos, entre les genoux ou sous les mains. Il est livré avec son tube de gonflage.</p><b>25&nbsp;€</b><a class="ac-pill ac-f" href="produit-ballon.html" tabindex="-1">Voir la fiche</a></div></div>
+    <button class="ac-pv" type="button" aria-label="Produit précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ac-nx" type="button" aria-label="Produit suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="ac-pg" aria-hidden="true"><i></i></div>
+  </div>
+</div></section>
 
-<section class="lx-ed"><div class="lx-w">
-  <div class="lx-im"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" loading="lazy"></div>
-  <div class="lx-tx"><h2 class="lx-r">Un seul paiement, rien à réserver</h2><p class="lx-r" style="--d:.1s">Pas d'abonnement, pas de créneau. Vos accessoires restent chez vous, prêts pour la prochaine séance, même à 22&nbsp;h.</p><a class="lx-lien lx-r" style="--d:.2s" href="histoire.html">Notre histoire</a></div>
+<section class="ac-cm" aria-labelledby="ac-cm-t"><div class="lx-w">
+  <div class="ac-hd ac-c lx-r"><h2 id="ac-cm-t">De la commande à la séance</h2></div>
+  <div class="ac-zz">
+    <div class="ac-st lx-r"><div class="ac-si"><img src="../shopify/assets/vaure-piece-anneau-8lb-beige.webp" alt="" loading="lazy"></div><div><h3>Vous choisissez</h3><p>Le poids et la couleur. Une pièce, ou le kit.</p></div></div>
+    <div class="ac-st lx-r"><div class="ac-si"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="" loading="lazy"></div><div><h3>Vous recevez</h3><p>Livraison suivie, en un seul colis. Retour possible pendant 30 jours.</p></div></div>
+    <div class="ac-st lx-r"><div class="ac-si"><img src="../shopify/assets/vaure-piece-tapis-menthe.webp" alt="" loading="lazy"></div><div><h3>Vous déroulez le tapis</h3><p>La séance commence. Chez vous, quand vous voulez.</p></div></div>
+  </div>
 </div></section>
 
 <section class="lx-vd" aria-label="Un studio vide, les tapis déroulés au sol"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg" aria-hidden="true"><source src="media/vaure-studio.mp4" type="video/mp4"></video><p class="lx-r">La séance commence quand vous déroulez le tapis</p></section>
-
-<section class="lx-sv" aria-label="Livraison, retours et paiement"><div class="lx-w">
-  <div><b>Livraison suivie</b><span>Vous suivez votre colis jusqu'à la livraison.</span></div>
-  <div><b>Retour sous 30 jours</b><span>Une pièce ne vous convient pas : vous la renvoyez.</span></div>
-  <div><b>Paiement en une fois</b><span>Pas d'abonnement, rien à renouveler.</span></div>
-</div></section>
 
 <section class="lx-nl" aria-labelledby="lx-nl-t"><div class="lx-w">
   <h2 id="lx-nl-t" class="lx-r">Une idée de séance, de temps en temps</h2>
@@ -1659,6 +1781,9 @@ div.fq .acc summary:after{border:0;width:auto}
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
   
   
   
@@ -1832,6 +1957,15 @@ if(!R){addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(f)}
 /* lettre */
 var nl=D.querySelector('.lx-nl form');if(nl)nl.addEventListener('submit',function(e){e.preventDefault();var i=nl.querySelector('input');if(!i.value||!i.checkValidity()){i.focus();i.reportValidity&&i.reportValidity();return}var s=nl.closest('.lx-nl');s.classList.add('fait');s.querySelector('.ok').focus()});
 })();
+/* un produit à la fois : flèches, clavier, glisser */
+(function(){var c=document.querySelector('.ac-car');if(!c)return;var S=c.querySelectorAll('.ac-sl'),n=S.length,k=0,g=c.querySelector('.ac-pg i');
+function go(j){k=(j+n)%n;S.forEach(function(s,i){var on=i===k;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true');s.querySelectorAll('a').forEach(function(a){a.tabIndex=on?0:-1})});
+ if(g){g.style.width=(100/n)+'%';g.style.transform='translateX('+(k*100)+'%)'}}
+c.querySelector('.ac-pv').onclick=function(){go(k-1)};c.querySelector('.ac-nx').onclick=function(){go(k+1)};
+c.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(k-1);if(e.key==='ArrowRight')go(k+1)});
+var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+c.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(k+(d<0?1:-1));x0=null});
+go(0)})();
 </script>
 </body>
 </html>

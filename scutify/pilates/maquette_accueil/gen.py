@@ -1109,34 +1109,55 @@ def _tuile(p,k):
     prix=prix.replace('À partir de','Dès')
     return (f'<a class="lx-t lx-r" style="--d:{k*.08:.2f}s" href="{purl(p)}"><div class="im"><img class="a" src="{A}{a}" alt="{p["nom"]}" loading="lazy">{b}</div>'
             f'<div class="nf"><b>{p["nom"]}</b><span>{prix}</span></div></a>')
+def _slide(k,nom,img,lead,info,prix,href):
+    _ah='' if k==0 else ' aria-hidden="true"'
+    return (f'<div class="ac-sl{" on" if k==0 else ""}" role="group" aria-roledescription="diapositive" aria-label="{nom}"{_ah}>'
+            f'<div class="ac-sa"><h3>{nom}</h3><p>{info}</p></div>'
+            f'<a class="ac-sm" href="{href}" tabindex="{0 if k==0 else -1}"><img src="{A}{img}" alt="" loading="lazy"></a>'
+            f'<div class="ac-sb"><p>{lead}</p><b>{prix}</b><a class="ac-pill ac-f" href="{href}" tabindex="{0 if k==0 else -1}">Voir la fiche</a></div></div>')
+_SLD=[_slide(0,'Le kit pour commencer','vaure-kit-beige.webp',"Une pièce de chaque accessoire, pour tout avoir dès la première séance.",'Neuf pièces, en beige ou en gris-vert',f'{KIT_PRIX}&nbsp;€','produit-kit.html')]
+for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon'):
+    if _h in _P:
+        _p=_P[_h]; _pr=(_p.get('prix_carte',_p['prix']) or '').replace('À partir de','Dès')
+        _SLD.append(_slide(len(_SLD),_p['nom'],_p['ph'],_p['lead'],_PETIT.get(_h,''),_pr.replace(' ','&nbsp;'),purl(_p)))
+ACSLIDES=''.join(_SLD)
 _tous=[_P[h] for h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon') if h in _P]
 _n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix'}.get(len(PRODUITS),str(len(PRODUITS)))
-LUXE=f'''<section class="hero lx-h" aria-label="Accueil">
+LUXE=f'''<section class="hero lx-h ac-h" aria-label="Accueil">
   <div class="lx-hm"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis, le bras levé" fetchpriority="high"></div>
-  <div class="lx-ht"><h1><span class="lx-l"><span>Tout pour le Pilates,</span></span> <span class="lx-l"><span>chez vous</span></span></h1><p class="lx-ex">Le tapis, le cercle, les poids, l'anneau.</p><a href="#collection">Voir les produits</a></div>
+  <div class="ac-ht"><h1><span class="lx-l ac-pt"><span>Tout pour</span></span><span class="lx-l"><span>le Pilates</span></span><span class="lx-l"><span>chez vous</span></span></h1></div>
+  <ul class="ac-fx"><li><b>{len(PRODUITS)}</b><span>accessoires vendus un par un</span></li><li><b>30&nbsp;jours</b><span>pour changer d'avis</span></li><li><b>1</b><span>seul paiement, sans abonnement</span></li></ul>
+  <a class="ac-dec" href="#pourquoi">Découvrir</a>
 </section>
 
-<section class="lx-in"><div class="lx-w"><p class="lx-r">{_n} accessoires de Pilates, vendus un par un. Vous prenez seulement ce qui vous manque.</p></div></section>
-
-<section class="lx-col" id="collection" aria-labelledby="lx-col-t"><div class="lx-w">
-  <div class="lx-hd lx-r"><h2 id="lx-col-t">La collection</h2><a class="lx-lien" href="collection.html">Tout voir</a></div>
-  <div class="lx-g3">{"".join(_tuile(p,k%3) for k,p in enumerate(_tous))}</div>
+<section class="ac-pq" id="pourquoi" aria-labelledby="ac-pq-t"><div class="lx-w">
+  <div class="ac-hd lx-r"><h2 id="ac-pq-t">Le studio, chez vous</h2><p>Les accessoires d'un cours de Pilates au sol, pour pratiquer quand vous voulez.</p></div>
+  <div class="ac-g3">
+    <figure class="lx-r"><div class="lx-im"><img src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div><figcaption><b>À votre heure</b><span>Pas de créneau à réserver, pas de trajet.</span></figcaption></figure>
+    <figure class="lx-r" style="--d:.1s"><div class="lx-im ac-pr"><img src="{A}vaure-kit-grisvert.webp" alt="Les accessoires VAURE rangés à plat" loading="lazy"></div><figcaption><b>Le matériel des cours</b><span>Les pièces qu'on utilise en Pilates au sol.</span></figcaption></figure>
+    <figure class="lx-r" style="--d:.2s"><div class="lx-im"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" loading="lazy"></div><figcaption><b>Un seul paiement</b><span>Pas d'abonnement. Tout reste à vous.</span></figcaption></figure>
+  </div>
 </div></section>
 
-<section class="lx-kit"><div class="lx-w">{KITBLOC}</div></section>
+<section class="ac-sel" id="collection" aria-labelledby="ac-sel-t"><div class="lx-w">
+  <div class="ac-hd ac-c lx-r"><h2 id="ac-sel-t">Choisissez votre pièce</h2><p>Une pièce à la fois, ou le kit complet.</p><a class="ac-pill" href="collection.html">Tout voir</a></div>
+  <div class="ac-car lx-r" role="region" aria-roledescription="carrousel" aria-label="Les produits">{ACSLIDES}
+    <button class="ac-pv" type="button" aria-label="Produit précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ac-nx" type="button" aria-label="Produit suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="ac-pg" aria-hidden="true"><i></i></div>
+  </div>
+</div></section>
 
-<section class="lx-ed"><div class="lx-w">
-  <div class="lx-im"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" loading="lazy"></div>
-  <div class="lx-tx"><h2 class="lx-r">Un seul paiement, rien à réserver</h2><p class="lx-r" style="--d:.1s">Pas d'abonnement, pas de créneau. Vos accessoires restent chez vous, prêts pour la prochaine séance, même à 22&nbsp;h.</p><a class="lx-lien lx-r" style="--d:.2s" href="histoire.html">Notre histoire</a></div>
+<section class="ac-cm" aria-labelledby="ac-cm-t"><div class="lx-w">
+  <div class="ac-hd ac-c lx-r"><h2 id="ac-cm-t">De la commande à la séance</h2></div>
+  <div class="ac-zz">
+    <div class="ac-st lx-r"><div class="ac-si"><img src="{A}vaure-piece-anneau-8lb-beige.webp" alt="" loading="lazy"></div><div><h3>Vous choisissez</h3><p>Le poids et la couleur. Une pièce, ou le kit.</p></div></div>
+    <div class="ac-st lx-r"><div class="ac-si"><img src="{A}vaure-photo-piece-cercle.webp" alt="" loading="lazy"></div><div><h3>Vous recevez</h3><p>Livraison suivie, en un seul colis. Retour possible pendant 30 jours.</p></div></div>
+    <div class="ac-st lx-r"><div class="ac-si"><img src="{A}vaure-piece-tapis-menthe.webp" alt="" loading="lazy"></div><div><h3>Vous déroulez le tapis</h3><p>La séance commence. Chez vous, quand vous voulez.</p></div></div>
+  </div>
 </div></section>
 
 <section class="lx-vd" aria-label="Un studio vide, les tapis déroulés au sol"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg" aria-hidden="true"><source src="media/vaure-studio.mp4" type="video/mp4"></video><p class="lx-r">La séance commence quand vous déroulez le tapis</p></section>
-
-<section class="lx-sv" aria-label="Livraison, retours et paiement"><div class="lx-w">
-  <div><b>Livraison suivie</b><span>Vous suivez votre colis jusqu'à la livraison.</span></div>
-  <div><b>Retour sous 30 jours</b><span>Une pièce ne vous convient pas : vous la renvoyez.</span></div>
-  <div><b>Paiement en une fois</b><span>Pas d'abonnement, rien à renouveler.</span></div>
-</div></section>
 
 <section class="lx-nl" aria-labelledby="lx-nl-t"><div class="lx-w">
   <h2 id="lx-nl-t" class="lx-r">Une idée de séance, de temps en temps</h2>
@@ -1149,8 +1170,8 @@ LUXE=f'''<section class="hero lx-h" aria-label="Accueil">
 '''
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
-s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+'</style>\n</head>',1)
-s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+'</script>\n</body>',1)
+s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+'</style>\n</head>',1)
+s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')
 

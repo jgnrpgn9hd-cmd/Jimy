@@ -1605,3 +1605,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Accueil : tuiles nom + prix seulement, section « Par où commencer » retirée, services sans cadres, grand logo du pied en ton sur ton (opacité 10 %).
 - Collection : guide remplacé par le seul tableau « Comparer les accessoires ». Étiquettes en Jost (le DM Mono reste dans l'en-tête).
 - Styles dans `mini.css` (injecté avec `fin.css`). Tests allp, sr, var, lxt, kit : OK.
+
+## 2026-12-15 — Accueil construit comme une page de marque (référence Instagram « yacht charter », mécanique seulement)
+
+- Ordre : grande ouverture en carte arrondie (photo gainage-lateral, titre très gros « Tout pour / LE PILATES / CHEZ VOUS », 3 faits vrais à droite : nombre d'accessoires, 30 jours pour changer d'avis, 1 seul paiement ; bouton « Découvrir » posé sur le bord) → « Le studio, chez vous » (3 cartes : allongee-blanc, kit gris-vert, dos-etire) → « Choisissez votre pièce » : un produit à la fois (kit puis les 9 pièces, flèches, clavier, glisser, barre de progression) → « De la commande à la séance » (3 étapes en zigzag, images produit) → vidéo → lettre → pied.
+- Retirés de l'accueil : grille des 9 produits, bloc kit, éditorial, « Par où commencer », bande de services. dos-studio non utilisé (trop centré sur le corps).
+- Fichiers : `ac2.css`, `ac2.js` (ajoutés à luxe.css / luxe.js par le bloc luxe de gen.py). Le test lxt (9 tuiles) est obsolète. Tests allp, sr, var, kit : OK ; liens de l'accueil : 0 mort.
