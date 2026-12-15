@@ -48,3 +48,11 @@ Le tapis montre une sélection de petits accessoires à leur vraie taille, pas t
 ## À garder en tête
 
 L'accroche « Vous avez le tapis. Voici le reste. » suppose que VAURE ne vend pas de tapis. Si vous ajoutez un jour un tapis, il faudra changer l'accroche.
+
+## Produit avec coloris et tailles (maquette)
+
+Dans `gen.py`, ajoutez à la fiche produit :
+- `coloris=[('Nom affiché', '#hex', 'cle')]`
+- `tailles=[('Libellé', prix_en_euros, 'cle')]` et `tlab='Poids'` (ou `'Niveau'`)
+- `img='vaure-piece-produit-{t}-{c}.webp'` : une photo par combinaison, dans `shopify/assets/`
+- `prix_carte='À partir de … €'` pour les cartes, `genre='il'` ou `'ils'` pour le titre « À quoi il sert ».

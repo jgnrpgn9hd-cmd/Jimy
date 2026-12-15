@@ -2,7 +2,7 @@
 var R=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var D=document,hd=D.querySelector('.hd'),home=D.body.classList.contains('home'),hero=D.querySelector('.hero');
 /* pastilles de verre sur les cartes produits */
-var GT={cercle:'38 cm',bandes:'3 niveaux',brique:'180 g',ballon:'25 cm'};
+var GT={cercle:'38 cm',bandes:'3 niveaux',brique:'180 g',ballon:'25 cm',anneau:'5 ou 8 lb',poids:'La paire',bracelets:'450 g'};
 D.querySelectorAll('.pc').forEach(function(c){var h=c.getAttribute('href')||'',m=h.match(/produit-([a-z]+)/);if(!m||!GT[m[1]])return;var im=c.querySelector('.im');if(!im||im.querySelector('.gt'))return;var t=D.createElement('span');t.className='gt';t.textContent=GT[m[1]];im.appendChild(t)});
 /* barre de lecture */
 var pg=D.createElement('div');pg.className='prg';pg.setAttribute('aria-hidden','true');D.body.appendChild(pg);

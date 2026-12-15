@@ -313,6 +313,18 @@ PRODUITS = [
   dict(h='ballon', nom='Le petit ballon', ph='vaure-photo-piece-ballon.webp', d='25 cm, tube de gonflage inclus', prix=None, type='acc',
        ey='Accessoire de Pilates au sol', lead="Un petit ballon à glisser sous le dos, entre les genoux ou sous les mains. Il est livré avec son tube de gonflage.",
        car=[('Diamètre','25 cm'),('Inclus','Tube de gonflage')]),
+  dict(h='anneau', nom="L'anneau", ph='vaure-piece-anneau-5lb-grisvert.webp', d='5 lb ou 8 lb, trois coloris', prix='99 €', prix_carte='À partir de 99 €', type='acc', genre='il',
+       ey='Accessoire de Pilates', lead="Un anneau à tenir à deux mains pendant les exercices. Deux niveaux, 5 lb et 8 lb, et trois coloris.",
+       img='vaure-piece-anneau-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('5 lb',99,'5lb'),('8 lb',109,'8lb')], tlab='Niveau',
+       car=[('Niveaux','5 lb ou 8 lb'),('Coloris','Noir, gris-vert, beige')]),
+  dict(h='poids', nom='Les poids', ph='vaure-piece-poids-1kg-beige.webp', d='La paire, 1 kg ou 1,5 kg chacun', prix='49 €', prix_carte='À partir de 49 €', type='acc', genre='ils',
+       ey='Accessoire de Pilates', lead="Deux petits poids de même valeur, 1 kg ou 1,5 kg chacun, à tenir en main pendant les exercices de bras.",
+       img='vaure-piece-poids-{t}-{c}.webp', coloris=[('Beige', '#E4DDCB', 'beige'), ('Gris-vert', '#B5D3CF', 'grisvert'), ('Noir', '#1d1d1f', 'noir')], tailles=[('1 kg',49,'1kg'),('1,5 kg',55,'15kg')], tlab='Poids',
+       car=[('Contenu','La paire'),('Poids','1 kg ou 1,5 kg chacun')]),
+  dict(h='bracelets', nom='Les bracelets lestés', ph='vaure-piece-bracelets-blanc.webp', d='La paire, 450 g chacun', prix='59 €', type='acc', genre='ils',
+       ey='Accessoire de Pilates', lead="Deux bracelets de 450 g à enrouler autour des poignets ou des chevilles. Vos mains restent libres.",
+       img='vaure-piece-bracelets-{c}.webp', coloris=[('Blanc','#EEEAE2','blanc'),('Thé au lait','#A89482','thelait')],
+       car=[('Contenu','La paire'),('Poids','450 g chacun')]),
 ]
 
 # Textes détaillés des fiches (usage général du Pilates, pas de caractéristique inventée)
@@ -345,6 +357,27 @@ INFOS = {
    ex=[("Enroulé avec le ballon","Assise, genoux pliés, le ballon dans le bas du dos. Descendez lentement vers le ballon en expirant, remontez. 8 fois."),
        ("Serrage entre les genoux","Sur le dos, genoux pliés, ballon entre les genoux. Serrez en expirant, relâchez en inspirant. 10 fois."),
        ("Étirement du dos","Allongée, ballon sous le haut du dos, bras ouverts. Respirez profondément pendant 1 minute.")]),
+ 'anneau': dict(
+   desc=["Un anneau à tenir à deux mains, entre les genoux ou devant la poitrine selon l'exercice. Il existe en deux niveaux, 5 lb et 8 lb, et en trois coloris : noir, gris-vert et beige.",
+         "Il ajoute de l'effort à des mouvements que vous connaissez déjà. Les bras, les épaules et le centre du corps travaillent davantage, sans changer d'exercice."],
+   pour=["Ajouter de l'effort aux bras et aux épaules","Varier les exercices que vous connaissez déjà","Pratiquer debout comme au sol"],
+   ex=[("Cercles de bras","Debout, l'anneau tenu à deux mains devant la poitrine, bras presque tendus. Dessinez de petits cercles lents. 10 dans chaque sens."),
+       ("Rotation du buste","Assise, jambes tendues, l'anneau devant vous. Tournez le buste d'un côté en expirant, revenez au centre. 8 fois de chaque côté."),
+       ("Bras au-dessus de la tête","Debout, montez l'anneau au-dessus de la tête en expirant, redescendez à hauteur de poitrine. 10 fois.")]),
+ 'poids': dict(
+   desc=["Deux poids de même valeur, 1 kg ou 1,5 kg chacun, de forme allongée et arrondie. Trois coloris : noir, gris-vert et beige.",
+         "En Pilates, on les garde légers : le but est de tenir le geste longtemps et proprement, pas de soulever lourd. Commencez par 1 kg."],
+   pour=["Travailler les bras pendant les exercices au sol","Débuter à 1 kg, passer à 1,5 kg ensuite","Les séances debout, courtes et régulières"],
+   ex=[("Ouverture des bras","Allongée sur le dos, un poids dans chaque main, bras tendus au-dessus de la poitrine. Ouvrez les bras sur les côtés en inspirant, refermez en expirant. 10 fois."),
+       ("Flexion des coudes","Debout, coudes près du corps. Montez les poids vers les épaules en expirant, redescendez lentement. 12 fois."),
+       ("Pont, bras tendus","Sur le dos, genoux pliés, bras tendus vers le plafond, un poids dans chaque main. Montez le bassin sans bouger les bras. 8 fois.")]),
+ 'bracelets': dict(
+   desc=["Deux bracelets de 450 g chacun, à enrouler autour des poignets ou des chevilles. Deux coloris : blanc ou thé au lait.",
+         "Ils ajoutent un peu de poids à des mouvements que vous faites déjà, comme les levées de jambe ou les cercles de bras. Vos mains restent libres."],
+   pour=["Les levées de jambe, allongée sur le côté","Garder les mains libres pendant l'exercice","Ajouter un peu de travail sans changer de mouvement"],
+   ex=[("Levée de jambe sur le côté","Allongée sur le côté, un bracelet à chaque cheville. Montez la jambe du dessus en expirant, redescendez sans la poser. 12 fois de chaque côté."),
+       ("Cercles de bras","Debout, un bracelet à chaque poignet, bras ouverts à hauteur d'épaules. Petits cercles vers l'avant, puis vers l'arrière. 15 fois dans chaque sens."),
+       ("Pont, une jambe tendue","Sur le dos, genoux pliés, bracelets aux chevilles. Montez le bassin, tendez une jambe, reposez-la. 6 fois de chaque côté.")]),
  'planche': dict(
    desc=["La planche 7 en 1 mesure 52 × 41 × 11,5 cm et existe en rose, violet ou noir. Les poignées se placent dans les encoches de la planche : selon l'endroit, vos mains sont plus serrées, plus écartées ou décalées.",
          "Changer la position des mains change les muscles qui travaillent le plus : bras, épaules, poitrine ou dos. Elle est livrée avec une corde de résistance pour ajouter des exercices de tirage."],
@@ -434,9 +467,9 @@ function lire(){try{P=JSON.parse(localStorage.getItem(K))||[]}catch(e){P=P||[]}}
 function ecrire(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
 function nb(){return P.reduce(function(t,x){return t+x.q},0)}
 function tot(){return P.reduce(function(t,x){return t+x.q*x.p},0)}
-function ligne(x,i,grand){var img='<img src="'+x.i+'" alt="">',q='<div class="q2"><button type="button" data-d="-1" data-k="'+i+'" aria-label="Retirer une '+x.n+'">−</button><span>'+x.q+'</span><button type="button" data-d="1" data-k="'+i+'" aria-label="Ajouter une '+x.n+'">+</button></div>',rm='<button type="button" class="rm" data-rm="'+i+'">Retirer</button>';
-if(grand)return '<tr><td><div class="pr3">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+', '+eur(x.p)+'</small>'+rm+'</div></div></td><td>'+q+'</td><td class="lt">'+eur(x.p*x.q)+'</td></tr>';
-return '<div class="it">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+'</small><div class="bas2">'+q+rm+'</div></div><span class="lt">'+eur(x.p*x.q)+'</span></div>'}
+function ligne(x,i,grand){var img='<img src="'+x.i+'" alt="">',q='<div class="q2"><button type="button" data-d="-1" data-k="'+i+'" aria-label="Un de moins : '+x.n+'">−</button><span>'+x.q+'</span><button type="button" data-d="1" data-k="'+i+'" aria-label="Un de plus : '+x.n+'">+</button></div>',rm='<button type="button" class="rm" data-rm="'+i+'">Retirer</button>';
+if(grand)return '<tr><td><div class="pr3">'+img+'<div><b>'+x.n+'</b><small>'+(x.c?x.c+', ':'')+eur(x.p)+'</small>'+rm+'</div></div></td><td>'+q+'</td><td class="lt">'+eur(x.p*x.q)+'</td></tr>';
+return '<div class="it">'+img+'<div><b>'+x.n+'</b><small>'+(x.c||'')+'</small><div class="bas2">'+q+rm+'</div></div><span class="lt">'+eur(x.p*x.q)+'</span></div>'}
 function rendu(){var n=nb(),t=tot();document.querySelectorAll('.nb').forEach(function(e){e.textContent=n});
 document.querySelectorAll('[data-lignes]').forEach(function(e){e.innerHTML=P.map(function(x,i){return ligne(x,i,e.tagName==='TBODY')}).join('')});
 document.querySelectorAll('[data-vide]').forEach(function(e){e.hidden=n>0});document.querySelectorAll('[data-pied],[data-plein]').forEach(function(e){e.hidden=n===0});
@@ -444,8 +477,8 @@ document.querySelectorAll('.st').forEach(function(e){e.textContent=eur(t)});docu
 document.addEventListener('click',function(e){var b=e.target.closest('[data-d],[data-rm]');if(!b)return;lire();
 if(b.dataset.rm!==undefined)P.splice(+b.dataset.rm,1);else{var x=P[+b.dataset.k];if(x){x.q+=+b.dataset.d;if(x.q<1)P.splice(+b.dataset.k,1)}}
 var ok=document.querySelector('.pa .ok');if(ok)ok.hidden=true;ecrire();rendu()});
-window.vaureAjout=function(coul,q){lire();var k='planche-'+coul,x=P.filter(function(y){return y.k===k})[0];
-if(x)x.q+=q;else P.push({k:k,n:'La planche 7 en 1',c:coul,p:119,q:q,i:A+'vaure-photo-piece-planche-'+coul.toLowerCase()+'.webp'});
+window.vaureAjout=function(o,q){lire();var x=P.filter(function(y){return y.k===o.k})[0];
+if(x)x.q+=q;else P.push({k:o.k,n:o.n,c:o.c,p:o.p,q:q,i:o.i});
 ecrire();rendu();document.querySelector('.pa .ok').hidden=false;op('pa')};
 lire();rendu();
 var els=document.querySelectorAll('.rv');
@@ -464,13 +497,13 @@ def page(fn, title, desc, body, on='', css=''):
 def card(p, tag=True, cls='pc rv'):
     img = p.get('ph_grid', p['ph'])
     t = '<span class="tg2">Nouveau</span>' if (tag and p['h']=='planche') else ''
-    prix = p['prix'] or '<span>Prix à venir</span>'
+    prix = p.get('prix_carte', p['prix']) or '<span>Prix à venir</span>'
     return f'<a class="{cls}" data-type="{p["type"]}" href="{purl(p)}"><div class="im">{t}<img src="{A}{img}" alt="{p["nom"]}"><span class="vo">Voir</span></div><h3>{p["nom"]}</h3><p class="d">{p["d"]}</p><p class="pr">{prix}</p></a>'
 
 
-SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.'}
+SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.', 'anneau': "Ajouter de l'effort aux bras, aux épaules et au centre du corps.", 'poids': 'Un peu de charge dans les mains pendant les exercices de bras.', 'bracelets': 'Un peu de charge aux poignets ou aux chevilles, mains libres.'}
 def gligne(p):
-    prix = p['prix'] or 'Prix à venir'
+    prix = p.get('prix_carte', p['prix']) or 'Prix à venir'
     return f'<a class="tr rv" role="row" href="{purl(p)}"><span role="cell" class="nm"><img src="{A}{p["ph"]}" alt="" loading="lazy"><b>{p["nom"]}</b></span><span role="cell" data-l="À quoi il sert">{SERT[p["h"]]}</span><span role="cell" data-l="Idéal pour">{INFOS[p["h"]]["pour"][0]}</span><span role="cell" data-l="En bref">{p["d"]}</span><span role="cell" class="px">{prix}</span></a>'
 GUIDE = '''
 <section class="gui" id="guide"><div class="w">
@@ -516,22 +549,27 @@ def fiche(p):
     dl = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k,v in p['car'])
     if p['h']=='planche':
         imgs=[('Rose','vaure-photo-piece-planche-rose.webp','#E7B9C3'),('Violet','vaure-photo-piece-planche-violet.webp','#8E7CC3'),('Noir','vaure-photo-piece-planche-noir.webp','#1d1d1f'),('','vaure-photo-planche-salon.webp','')]
+    elif p.get('coloris'):
+        _t0=p['tailles'][0][2] if p.get('tailles') else ''
+        imgs=[(n,p['img'].format(t=_t0,c=k),c) for n,c,k in p['coloris']]
     else:
         imgs=[('',p['ph'],'')]
     th = ''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" aria-label="{n or p["nom"]+' en situation'}"><img src="{A}{f}" alt=""></button>' for i,(n,f,c) in enumerate(imgs)) if len(imgs)>1 else ''
     mn = ''.join(f'<img class="{"on" if i==0 else ""}" src="{A}{f}" alt="{p["nom"]} {n.lower() if n else 'sur fond blanc'}">' for i,(n,f,c) in enumerate(imgs))
     sw = ''
     if len(imgs)>1:
-        sw = '<div class="lab">Coloris : <b id="cn">Rose</b></div><div class="sw">'+''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" data-n="{n}" style="background:{c}" aria-label="{n}"></button>' for i,(n,f,c) in enumerate(imgs) if c)+'</div>'
+        sw = '<div class="lab">Coloris : <b id="cn">'+imgs[0][0]+'</b></div><div class="sw">'+''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" data-n="{n}" style="background:{c}" aria-label="{n}"></button>' for i,(n,f,c) in enumerate(imgs) if c)+'</div>'
+    if p.get('tailles'):
+        sw = f'<div class="lab">{p["tlab"]} : <b id="tn">{p["tailles"][0][0]}</b></div><div class="tl">'+''.join(f'<button type="button" class="{"on" if i==0 else ""}" data-t="{k}" data-n="{n}" data-p="{v}">{n}</button>' for i,(n,v,k) in enumerate(p['tailles']))+'</div>'+sw
     if p['prix']:
-        prix = f'<div class="px">{p["prix"]}</div><small>Payée une seule fois, pas d\'abonnement.</small>'
-        ach = '<div class="ach" id="ach"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier, '+p['prix'].replace(' ','&nbsp;')+'</button></div>'
+        prix = f'<div class="px" id="pxv">{p["prix"]}</div><small>Un seul paiement, pas d\'abonnement.</small>'
+        ach = '<div class="ach" id="ach" data-h="'+p['h']+'" data-n="'+p['nom'].replace('"','&quot;')+'" data-p="'+str((p['tailles'][0][1]) if p.get('tailles') else int(''.join(ch for ch in p['prix'] if ch.isdigit())))+'"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier, '+p['prix'].replace(' ','&nbsp;')+'</button></div>'
     else:
         prix = '<div class="px" style="font-size:24px;color:var(--doux)">Prix à venir</div><small>Bientôt disponible.</small>'
         ach = '<div class="ach" id="ach" style="grid-template-columns:1fr"><a class="btn" href="contact.html" style="justify-content:center;background:var(--neige);color:var(--choco);border:1px solid var(--choco)">Me prévenir de sa sortie</a></div>'
     conseil = "Posez la planche sur un sol plat et stable. Changez la position des poignées entre deux exercices, jamais pendant." if p['h']=='planche' else "Commencez toujours par un échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer."
     entretien = "Un chiffon humide suffit. Gardez le ballon loin des objets pointus et des sources de chaleur." if p['h']=='ballon' else "Un chiffon humide suffit."
-    bar = f'<div class="bar" id="bar"><img id="bi" src="{A}{imgs[0][1]}" alt=""><div><b>{p["nom"]}</b>{p["prix"] or "Prix à venir"}{", <span id=bc>Rose</span>" if len(imgs)>1 else ""}</div>' + (f'<a class="btn" href="#" id="add2">Ajouter, {p["prix"]}</a>' if p['prix'] else '<a class="btn" href="contact.html">Me prévenir</a>') + '</div>'
+    bar = f'<div class="bar" id="bar"><img id="bi" src="{A}{imgs[0][1]}" alt=""><div><b>{p["nom"]}</b><span id=bpr>{p["prix"] or "Prix à venir"}</span>{", <span id=bc>"+imgs[0][0]+"</span>" if len(imgs)>1 else ""}</div>' + (f'<a class="btn" href="#" id="add2">Ajouter, {p["prix"]}</a>' if p['prix'] else '<a class="btn" href="contact.html">Me prévenir</a>') + '</div>'
     _T={'cercle':(42,'38 cm de diamètre'),'brique':(26,'22,8 cm de long, 15,2 cm de large'),'ballon':(25,'25 cm de diamètre')}
     if p['h'] in _T:
         _cm,_txt=_T[p['h']]
@@ -563,7 +601,7 @@ def fiche(p):
   </div>
 {mtapis}</main>
 <section class="bu"><div class="w">
-  <div class="rv"><h2>À quoi <em>{"il sert" if p["h"] in ("cercle","ballon") else "elle sert" if p["h"] in ("brique","planche") else "elles servent"}.</em></h2>
+  <div class="rv"><h2>À quoi <em>{ {"il":"il sert","ils":"ils servent"}.get(p.get("genre"), "il sert" if p["h"] in ("cercle","ballon") else "elle sert" if p["h"] in ("brique","planche") else "elles servent")}.</em></h2>
     <ul>{"".join("<li>"+t+"</li>" for t in INFOS[p["h"]]["pour"])}</ul></div>
   <div class="rv"><h2>Trois exercices <em>pour commencer.</em></h2>
     <ol>{"".join("<li><b>"+a+"</b><span>"+b+"</span></li>" for a,b in INFOS[p["h"]]["ex"])}</ol>
@@ -613,7 +651,14 @@ function go(i){{imgs.forEach(function(e,k){{e.classList.toggle('on',k==i)}});th.
 if(sw[i]){{var n=sw[i].dataset.n;document.getElementById('cn').textContent=n;var bc=document.getElementById('bc');if(bc)bc.textContent=n;document.getElementById('bi').src=imgs[i].src}}}}
 th.forEach(function(b){{b.onclick=function(){{go(+b.dataset.i)}}}});sw.forEach(function(b){{b.onclick=function(){{go(+b.dataset.i)}}}});
 var q=1;document.querySelectorAll('[data-q]').forEach(function(b){{b.onclick=function(){{q=Math.max(1,q+(+b.dataset.q));document.getElementById('q').textContent=q}}}});
-function add(e){{e&&e.preventDefault();var c=document.getElementById('cn');window.vaureAjout(c?c.textContent:'',q)}}
+var T=null,tl=document.querySelectorAll('.tl button');
+tl.forEach(function(b,i){{if(i===0)T=b.dataset.t;b.onclick=function(){{var o=T;T=b.dataset.t;tl.forEach(function(x){{x.classList.toggle('on',x===b)}});
+document.getElementById('tn').textContent=b.dataset.n;document.querySelectorAll('.mn img').forEach(function(im){{im.setAttribute('src',im.getAttribute('src').replace('-'+o+'-','-'+T+'-'))}});
+var bi=document.getElementById('bi');bi.setAttribute('src',bi.getAttribute('src').replace('-'+o+'-','-'+T+'-'));var pr=b.dataset.p+'\u00a0€';document.getElementById('pxv').textContent=pr;
+document.getElementById('ach').dataset.p=b.dataset.p;var ad=document.getElementById('add');if(ad)ad.textContent='Ajouter au panier, '+pr;var a2=document.getElementById('add2');if(a2)a2.textContent='Ajouter, '+pr;
+var bp=document.getElementById('bpr');if(bp)bp.textContent=pr}}}});
+function add(e){{e&&e.preventDefault();var c=document.getElementById('cn'),t=document.getElementById('tn'),d=document.getElementById('ach').dataset,im=document.querySelector('.mn img.on')||document.querySelector('.mn img');
+var cc=[c?c.textContent:'',t?t.textContent:''].filter(Boolean).join(', ');window.vaureAjout({{k:d.h+'-'+cc,n:d.n,c:cc,p:+d.p,i:im.getAttribute('src')}},q)}}
 var a=document.getElementById('add');if(a)a.onclick=add;var a2=document.getElementById('add2');if(a2)a2.onclick=add;
 var bar=document.getElementById('bar'),ach=document.getElementById('ach');
 new IntersectionObserver(function(es){{bar.classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}}).observe(ach);
@@ -766,7 +811,7 @@ page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section cla
 <h2 class="vh">Résultats</h2><div class="cgrid" id="srg">{''.join(card(p) for p in PRODUITS)}</div>
 <div class="srv" id="srv" hidden><p>Aucun accessoire ne correspond. Essayez un autre mot, ou <a href="contact.html">écrivez-nous</a> : quelqu'un de l'équipe vous répond.</p></div></div></main>
 <script>
-(function(){{var K={{'cercle':'anneau magic circle debuter','bandes':'elastique elastiques resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','planche':'board reformer resistance corde rose violet noir'}};
+(function(){{var K={{'cercle':'anneau magic circle debuter','bandes':'elastique elastiques resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','anneau':'ring cercle lb poids','poids':'haltere halteres kg lest','bracelets':'lest lestes cheville poignet poids','planche':'board reformer resistance corde rose violet noir'}};
 var q=document.getElementById('srq'),n=document.getElementById('srn'),v=document.getElementById('srv'),cs=[].slice.call(document.querySelectorAll('#srg .pc'));
 function nm(t){{return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}}
 function kw(c){{var h=c.getAttribute('href');for(var k in K)if(h.indexOf(k)>=0||(k==='planche'&&h==='produit.html'))return K[k];return ''}}

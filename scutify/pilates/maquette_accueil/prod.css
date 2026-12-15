@@ -68,3 +68,7 @@
 .bu .nb2{margin-top:22px;font-size:13.5px;color:var(--doux)}
 .acc .ct p{margin:0 0 12px}.acc .ct p:last-child{margin:0}
 @media(max-width:900px){.bu{padding:70px 0}.bu .w{grid-template-columns:1fr;gap:56px}}
+.tl{display:flex;gap:10px;margin:0 0 26px}
+.tl button{min-width:76px;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(23,78,92,.25);background:transparent;color:var(--choco);font:inherit;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tl button:hover{border-color:var(--choco)}
+.tl button.on{background:var(--choco);color:#fff;border-color:var(--choco)}

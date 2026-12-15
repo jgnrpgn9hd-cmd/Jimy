@@ -238,6 +238,10 @@ h1,h2,h3{letter-spacing:0}
 .bu .nb2{margin-top:22px;font-size:13.5px;color:var(--doux)}
 .acc .ct p{margin:0 0 12px}.acc .ct p:last-child{margin:0}
 @media(max-width:900px){.bu{padding:70px 0}.bu .w{grid-template-columns:1fr;gap:56px}}
+.tl{display:flex;gap:10px;margin:0 0 26px}
+.tl button{min-width:76px;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(23,78,92,.25);background:transparent;color:var(--choco);font:inherit;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tl button:hover{border-color:var(--choco)}
+.tl button.on{background:var(--choco);color:#fff;border-color:var(--choco)}
 
 /* logo */
 .logo .lg{display:block;height:20px;width:auto}
@@ -968,9 +972,9 @@ function lire(){try{P=JSON.parse(localStorage.getItem(K))||[]}catch(e){P=P||[]}}
 function ecrire(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
 function nb(){return P.reduce(function(t,x){return t+x.q},0)}
 function tot(){return P.reduce(function(t,x){return t+x.q*x.p},0)}
-function ligne(x,i,grand){var img='<img src="'+x.i+'" alt="">',q='<div class="q2"><button type="button" data-d="-1" data-k="'+i+'" aria-label="Retirer une '+x.n+'">−</button><span>'+x.q+'</span><button type="button" data-d="1" data-k="'+i+'" aria-label="Ajouter une '+x.n+'">+</button></div>',rm='<button type="button" class="rm" data-rm="'+i+'">Retirer</button>';
-if(grand)return '<tr><td><div class="pr3">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+', '+eur(x.p)+'</small>'+rm+'</div></div></td><td>'+q+'</td><td class="lt">'+eur(x.p*x.q)+'</td></tr>';
-return '<div class="it">'+img+'<div><b>'+x.n+'</b><small>Coloris : '+x.c+'</small><div class="bas2">'+q+rm+'</div></div><span class="lt">'+eur(x.p*x.q)+'</span></div>'}
+function ligne(x,i,grand){var img='<img src="'+x.i+'" alt="">',q='<div class="q2"><button type="button" data-d="-1" data-k="'+i+'" aria-label="Un de moins : '+x.n+'">−</button><span>'+x.q+'</span><button type="button" data-d="1" data-k="'+i+'" aria-label="Un de plus : '+x.n+'">+</button></div>',rm='<button type="button" class="rm" data-rm="'+i+'">Retirer</button>';
+if(grand)return '<tr><td><div class="pr3">'+img+'<div><b>'+x.n+'</b><small>'+(x.c?x.c+', ':'')+eur(x.p)+'</small>'+rm+'</div></div></td><td>'+q+'</td><td class="lt">'+eur(x.p*x.q)+'</td></tr>';
+return '<div class="it">'+img+'<div><b>'+x.n+'</b><small>'+(x.c||'')+'</small><div class="bas2">'+q+rm+'</div></div><span class="lt">'+eur(x.p*x.q)+'</span></div>'}
 function rendu(){var n=nb(),t=tot();document.querySelectorAll('.nb').forEach(function(e){e.textContent=n});
 document.querySelectorAll('[data-lignes]').forEach(function(e){e.innerHTML=P.map(function(x,i){return ligne(x,i,e.tagName==='TBODY')}).join('')});
 document.querySelectorAll('[data-vide]').forEach(function(e){e.hidden=n>0});document.querySelectorAll('[data-pied],[data-plein]').forEach(function(e){e.hidden=n===0});
@@ -978,8 +982,8 @@ document.querySelectorAll('.st').forEach(function(e){e.textContent=eur(t)});docu
 document.addEventListener('click',function(e){var b=e.target.closest('[data-d],[data-rm]');if(!b)return;lire();
 if(b.dataset.rm!==undefined)P.splice(+b.dataset.rm,1);else{var x=P[+b.dataset.k];if(x){x.q+=+b.dataset.d;if(x.q<1)P.splice(+b.dataset.k,1)}}
 var ok=document.querySelector('.pa .ok');if(ok)ok.hidden=true;ecrire();rendu()});
-window.vaureAjout=function(coul,q){lire();var k='planche-'+coul,x=P.filter(function(y){return y.k===k})[0];
-if(x)x.q+=q;else P.push({k:k,n:'La planche 7 en 1',c:coul,p:119,q:q,i:A+'vaure-photo-piece-planche-'+coul.toLowerCase()+'.webp'});
+window.vaureAjout=function(o,q){lire();var x=P.filter(function(y){return y.k===o.k})[0];
+if(x)x.q+=q;else P.push({k:o.k,n:o.n,c:o.c,p:o.p,q:q,i:o.i});
 ecrire();rendu();document.querySelector('.pa .ok').hidden=false;op('pa')};
 lire();rendu();
 var els=document.querySelectorAll('.rv');
@@ -992,7 +996,7 @@ setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
 var R=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var D=document,hd=D.querySelector('.hd'),home=D.body.classList.contains('home'),hero=D.querySelector('.hero');
 /* pastilles de verre sur les cartes produits */
-var GT={cercle:'38 cm',bandes:'3 niveaux',brique:'180 g',ballon:'25 cm'};
+var GT={cercle:'38 cm',bandes:'3 niveaux',brique:'180 g',ballon:'25 cm',anneau:'5 ou 8 lb',poids:'La paire',bracelets:'450 g'};
 D.querySelectorAll('.pc').forEach(function(c){var h=c.getAttribute('href')||'',m=h.match(/produit-([a-z]+)/);if(!m||!GT[m[1]])return;var im=c.querySelector('.im');if(!im||im.querySelector('.gt'))return;var t=D.createElement('span');t.className='gt';t.textContent=GT[m[1]];im.appendChild(t)});
 /* barre de lecture */
 var pg=D.createElement('div');pg.className='prg';pg.setAttribute('aria-hidden','true');D.body.appendChild(pg);

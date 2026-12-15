@@ -1446,3 +1446,14 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Nouveau devis Scutify (poids, bracelets, anneaux lestés, barre ondulée, tapis) comparé aux prix publics : `scutify/pilates/COMPARAISON_MARCHE_DEVIS_SCUTIFY.md`. Conclusion : prix d'achat égaux ou supérieurs aux prix de vente du marché ; demander des prix par quantité. Aucune donnée personnelle du devis copiée.
 - Précision de l'utilisateur : prix Scutify à l'unité, livraison chez la cliente comprise (dropshipping). Ajout du calcul « reste par vente » dans COMPARAISON_MARCHE_DEVIS_SCUTIFY.md.
 - Statut auto-entrepreneur (cotisations ~12 %, pas de TVA) appliqué au calcul : il reste au mieux 15 € par vente (anneau 5 lb), souvent moins de 9 €. Prix d'achat maximum à négocier ajoutés.
+
+## 15/12/2026 : trois produits premium (devis Scutify) ajoutés à la maquette
+
+- Nouveaux produits dans `gen.py` (PRODUITS + INFOS + SERT) : **L'anneau** (5 lb 99 €, 8 lb 109 €), **Les poids** (la paire, 1 kg 49 €, 1,5 kg 55 €), **Les bracelets lestés** (la paire, 450 g chacun, 59 €). Coloris : gris-vert, beige, noir (bracelets : blanc, thé au lait). Barre et tapis du devis non ajoutés (kg/lb flou ; le tapis contredit l'accroche).
+- Caractéristiques reprises seulement du devis. Le sens de « lb » (poids de l'anneau ou résistance) reste à confirmer avec Scutify ; le nom reste neutre (« L'anneau »).
+- Photos : images du PDF fournisseur (400 px), étiquette « #1 5LB » effacée, recentrées sur fond #FAFAFA, 800 px → `shopify/assets/vaure-piece-*.webp`. Provisoires, droits à confirmer, à remplacer par de vraies photos.
+- `fiche()` généralisée : champs optionnels `coloris`, `tailles` (+ `tlab`), `img` (modèle `{t}`/`{c}`), `prix_carte` (« À partir de … »), `genre` (il/ils). Sélecteur de taille `.tl` (prod.css) qui change photo, prix, bouton et barre fixe.
+- Panier : `window.vaureAjout({k,n,c,p,i}, q)` générique (plus de planche codée en dur) ; la ligne affiche « coloris, taille ». « Payée une seule fois » → « Un seul paiement ».
+- motion.js : étiquettes de carte anneau « 5 ou 8 lb », poids « La paire », bracelets « 450 g ».
+- Tests : allp, sr, av2, axecc, rs, tp, hero OK ; panier testé (8 lb beige → 109 €). Artefact v49.
+- Shopify : l'utilisateur a fermé l'ancienne boutique et passe sur un nouveau compte (« ma boutique »). Le connecteur Shopify demande une nouvelle connexion : rien n'a été créé sur la nouvelle boutique. L'ancien thème 199816577406 et les anciens gid produits sont obsolètes.
