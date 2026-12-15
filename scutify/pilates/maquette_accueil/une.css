@@ -43,3 +43,14 @@
  .ch .w>.n,.ch .w>div:last-child{padding:0 24px}
 }
 @media (prefers-reduced-motion:reduce){.ch .ph img{transform:none;transition:none}}
+/* inscription avec la photo du studio (16/12) */
+.nl .w{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;text-align:left}
+.nl .ph{aspect-ratio:3/2;border-radius:20px;overflow:hidden}
+.nl .ph img{width:100%;height:100%;object-fit:cover;object-position:35% 50%;transform:scale(1.06);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.nl .w.on .ph img,.nl .w.vu .ph img{transform:none}
+.nl .tt2 p{margin:18px 0 32px}
+.nl .tt2 form{margin:0}
+.nl .w>*{min-width:0}
+.nl h2{text-wrap:balance}
+@media (max-width:900px){.nl .w{grid-template-columns:1fr;gap:32px}}
+@media (prefers-reduced-motion:reduce){.nl .ph img{transform:none;transition:none}}

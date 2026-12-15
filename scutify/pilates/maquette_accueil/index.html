@@ -258,6 +258,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -487,6 +491,14 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
 
 
 
@@ -1330,6 +1342,17 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
  .ch .w>.n,.ch .w>div:last-child{padding:0 24px}
 }
 @media (prefers-reduced-motion:reduce){.ch .ph img{transform:none;transition:none}}
+/* inscription avec la photo du studio (16/12) */
+.nl .w{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;text-align:left}
+.nl .ph{aspect-ratio:3/2;border-radius:20px;overflow:hidden}
+.nl .ph img{width:100%;height:100%;object-fit:cover;object-position:35% 50%;transform:scale(1.06);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.nl .w.on .ph img,.nl .w.vu .ph img{transform:none}
+.nl .tt2 p{margin:18px 0 32px}
+.nl .tt2 form{margin:0}
+.nl .w>*{min-width:0}
+.nl h2{text-wrap:balance}
+@media (max-width:900px){.nl .w{grid-template-columns:1fr;gap:32px}}
+@media (prefers-reduced-motion:reduce){.nl .ph img{transform:none;transition:none}}
 </style>
 </head>
 <body class="home">
@@ -1421,11 +1444,11 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
 </div></section>
 
 <section class="nl"><div class="w rv">
-  
-  <h2>Une idée de séance, de temps en temps</h2>
+  <div class="ph"><img src="../shopify/assets/vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève dans un studio de Pilates" loading="lazy"></div>
+  <div class="tt2"><h2>Une idée de séance, de temps en temps</h2>
   <p>Des exercices simples à refaire chez vous, et les nouveautés de la collection. Un e-mail de temps en temps, pas plus.</p>
   <form onsubmit="return false"><input type="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button>S'inscrire</button></form>
-  <small>Désinscription en un clic, à tout moment.</small>
+  <small>Désinscription en un clic, à tout moment.</small></div>
 </div></section>
 
 <section class="fq"><div class="w">
@@ -1440,6 +1463,8 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
   
   
   

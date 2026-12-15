@@ -1537,3 +1537,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Jairo trouvait l'accroche bizarre et « pas ouf ». Ancienne : « Vous avez le tapis. Voici le reste. » + « Le cercle, la brique, les poids : ce que le studio vous prête… ».
 - Nouvelle : titre « Ce que le studio vous prête, gardez-le » ; phrase « L'anneau, les poids, les bracelets lestés. Vous prenez seulement ce qui vous manque, et tout se range à côté du tapis. »
 - Mise en page (une.css) : titre plus petit et limité en largeur, anneau remonté à 24 % de la hauteur pour ne jamais toucher le texte (vérifié à 1440, 1024, 390 px). Ancienne page : scratchpad index.before_accroche.html.
+
+## 16/12 Photo du studio (professeure + élève) dans l'inscription
+- Photo envoyée par Jairo enregistrée en shopify/assets/vaure-photo-studio-coach.webp.
+- Placée dans le bloc « Une idée de séance, de temps en temps » : photo à gauche, texte et formulaire à droite (téléphone : photo en haut). Une professeure qui corrige une posture illustre ce que promet l'e-mail. Léger zoom à l'apparition. Styles dans une.css.
+- La photo montre un reformer (machine que VAURE ne vend pas) : elle reste hors des pages produits pour ne pas laisser croire qu'elle est vendue.
+- Licence à confirmer (nom de fichier type Freepik).
