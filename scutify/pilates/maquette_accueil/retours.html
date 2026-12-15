@@ -801,6 +801,7 @@ section{border-color:var(--ligne)}
   .hd .ic a[href="compte.html"]{display:none}
   .col .top .gl{display:table;margin:12px auto 0}
 }
+@media (max-width:600px){.cgrid .pc .pr:after{display:none}}
 </style>
 </head>
 <body>
@@ -886,8 +887,8 @@ D.querySelectorAll('.pc').forEach(function(c){var h=c.getAttribute('href')||'',m
 var pg=D.createElement('div');pg.className='prg';pg.setAttribute('aria-hidden','true');D.body.appendChild(pg);
 /* titres découpés en mots */
 function decoupe(el){var i=0;(function w(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
- if(c.nodeType===3){var f=D.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;
-  if(/^\s+$/.test(t)){f.appendChild(D.createTextNode(t));return}
+ if(c.nodeType===3){var f=D.createDocumentFragment();c.textContent.split(/([ \t\n\r]+)/).forEach(function(t){if(!t)return;
+  if(/^[ \t\n\r]+$/.test(t)){f.appendChild(D.createTextNode(t));return}
   var o=D.createElement('span');o.className='wm';var s=D.createElement('span');s.style.setProperty('--i',i++);s.textContent=t;o.appendChild(s);f.appendChild(o)});
   n.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR')w(c)})})(el);el.classList.add('spl')}
 var tit=R?[]:Array.prototype.slice.call(D.querySelectorAll('h1, main h2, section h2, .tx h2, .tx3 h1')).filter(function(h){return !h.closest('.pa,.mm,details,.ft')&&!h.classList.contains('vh')});
