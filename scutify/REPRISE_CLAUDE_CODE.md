@@ -1532,3 +1532,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Placée dans la carte du chiffre sur le renforcement musculaire (section « ch ») : photo à gauche avec une marge bleue autour (sinon le fond blanc de la photo se confond avec la page), chiffre et phrase à droite ; sur téléphone, photo en haut. Légère entrée en zoom à l'apparition. Styles dans une.css.
 - Licence de la photo à confirmer (origine inconnue).
 - Tests allp, tp, hero, axecc OK. Aperçu version 57.
+
+## 16/12 Nouvelle accroche d'accueil
+- Jairo trouvait l'accroche bizarre et « pas ouf ». Ancienne : « Vous avez le tapis. Voici le reste. » + « Le cercle, la brique, les poids : ce que le studio vous prête… ».
+- Nouvelle : titre « Ce que le studio vous prête, gardez-le » ; phrase « L'anneau, les poids, les bracelets lestés. Vous prenez seulement ce qui vous manque, et tout se range à côté du tapis. »
+- Mise en page (une.css) : titre plus petit et limité en largeur, anneau remonté à 24 % de la hauteur pour ne jamais toucher le texte (vérifié à 1440, 1024, 390 px). Ancienne page : scratchpad index.before_accroche.html.

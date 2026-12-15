@@ -250,6 +250,14 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -479,6 +487,22 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1268,14 +1292,16 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
 .une .ph img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:50% 22%;transform:scale(1.12);transition:transform 2.6s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .hero.go .une .ph img{transform:scale(1)}
 .une .ph:after{content:"";position:absolute;left:0;right:0;top:0;height:130px;background:linear-gradient(to bottom,rgba(10,34,40,.45),rgba(10,34,40,0))}
-.une .an{position:absolute;z-index:3;left:calc(56% - 150px);top:50%;width:250px;display:block;text-decoration:none;color:#fff;opacity:0;transform:translate(-40px,30px) rotate(-14deg);transition:opacity 1.1s ease 1.1s,transform 1.6s cubic-bezier(.2,.7,.2,1) 1.1s}
+.une .an{position:absolute;z-index:3;left:calc(56% - 150px);top:24%;width:250px;display:block;text-decoration:none;color:#fff;opacity:0;transform:translate(-40px,30px) rotate(-14deg);transition:opacity 1.1s ease 1.1s,transform 1.6s cubic-bezier(.2,.7,.2,1) 1.1s}
 .hero.go .une .an{opacity:1;transform:none}
 .une .an img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 34px rgba(5,22,27,.45));animation:uneF 9s ease-in-out 2.8s infinite}
 .une .an span{display:block;margin:10px 0 0 34px;font:400 13px/1.3 'Jost',sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.86);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;width:max-content;padding-bottom:3px;transition:background-size .5s cubic-bezier(.65,0,.2,1)}
 .une .an:hover span{background-size:100% 1px}
 @keyframes uneF{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-3deg)}}
 .hero .tx{padding-right:48%}
-.hero h1{font-size:clamp(60px,7vw,120px)}
+.hero .tx .in2{max-width:min(40vw,560px)}
+.hero h1{text-wrap:balance}
+.hero h1{font-size:clamp(54px,5.8vw,98px)}
 @media (min-width:761px) and (max-width:1180px){
  .une .an{width:170px;top:16%;left:calc(56% - 100px)}
  .une .an span{margin-left:18px}
@@ -1286,6 +1312,7 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
  .une .an{left:auto;right:12px;top:calc(43% - 74px);width:112px}
  .une .an span{display:none}
  .hero .tx{padding:0 20px 36px}
+ .hero .tx .in2{max-width:none}
  .hero p{margin:16px 0 24px}
  .hero h1{font-size:clamp(44px,12vw,64px)}
 }
@@ -1336,8 +1363,8 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
   </div>
   <div class="tx"><div class="in2">
     
-    <h1>Vous avez le tapis. <em>Voici le reste.</em></h1>
-    <p>Le cercle, la brique, les poids : ce que le studio vous prête pendant le cours. Ici, chaque pièce se vend seule et reste chez vous.</p>
+    <h1>Ce que le studio vous prête, gardez-le</h1>
+    <p>L'anneau, les poids, les bracelets lestés. Vous prenez seulement ce qui vous manque, et tout se range à côté du tapis.</p>
     <a class="btn" href="#collection">Voir les accessoires</a>
     <a class="hl" href="collection.html#guide">Le guide pour choisir</a>
   </div></div>
@@ -1413,6 +1440,10 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
+  
   
   
   
