@@ -473,7 +473,7 @@ FOOTER = '''
 <footer class="ft"><div class="w">
   <div class="g">
     <div><div class="logo">LOGO_SVG</div><p>Accessoires de Pilates pour pratiquer chez vous, vendus à l'unité.</p></div>
-    <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="collection.html#guide">Le guide pour choisir</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
+    <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="collection.html#guide">Comparer les accessoires</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
@@ -543,26 +543,10 @@ def gligne(p):
     return f'<a class="tr rv" role="row" href="{purl(p)}"><span role="cell" class="nm"><img src="{A}{p["ph"]}" alt="" loading="lazy"><b>{p["nom"]}</b></span><span role="cell" data-l="À quoi il sert">{SERT[p["h"]]}</span><span role="cell" data-l="Idéal pour">{INFOS[p["h"]]["pour"][0]}</span><span role="cell" data-l="En bref">{p["d"]}</span><span role="cell" class="px">{prix}</span></a>'
 GUIDE = '''
 <section class="gui" id="guide"><div class="w">
-  <div class="gtp rv"><h2>Le guide <em>pour choisir.</em></h2><p>Chaque accessoire a son rôle. Voici à quoi sert chacun, pour qui il est fait, et par où commencer. Vous pourrez toujours compléter plus tard.</p></div>
-  <div class="g3">
-    <a class="c rv" href="#tableau"><h3>Les bases.</h3><p>Le cercle et la brique accompagnent les mouvements du Pilates au sol. La brique sert d'appui quand un mouvement est encore difficile.</p><div class="im"><img src="{A}vaure-photo-piece-cercle.webp" alt="" loading="lazy"><img src="{A}vaure-photo-piece-brique.webp" alt="" loading="lazy"></div><span class="lien">Le cercle et la brique</span></a>
-    <a class="c rv" href="produit-bandes.html"><h3>Plus de résistance.</h3><p>Les 3 bandes, de la plus légère à la plus forte, pour progresser petit à petit.</p><div class="im"><img src="{A}vaure-photo-piece-bandes.webp" alt="" loading="lazy"></div><span class="lien">Les 3 bandes</span></a>
-    <a class="c rv" href="produit-ballon.html"><h3>Un peu d'instabilité.</h3><p>Le petit ballon, glissé sous le dos ou entre les genoux, fait travailler le centre du corps en douceur.</p><div class="im"><img src="{A}vaure-photo-piece-ballon.webp" alt="" loading="lazy"></div><span class="lien">Le petit ballon</span></a>
-    <a class="c rv" href="produit-bracelets.html"><h3>Un peu plus de charge.</h3><p>Quand les bases deviennent faciles : 450 g aux chevilles, puis les poids dans les mains, puis l'anneau.</p><div class="im"><img src="{A}vaure-piece-bracelets-thelait.webp" alt="" loading="lazy"><img src="{A}vaure-piece-poids-1kg-grisvert.webp" alt="" loading="lazy"></div><span class="lien">Les bracelets lestés</span></a>
-  </div>
-  <h3 class="gst rv" id="tableau">Comparer les accessoires</h3>
+  <div class="gtp rv"><h2>Comparer les accessoires</h2><p>À quoi sert chacun, et pour qui il est fait.</p></div>
   <div class="tab rv" role="table" aria-label="Comparatif des accessoires">
     <div class="tr th" role="row"><span role="columnheader">Accessoire</span><span role="columnheader">À quoi il sert</span><span role="columnheader">Idéal pour</span><span role="columnheader">En bref</span><span role="columnheader">Prix</span></div>
     {GLIGNES}
-  </div>
-  <h3 class="gst rv">Par où commencer ?</h3>
-  <div class="rep">
-    <div class="r rv"><b>Vous débutez.</b><p>Le cercle pour sentir les bons muscles travailler, la brique pour vous placer sans forcer.</p></div>
-    <div class="r rv"><b>Vous manquez de souplesse.</b><p>La brique : glissée sous le bassin, les mains ou la tête, elle rend le mouvement plus accessible.</p></div>
-    <div class="r rv"><b>Vous voulez progresser.</b><p>Les 3 bandes : commencez avec la légère, passez à la suivante quand l'exercice devient facile.</p></div>
-    <div class="r rv"><b>Vous ciblez le centre du corps.</b><p>Le petit ballon : sous le dos, il ajoute un peu d'instabilité et fait travailler le centre du corps en douceur.</p></div>
-    <div class="r rv"><b>Vous voulez plus de charge.</b><p>Les bracelets lestés : 450 g aux chevilles ou aux poignets, sans rien tenir dans les mains.</p></div>
-    <div class="r rv"><b>Vous hésitez encore.</b><p>Écrivez-nous ce que vous cherchez : quelqu'un de l'équipe vous répond et vous conseille.</p><a class="lien" href="contact.html">Nous écrire</a></div>
   </div>
 </div></section>'''.replace('{A}', A).replace('{GLIGNES}', ''.join(gligne(p) for p in PRODUITS))
 
@@ -573,10 +557,11 @@ def vcard(p,t=None):
     prix=t[1] if t else _pxn(p)
     href=purl(p)+(f'?t={t[2]}' if t else '')
     cols=p.get('coloris') or []
-    fs=[p['img'].format(t=(t[2] if t else ''),c=c) for n,h,c in cols] or [p['ph']]
+    _tk=t[2] if t else (p['tailles'][0][2] if p.get('tailles') else '')
+    fs=[p['img'].format(t=_tk,c=c) for n,h,c in cols] or [p['ph']]
     dots=''.join(f'<i class="{"on" if i==0 else ""}" style="--c:{h}" data-i="{i}" data-s="{A}{fs[i]}" title="{n}"></i>' for i,(n,h,c) in enumerate(cols)) if len(cols)>1 else ''
     return (f'<a class="pv rv" data-type="{p["type"]}" href="{href}"><div class="im"><img src="{A}{fs[0]}" alt="{nom}" loading="lazy"></div>'
-            f'<div class="nf"><b>{nom}</b><span>{prix}&nbsp;€</span></div><div class="dt"'+(f' aria-label="{len(cols)} coloris">{dots}' if dots else '>')+'</div></a>')
+            f'<div class="nf"><b>{nom}</b><span>{"" if t or not p.get("tailles") else "Dès "}{prix}&nbsp;€</span></div><div class="dt"'+(f' aria-label="{len(cols)} coloris">{dots}' if dots else '>')+'</div></a>')
 VCARTES=[]
 for _p in PRODUITS:
     if _p.get('tailles'): VCARTES+= [vcard(_p,_t) for _t in _p['tailles']]
@@ -596,7 +581,7 @@ page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus
 <section class="ph1"><div class="w rv"><h1>La <em>collection.</em></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
 <div class="w">
   {KITBLOC}
-  <div class="flt"><span class="nbp">{len(VCARTES)} produits</span><a class="lien" href="#guide">Le guide pour choisir</a></div>
+  <div class="flt"><span class="nbp">{len(VCARTES)} produits</span><a class="lien" href="#guide">Comparer</a></div>
   <h2 class="vh">Les accessoires</h2>
   <div class="cgrid">{cards}</div>{DOTJS}
 </div>
@@ -607,7 +592,7 @@ page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus
 
 # ---------- fiches produits
 def fiche(p):
-    autres = ''.join(card(q, cls='pc rv') for q in sorted([q for q in PRODUITS if q['h']!=p['h']], key=lambda q: (q['h'] in LEST)!=(p['h'] in LEST)))
+    _i=[q['h'] for q in PRODUITS].index(p['h']); autres = ''.join(vcard(PRODUITS[(_i+j)%len(PRODUITS)]) for j in range(1,5))
     dl = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k,v in p['car'])
     if p['h']=='planche':
         imgs=[('Rose','vaure-photo-piece-planche-rose.webp','#E7B9C3'),('Violet','vaure-photo-piece-planche-violet.webp','#8E7CC3'),('Noir','vaure-photo-piece-planche-noir.webp','#1d1d1f'),('','vaure-photo-planche-salon.webp','')]
@@ -624,7 +609,7 @@ def fiche(p):
     if p.get('tailles'):
         sw = f'<div class="lab">{p["tlab"]} : <b id="tn">{p["tailles"][0][0]}</b></div><div class="tl">'+''.join(f'<button type="button" class="{"on" if i==0 else ""}" data-t="{k}" data-n="{n}" data-p="{v}"><b>{n}</b><span>{v}&nbsp;€</span></button>' for i,(n,v,k) in enumerate(p['tailles']))+'</div>'+(f'<p class="aide-t">{p["aide"]}</p>' if p.get('aide') else '')+sw
     if p['prix']:
-        prix = f'<div class="px" id="pxv">{p["prix"]}</div><small>Un seul paiement, pas d\'abonnement.</small>'
+        prix = f'<div class="px" id="pxv">{p["prix"]}</div>'
         ach = '<div class="ach" id="ach" data-h="'+p['h']+'" data-n="'+p['nom'].replace('"','&quot;')+'" data-p="'+str((p['tailles'][0][1]) if p.get('tailles') else int(''.join(ch for ch in p['prix'] if ch.isdigit())))+'"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier, '+p['prix'].replace(' ','&nbsp;')+'</button></div>'
     else:
         prix = '<div class="px" style="font-size:24px;color:var(--doux)">Prix à venir</div><small>Bientôt disponible.</small>'
@@ -651,37 +636,22 @@ def fiche(p):
       {(lambda L: '<dl class="spx">'+"".join("<div><dt>"+k+"</dt><dd>"+v+"</dd></div>" for k,v in L)+'</dl>' if L else '')([(k,v) for k,v in p["car"] if not (k=='Coloris' and p.get('coloris')) and not (p.get('tailles') and k in ('Niveaux','Poids'))])}
       {sw}
       {ach}
-      <ul class="ras"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé, en une fois</li></ul>
+      <p class="ras1">Livraison suivie. Retour sous 30 jours.</p>
       <div class="acc">
         <details open><summary>Description</summary><div class="ct">{"".join("<p>"+t+"</p>" for t in INFOS[p["h"]]["desc"])}</div></details>
         <details><summary>Caractéristiques</summary><div class="ct"><dl>{dl}</dl></div></details>
-        <details><summary>Conseils d'utilisation</summary><div class="ct">{conseil}</div></details>
+        <details><summary>Trois exercices pour commencer</summary><div class="ct"><ol class="ex1">{"".join("<li><b>"+a+"</b> "+b+"</li>" for a,b in INFOS[p["h"]]["ex"])}</ol><p>{conseil}</p></div></details>
         <details><summary>Entretien</summary><div class="ct">{entretien}</div></details>
         <details><summary>Livraison et retours</summary><div class="ct">Livraison suivie, en un seul colis. Vous avez 30 jours après réception pour changer d'avis. <a href="livraison.html" style="border-bottom:1px solid">En savoir plus</a></div></details>
       </div>
     </div>
   </div>
-{mtapis}</main>
-<section class="bu"><div class="w">
-  <div class="rv"><h2>À quoi <em>{ {"il":"il sert","ils":"ils servent","elle":"elle sert"}.get(p.get("genre"), "il sert" if p["h"] in ("cercle","ballon") else "elle sert" if p["h"] in ("brique","planche") else "elles servent")}.</em></h2>
-    <ul>{"".join("<li>"+t+"</li>" for t in INFOS[p["h"]]["pour"])}</ul></div>
-  <div class="rv"><h2>Trois exercices <em>pour commencer.</em></h2>
-    <ol>{"".join("<li><b>"+a+"</b><span>"+b+"</span></li>" for a,b in INFOS[p["h"]]["ex"])}</ol>
-    <p class="nb2">Allez lentement et respirez. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</p></div>
-</div></section>
-<section class="ed{'' if p['h'] in EDPH else ' ed0'}"><div class="w">
-  {'<div class="ph rv"><img src="'+A+EDPH[p['h']][0]+'" alt="'+EDPH[p['h']][1]+'"></div>' if p['h'] in EDPH else ''}
-  <div class="rv"><h2>Quand vous voulez, <em>même à 22&nbsp;h.</em></h2><p>Pas de créneau à réserver, pas de trajet. Votre matériel reste chez vous, prêt à servir.</p></div>
-</div></section>
+</main>
 <section class="av" id="avis"><div class="w">
   <div class="rv"><h2>Vos avis <em>sur {p['nom'][0].lower()+p['nom'][1:]}.</em></h2>
     <div class="sc"><span class="st5" style="color:var(--choco)" aria-hidden="true">★★★★★</span><span>{str(round(sum(a[2] for a in AVIS_EXEMPLE)/len(AVIS_EXEMPLE),1)).replace('.',',')}/5, {len(AVIS_EXEMPLE)} avis</span></div>
-    <div class="dis">{''.join(f'<div class="dl"><span>{k} ★</span><i><b style="width:{round(100*sum(1 for a in AVIS_EXEMPLE if a[2]==k)/len(AVIS_EXEMPLE))}%"></b></i><span>{sum(1 for a in AVIS_EXEMPLE if a[2]==k)}</span></div>' for k in (5,4,3,2,1))}</div>
-    <a class="btn ajav" href="#ecrire">Ajouter un avis</a>
     <div class="vrf"><p class="vt">Des avis vérifiés</p><ul>
-      <li>Seules les clientes qui ont commandé peuvent publier : nous vérifions l'e-mail ou le numéro de la commande.</li>
-      <li>Chaque avis porte la mention « Achat vérifié ».</li>
-      <li>Tous les avis sont publiés, même les moins bons, sans les modifier.</li></ul></div>
+      <li>Seules les clientes qui ont commandé peuvent publier un avis. Tous sont publiés, sans modification.</li></ul></div>
     </div>
   <div class="rv"><div class="ls">{''.join(f'<article class="rv1"><div class="h"><span class="n">{n}<small>{v}</small></span><span class="e" aria-label="{e} sur 5">{'★'*e}{'☆'*(5-e)}</span></div><span class="ok2"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.4"/></svg>Achat vérifié</span><h3>{t}</h3><p>{x}</p></article>' for n,v,e,t,x in AVIS_EXEMPLE)}</div>
     <details class="ecr" id="ecrire"><summary class="btn">Ajouter un avis</summary>
@@ -702,8 +672,8 @@ def fiche(p):
 var d=document.getElementById('ecrire');document.querySelectorAll('.ajav').forEach(function(a){{a.onclick=function(e){{e.preventDefault();d.open=true;d.scrollIntoView({{behavior:'smooth',block:'start'}})}}}});
 var f=document.getElementById('avf');f.addEventListener('submit',function(e){{e.preventDefault();var er=f.querySelector('.err');if(!nt||!f.checkValidity()){{er.hidden=false;return}}er.hidden=true;f.hidden=true;var ok=d.querySelector('.ok3');ok.hidden=false;ok.focus()}})}})();</script>
 <section class="cp col"><div class="w">
-  <div class="top rv"><div><h2>Les autres <em>essentiels.</em></h2></div><p>Chaque accessoire se vend seul.</p></div>
-  <div class="grid">{autres}</div>
+  <div class="top rv"><div><h2>Vous aimerez aussi</h2></div></div>
+  <div class="cgrid">{autres}</div>
 </div></section>
 {bar}
 <script>
@@ -1138,7 +1108,7 @@ def _tuile(p,k):
     prix=p.get('prix_carte',p['prix']) or 'Prix à venir'
     prix=prix.replace('À partir de','Dès')
     return (f'<a class="lx-t lx-r" style="--d:{k*.08:.2f}s" href="{purl(p)}"><div class="im"><img class="a" src="{A}{a}" alt="{p["nom"]}" loading="lazy">{b}</div>'
-            f'<div class="nf"><b>{p["nom"]}</b><span>{prix}</span></div><small>{_PETIT.get(p["h"],"")}</small></a>')
+            f'<div class="nf"><b>{p["nom"]}</b><span>{prix}</span></div></a>')
 _tous=[_P[h] for h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon') if h in _P]
 _n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix'}.get(len(PRODUITS),str(len(PRODUITS)))
 LUXE=f'''<section class="hero lx-h" aria-label="Accueil">
@@ -1161,15 +1131,6 @@ LUXE=f'''<section class="hero lx-h" aria-label="Accueil">
 </div></section>
 
 <section class="lx-vd" aria-label="Un studio vide, les tapis déroulés au sol"><video autoplay muted loop playsinline preload="metadata" poster="media/vaure-studio-poster.jpg" aria-hidden="true"><source src="media/vaure-studio.mp4" type="video/mp4"></video><p class="lx-r">La séance commence quand vous déroulez le tapis</p></section>
-
-<section class="lx-gd" aria-labelledby="lx-gd-t"><div class="lx-w">
-  <h2 id="lx-gd-t" class="lx-r">Par où commencer</h2>
-  <div class="lx-g3t">
-    <div class="lx-r"><h3>Les bases</h3><p>Le cercle se serre entre les genoux ou les mains. La brique sert d'appui quand un mouvement est encore difficile.</p><a href="produit-cercle.html">Le cercle</a><a href="produit-brique.html">La brique</a></div>
-    <div class="lx-r" style="--d:.1s"><h3>Plus de résistance</h3><p>Les trois bandes, de la plus légère à la plus forte, pour progresser petit à petit. Le petit ballon se glisse sous le dos ou entre les genoux.</p><a href="produit-bandes.html">Les bandes</a><a href="produit-ballon.html">Le petit ballon</a></div>
-    <div class="lx-r" style="--d:.2s"><h3>Un peu de charge</h3><p>Quand les bases deviennent faciles : 450&nbsp;g aux chevilles, puis les poids dans les mains, puis l'anneau.</p><a href="produit-bracelets.html">Les bracelets</a><a href="produit-poids.html">Les poids</a><a href="produit-anneau.html">L'anneau</a></div>
-  </div>
-</div></section>
 
 <section class="lx-sv" aria-label="Livraison, retours et paiement"><div class="lx-w">
   <div><b>Livraison suivie</b><span>Vous suivez votre colis jusqu'à la livraison.</span></div>
@@ -1199,6 +1160,7 @@ for _f in _gl3.glob('*.html'):
     if _f in ('verre.html','tapis.html','phrase.html'): continue
     _s=open(_f).read()
     _s=_re.sub(r'<style id="fin">.*?</style>\n?','',_s,flags=_re.S)
+    _s=_s.replace('>Le guide pour choisir<','>Comparer les accessoires<')
     _s=_s.replace('</head>','<style id="fin">'+open('fin.css').read()+open('mini.css').read()+'</style>\n</head>',1)
     open(_f,'w').write(_s)
 print('fin ok')

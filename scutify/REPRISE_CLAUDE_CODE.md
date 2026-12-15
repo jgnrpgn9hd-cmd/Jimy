@@ -1598,3 +1598,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Images : `vaure-kit-beige.webp` / `vaure-kit-grisvert.webp` composées à plat à partir des vraies pièces détourées (`shopify/compo_kit.py`). Tapis : dessin d'un tapis à moitié déroulé aux couleurs du devis (`shopify/dessin_tapis.py`) — ce n'est pas une photo, une vraie photo reste à obtenir de Scutify.
 - Shopify « Ma boutique » : kit créé en brouillon (« Le kit pour commencer », handle `kit`, ID 11474170708305, 2 coloris à 580 €, coût 336,74 €). Images du tapis remplacées sur place (fileUpdate) par les nouveaux dessins aux couleurs du devis.
 - Aperçu artifact republié (v61). Tests allp, sr, av2, var, lxt : OK.
+
+## 2026-12-15 — Passe « haut de gamme » (tout le site)
+
+- Fiche produit réduite à l'essentiel : nom, prix, phrase courte, poids (boutons sans prix, le prix suit), coloris, ajout au panier, une ligne « Livraison suivie. Retour sous 30 jours. », volets (Description, Caractéristiques, Trois exercices pour commencer, Entretien, Livraison et retours), avis, puis « Vous aimerez aussi » (4 pièces). Supprimés : sections « À quoi il sert / Trois exercices », « Quand vous voulez », tapis à l'échelle, barres de répartition des avis, liste de réassurance.
+- Accueil : tuiles nom + prix seulement, section « Par où commencer » retirée, services sans cadres, grand logo du pied en ton sur ton (opacité 10 %).
+- Collection : guide remplacé par le seul tableau « Comparer les accessoires ». Étiquettes en Jost (le DM Mono reste dans l'en-tête).
+- Styles dans `mini.css` (injecté avec `fin.css`). Tests allp, sr, var, lxt, kit : OK.
