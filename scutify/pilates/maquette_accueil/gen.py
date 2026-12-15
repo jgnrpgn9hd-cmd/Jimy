@@ -620,7 +620,7 @@ def fiche(p):
       <li>Seules les clientes qui ont commandé peuvent publier : nous vérifions l'e-mail ou le numéro de la commande.</li>
       <li>Chaque avis porte la mention « Achat vérifié ».</li>
       <li>Tous les avis sont publiés, même les moins bons, sans les modifier.</li></ul></div>
-    <span class="ex">Avis d'exemple : maquette, à retirer au lancement</span></div>
+    </div>
   <div class="rv"><div class="ls">{''.join(f'<article class="rv1"><div class="h"><span class="n">{n}<small>{v}</small></span><span class="e" aria-label="{e} sur 5">{'★'*e}{'☆'*(5-e)}</span></div><span class="ok2"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.4"/></svg>Achat vérifié</span><h3>{t}</h3><p>{x}</p></article>' for n,v,e,t,x in AVIS_EXEMPLE)}</div>
     <details class="ecr" id="ecrire"><summary class="btn">Ajouter un avis</summary>
     <form class="fm" id="avf" novalidate>
@@ -960,3 +960,21 @@ s=_re.sub(r'<script id="carjs">.*?</script>\n?','',s,flags=_re.S)
 s=s.replace('</body>','<script id="carjs">'+open('car.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('car ok')
+
+# ---------- accueil : la gamme lestée, rangée du plus léger au plus exigeant
+s=open('index.html').read()
+s=_re.sub(r'<!--lst-->.*?<!--/lst-->\n?','',s,flags=_re.S)
+s=_re.sub(r'<style id="lest">.*?</style>','',s,flags=_re.S)
+_L=[('produit-bracelets.html','vaure-piece-bracelets-thelait.webp','450 g','Les bracelets lestés','Aux chevilles ou aux poignets, la paire.','59 €'),
+    ('produit-poids.html','vaure-piece-poids-1kg-grisvert.webp','1 kg','Les poids','Un dans chaque main, la paire.','49 €'),
+    ('produit-poids.html','vaure-piece-poids-15kg-beige.webp','1,5 kg','Les poids','Le cran au-dessus, même forme.','55 €'),
+    ('produit-anneau.html','vaure-piece-anneau-5lb-noir.webp','5 lb ou 8 lb',"L'anneau",'Tenu à deux mains, debout ou au sol.','À partir de 99 €')]
+_lst=('<!--lst--><section class="lst" aria-labelledby="lst-t"><div class="w"><div class="lt-h rv"><h2 id="lst-t">Un peu plus lourd, <em>quand vous êtes prête.</em></h2>'
+  '<p>Les mêmes exercices, avec un peu de charge en plus. On commence par 450 g aux chevilles, on passe aux poids, puis à l\'anneau.</p></div>'
+  '<ol class="rv" aria-label="Du plus léger au plus exigeant">'
+  +''.join(f'<li><span class="kg">{k}</span><a href="{u}"><div class="tu"><img src="{A}{i}" alt="{n}, {k}" loading="lazy"></div><h3>{n}</h3><p class="u">{d}</p><div class="px">{px}</div></a></li>' for u,i,k,n,d,px in _L)
+  +'</ol><div class="bas rv"><a class="lien" href="collection.html">Toute la collection</a></div></div></section><!--/lst-->\n')
+s=s.replace('<section class="xp"',_lst+'<section class="xp"',1)
+s=s.replace('</head>','<style id="lest">'+open('lest.css').read()+'</style>\n</head>',1)
+open('index.html','w').write(s)
+print('lest ok')

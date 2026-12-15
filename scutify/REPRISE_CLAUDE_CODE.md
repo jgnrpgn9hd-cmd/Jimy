@@ -1457,3 +1457,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - motion.js : étiquettes de carte anneau « 5 ou 8 lb », poids « La paire », bracelets « 450 g ».
 - Tests : allp, sr, av2, axecc, rs, tp, hero OK ; panier testé (8 lb beige → 109 €). Artefact v49.
 - Shopify : l'utilisateur a fermé l'ancienne boutique et passe sur un nouveau compte (« ma boutique »). Le connecteur Shopify demande une nouvelle connexion : rien n'a été créé sur la nouvelle boutique. L'ancien thème 199816577406 et les anciens gid produits sont obsolètes.
+
+## 15/12/2026 : site plus haut de gamme pour les produits chers
+
+- Photos anneau/poids/bracelets refaites (`/tmp/.../decoupe.py`, non versionné) : détourage depuis les images du devis, agrandissement x2 doux, ombre portée légère, fond #FAFAFA identique aux autres fiches.
+- Accueil : nouvelle section `.lst` (lest.css, bloc « lest » en fin de gen.py), insérée avant `.xp`. Les trois produits rangés sur une ligne du plus léger au plus exigeant : 450 g, 1 kg, 1,5 kg, 5 lb ou 8 lb. Fond bleu nuit, tuiles claires, défilement horizontal sur mobile (scroll-padding pour garder la marge de 20 px).
+- Demande de l'utilisateur : garder les avis d'exemple mais retirer l'encadré jaune « Avis d'exemple : maquette, à retirer au lancement ». Fait dans la maquette uniquement. Les avis restent inventés : ils ne doivent JAMAIS partir sur Shopify ni sur le site en ligne (avis faux interdits, pratique commerciale trompeuse).

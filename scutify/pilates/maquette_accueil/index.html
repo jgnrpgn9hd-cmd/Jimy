@@ -194,6 +194,12 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -423,6 +429,14 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
 
 
 
@@ -1008,6 +1022,39 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
 .ess .ph{position:relative}
 .ess .chip{position:absolute;left:18px;bottom:18px;padding:11px 18px;border-radius:99px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:#fff;background:rgba(23,78,92,.62);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
 </style>
+<style id="lest">.lst{background:linear-gradient(160deg,#1E5A69 0%,#174E5C 55%,#123F4B 100%);color:#F3F7F7;padding:120px 0 110px;overflow:hidden}
+.lst .lt-h{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end;margin-bottom:64px}
+.lst h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,66px);line-height:1.02;letter-spacing:-.01em;margin:0;color:#fff}
+.lst h2 em{color:#9CCBCE}
+.lst .lt-h p{margin:0;font-size:17px;line-height:1.65;color:rgba(243,247,247,.78);max-width:440px}
+.lst .axe{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,247,247,.55);display:flex;justify-content:space-between;margin-bottom:16px}
+.lst ol{list-style:none;margin:0;padding:58px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.lst ol::before{content:"";position:absolute;left:0;right:0;top:30px;height:1px;background:linear-gradient(90deg,rgba(156,203,206,.25),#9CCBCE)}
+.lst li{position:relative}
+.lst li::before{content:"";position:absolute;top:-33.5px;left:0;width:11px;height:11px;border-radius:50%;background:#174E5C;border:1px solid #9CCBCE}
+.lst li:last-child::before{background:#9CCBCE}
+.lst .kg{position:absolute;top:-62px;left:0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#9CCBCE;white-space:nowrap}
+.lst a{display:block;color:inherit;text-decoration:none}
+.lst .tu{aspect-ratio:1;border-radius:22px;background:#FAFAFA;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.lst .tu img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.lst a:hover .tu{transform:translateY(-6px)}
+.lst a:hover .tu img{transform:scale(1.04)}
+.lst h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:20px 0 4px;color:#fff}
+.lst .u{font-size:14px;color:rgba(243,247,247,.7);margin:0 0 12px;line-height:1.5}
+.lst .px{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;border-top:1px solid rgba(243,247,247,.18);padding-top:12px}
+.lst .bas{margin-top:56px;display:flex;justify-content:flex-end}
+.lst .bas .lien{color:#fff;border-color:rgba(255,255,255,.5)}
+@media(max-width:900px){
+ .lst{padding:84px 0 80px}
+ .lst .lt-h{grid-template-columns:1fr;gap:20px;margin-bottom:44px}
+ .lst ol{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:58px 20px 6px;scroll-padding-left:20px;scrollbar-width:none}
+ .lst ol::-webkit-scrollbar{display:none}
+ .lst ol::before{left:20px;right:auto;width:calc(4 * 68vw)}
+ .lst li{scroll-snap-align:start}
+ .lst li:last-child{margin-right:20px}
+ .lst .bas{justify-content:flex-start;margin-top:36px}
+}
+</style>
 </head>
 <body class="home">
 <header class="hd"><div class="w">
@@ -1093,6 +1140,7 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
 <p class="tapis-note">Sur un tapis de 183 × 61 cm, comme le vôtre. Le cercle, la brique et le ballon y sont à leur taille réelle.</p><!--/tapis-->
 <!--car--><div class="car rv"><div class="car-h"><h3>Toute la <em>collection.</em></h3><div class="car-n"><button type="button" aria-label="Accessoires précédents" data-c="-1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Accessoires suivants" data-c="1" style="transform:scaleX(-1)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><a class="lien" href="collection.html">Tout voir</a></div></div><div class="car-r" id="carr"><a class="pc" data-type="acc" href="produit-cercle.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Le cercle"><span class="vo">Voir</span></div><h3>Le cercle</h3><p class="d">38 cm, deux poignées</p><p class="pr"><span>Prix à venir</span></p></a><a class="pc" data-type="acc" href="produit-bandes.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Les 3 bandes"><span class="vo">Voir</span></div><h3>Les 3 bandes</h3><p class="d">Légère, moyenne, forte</p><p class="pr"><span>Prix à venir</span></p></a><a class="pc" data-type="acc" href="produit-brique.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="La brique"><span class="vo">Voir</span></div><h3>La brique</h3><p class="d">22,8 × 15,2 × 7,2 cm, 180 g</p><p class="pr"><span>Prix à venir</span></p></a><a class="pc" data-type="acc" href="produit-ballon.html"><div class="im"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="Le petit ballon"><span class="vo">Voir</span></div><h3>Le petit ballon</h3><p class="d">25 cm, tube de gonflage inclus</p><p class="pr"><span>Prix à venir</span></p></a><a class="pc" data-type="acc" href="produit-anneau.html"><div class="im"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau"><span class="vo">Voir</span></div><h3>L'anneau</h3><p class="d">5 lb ou 8 lb, trois coloris</p><p class="pr">À partir de 99 €</p></a><a class="pc" data-type="acc" href="produit-poids.html"><div class="im"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="Les poids"><span class="vo">Voir</span></div><h3>Les poids</h3><p class="d">La paire, 1 kg ou 1,5 kg chacun</p><p class="pr">À partir de 49 €</p></a><a class="pc" data-type="acc" href="produit-bracelets.html"><div class="im"><img src="../shopify/assets/vaure-piece-bracelets-blanc.webp" alt="Les bracelets lestés"><span class="vo">Voir</span></div><h3>Les bracelets lestés</h3><p class="d">La paire, 450 g chacun</p><p class="pr">59 €</p></a></div></div><!--/car-->
 </div></section>
+<!--lst--><section class="lst" aria-labelledby="lst-t"><div class="w"><div class="lt-h rv"><h2 id="lst-t">Un peu plus lourd, <em>quand vous êtes prête.</em></h2><p>Les mêmes exercices, avec un peu de charge en plus. On commence par 450 g aux chevilles, on passe aux poids, puis à l'anneau.</p></div><ol class="rv" aria-label="Du plus léger au plus exigeant"><li><span class="kg">450 g</span><a href="produit-bracelets.html"><div class="tu"><img src="../shopify/assets/vaure-piece-bracelets-thelait.webp" alt="Les bracelets lestés, 450 g" loading="lazy"></div><h3>Les bracelets lestés</h3><p class="u">Aux chevilles ou aux poignets, la paire.</p><div class="px">59 €</div></a></li><li><span class="kg">1 kg</span><a href="produit-poids.html"><div class="tu"><img src="../shopify/assets/vaure-piece-poids-1kg-grisvert.webp" alt="Les poids, 1 kg" loading="lazy"></div><h3>Les poids</h3><p class="u">Un dans chaque main, la paire.</p><div class="px">49 €</div></a></li><li><span class="kg">1,5 kg</span><a href="produit-poids.html"><div class="tu"><img src="../shopify/assets/vaure-piece-poids-15kg-beige.webp" alt="Les poids, 1,5 kg" loading="lazy"></div><h3>Les poids</h3><p class="u">Le cran au-dessus, même forme.</p><div class="px">55 €</div></a></li><li><span class="kg">5 lb ou 8 lb</span><a href="produit-anneau.html"><div class="tu"><img src="../shopify/assets/vaure-piece-anneau-5lb-noir.webp" alt="L'anneau, 5 lb ou 8 lb" loading="lazy"></div><h3>L'anneau</h3><p class="u">Tenu à deux mains, debout ou au sol.</p><div class="px">À partir de 99 €</div></a></li></ol><div class="bas rv"><a class="lien" href="collection.html">Toute la collection</a></div></div></section><!--/lst-->
 <section class="xp"><div class="w">
   <div class="ph rv"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Ventre et taille d'une femme en mouvement, brassière vert clair"></div>
   <div><h2 class="rv">La séance commence <em>quand vous déroulez le tapis.</em></h2><ol><li class="rv"><div><b>Payé une fois, rangé chez vous.</b><span>Pas d'abonnement : vos accessoires restent chez vous, prêts pour la prochaine séance.</span></div></li><li class="rv"><div><b>Quand vous voulez, même à 22&nbsp;h en pyjama.</b><span>Pas de créneau à réserver, pas de trajet.</span></div></li><li class="rv"><div><b>Seulement ce qui vous manque.</b><span>Chaque accessoire se vend seul. Après la séance, tout se range dans un placard.</span></div></li><li class="rv"><div><b>Les bases, à votre rythme.</b><span>La brique et le ballon aident à bien vous placer. Chez vous, personne ne vous regarde.</span></div></li></ol></div>
@@ -1123,6 +1171,9 @@ div.fq>h2{margin-top:54px;margin-bottom:18px}
     <div><p class="fth">Aide</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
   
   
   
