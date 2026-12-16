@@ -1297,7 +1297,7 @@ LUXE=f'''<section class="hero lx-h a3-h" aria-label="Accueil">
 </section>
 
 <section class="a3-s2" aria-label="VAURE en bref"><div class="lx-w">
-  <p class="a3-big v3-big">Un tapis {_ic('vaure-piece-tapis-menthe.webp')} qu'on déroule, un anneau {_ic('vaure-piece-anneau-5lb-grisvert.webp')} qu'on serre entre les genoux, et le cours peut commencer.</p>
+  <p class="a3-big v3-big">Un <a class="a3-lk" href="{purl(_P['tapis'])}">tapis</a> qu'on déroule, un <a class="a3-lk" href="{purl(_P['anneau'])}">anneau</a> qu'on serre entre les genoux, et le cours peut commencer.</p>
   <ul class="a3-st">
     <li class="lx-r"><b>{len(PRODUITS)}</b><span>Accessoires</span><small>Tapis, anneau, poids, bracelets, barre, cercle, bandes, brique, ballon.</small></li>
     <li class="lx-r" style="--d:.08s"><b>{KIT_PRIX}&nbsp;€</b><span>Le kit complet</span><small>Une pièce de chaque, beige ou gris-vert.</small></li>

@@ -1675,3 +1675,6 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Hauteur d'ouverture : min(hauteur fenêtre, hauteur écran) pour éviter l'image géante dans l'aperçu iPhone.
 - Fichiers non utilisés gardés : v3.css, imm.css/imm.js, l2 (supprimé du générateur). Sauvegardes : scratchpad gen.before_l2.py.
 - Tests : 25 liens OK, pages OK, tunnel de commande OK (test cmd.js mis à jour).
+
+## Grande phrase : mots-liens à la place des petites images (16/12/2026)
+- L'utilisateur trouvait bizarres les images dans le texte. « tapis » et « anneau » sont maintenant en bleu clair, en italique, soulignés finement, et mènent aux fiches (produit-tapis.html, produit-anneau.html). Le soulignement s'efface au survol.

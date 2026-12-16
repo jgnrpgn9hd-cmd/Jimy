@@ -38,6 +38,8 @@
 /* 3. phrase qui s'éclaire, chiffres sous un trait */
 .a3-s2{padding:60px 0 130px}
 .a3-big{font:400 clamp(28px,2.8vw,44px)/1.25 var(--serif);color:var(--a3-ink);text-align:center;max-width:900px;margin:0 auto 110px}
+.a3-lk{color:#5E9EA3;font-style:italic;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:.04em;transition:color .35s,background-size .5s var(--lx-ease)}
+.a3-lk:hover,.a3-lk:focus-visible{color:var(--a3-bleu);background-size:0 1px;background-position:100% 100%}
 .a3-big .wd{color:#BFCFD2;transition:color .5s ease}.a3-big .wd.on{color:var(--a3-ink)}
 .v3-in{display:inline-block;width:1.9em;height:1em;border-radius:999px;overflow:hidden;vertical-align:-.12em;background:rgb(250,250,250);margin:0 .08em}
 .v3-in img{width:100%;height:100%;object-fit:cover;transform:scale(1.5)}
