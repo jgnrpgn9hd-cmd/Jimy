@@ -1456,9 +1456,54 @@ LUXE=f'''<section class="hero lx-h a4-h0" aria-label="Accueil">
 </div></section>
 
 '''
+# ---------- accueil a5 (16/12) : moins de blocs, fond blanc, photos bord à bord, gros titres ; noir pour le prix d'une séance et le pied
+_cmp=LUXE[LUXE.index('<section class="a4-cmp"'):LUXE.index('<section class="a4-full"')]
+_off=LUXE[LUXE.index('<section class="a4-off"'):LUXE.index('<section class="a3-nuit"')]
+LUXE=f'''<section class="hero lx-h a5-h" aria-label="Accueil">
+  <img class="a5-hi" src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis, un bras tendu vers le haut" fetchpriority="high">
+  <div class="a5-ht">
+    <h1><span class="lx-l"><span>Le studio.</span></span><span class="lx-l"><span>Chez vous.</span></span></h1>
+    <div class="a5-hb"><p>Le matériel des cours de Pilates au sol, pour pratiquer à la maison.</p><a class="a5-btn" href="#le-tapis">Découvrir</a></div>
+  </div>
+</section>
+
+<section class="a5-mot" aria-label="VAURE"><div class="lx-w">
+  <p class="lx-r">Un tapis, un cercle, des bandes, un ballon. Ce qu'on trouve sur le sol d'un studio de Pilates, vendu pièce par pièce, pour le salon.</p>
+</div></section>
+
+<section class="a5-tp" id="le-tapis" aria-labelledby="a5-tp-t">
+  <div class="a5-tpi lx-r"><img class="a4-t1" src="{A}vaure-piece-tapis-beige.webp" alt="Le tapis VAURE roulé" loading="lazy"></div>
+  <div class="a5-tpt lx-r" style="--d:.1s">
+    <h2 id="a5-tp-t">Le tapis</h2>
+    <p>183 × 68 cm, 5 mm d'épaisseur. Assez long pour s'allonger dessus de tout son long.</p>
+    <dl><div><dt>Prix</dt><dd>{_TP}&nbsp;€</dd></div><div><dt>Couleur</dt><dd class="a4-cn">Beige</dd></div></dl>
+    <div class="a4-sws" role="group" aria-label="Couleur du tapis">{_sw('t')}</div>
+    <div class="a5-ct"><button type="button" class="a5-btn n" data-add="tapis" data-p="{_TP}">Ajouter au panier</button><a class="a5-lk" href="{purl(_T)}">Voir le tapis</a></div>
+    <small>Livraison suivie. Retours sous 30 jours. Garantie légale de 2 ans.</small>
+  </div>
+</section>
+
+{_cmp}
+<section class="a5-pq" aria-labelledby="a5-pq-t">
+  <div class="a5-pqi"><img data-px src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"></div>
+  <div class="a5-pqt lx-r"><h2 id="a5-pq-t">Il reste au sol, ou il part sous le bras.</h2>
+    <p>Trois couleurs douces, choisies pour aller dans un salon. Le tapis se roule en quelques secondes.</p>
+    <p>Le reste du matériel des cours au sol existe aussi&nbsp;: le cercle, les bandes, le ballon, la brique, et des pièces lestées.</p>
+    <a class="a5-lk" href="collection.html">Voir les {len(PRODUITS)} accessoires</a></div>
+</section>
+
+{_off}
+<section class="a5-fq" aria-labelledby="a5-fq-t"><div class="lx-w">
+  <h2 id="a5-fq-t" class="lx-r">Vos questions</h2>
+  <div class="a5-fl lx-r">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in _FQ)}</div>
+  <a class="a5-lk lx-r" href="faq.html">Toutes les réponses</a>
+  <ul class="a5-rs"><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li></ul>
+</div></section>
+
+'''
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
-s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+'</style>\n</head>',1)
+s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+open('a5.css').read()+'</style>\n</head>',1)
 s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+open('a4.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')
@@ -1518,3 +1563,43 @@ if False:  # palette chocolat désactivée
         open(_f,'w').write(_s)
     print('chocolat ok')
     
+
+# ---------- fiches produits, version luxe (pp.css / pp.js) : fiche technique, exercices, prix d'une séance, bande noire
+def _pp(fn, nom, prix, des, car, kit=False):
+    _s=open(fn).read()
+    _s=_re.sub(r'<style id="pp">.*?</style>\n?','',_s,flags=_re.S); _s=_re.sub(r'<script id="ppjs">.*?</script>\n?','',_s,flags=_re.S)
+    _s=_re.sub(r'<!--pp-->.*?<!--/pp-->','',_s,flags=_re.S)
+    _s=_s.replace('<body>','<body class="pp">',1)
+    # les exercices sortent de l'accordéon et passent à plat
+    ex=''
+    m=_re.search(r'<details><summary>Trois exercices pour commencer</summary><div class="ct"><ol class="ex1">(.*?)</ol><p>(.*?)</p></div></details>\s*',_s,flags=_re.S)
+    if m:
+        _s=_s.replace(m.group(0),'',1)
+        lis=''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a,b in _re.findall(r'<li><b>(.*?)</b> (.*?)</li>',m.group(1)))
+        ex=f'<section class="pp-ex"><div class="pp-w"><h2 class="pp-h2">Trois exercices pour commencer</h2><ol>{lis}</ol><p class="pp-nt">{m.group(2)}</p></div></section>'
+    sp=''
+    if car:
+        sp='<section class="pp-spec"><div class="pp-w"><h2 class="pp-h2">'+nom+', en détail</h2><dl>'+''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in car)+f'<div><dt>Prix</dt><dd>{"Dès " if des else ""}{prix}&nbsp;€</dd></div><div><dt>Retours</dt><dd>30 jours après réception</dd></div></dl></div></section>'
+    n=max(1,round(prix/30)); mot=_LET(n)
+    sea='séance' if n==1 else 'séances'
+    phr=(f'{"Dès " if des else ""}{prix}&nbsp;€, une seule fois. À peu près le prix {"d’" if mot=="une" else "de "}{mot} {sea} en studio.')
+    autre='' if kit else f'<li><span>Le kit complet, neuf pièces</span><b>{KIT_PRIX}&nbsp;€</b></li>'
+    cmp=f'''<section class="pp-cmp"><div class="pp-w"><div class="pp-cb">
+<h2 class="pp-h2">Le prix d'une séance</h2>
+<p class="pp-ph">{phr}</p>
+<ul><li><span>Une séance de Pilates en studio</span><b>25 à 35&nbsp;€</b></li><li><span>{nom}</span><b>{"Dès " if des else ""}{prix}&nbsp;€</b></li>{autre}<li><span>Chaque séance chez vous, ensuite</span><b>0&nbsp;€</b></li></ul>
+<p class="pp-nt">Calcul fait avec une séance à 30&nbsp;€. Le matériel ne remplace pas un professeur, il vous permet de pratiquer entre deux cours ou sans cours.</p>
+</div></div></section>'''
+    fin=(f'<section class="pp-fin"><div class="pp-w"><h2>Tout le matériel, en une fois.</h2><p>Le kit réunit une pièce de chaque accessoire, {KIT_PRIX}&nbsp;€.</p><a class="pp-btn" href="produit-kit.html">Voir le kit</a></div></section>'
+         if not kit else '<section class="pp-fin"><div class="pp-w"><h2>Une seule pièce suffit pour commencer.</h2><p>Chaque accessoire se vend aussi seul.</p><a class="pp-btn" href="collection.html">Voir la collection</a></div></section>')
+    _s=_s.replace('</main>','</main>\n<!--pp-->'+sp+ex+cmp+'<!--/pp-->',1)
+    i=_s.index('<footer class="ft"'); _s=_s[:i]+'<!--pp-->'+fin+'<!--/pp-->\n'+_s[i:]
+    _s=_s.replace('</head>','<style id="pp">'+open('pp.css').read()+'</style>\n</head>',1)
+    _s=_s.replace('</body>','<script id="ppjs">'+open('pp.js').read()+'</script>\n</body>',1)
+    open(fn,'w').write(_s)
+for _p in PRODUITS:
+    if not _p['prix']: continue
+    _px=min(t[1] for t in _p['tailles']) if _p.get('tailles') else int(''.join(ch for ch in _p['prix'] if ch.isdigit()))
+    _pp(purl(_p), _p['nom'], _px, bool(_p.get('tailles')), [(k,v) for k,v in _p['car']])
+_pp('produit-kit.html','Le kit',KIT_PRIX,False,[],kit=True)
+print('pp ok')

@@ -1710,3 +1710,22 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 ## Ouverture sans produit (16/12/2026)
 - Demande : « faut pas mettre de produit sur la première page ». L'ouverture n'a plus ni prix, ni couleurs, ni panier, ni photos de pièces : photo dos-etire (à droite sur ordinateur, fondue dans le fond bleu-noir par un masque ; plein cadre sur téléphone), « Le studio. Chez vous. », une phrase, bouton « Découvrir » qui descend vers #le-tapis.
 - Le bloc tapis (prix, couleurs, ajout au panier, trio tapis/bandes/ballon) devient la 2e partie, sur fond blanc, titre « Le tapis ».
+
+## 16/12 : fiches produits « luxe » (pp) et accueil resserré (a5)
+
+Fiches produits (toutes les `produit-*.html`, kit compris), via `pp.css` / `pp.js`, injectés par le bloc `_pp()` en fin de `gen.py` :
+- galerie grand format sur fond bleu très pâle, miniatures en ligne dessous, zoom au clic qui suit la souris (ordinateur) ;
+- titre en grand Instrument Serif, bouton noir arrondi, mesures sur filets noirs ;
+- nouvelles sections sous l'achat : « [produit], en détail » (les caractéristiques déjà connues, plus prix et retours) ; « Trois exercices pour commencer » sorti de l'accordéon, à plat sur trois colonnes ; « Le prix d'une séance » (prix du produit ÷ 30 €, arrondi, écrit en toutes lettres) ;
+- bande noire avant le pied : vers le kit (ou, sur la fiche du kit, vers la collection) ; pied de page noir arrondi ;
+- les clés panier et les id (`ach`, `add`, `add2`, `pxv`, `cn`, `tn`, `bpr`) ne changent pas.
+
+Accueil a5 (`a5.css`, bloc « accueil a5 » dans `gen.py`, qui remplace l'affichage a4) : retour « pas encore ça » de la cliente. Neuf blocs disparates ramenés à six :
+1. ouverture plein écran, photo gainage latéral bord à bord, très grand titre « Le studio. Chez vous. », bouton Découvrir (aucun produit) ;
+2. une phrase en grand sur fond blanc ;
+3. le tapis en grand : visuel, prix, couleur, ajout au panier ;
+4. le prix d'une séance (bloc noir a4, inchangé) ;
+5. photo + texte bord à bord (tapis sous le bras) ;
+6. trois façons de commencer (a4), puis vos questions et la réassurance sur fond blanc.
+Retirés de l'accueil : fiche technique du tapis (elle est sur la fiche produit), frise « comment ça marche », bloc avis vide, fond bleu de la FAQ. La photo dos-étiré n'est plus utilisée.
+Tests passés : lnk (17 liens, 0 mort), allp, dbg, a4t, cmp, cmd, var, av2, kit.

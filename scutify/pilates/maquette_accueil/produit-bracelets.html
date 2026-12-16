@@ -1156,8 +1156,118 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
 /* écran très haut (aperçu dans une app iPhone) : les blocs en hauteur d'écran restent bornés */
 .hero{max-height:1000px}.e404{min-height:min(70vh,700px)}
 </style>
+<style id="pp">/* pp : fiches produits, même langage que l'accueil (noir, bleus VAURE, Instrument Serif + Jost) */
+body.pp{--pp-noir:#0A0B0C;--pp-clair:#BFDCDF;--pp-nuit:#0F2E36;--pp-bleu:#174E5C;--pp-ink:#0A0B0C;--pp-doux:#5E6E72;--pp-pale:#EEF3F4;--pp-trait:rgba(10,11,12,.12);background:#fff}
+body.pp main.w{max-width:1440px;padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}
+body.pp .fil{padding:26px 0 26px;font-size:11px!important;color:#8A989B}
+body.pp .fil a{text-decoration:none}
+body.pp .fp{display:grid;grid-template-columns:1.32fr 1fr;gap:clamp(40px,5.5vw,96px);align-items:start;padding-bottom:clamp(70px,9vw,140px)}
+body.pp .ga{display:flex;flex-direction:column;gap:12px;position:sticky;top:100px}
+body.pp .ga .mn{order:1;position:relative;aspect-ratio:1/1;border:0;border-radius:28px;background:radial-gradient(120% 90% at 50% 38%,#fff 0,var(--pp-pale) 72%);overflow:hidden;cursor:zoom-in}
+body.pp .ga .mn img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:9%;border-radius:0;mix-blend-mode:multiply;filter:brightness(1.035);opacity:0;transition:opacity .6s ease,transform .5s cubic-bezier(.16,1,.3,1);transform-origin:var(--ox,50%) var(--oy,50%)}
+body.pp .ga .mn img.on{opacity:1}
+body.pp .ga .mn.zm img.on{transform:scale(1.7)}
+body.pp .ga .th{order:2;display:flex;flex-direction:row;gap:10px;position:static;width:auto}
+body.pp .ga .th button{width:84px;height:84px;padding:0;border:0;border-radius:16px;background:var(--pp-pale);outline:1px solid transparent;outline-offset:3px;transition:outline-color .3s;overflow:hidden;cursor:pointer}
+body.pp .ga .th button.on{outline-color:var(--pp-noir)}
+body.pp .ga .th button img{width:100%;height:100%;object-fit:contain;padding:8px;border-radius:0}
+body.pp .fp>.in{position:sticky;top:110px;padding-top:4px}
+body.pp .in h1{font-size:clamp(46px,4.6vw,72px)!important;line-height:.98;color:var(--pp-ink);margin:0}
+body.pp .in .px{font:400 20px/1 'Jost',sans-serif;color:var(--pp-ink);margin:22px 0 0}
+body.pp .in .lead{font:300 16px/1.7 'Jost',sans-serif;color:var(--pp-doux);margin:26px 0 32px;max-width:30em}
+body.pp .spx{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 24px;margin:0 0 34px;padding:0;border:0;background:none}
+body.pp .spx div{border-top:1px solid var(--pp-noir);padding:14px 0 0;background:none;border-radius:0}
+body.pp .spx dt{font:400 12.5px/1.3 'Jost',sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--pp-doux);margin:0 0 6px}
+body.pp .spx dd{font:400 22px/1.15 'Instrument Serif',serif!important;color:var(--pp-ink);margin:0}
+body.pp .lab{font-size:11px!important;color:var(--pp-ink)}
+body.pp .sw button{width:28px;height:28px;border-radius:50%}
+body.pp .sw button.on{outline:1px solid var(--pp-noir)}
+body.pp .tl button{border-radius:999px;border:1px solid var(--pp-trait);background:#fff;color:var(--pp-ink)}
+body.pp .tl button.on{background:var(--pp-noir);border-color:var(--pp-noir);color:#fff}
+body.pp .ach{grid-template-columns:120px 1fr;gap:10px}
+body.pp .ach .qt{border-radius:999px!important;border:1px solid var(--pp-trait)!important;height:56px}
+body.pp .ach .btn{height:56px;border-radius:999px;background:var(--pp-noir);color:#fff;border:0;justify-content:center;transition:background .3s}
+body.pp .ach .btn:hover{background:var(--pp-nuit)}
+body.pp .ach .btn.ok{background:var(--pp-bleu)}
+body.pp .ras1,body.pp .ras{font:300 13.5px/1.6 'Jost',sans-serif;color:var(--pp-doux);margin:0 0 40px}
+body.pp .ras{list-style:none;padding:0}body.pp .ras li{padding:0;margin:0 0 4px}body.pp .ras li:before{content:none!important;display:none}
+body.pp .acc details{border-color:var(--pp-trait)}
+body.pp .acc summary{font-size:11px!important;padding:22px 0}
+body.pp .mt{border-radius:28px;background:var(--pp-pale);margin-top:0}
+/* fiche technique */
+.pp-w{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,48px)}
+.pp-h2{font:400 clamp(38px,4vw,60px)/1 'Instrument Serif',serif;color:var(--pp-ink);margin:0 0 clamp(36px,4vw,56px);letter-spacing:-.005em}
+.pp-spec{padding:0 0 clamp(80px,10vw,150px)}
+.pp-spec dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(20px,3vw,48px);margin:0}
+.pp-spec dl div{border-top:1px solid var(--pp-noir);padding:18px 0 40px}
+.pp-spec dt{font:400 13px/1.3 'Jost',sans-serif;color:var(--pp-doux);margin:0 0 10px}
+.pp-spec dd{font:400 clamp(24px,2.2vw,32px)/1.15 'Instrument Serif',serif;color:var(--pp-ink);margin:0}
+/* exercices */
+.pp-ex{padding:0 clamp(8px,1vw,12px) clamp(12px,1.5vw,16px)}
+.pp-ex>.pp-w{background:var(--pp-pale);border-radius:28px;padding:clamp(56px,7vw,110px) clamp(24px,5vw,80px)}
+.pp-ex ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px)}
+.pp-ex li{border-top:1px solid var(--pp-noir);padding-top:22px}
+.pp-ex h3{font:400 clamp(24px,2vw,30px)/1.1 'Instrument Serif',serif;color:var(--pp-ink);margin:0 0 14px}
+.pp-ex li p{font:300 15px/1.7 'Jost',sans-serif;color:var(--pp-doux);margin:0}
+.pp-ex .pp-nt{margin:clamp(40px,4vw,60px) 0 0;max-width:46em}
+.pp-nt{font:300 13px/1.6 'Jost',sans-serif;color:var(--pp-doux)}
+/* prix d'une séance */
+.pp-cmp{padding:0 clamp(8px,1vw,12px) clamp(80px,10vw,150px)}
+.pp-cb{background:radial-gradient(130% 120% at 85% 0,var(--pp-bleu) 0,var(--pp-nuit) 45%,var(--pp-noir) 100%);border-radius:28px;color:#fff;padding:clamp(56px,7vw,110px) clamp(24px,5vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,90px);align-items:start}
+.pp-cb .pp-h2{color:#fff;grid-column:1/-1;margin-bottom:0}
+.pp-cb .pp-ph{font:400 clamp(28px,2.8vw,42px)/1.15 'Instrument Serif',serif;color:var(--pp-clair);margin:0}
+.pp-cb ul{list-style:none;margin:0;padding:0}
+.pp-cb li{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid rgba(255,255,255,.16);font:300 15px/1.4 'Jost',sans-serif;color:rgba(255,255,255,.78)}
+.pp-cb li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.pp-cb li b{font:400 22px/1.1 'Instrument Serif',serif;color:#fff;white-space:nowrap}
+.pp-cb .pp-nt{grid-column:1/-1;color:rgba(255,255,255,.55);margin:0;max-width:52em}
+/* avis et suggestions */
+body.pp .av{background:#fff;padding-top:0}
+body.pp .av .w,body.pp .cp .w{max-width:1440px;padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}
+body.pp .av h2 em,body.pp .cp h2 em{font-style:normal;color:var(--pp-bleu)}
+body.pp .av h2,body.pp .cp .top h2{font-size:clamp(38px,4vw,60px)!important;line-height:1;color:var(--pp-ink)}
+body.pp .av .btn,body.pp .ecr summary.btn,body.pp .fm .btn{border-radius:999px;background:var(--pp-noir);color:#fff;border:0}
+body.pp .fm input,body.pp .fm textarea{border-radius:14px}
+body.pp .cp{background:#fff}
+body.pp .cp .pv .im{background:var(--pp-pale);border-radius:22px}
+/* bande noire */
+.pp-fin{padding:0 clamp(8px,1vw,12px) 12px}
+.pp-fin>.pp-w{background:var(--pp-noir);border-radius:28px;color:#fff;text-align:center;padding:clamp(80px,10vw,150px) 24px}
+.pp-fin h2{font:400 clamp(40px,5vw,76px)/1 'Instrument Serif',serif;margin:0 0 20px;color:#fff}
+.pp-fin p{font:300 16px/1.7 'Jost',sans-serif;color:rgba(255,255,255,.7);margin:0 0 36px}
+.pp-btn{display:inline-flex;align-items:center;height:54px;padding:0 34px;border-radius:999px;background:#fff;color:var(--pp-noir);font:400 12px/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .3s}
+.pp-btn:hover{background:var(--pp-clair)}
+body.pp .ft{margin-top:0}
+/* barre d'achat */
+body.pp .bar{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.pp .bar .btn{border-radius:999px;background:var(--pp-noir);color:#fff;border:0}
+body.pp .bar img{border-radius:10px;background:var(--pp-pale)}
+/* apparition */
+.pp-rv{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.pp-rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pp-rv{opacity:1;transform:none;transition:none}body.pp .ga .mn.zm img.on{transform:none}}
+@media (max-width:900px){
+ body.pp main.w{padding-left:0;padding-right:0}
+ body.pp .fil{padding:18px 16px}
+ body.pp .fp{grid-template-columns:1fr;gap:26px;padding-bottom:70px}
+ body.pp .ga .mn{border-radius:0;aspect-ratio:1/1.02}
+ body.pp .ga .th{padding:0 16px;overflow-x:auto}
+ body.pp .ga .th button{width:64px;height:64px;flex:0 0 auto;border-radius:12px}
+ body.pp .fp>.in{position:static;padding:0 16px}
+ body.pp .ach{grid-template-columns:104px 1fr}
+ .pp-spec dl{grid-template-columns:1fr 1fr}
+ .pp-spec dl div{padding-bottom:28px}
+ .pp-ex ol{grid-template-columns:1fr}
+ .pp-ex>.pp-w,.pp-cb,.pp-fin>.pp-w{border-radius:22px;padding:56px 22px}
+ .pp-cb{grid-template-columns:1fr}
+ .pp-cb li{font-size:14px}
+}
+.pp-cmp>.pp-w{max-width:none;padding:0}
+body.pp .ft{background:var(--pp-noir)!important;color:#fff;margin:0 12px 12px!important;border-radius:28px}
+@media (max-width:900px){body.pp .ga{position:relative;top:auto;margin:0}body.pp .ga .th{padding:4px 16px}}
+</style>
 </head>
-<body>
+<body class="pp">
 <header class="hd so"><div class="w">
   <nav><a href="collection.html" class=on>Collection</a><a href="histoire.html">Notre histoire</a><a href="journal.html">Journal</a></nav>
   <a class="logo" href="index.html"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></a>
@@ -1198,13 +1308,18 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
       <div class="acc">
         <details open><summary>Description</summary><div class="ct"><p>Deux bracelets de 450 g chacun, à enrouler autour des poignets ou des chevilles. Deux coloris : blanc ou thé au lait.</p><p>Ils ajoutent un peu de poids à des mouvements que vous faites déjà, comme les levées de jambe ou les cercles de bras. Vos mains restent libres.</p></div></details>
         <details><summary>Caractéristiques</summary><div class="ct"><dl><dt>Contenu</dt><dd>La paire</dd><dt>Poids</dt><dd>450 g chacun</dd><dt>Coloris</dt><dd>Blanc, thé au lait</dd></dl></div></details>
-        <details><summary>Trois exercices pour commencer</summary><div class="ct"><ol class="ex1"><li><b>Levée de jambe sur le côté</b> Allongée sur le côté, un bracelet à chaque cheville. Montez la jambe du dessus en expirant, redescendez sans la poser. 12 fois de chaque côté.</li><li><b>Cercles de bras</b> Debout, un bracelet à chaque poignet, bras ouverts à hauteur d'épaules. Petits cercles vers l'avant, puis vers l'arrière. 15 fois dans chaque sens.</li><li><b>Pont, une jambe tendue</b> Sur le dos, genoux pliés, bracelets aux chevilles. Montez le bassin, tendez une jambe, reposez-la. 6 fois de chaque côté.</li></ol><p>Commencez toujours par un échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</p></div></details>
         <details><summary>Entretien</summary><div class="ct">Un chiffon humide suffit.</div></details>
         <details><summary>Livraison et retours</summary><div class="ct">Livraison suivie, en un seul colis. Vous avez 30 jours après réception pour changer d'avis. <a href="livraison.html" style="border-bottom:1px solid">En savoir plus</a></div></details>
       </div>
     </div>
   </div>
 </main>
+<!--pp--><section class="pp-spec"><div class="pp-w"><h2 class="pp-h2">Les bracelets lestés, en détail</h2><dl><div><dt>Contenu</dt><dd>La paire</dd></div><div><dt>Poids</dt><dd>450 g chacun</dd></div><div><dt>Coloris</dt><dd>Blanc, thé au lait</dd></div><div><dt>Prix</dt><dd>59&nbsp;€</dd></div><div><dt>Retours</dt><dd>30 jours après réception</dd></div></dl></div></section><section class="pp-ex"><div class="pp-w"><h2 class="pp-h2">Trois exercices pour commencer</h2><ol><li><h3>Levée de jambe sur le côté</h3><p>Allongée sur le côté, un bracelet à chaque cheville. Montez la jambe du dessus en expirant, redescendez sans la poser. 12 fois de chaque côté.</p></li><li><h3>Cercles de bras</h3><p>Debout, un bracelet à chaque poignet, bras ouverts à hauteur d'épaules. Petits cercles vers l'avant, puis vers l'arrière. 15 fois dans chaque sens.</p></li><li><h3>Pont, une jambe tendue</h3><p>Sur le dos, genoux pliés, bracelets aux chevilles. Montez le bassin, tendez une jambe, reposez-la. 6 fois de chaque côté.</p></li></ol><p class="pp-nt">Commencez toujours par un échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</p></div></section><section class="pp-cmp"><div class="pp-w"><div class="pp-cb">
+<h2 class="pp-h2">Le prix d'une séance</h2>
+<p class="pp-ph">59&nbsp;€, une seule fois. À peu près le prix de deux séances en studio.</p>
+<ul><li><span>Une séance de Pilates en studio</span><b>25 à 35&nbsp;€</b></li><li><span>Les bracelets lestés</span><b>59&nbsp;€</b></li><li><span>Le kit complet, neuf pièces</span><b>580&nbsp;€</b></li><li><span>Chaque séance chez vous, ensuite</span><b>0&nbsp;€</b></li></ul>
+<p class="pp-nt">Calcul fait avec une séance à 30&nbsp;€. Le matériel ne remplace pas un professeur, il vous permet de pratiquer entre deux cours ou sans cours.</p>
+</div></div></section><!--/pp-->
 <section class="av" id="avis"><div class="w">
   <div class="rv"><h2>Vos avis sur les bracelets lestés</h2>
     <p class="av0">Pas encore d'avis. La boutique ouvre bientôt.</p>
@@ -1255,6 +1370,7 @@ new IntersectionObserver(function(es){bar.classList.toggle('on',!es[0].isInterse
 })();
 </script>
 <script>(function(){var u=new URLSearchParams(location.search),t=u.get('t'),c=u.get('c');if(t){var b=document.querySelector('.tl button[data-t=\''+t+'\']');if(b)b.click()}if(c){var w=document.querySelector('.sw button[data-i=\''+c+'\']');if(w)w.click()}})()</script>
+<!--pp--><section class="pp-fin"><div class="pp-w"><h2>Tout le matériel, en une fois.</h2><p>Le kit réunit une pièce de chaque accessoire, 580&nbsp;€.</p><a class="pp-btn" href="produit-kit.html">Voir le kit</a></div></section><!--/pp-->
 <footer class="ft"><div class="w">
   <div class="g">
     <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous, vendus à l'unité.</p></div>
@@ -1352,6 +1468,21 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');
 var h=a.getAttribute('href');if(!h||h[0]==='#'||/^(https?:|mailto:|tel:)/.test(h)||a.hasAttribute('download'))return;
 var u=new URL(a.href,location.href);if(u.pathname===location.pathname&&u.hash)return;
 e.preventDefault();document.body.classList.add('vh-out');setTimeout(function(){location.href=a.href},260)})})();
+</script>
+<script id="ppjs">(function(){
+var mn=document.querySelector('.pp .ga .mn');
+if(mn&&matchMedia('(hover:hover)').matches){
+ mn.addEventListener('mousemove',function(e){var r=mn.getBoundingClientRect();mn.style.setProperty('--ox',((e.clientX-r.left)/r.width*100)+'%');mn.style.setProperty('--oy',((e.clientY-r.top)/r.height*100)+'%')});
+ mn.addEventListener('click',function(){mn.classList.toggle('zm')});
+ mn.addEventListener('mouseleave',function(){mn.classList.remove('zm')});
+}
+var add=document.getElementById('add');
+if(add)add.addEventListener('click',function(){var t=add.textContent;add.classList.add('ok');add.textContent='Ajouté au panier';setTimeout(function(){add.classList.remove('ok');add.textContent=t},1800)});
+var els=document.querySelectorAll('.pp-spec dl>div,.pp-ex li,.pp-cb,.pp-fin>.pp-w,.pp-h2');
+if('IntersectionObserver' in window){els.forEach(function(e){e.classList.add('pp-rv')});
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(function(e){io.observe(e)})}
+})();
 </script>
 </body>
 </html>
