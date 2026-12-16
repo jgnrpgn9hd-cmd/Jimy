@@ -1682,10 +1682,29 @@ _A8COUL=f'''<section class="a8-co" aria-labelledby="a8-co-t">
 _x=LUXE.index('<section class="a7-eq"'); _y=LUXE.index('</section>',_x)+len('</section>')
 LUXE=LUXE[:_x]+_A8PROD+LUXE[_y:]
 _x=LUXE.index('<section class="a7-nuit"'); LUXE=LUXE[:_x]+_A8IM+'\n'+LUXE[_x:]
+# a9.1 : premier écran refait (photo à contre-jour, grand titre, accent bleu très clair) ; la photo de dos passe dans « à la maison »
+_x=LUXE.index('<section class="hero lx-h a7-h"'); _y=LUXE.index('</section>',_x)+len('</section>')
+LUXE=LUXE[:_x]+f'''<section class="hero lx-h a7-h a9-h" aria-label="Accueil">
+  <figure class="a9-hp" aria-hidden="true"><img src="{A}vaure-photo-contrejour-genou.webp" alt="" fetchpriority="high"><span class="a9-lu"></span></figure>
+  <div class="a9-hw">
+    <h1 class="a9-t"><span class="a9-l"><span>Le studio</span></span> <span class="a9-l"><span>de Pilates,</span></span> <span class="a9-l"><span><em>chez vous.</em></span></span></h1>
+    <p class="a9-p">Le matériel des cours de Pilates au sol, pour pratiquer à la maison, à l'heure qui vous va.</p>
+    <div class="a9-ac"><a class="a7-btn a9-b1" href="collection.html">Voir la collection</a><a class="a9-b2" href="#a7-int">Découvrir</a></div>
+  </div>
+  <div class="a7-gl a7-mes a9-mes">
+    <div><span>Une séance en studio</span><b>25 à 35 €</b></div><p class="a7-seg on10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+    <div><span>Une séance chez vous</span><b>0 €</b></div><p class="a7-seg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+  </div>
+  <a class="a9-sc" href="#a7-int" aria-label="Faire défiler"><i></i></a>
+</section>'''+LUXE[_y:]
+LUXE=LUXE.replace('vaure-photo-contrejour-genou.webp" alt="Femme à genoux, un bras tendu vers le haut, à contre-jour sur fond bleu"','vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête"',1)
+# accents bleu très clair dans les titres
+for _o,_n in [('Le Pilates,<br>à la maison','Le Pilates,<br><em>à la maison</em>'),('Le prix<br>d\'une séance','Le prix<br><em>d\'une séance</em>'),('Le matériel du studio,<br>pour pratiquer chez vous.','Le matériel du studio,<br><em>pour pratiquer chez vous.</em>'),('>Le geste, lentement<','>Le geste, <em>lentement</em><'),('>Vos<br>questions<','>Vos<br><em>questions</em><')]:
+    LUXE=LUXE.replace(_o,_n,1)
 # a9 : la maison passe après les offres (ordre de la référence) ; « Les couleurs » retiré de l'accueil (les pastilles restent sur les cartes)
 _x=LUXE.index('<section class="a8-xp"'); _y=LUXE.index('</section>',_x)+len('</section>'); _XP=LUXE[_x:_y]; LUXE=LUXE[:_x]+LUXE[_y:]
 _x=LUXE.index('<section class="a8-im"'); LUXE=LUXE[:_x]+_XP+'\n'+LUXE[_x:]
-LUXE=LUXE.replace("à l'heure qui vous va.</p>","à l'heure qui vous va.</p>\n      <a class=\"a7-btn a8-hb\" href=\"collection.html\">Voir la collection</a>",1)
+# (bouton a8-hb retiré : le premier écran a9 a son propre bouton)
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
 s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+open('a5.css').read()+open('a7.css').read()+open('a8.css').read()+open('a9.css').read()+'</style>\n</head>',1)

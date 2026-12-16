@@ -1805,3 +1805,10 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - « Les couleurs » retiré de l'accueil (les pastilles de coloris restent sur chaque carte produit). Le code _A8COUL reste dans gen.py si besoin.
 - Produits sur vitrines claires arrondies (les photos détourées ont un fond blanc).
 - Tests : allp [], lnk 27 liens 0 mort, a4t, ajout direct, FAQ OK.
+
+## 16/12 — Premier écran refait (a9.1) + accents bleu très clair
+- Héros : grande photo à contre-jour (vaure-photo-contrejour-genou) à droite, fondue dans le bleu nuit, entrée en zoom lent, halo de lumière qui respire, léger mouvement avec la souris. Grand titre Jost fin « Le studio / de Pilates, / chez vous. », « chez vous. » en bleu très clair #BFDCDF, lignes qui montent une à une. Bouton « Voir la collection » + lien « Découvrir ». Carte en verre « séance en studio 25 à 35 € / chez vous 0 € » en bas à droite. Petit indicateur de défilement.
+- Téléphone : photo en haut sur 78 % de l'écran, titre posé dessus, carte en verre dessous.
+- « Le Pilates, à la maison » reprend la photo de dos (dos-etire), chaque photo reste unique.
+- Accents bleu très clair dans les titres (em non italique) : « pour pratiquer chez vous. », « d'une séance », « à la maison », « lentement », « questions ».
+- Retiré : bouton a8-hb (doublon).
