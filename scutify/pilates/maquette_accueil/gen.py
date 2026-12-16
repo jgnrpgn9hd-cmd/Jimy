@@ -740,6 +740,20 @@ var u=new URLSearchParams(location.search).get('c');if(u&&sw[+u])sw[+u].click()}
 '''
 page('produit-kit.html','Le kit pour commencer',f'Une pièce de chaque accessoire de Pilates VAURE : {KIT_PRIX} €.',_kbody,on='col')
 
+
+# ---------- sources des chiffres de l'accueil : page cachée (aucun lien, non indexée)
+page('sources.html','Sources',"Les sources des chiffres cités sur VAURE.",'''
+<main>
+<section class="ph1"><div class="w rv"><h1>Sources</h1><p>D'où viennent les chiffres de la page d'accueil.</p></div></section>
+<div class="w src-l">
+  <div class="rv"><h2>61 %</h2><p>Part des Français de 15 ans et plus qui pratiquent une activité physique ou sportive au moins une fois par semaine.</p><p class="src-n">INJEP, Baromètre national des pratiques sportives 2025, enquête menée en juin et juillet 2025 auprès de 4&nbsp;019 personnes.</p></div>
+  <div class="rv"><h2>4 ans</h2><p>Le Pilates est le cours le plus réservé au monde sur ClassPass pour la quatrième année de suite.</p><p class="src-n">ClassPass, Look Back Report 2026 (bilan annuel des réservations).</p></div>
+  <div class="rv"><h2>150 min</h2><p>Durée minimale d'activité physique d'intensité modérée conseillée chaque semaine aux adultes.</p><p class="src-n">Organisation mondiale de la santé, Lignes directrices sur l'activité physique et la sédentarité, 2020.</p></div>
+  <div class="rv"><h2>25 à 35 €</h2><p>Prix d'une séance de Pilates en studio, relevé lors de l'étude de marché de VAURE. Les calculs du site prennent 30 € par séance.</p></div>
+</div>
+</main>
+<style>.src-l{max-width:820px;padding-bottom:120px}.src-l>div{border-top:1px solid var(--lx-trait);padding:34px 0}.src-l h2{font:300 44px/1 'Jost',sans-serif;letter-spacing:-.02em;margin:0 0 14px}.src-l p{font:300 15.5px/1.7 'Jost',sans-serif;color:var(--lx-doux);margin:0 0 8px}.src-l .src-n{font-size:13px;color:#8A989B}</style>
+''', on='')
 # ---------- histoire
 page('histoire.html','Notre histoire',"Pourquoi VAURE existe, raconté par Léo, son fondateur.",f'''
 <main>
@@ -1541,7 +1555,6 @@ LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
     <li class="lx-r" style="--d:.08s"><b><em data-cpt="4">4</em>&nbsp;ans</b><span>Le Pilates en tête</span><small>Quatre années de suite, le Pilates est le cours le plus réservé au monde sur ClassPass.</small></li>
     <li class="lx-r" style="--d:.16s"><b><em data-cpt="150">150</em>&nbsp;min</b><span>Par semaine, au minimum</span><small>Le temps d'activité modérée que l'OMS conseille aux adultes.</small></li>
   </ul>
-  <p class="a7-src">Sources&nbsp;: INJEP, Baromètre national des pratiques sportives 2025. ClassPass, bilan annuel 2026. OMS, lignes directrices sur l'activité physique, 2020.</p>
 </section>
 
 <section class="a7-bd" aria-labelledby="a7-bd-t">
@@ -1693,3 +1706,7 @@ for _f in _gl3.glob('*.html'):
     _s=_s.replace('</body>','<script id="s5js">'+open('s5.js').read()+'</script>\n</body>',1)
     open(_f,'w').write(_s)
 print('s5 ok')
+
+_s=open('sources.html').read()
+if 'name="robots"' not in _s: _s=_s.replace('</title>','</title><meta name="robots" content="noindex, nofollow">',1)
+open('sources.html','w').write(_s)

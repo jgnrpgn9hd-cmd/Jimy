@@ -1766,3 +1766,6 @@ Tests passés : lnk, allp, dbg, a4t, cmd. cmp.js n'a plus d'objet (sélecteur de
 - Essai d'une photo fondue dans le ciel abandonné (tache sombre) : retour à l'arche.
 Ordre des blocs identique à la référence : ciel, titre + cartes, phrase deux tons, chiffres, bandeau, cartes, offres, bloc sombre avis + questions, grand nom, pied.
 Tests passés : lnk, allp, a4t.
+
+## 16/12 : sources sur une page cachée
+Demande : « les sources tu les mets dans une page cachée ». La ligne des sources est retirée de l'accueil. Nouvelle page `sources.html` (générée par `gen.py`, juste avant « histoire ») : 61 % (INJEP 2025), 4 ans (ClassPass 2026), 150 min (OMS 2020), 25 à 35 € (étude de marché VAURE). Aucun lien vers elle dans le site, et `noindex, nofollow` pour que les moteurs de recherche ne l'affichent pas. On y accède seulement par son adresse.
