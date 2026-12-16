@@ -12,3 +12,6 @@ if('IntersectionObserver' in window){els.forEach(function(e){e.classList.add('pp
  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
  els.forEach(function(e){io.observe(e)})}
 })();
+(function(){var im=document.querySelector('[data-ppy]');if(!im||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var f=0;
+function t(){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.setProperty('--y',(-7-p*8).toFixed(2)+'%')}
+addEventListener('scroll',function(){if(!f){f=1;requestAnimationFrame(function(){f=0;t()})}},{passive:true});t()})();

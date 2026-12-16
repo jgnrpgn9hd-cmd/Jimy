@@ -1681,7 +1681,7 @@ _A8COUL=f'''<section class="a8-co" aria-labelledby="a8-co-t">
 '''
 _x=LUXE.index('<section class="a7-eq"'); _y=LUXE.index('</section>',_x)+len('</section>')
 LUXE=LUXE[:_x]+_A8PROD+LUXE[_y:]
-_x=LUXE.index('<section class="a7-nuit"'); LUXE=LUXE[:_x]+_A8IM+'\n'+LUXE[_x:]
+# a9.2 : section « Le geste, lentement » retirée de l'accueil, ses photos vont sur les fiches (_AMB)
 # a9.1 : premier écran refait (photo à contre-jour, grand titre, accent bleu très clair) ; la photo de dos passe dans « à la maison »
 _x=LUXE.index('<section class="hero lx-h a7-h"'); _y=LUXE.index('</section>',_x)+len('</section>')
 LUXE=LUXE[:_x]+f'''<section class="hero lx-h a7-h a9-h" aria-label="Accueil">
@@ -1703,7 +1703,7 @@ for _o,_n in [('Le Pilates,<br>à la maison','Le Pilates,<br><em>à la maison</e
     LUXE=LUXE.replace(_o,_n,1)
 # a9 : la maison passe après les offres (ordre de la référence) ; « Les couleurs » retiré de l'accueil (les pastilles restent sur les cartes)
 _x=LUXE.index('<section class="a8-xp"'); _y=LUXE.index('</section>',_x)+len('</section>'); _XP=LUXE[_x:_y]; LUXE=LUXE[:_x]+LUXE[_y:]
-_x=LUXE.index('<section class="a8-im"'); LUXE=LUXE[:_x]+_XP+'\n'+LUXE[_x:]
+_x=LUXE.index('<section class="a7-nuit"'); LUXE=LUXE[:_x]+_XP+'\n'+LUXE[_x:]
 # (bouton a8-hb retiré : le premier écran a9 a son propre bouton)
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
@@ -1769,6 +1769,18 @@ if False:  # palette chocolat désactivée
     
 
 # ---------- fiches produits, version luxe (pp.css / pp.js) : fiche technique, exercices, prix d'une séance, bande noire
+_AMB={'produit-poids.html':('vaure-photo-poids-lumiere.webp',"Femme à genoux, un poids dans chaque main, dans un rayon de lumière",'poids'),
+ 'produit-bracelets.html':('vaure-photo-bracelets-poignets.webp',"Bracelets lestés crème autour des poignets",'bracelets'),
+ 'produit-ballon.html':('vaure-photo-ballon-chevilles.webp',"Femme en appui sur les mains, un petit ballon entre les jambes",'ballon'),
+ 'produit-tapis.html':('vaure-photo-cambre-nuit.webp',"Femme cambrée, les bras au-dessus de la tête, dans la pénombre",'tapis'),
+ 'produit-tapisepais.html':('vaure-photo-contrejour-jambe.webp',"Femme en équilibre, une jambe tenue en l'air, à contre-jour sur fond bleu",'tapisepais'),
+ 'produit-kit.html':('vaure-photo-silhouettes-gris.webp',"Deux femmes en tenue de sport, de profil, en mouvement",None)}
+def _amb(fn,nom):
+    if fn not in _AMB: return ''
+    f,alt,h=_AMB[fn]
+    pour=INFOS[h]['pour'] if h else ['Avoir tout le matériel dès la première séance','Pratiquer chez vous, à votre heure','Ajouter les pièces une à une, plus tard, si vous préférez']
+    li=''.join(f'<li>{x}</li>' for x in pour)
+    return f'<section class="pp-am"><div class="pp-aw"><div class="pp-at"><h2>{nom},<br><em>idéal pour</em></h2><ul>{li}</ul></div><figure><img data-ppy src="{A}{f}" alt="{alt}" loading="lazy"></figure></div></section>'
 def _pp(fn, nom, prix, des, car, kit=False):
     _s=open(fn).read()
     _s=_re.sub(r'<style id="pp">.*?</style>\n?','',_s,flags=_re.S); _s=_re.sub(r'<script id="ppjs">.*?</script>\n?','',_s,flags=_re.S)
@@ -1796,7 +1808,7 @@ def _pp(fn, nom, prix, des, car, kit=False):
 </div></div></section>'''
     fin=(f'<section class="pp-fin"><div class="pp-w"><h2>Tout le matériel, en une fois.</h2><p>Le kit réunit une pièce de chaque accessoire, {KIT_PRIX}&nbsp;€.</p><a class="pp-btn" href="produit-kit.html">Voir le kit</a></div></section>'
          if not kit else '<section class="pp-fin"><div class="pp-w"><h2>Une seule pièce suffit pour commencer.</h2><p>Chaque accessoire se vend aussi seul.</p><a class="pp-btn" href="collection.html">Voir la collection</a></div></section>')
-    _s=_s.replace('</main>','</main>\n<!--pp-->'+sp+ex+cmp+'<!--/pp-->',1)
+    _s=_s.replace('</main>','</main>\n<!--pp-->'+sp+_amb(fn,nom)+ex+cmp+'<!--/pp-->',1)
     i=_s.index('<footer class="ft"'); _s=_s[:i]+'<!--pp-->'+fin+'<!--/pp-->\n'+_s[i:]
     _s=_s.replace('</head>','<style id="pp">'+open('pp.css').read()+'</style>\n</head>',1)
     _s=_s.replace('</body>','<script id="ppjs">'+open('pp.js').read()+'</script>\n</body>',1)

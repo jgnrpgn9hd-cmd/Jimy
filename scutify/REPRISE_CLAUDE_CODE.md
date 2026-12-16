@@ -1812,3 +1812,9 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - « Le Pilates, à la maison » reprend la photo de dos (dos-etire), chaque photo reste unique.
 - Accents bleu très clair dans les titres (em non italique) : « pour pratiquer chez vous. », « d'une séance », « à la maison », « lentement », « questions ».
 - Retiré : bouton a8-hb (doublon).
+
+## 16/12 — « Le geste, lentement » retiré de l'accueil, photos déplacées sur les fiches
+- Accueil : la section a8-im n'est plus insérée (code _A8IM gardé dans gen.py).
+- Fiches produits : nouvelle bande sombre « [nom], idéal pour » (liste INFOS['pour']) + grande photo avec léger mouvement au défilement (_AMB / _amb dans gen.py, styles .pp-am dans pp.css, script en fin de pp.js) :
+  poids → poids-lumiere ; bracelets → bracelets-poignets ; ballon → ballon-chevilles ; tapis → cambre-nuit ; tapis épais → contrejour-jambe ; kit → silhouettes-gris.
+- Chaque photo reste à un seul endroit du site.
