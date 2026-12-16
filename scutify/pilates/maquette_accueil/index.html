@@ -436,6 +436,12 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -665,6 +671,18 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2537,6 +2555,55 @@ body.home{background:#fff}
 }
 .home .a4-off .a3-h2,.home .a4-cmp h2{font:400 clamp(44px,5vw,80px)/1 'Instrument Serif',serif!important;letter-spacing:-.015em}
 .home .a4-off .a3-h2{color:#0A0B0C}
+/* ---- expérience : tout répond au défilement ---- */
+.hero.lx-h.a5-h{clip-path:inset(calc(var(--hp,0)*14px) calc(var(--hp,0)*14px) 0 round calc(var(--hp,0)*28px))}
+.a5-h.vu .a5-hi{transform:scale(calc(1 + var(--hp,0)*.12));transition:none}
+.a5-h .a5-ht{transform:translateY(calc(var(--hp,0)*-90px));opacity:calc(1 - var(--hp,0)*1.4)}
+.a5-hb p,.a5-hb .a5-btn{opacity:0;transform:translateY(14px);transition:opacity 1s ease .8s,transform 1.2s cubic-bezier(.16,1,.3,1) .8s,background .3s}
+.hero.lx-h.a5-h.go .a5-hb p,.hero.lx-h.a5-h.go .a5-hb .a5-btn{opacity:1;transform:none}
+.a5-hb .a5-btn{transition-delay:.95s,.95s,0s}
+.a5-sc{position:absolute;left:50%;bottom:22px;z-index:3;width:1px;height:46px;background:rgba(255,255,255,.3);overflow:hidden}
+.a5-sc:after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:a5sc 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes a5sc{to{top:100%}}
+.a5-mot p .w5{opacity:var(--o,.16);transition:opacity .25s linear}
+.a5-tpi{transition:background 1s ease;background:radial-gradient(120% 90% at 50% 40%,#fff 0,var(--tint,#EEF3F4) 72%)}
+.a5-tpi img{transform:translate(var(--mx,0),var(--my,0)) rotate(var(--mr,0deg));transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .35s}
+.a5-tpi img.chg{opacity:0}
+.a5-pqi{clip-path:inset(var(--cr,12%) 0 0 0);transition:clip-path 1.6s cubic-bezier(.16,1,.3,1)}
+.a5-pqi.in{--cr:0%}
+/* rail des accessoires : épinglé, glisse sur le côté au défilement */
+.a5-rail{position:relative;height:var(--rh,300vh);margin:0 0 clamp(80px,10vw,160px)}
+.a5-rs-in{position:sticky;top:0;height:100vh;height:100svh;max-height:1000px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.a5-rail-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 clamp(20px,4vw,64px);margin-bottom:clamp(30px,4vw,56px)}
+.a5-rail-hd h2{font:400 clamp(44px,5vw,80px)/1 'Instrument Serif',serif;color:#0A0B0C;margin:0;letter-spacing:-.015em}
+.a5-rail-hd p{font:300 15px/1.5 'Jost',sans-serif;color:#5E6E72;margin:0 0 10px}
+.a5-track{display:flex;gap:clamp(14px,1.6vw,24px);padding:0 clamp(20px,4vw,64px);will-change:transform;transform:translate3d(calc(var(--rx,0)*-1px),0,0)}
+.a5-c{flex:0 0 clamp(250px,24vw,360px);text-decoration:none;color:#0A0B0C}
+.a5-ci{display:block;aspect-ratio:4/5;border-radius:24px;background:#EEF3F4;overflow:hidden;position:relative}
+.a5-ci img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:contain!important;padding:16%;mix-blend-mode:multiply;filter:brightness(1.035);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.a5-c:hover .a5-ci img{transform:scale(1.06) rotate(-2deg)}
+.a5-ci img[src*="-barre-"]{padding:0 4%}
+.a5-cn{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font:400 15px/1.3 'Jost',sans-serif}
+.a5-cn b{font-weight:400}.a5-cn i{font-style:normal;color:#5E6E72;white-space:nowrap}
+.a5-bar5{height:1px;background:rgba(10,11,12,.12);margin:clamp(30px,4vw,50px) clamp(20px,4vw,64px) 0;position:relative}
+.a5-bar5 i{position:absolute;left:0;top:0;height:1px;width:calc(var(--rp,0)*100%);background:#0A0B0C}
+@media (max-width:900px){
+ .hero.lx-h.a5-h{clip-path:none}
+ .a5-sc{display:none}
+ .a5-rail{height:auto}
+ .a5-rs-in{position:static;height:auto;max-height:none;padding:0}
+ .a5-rail-hd{flex-direction:column;align-items:flex-start;padding:0 20px}
+ .a5-rail-hd h2{font-size:46px}
+ .a5-track{transform:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:0 20px 10px;scrollbar-width:none}
+ .a5-track::-webkit-scrollbar{display:none}
+ .a5-c{flex-basis:72vw;scroll-snap-align:start}
+ .a5-bar5{margin:24px 20px 0}
+}
+@media (prefers-reduced-motion:reduce){
+ .hero.lx-h.a5-h{clip-path:none}.a5-h .a5-ht{transform:none;opacity:1}.a5-hb p,.a5-hb .a5-btn{opacity:1;transform:none}
+ .a5-mot p .w5{opacity:1}.a5-pqi{clip-path:none}.a5-sc:after{animation:none}
+ .a5-rail{height:auto}.a5-rs-in{position:static;height:auto}.a5-track{transform:none;overflow-x:auto}
+}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -2821,6 +2888,10 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <a class="a5-lk" href="collection.html">Voir les 9 accessoires</a></div>
 </section>
 
+<section class="a5-rail" aria-labelledby="a5-rail-t"><div class="a5-rs-in">
+  <div class="a5-rail-hd"><h2 id="a5-rail-t">Les 9 accessoires</h2><p>Chacun se vend seul. Faites glisser.</p></div>
+  <div class="a5-track"><a class="a5-c" href="produit-anneau.html"><span class="a5-ci"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau" loading="lazy"></span><span class="a5-cn"><b>L'anneau</b><i>Dès 99 €</i></span></a><a class="a5-c" href="produit-poids.html"><span class="a5-ci"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="Les poids" loading="lazy"></span><span class="a5-cn"><b>Les poids</b><i>Dès 49 €</i></span></a><a class="a5-c" href="produit-bracelets.html"><span class="a5-ci"><img src="../shopify/assets/vaure-piece-bracelets-blanc.webp" alt="Les bracelets lestés" loading="lazy"></span><span class="a5-cn"><b>Les bracelets lestés</b><i>59 €</i></span></a><a class="a5-c" href="produit-barre.html"><span class="a5-ci"><img src="../shopify/assets/vaure-piece-barre-15kg-grisvert.webp" alt="La barre ondulée" loading="lazy"></span><span class="a5-cn"><b>La barre ondulée</b><i>Dès 159 €</i></span></a><a class="a5-c" href="produit-tapis.html"><span class="a5-ci"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="Le tapis" loading="lazy"></span><span class="a5-cn"><b>Le tapis</b><i>89 €</i></span></a><a class="a5-c" href="produit-cercle.html"><span class="a5-ci"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Le cercle" loading="lazy"></span><span class="a5-cn"><b>Le cercle</b><i>39 €</i></span></a><a class="a5-c" href="produit-bandes.html"><span class="a5-ci"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Les 3 bandes" loading="lazy"></span><span class="a5-cn"><b>Les 3 bandes</b><i>32 €</i></span></a><a class="a5-c" href="produit-brique.html"><span class="a5-ci"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="La brique" loading="lazy"></span><span class="a5-cn"><b>La brique</b><i>29 €</i></span></a><a class="a5-c" href="produit-ballon.html"><span class="a5-ci"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="Le petit ballon" loading="lazy"></span><span class="a5-cn"><b>Le petit ballon</b><i>25 €</i></span></a></div>
+</div></section>
 <section class="a4-off" id="collection" aria-labelledby="a4-off-t"><div class="lx-w">
   <h2 id="a4-off-t" class="a3-h2 lx-r">Trois façons de commencer</h2>
   <div class="a4-cl lx-r" data-coul><span>Couleur du tapis</span><div class="a4-sws" role="group" aria-label="Couleur du tapis"><button type="button" class="a4-sw on" data-c="Beige" data-f="beige" aria-pressed="true" style="--c:#EDE4D8"><span class="vh">Beige</span></button><button type="button" class="a4-sw" data-c="Blanc" data-f="blanc" aria-pressed="false" style="--c:#ECECEC"><span class="vh">Blanc</span></button><button type="button" class="a4-sw" data-c="Bleu menthe" data-f="menthe" aria-pressed="false" style="--c:#94C1CB"><span class="vh">Bleu menthe</span></button></div><span class="a4-cn">Beige</span></div>
@@ -2846,6 +2917,9 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
   
   
   
@@ -3151,6 +3225,48 @@ function maj(){var y=n*52*P,mx=Math.max(y,K);v.textContent=fm(y);var nb=a.queryS
 a.querySelectorAll('.a4-fr button').forEach(function(b){b.addEventListener('click',function(){n=+b.dataset.n;a.querySelectorAll('.a4-fr button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});maj()})});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){vu=true;maj();io.disconnect()}},{threshold:.3});io.observe(a)}else{vu=true}
 maj()})();
+(function(){var D=document,W=window,h=D.querySelector('.a5-h');if(!h)return;
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=matchMedia('(max-width:900px)');
+/* indicateur de défilement */
+var sc=D.createElement('span');sc.className='a5-sc';sc.setAttribute('aria-hidden','true');h.appendChild(sc);
+/* phrase : mot par mot */
+var mp=D.querySelector('.a5-mot p'),ws=[];
+if(mp&&!RM){var t=mp.textContent.trim().split(/\s+/);mp.setAttribute('aria-label',mp.textContent.trim());mp.innerHTML=t.map(function(w){return '<span class="w5" aria-hidden="true">'+w+'</span>'}).join(' ');ws=[].slice.call(mp.querySelectorAll('.w5'))}
+/* rail */
+var rl=D.querySelector('.a5-rail'),tr=rl&&rl.querySelector('.a5-track'),bar=null;
+if(rl){bar=D.createElement('div');bar.className='a5-bar5';bar.innerHTML='<i></i>';rl.querySelector('.a5-rs-in').appendChild(bar)}
+var span=0;
+function mesure(){if(!rl)return;if(MOB.matches||RM){rl.style.removeProperty('--rh');span=0;return}
+ var pr=parseFloat(getComputedStyle(tr).paddingLeft)||0;span=Math.max(0,tr.scrollWidth+pr-innerWidth);rl.style.setProperty('--rh',(Math.min(innerHeight,1000)+span)+'px')}
+function f(){k=0;var H=innerHeight,y=scrollY;
+ if(!RM){var hp=Math.max(0,Math.min(1,y/(h.offsetHeight*.9)));h.style.setProperty('--hp',hp.toFixed(3));h.classList.toggle('vu',y>4)}
+ if(ws.length){var r=mp.getBoundingClientRect(),p=(H*.85-r.top)/(r.height+H*.45),n=ws.length;
+  ws.forEach(function(w,i){var o=Math.max(0,Math.min(1,p*n-i));w.style.setProperty('--o',(.16+o*.84).toFixed(2))})}
+ if(rl){var rr=rl.getBoundingClientRect();
+  if(span){var q=Math.max(0,Math.min(1,-rr.top/(rr.height-Math.min(H,1000))));rl.style.setProperty('--rx',(q*span).toFixed(1));bar.style.setProperty('--rp',q.toFixed(3))}
+  else{var m=tr.scrollWidth-tr.clientWidth;bar.style.setProperty('--rp',m>0?(tr.scrollLeft/m).toFixed(3):1)}}}
+var k=0;function on(){if(!k){k=1;requestAnimationFrame(f)}}
+addEventListener('scroll',on,{passive:true});addEventListener('resize',function(){mesure();on()});
+if(tr)tr.addEventListener('scroll',on,{passive:true});
+addEventListener('load',function(){mesure();f()});mesure();f();
+/* tapis : teinte du fond selon la couleur, l'objet suit la souris */
+var tp=D.querySelector('.a5-tpi'),im=tp&&tp.querySelector('img'),TI={'Beige':'#F1EBE2','Blanc':'#EEF0F1','Bleu menthe':'#E1EEF0'};
+D.addEventListener('click',function(e){var b=e.target.closest('.a4-sw');if(!b||!tp)return;tp.style.setProperty('--tint',TI[b.dataset.c]||'#EEF3F4')},true);
+if(tp&&!RM&&matchMedia('(hover:hover)').matches){tp.addEventListener('mousemove',function(e){var r=tp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ tp.style.setProperty('--mx',(x*28).toFixed(1)+'px');tp.style.setProperty('--my',(y*22).toFixed(1)+'px');tp.style.setProperty('--mr',(x*-3).toFixed(2)+'deg')});
+ tp.addEventListener('mouseleave',function(){['--mx','--my','--mr'].forEach(function(v){tp.style.removeProperty(v)})})}
+/* photo : se découvre en entrant */
+var pq=D.querySelector('.a5-pqi');
+/* chiffres : comptent jusqu'à leur valeur */
+var nums=[].slice.call(D.querySelectorAll('.a4-eq b'));
+function compte(el){var m=el.textContent.match(/^(\d[\d\s  ]*)/);if(!m)return;var fin=+m[1].replace(/\D/g,''),reste=el.textContent.slice(m[1].length),t0=null;
+ function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(fin*e).toLocaleString('fr-FR').replace(/\s/g,' ')+(reste.charAt(0)===' '||reste.charAt(0)===' '?'':'')+reste;if(p<1)requestAnimationFrame(st)}
+ requestAnimationFrame(st)}
+if('IntersectionObserver' in W){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);
+  if(x.target===pq)pq.classList.add('in');else if(!RM)compte(x.target)})},{threshold:.35});
+ if(pq)io.observe(pq);nums.forEach(function(n){io.observe(n)})}
+else if(pq)pq.classList.add('in');
+})();
 </script>
 <script id="transjs">(function(){var R=matchMedia('(prefers-reduced-motion:reduce)').matches;if(R)return;
 addEventListener('pageshow',function(){document.body.classList.remove('vh-out')});

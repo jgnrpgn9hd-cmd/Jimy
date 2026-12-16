@@ -1492,6 +1492,10 @@ LUXE=f'''<section class="hero lx-h a5-h" aria-label="Accueil">
     <a class="a5-lk" href="collection.html">Voir les {len(PRODUITS)} accessoires</a></div>
 </section>
 
+<section class="a5-rail" aria-labelledby="a5-rail-t"><div class="a5-rs-in">
+  <div class="a5-rail-hd"><h2 id="a5-rail-t">Les {len(PRODUITS)} accessoires</h2><p>Chacun se vend seul. Faites glisser.</p></div>
+  <div class="a5-track">{''.join(f'<a class="a5-c" href="{purl(p)}"><span class="a5-ci"><img src="{A}{p['ph']}" alt="{p['nom']}" loading="lazy"></span><span class="a5-cn"><b>{p['nom']}</b><i>{p.get('prix_carte',p['prix']).replace('À partir de','Dès')}</i></span></a>' for p in PRODUITS if p['prix'])}</div>
+</div></section>
 {_off}
 <section class="a5-fq" aria-labelledby="a5-fq-t"><div class="lx-w">
   <h2 id="a5-fq-t" class="lx-r">Vos questions</h2>
@@ -1504,7 +1508,7 @@ LUXE=f'''<section class="hero lx-h a5-h" aria-label="Accueil">
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
 s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+open('a5.css').read()+'</style>\n</head>',1)
-s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+open('a4.js').read()+'</script>\n</body>',1)
+s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+open('a4.js').read()+open('a5.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')
 

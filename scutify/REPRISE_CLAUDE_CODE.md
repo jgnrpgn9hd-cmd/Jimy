@@ -1729,3 +1729,13 @@ Accueil a5 (`a5.css`, bloc « accueil a5 » dans `gen.py`, qui remplace l'affich
 6. trois façons de commencer (a4), puis vos questions et la réassurance sur fond blanc.
 Retirés de l'accueil : fiche technique du tapis (elle est sur la fiche produit), frise « comment ça marche », bloc avis vide, fond bleu de la FAQ. La photo dos-étiré n'est plus utilisée.
 Tests passés : lnk (17 liens, 0 mort), allp, dbg, a4t, cmp, cmd, var, av2, kit.
+
+## 16/12 : accueil « vivant » (a5.js + fin de a5.css)
+Demande : « rend le truc vivant, on veut une expérience ». Tout répond au défilement, rien d'inventé :
+- ouverture : la photo se resserre en carte arrondie et grossit doucement quand on descend, le titre monte et s'efface ; texte et bouton arrivent après le titre ; petit trait animé « descendez » en bas ;
+- la phrase s'allume mot par mot au défilement ;
+- le tapis : le fond prend la teinte de la couleur choisie, l'objet suit légèrement la souris ;
+- nouveau rail « Les 9 accessoires » (détourés, prix réels, liens vers chaque fiche) : épinglé sur ordinateur, il glisse vers la gauche quand on descend, avec une ligne de progression ; sur téléphone, défilement au doigt avec aimantation ;
+- la photo « tapis sous le bras » se découvre en entrant ; les prix du bloc séance comptent jusqu'à leur valeur.
+- `prefers-reduced-motion` : tout reste fixe.
+Tests passés : lnk (25 liens, 0 mort), allp, dbg, a4t, cmp, cmd.
