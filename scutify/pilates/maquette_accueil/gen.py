@@ -1351,11 +1351,20 @@ _ESSP=sum(int(''.join(ch for ch in _P[h]['prix'] if ch.isdigit())) for h,_ in _E
 def _sw(n):
     return ''.join(f'<button type="button" class="a4-sw{" on" if i==0 else ""}" data-c="{c}" data-f="{f}" aria-pressed="{"true" if i==0 else "false"}" style="--c:{h}"><span class="vh">{c}</span></button>' for i,(c,h,f) in enumerate(_T['coloris']))
 _ESSJ=';'.join(f"{h}|{_P[h]['nom']}|{''.join(ch for ch in _P[h]['prix'] if ch.isdigit())}|{A}{_P[h]['ph']}" for h,_ in _ESS if h!='tapis')
-LUXE=f'''<section class="hero lx-h a4-h" aria-label="Accueil">
-  <div class="a4-in">
+LUXE=f'''<section class="hero lx-h a4-h0" aria-label="Accueil">
+  <div class="lx-hm"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" fetchpriority="high"></div>
+  <div class="a4-h0t">
+    <h1><span class="lx-l"><span>Le studio.</span></span><span class="lx-l"><span><em>Chez vous.</em></span></span></h1>
+    <p>Le matériel des cours de Pilates au sol, pour pratiquer à la maison.</p>
+    <a class="a4-btn" href="#le-tapis">Découvrir</a>
+  </div>
+</section>
+
+<section class="a4-prod" id="le-tapis" aria-label="Le tapis VAURE">
+  <div class="a4-in lx-w">
     <div class="a4-tx">
-      <h1><span class="lx-l"><span>Le studio.</span></span><span class="lx-l"><span><em>Chez vous.</em></span></span></h1>
-      <p class="a4-sub">Le tapis VAURE. 183 × 68 cm, 5 mm d'épaisseur, en beige, blanc ou bleu menthe. Assez long pour s'allonger dessus de tout son long.</p>
+      <h2 class="lx-r">Le tapis</h2>
+      <p class="a4-sub">183 × 68 cm, 5 mm d'épaisseur, en beige, blanc ou bleu menthe. Assez long pour s'allonger dessus de tout son long.</p>
       <div class="a4-buy" data-coul>
         <b class="a4-px">{_TP}&nbsp;€</b>
         <div class="a4-sws" role="group" aria-label="Couleur du tapis">{_sw('h')}</div>
@@ -1365,7 +1374,7 @@ LUXE=f'''<section class="hero lx-h a4-h" aria-label="Accueil">
       <p class="a4-rs"><span>Livraison suivie</span><span>Retours 30 jours</span><span>Garantie légale 2 ans</span></p>
     </div>
     <div class="a4-trio" aria-label="Le tapis, les bandes et le petit ballon">
-      <img class="a4-t1" src="{A}vaure-piece-tapis-beige.webp" alt="Le tapis VAURE roulé" data-tapis fetchpriority="high">
+      <img class="a4-t1" src="{A}vaure-piece-tapis-beige.webp" alt="Le tapis VAURE roulé" data-tapis loading="lazy">
       <img class="a4-t2" src="{A}{_P['bandes']['ph']}" alt="Les trois bandes">
       <img class="a4-t3" src="{A}{_P['ballon']['ph']}" alt="Le petit ballon">
     </div>

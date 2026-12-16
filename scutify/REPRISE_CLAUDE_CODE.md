@@ -1706,3 +1706,7 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - « Sur un an » : choix 1, 2 ou 3 séances par semaine → coût studio (n × 52 × 30 €) face au kit 580 € une fois, barres animées. Mention honnête : un tapis ne remplace pas un professeur.
 - Piège évité : la classe .st était déjà prise par le sous-total du panier (le texte « 0 € » s'y écrivait) → barres en .b-st / .b-kt.
 - Même jour, « Rend ça chic et lux » : le bloc devient « Le prix d'une séance », façon carte de prix : studio 25 à 35 € / chez vous 0 € sur traits fins, les 3 offres en colonnes avec « soit trois / six / dix-neuf séances » en lettres (gen.py : _LET), choix « une deux trois » en italique au lieu de boutons, une seule phrase pour l'année, deux traits fins à la place des grosses barres.
+
+## Ouverture sans produit (16/12/2026)
+- Demande : « faut pas mettre de produit sur la première page ». L'ouverture n'a plus ni prix, ni couleurs, ni panier, ni photos de pièces : photo dos-etire (à droite sur ordinateur, fondue dans le fond bleu-noir par un masque ; plein cadre sur téléphone), « Le studio. Chez vous. », une phrase, bouton « Découvrir » qui descend vers #le-tapis.
+- Le bloc tapis (prix, couleurs, ajout au panier, trio tapis/bandes/ballon) devient la 2e partie, sur fond blanc, titre « Le tapis ».
