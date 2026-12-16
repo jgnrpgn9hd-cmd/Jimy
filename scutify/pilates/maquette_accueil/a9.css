@@ -1,0 +1,66 @@
+/* a9 : accueil sombre et chic, même suite de blocs que la référence */
+.home{--a7-ink:#F2F6F7;--a7-doux:rgba(236,243,244,.58);--a9-fond:#07090A;--a9-carte:#0E1517;--a9-ligne:rgba(255,255,255,.1);background:var(--a9-fond)!important;color:#F2F6F7}
+.home main,.home .a7-int,.home .a7-ph,.home .a8-pr,.home .a7-of{background:transparent}
+/* en-tête : verre sombre */
+.home .hd.fx{background:rgba(7,9,10,.62)!important;color:#F2F6F7!important;--logoE:#BFDCDF!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!important}
+.home .hd.fx .ic{color:#F2F6F7!important}
+.home .hd.fx a,.home .hd.fx .nav a{color:#F2F6F7}
+/* 1. ciel de nuit */
+.hero.lx-h.a7-h{background:radial-gradient(70% 60% at 50% 12%,#2B6577 0,rgba(43,101,119,0) 70%),linear-gradient(180deg,#163F49 0%,#0F2E36 38%,#0A1A1F 72%,#07090A 100%)!important}
+.a7-ciel i{background:radial-gradient(closest-side,rgba(191,220,223,.16),rgba(191,220,223,0))}
+.a7-hf img{box-shadow:0 50px 100px rgba(0,0,0,.55)}
+.a7-vitre{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.22)}
+.a7-hd>p{color:rgba(255,255,255,.75)!important}
+.a7-gl{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.35)}
+.a7-mes{background:rgba(255,255,255,.06)!important}
+.a7-pill{color:#F2F6F7;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.a7-pt{border-color:rgba(255,255,255,.2);border-top-color:#fff}
+.a8-hb{background:#F2F6F7!important;color:#07090A!important}
+/* boutons sur fond sombre */
+.home .a7-btn.n{background:#F2F6F7;color:#07090A}.home .a7-btn.n:hover{background:#BFDCDF}
+.home .a7-btn{background:#F2F6F7;color:#07090A}
+.home .a7-btn.ok{background:#BFDCDF!important;color:#07090A!important}
+/* 2. cartes */
+.a7-int h2,.a7-of h2,.a7-nuit>h2,.a8-hd h2,.a8-cs h2{color:#F2F6F7!important}
+.a7-c{background:var(--a9-carte);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+/* 3. phrase + chiffres */
+.a7-ph>p{color:#F2F6F7}
+.a7-ph>p span{color:rgba(242,246,247,.38)}
+.a7-ph>p a{text-decoration-color:rgba(242,246,247,.35)}
+.a7-fig b{color:#F2F6F7;border-bottom-color:var(--a9-ligne)}
+.a7-fig span{color:#F2F6F7}
+.a7-fig small{color:var(--a7-doux)}
+/* 4. bande prix d'une séance */
+.a7-bd{border:1px solid rgba(255,255,255,.06)}
+/* 5. nos pièces : vitrines claires sur fond noir */
+.a8-hd p{color:var(--a7-doux)}
+.a8-nav button{background:transparent;border-color:rgba(255,255,255,.2)}
+.a8-nav svg{stroke:#F2F6F7}
+.a8-nav button:hover{background:#F2F6F7;border-color:#F2F6F7}.a8-nav button:hover svg{stroke:#07090A}
+.a8-pim{background:radial-gradient(120% 90% at 50% 30%,#fff 0,#E6EEF0 70%,#D5E2E5 100%)}
+.a8-pt h3 a,.home .a8-pt h3 a{color:#F2F6F7}
+.a8-pt p{color:var(--a7-doux)}
+.a8-pts i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.a8-pb{border-top-color:var(--a9-ligne)}
+.a8-pb b{color:#F2F6F7}
+.a8-ad{border-color:rgba(255,255,255,.35);color:#F2F6F7}
+.a8-ad:hover,.a8-ad.ok{background:#F2F6F7;color:#07090A;border-color:#F2F6F7}
+.a8-tout{color:#F2F6F7}
+/* 6. offres */
+.a7-og article{background:var(--a9-carte);border-color:var(--a9-ligne);color:#F2F6F7}
+.a7-og article h3,.a7-ol h3{color:#F2F6F7!important}
+.a7-og article.mid{background:linear-gradient(170deg,#2B6577 0%,#174E5C 45%,#0F2E36 100%);box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.a7-og .a4-t1{mix-blend-mode:normal;width:78%;border-radius:18px!important;background:#E6EEF0!important;padding:6%}
+.a7-og .a4-cn{color:var(--a7-doux)}
+.a7-ol{background:transparent;border:1px solid var(--a9-ligne)}
+.a7-ol li{color:rgba(242,246,247,.85);border-top-color:var(--a9-ligne)}
+.a7-ol li:before{background-color:#2B6577}
+.a7-ol .a7-lk{color:#F2F6F7}
+/* 7. maison + photos */
+.a8-xp{background:radial-gradient(70% 90% at 28% 45%,#1E4F5D 0,#10303A 45%,#0A1417 100%);border:1px solid rgba(255,255,255,.06)}
+.a8-im{background:#0B0F10;border:1px solid rgba(255,255,255,.05)}
+.a8-im figure{box-shadow:0 30px 60px rgba(0,0,0,.45)}
+/* 8. avis + questions */
+.a7-nuit{background:linear-gradient(180deg,#0B1316 0%,#0F2E36 55%,#0A1A1F 100%)!important;border:1px solid rgba(255,255,255,.05);border-bottom:0}
+/* 9. pied */
+.home .ft{background:#0A1A1F!important;border:1px solid rgba(255,255,255,.05);border-top:0}

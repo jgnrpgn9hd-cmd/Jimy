@@ -1681,11 +1681,14 @@ _A8COUL=f'''<section class="a8-co" aria-labelledby="a8-co-t">
 '''
 _x=LUXE.index('<section class="a7-eq"'); _y=LUXE.index('</section>',_x)+len('</section>')
 LUXE=LUXE[:_x]+_A8PROD+LUXE[_y:]
-_x=LUXE.index('<section class="a7-nuit"'); LUXE=LUXE[:_x]+_A8IM+_A8COUL+'\n'+LUXE[_x:]
+_x=LUXE.index('<section class="a7-nuit"'); LUXE=LUXE[:_x]+_A8IM+'\n'+LUXE[_x:]
+# a9 : la maison passe après les offres (ordre de la référence) ; « Les couleurs » retiré de l'accueil (les pastilles restent sur les cartes)
+_x=LUXE.index('<section class="a8-xp"'); _y=LUXE.index('</section>',_x)+len('</section>'); _XP=LUXE[_x:_y]; LUXE=LUXE[:_x]+LUXE[_y:]
+_x=LUXE.index('<section class="a8-im"'); LUXE=LUXE[:_x]+_XP+'\n'+LUXE[_x:]
 LUXE=LUXE.replace("à l'heure qui vous va.</p>","à l'heure qui vous va.</p>\n      <a class=\"a7-btn a8-hb\" href=\"collection.html\">Voir la collection</a>",1)
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
-s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+open('a5.css').read()+open('a7.css').read()+open('a8.css').read()+'</style>\n</head>',1)
+s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+open('a5.css').read()+open('a7.css').read()+open('a8.css').read()+open('a9.css').read()+'</style>\n</head>',1)
 s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+open('a4.js').read()+open('a5.js').read()+open('a7.js').read()+open('a8.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')

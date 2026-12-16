@@ -1798,3 +1798,10 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - « Le geste, lentement » : 2e rangée de photos (silhouettes en gris, bracelets crème aux poignets, ballon entre les jambes avec bracelets aux chevilles).
 - Assets : vaure-photo-studio-reformers, -reformer-detail, -silhouettes-gris, -bracelets-poignets, -ballon-chevilles.
 - À vérifier par la fondatrice : les bracelets crème des photos doivent être les nôtres (sinon la cliente s'attend à recevoir ceux-là).
+
+## 16/12 — Accueil a9 : « plus comme ça et sombre chic » (référence Aiheal)
+- Tout l'accueil passe en sombre : fond #07090A, ciel de nuit au héros (#163F49 → noir), cartes #0E1517, lignes fines blanches à 10 %, boutons clairs, en-tête en verre sombre. Fichier a9.css (chargé après a8.css).
+- Ordre des blocs calé sur la référence : héros, cartes, phrase + chiffres, prix d'une séance (anneau), Nos pièces (rangée de cartes), offres, Le Pilates à la maison, photos, avis + questions, pied avec le grand nom.
+- « Les couleurs » retiré de l'accueil (les pastilles de coloris restent sur chaque carte produit). Le code _A8COUL reste dans gen.py si besoin.
+- Produits sur vitrines claires arrondies (les photos détourées ont un fond blanc).
+- Tests : allp [], lnk 27 liens 0 mort, a4t, ajout direct, FAQ OK.
