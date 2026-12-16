@@ -133,3 +133,18 @@
  .home .ft{margin:0 8px}
 }
 @media (prefers-reduced-motion:reduce){.a3-obj,.a3-sky:after{animation:none}.a3-ph{transition:none}.a3-big .wd{color:inherit}}
+
+/* a3.1 : ciel jusqu'en bas, menu en capsule de verre, cartes plus serrées */
+.a3-sky{background:radial-gradient(140% 95% at 50% 0,#5B8C95 0,#7FA8AF 30%,#AFCACE 55%,#D8E6E8 76%,#F4F8F8 90%,#fff 100%)}
+.a3-h .a3-pill{bottom:15%}
+.a3-gl p{color:#4E666C}
+.home .hd:not(.fx) .w{margin-top:14px;height:62px;padding:0 26px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);max-width:calc(1360px - 48px)}
+.a3-how article{min-height:360px}
+.a3-how img{width:56%}
+.a3-kb{left:auto;top:auto;right:6%;bottom:8%}
+@media (max-width:900px){
+ .home .hd:not(.fx) .w{margin:10px 10px 0;height:56px;padding:0 18px}
+ .a3-h .a3-pill{bottom:26px}
+ .a3-how article{min-height:300px}
+}
+.a3-h .a3-gl p{color:#3E5A61;font-weight:400}

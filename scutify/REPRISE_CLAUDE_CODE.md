@@ -1678,3 +1678,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 
 ## Grande phrase : mots-liens à la place des petites images (16/12/2026)
 - L'utilisateur trouvait bizarres les images dans le texte. « tapis » et « anneau » sont maintenant en bleu clair, en italique, soulignés finement, et mènent aux fiches (produit-tapis.html, produit-anneau.html). Le soulignement s'efface au survol.
+
+## Accueil a3.1 (16/12/2026)
+- Ciel de l'ouverture prolongé jusqu'en bas (plus de bande blanche vide), bouton remonté.
+- Menu de l'accueil dans une capsule de verre arrondie tant qu'on est en haut (comme le modèle), il redevient la barre blanche en défilant.
+- Petite ligne de la carte de prix lisible ; cartes « Comment ça se passe » moins hautes ; pastille « 9 pièces » du kit déplacée en bas à droite.
