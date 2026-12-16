@@ -1788,3 +1788,7 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - Fichiers a8.css / a8.js, bloc « accueil a8 » dans gen.py (avant l'injection de LUXE).
 - Les 6 photos d'ambiance envoyées (format Pinterest) NE sont PAS mises sur le site : droits inconnus, une semble générée par IA, et deux montrent les produits d'autres marques. Servent seulement de référence d'ambiance.
 - Tests : allp [], lnk 27 liens 0 mort, a4t, cmd, ajout direct cercle, FAQ OK.
+
+## 16/12 — Photos d'ambiance de la fondatrice (droits confirmés par elle)
+- Ajoutées : vaure-photo-contrejour-genou (bloc « Le Pilates, à la maison », remplace la photo allongée en blanc), vaure-photo-cambre-nuit, vaure-photo-contrejour-jambe, vaure-photo-poids-lumiere (nouvelle section noire « Le geste, lentement », 3 photos décalées, mouvement au défilement à des vitesses différentes).
+- Pas utilisées : le reformer (VAURE n'en vend pas), les deux silhouettes grises (aspect IA), la photo au tapis avec logo et celle des bracelets (produits d'une autre marque).

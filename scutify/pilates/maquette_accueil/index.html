@@ -478,6 +478,8 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -707,6 +709,10 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
 
 
 
@@ -2962,6 +2968,24 @@ body.home{background:#fff}
 .a8-xt dl>div,.a8-xt dl>div:last-child{border-color:rgba(255,255,255,.16)}
 .a8-xt .a7-btn.n{background:#fff;color:#0A0B0C}.a8-xt .a7-btn.n:hover{background:#BFDCDF}
 @media (max-width:900px){.a8-xp{margin:0 8px 60px;padding:16px 16px 40px}.a8-xf{margin:0}}
+/* a8.2 : photos en grand, fond noir */
+.a8-im{margin:0 12px clamp(60px,7vw,100px);border-radius:28px;background:#0A0B0C;color:#fff;padding:clamp(70px,8vw,120px) clamp(20px,4vw,64px) clamp(90px,10vw,150px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);align-items:start;overflow:hidden}
+.a8-it{grid-column:1/6;grid-row:1;align-self:end;padding-bottom:clamp(20px,3vw,50px)}
+.a8-it h2{font:300 clamp(34px,3.4vw,52px)/1.08 'Jost',sans-serif;letter-spacing:-.03em;margin:0 0 18px;color:#fff}
+.a8-it p{font:300 14.5px/1.6 'Jost',sans-serif;color:rgba(255,255,255,.62);margin:0;max-width:24em}
+.a8-im figure{margin:0;border-radius:22px;overflow:hidden;background:#111}
+.a8-im img{width:100%;height:116%!important;object-fit:cover;transform:translateY(var(--y,0));will-change:transform}
+.a8-i1{grid-column:7/13;grid-row:1/3;height:clamp(520px,50vw,760px)}
+.a8-i2{grid-column:2/7;grid-row:2/4;height:clamp(460px,44vw,680px);margin-top:clamp(20px,4vw,60px)!important}
+.a8-i3{grid-column:8/12;grid-row:3/5;height:clamp(380px,34vw,540px);margin-top:clamp(40px,6vw,100px)!important}
+@media (max-width:900px){
+ .a8-im{margin:0 8px 60px;padding:60px 16px 70px;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+ .a8-it{grid-column:1/-1;grid-row:auto;padding:0 4px 20px}
+ .a8-i1{grid-column:1/-1;grid-row:auto;height:118vw}
+ .a8-i2{grid-column:1/5;grid-row:auto;height:96vw;margin-top:0!important}
+ .a8-i3{grid-column:3/7;grid-row:auto;height:84vw;margin-top:-30vw!important;position:relative;box-shadow:0 0 0 6px #0A0B0C}
+}
+@media (prefers-reduced-motion:reduce){.a8-im img{transform:none}}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -3243,7 +3267,7 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
 </section>
 
 <section class="a8-xp" aria-labelledby="a8-xp-t">
-  <figure class="a8-xf lx-r"><img data-a8px src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></figure>
+  <figure class="a8-xf lx-r"><img data-a8px src="../shopify/assets/vaure-photo-contrejour-genou.webp" alt="Femme à genoux, un bras tendu vers le haut, à contre-jour sur fond bleu" loading="lazy"></figure>
   <div class="a8-xt">
     <h2 id="a8-xp-t" class="lx-r">Le Pilates,<br>à la maison</h2>
     <dl>
@@ -3272,6 +3296,12 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
   </div>
 </section>
 
+<section class="a8-im" aria-labelledby="a8-im-t">
+  <div class="a8-it"><h2 id="a8-im-t" class="lx-r">Le geste, lentement</h2><p class="lx-r">En Pilates, on bouge doucement et avec précision. Le matériel suit le geste.</p></div>
+  <figure class="a8-i1 lx-r"><img data-a8py=".10" src="../shopify/assets/vaure-photo-cambre-nuit.webp" alt="Femme cambrée, les bras au-dessus de la tête, dans la pénombre" loading="lazy"></figure>
+  <figure class="a8-i2 lx-r" style="--d:.08s"><img data-a8py=".18" src="../shopify/assets/vaure-photo-contrejour-jambe.webp" alt="Femme en équilibre, une jambe tenue en l'air, à contre-jour sur fond bleu" loading="lazy"></figure>
+  <figure class="a8-i3 lx-r" style="--d:.16s"><img data-a8py=".06" src="../shopify/assets/vaure-photo-poids-lumiere.webp" alt="Femme à genoux, un poids dans chaque main, dans un rayon de lumière" loading="lazy"></figure>
+</section>
 <section class="a8-co" aria-labelledby="a8-co-t">
   <div class="a8-cs"><h2 id="a8-co-t">Les couleurs</h2><div class="a8-cr"><a class="a8-cl" style="--bg:#DCEAEC" href="produit-tapisepais.html"><img src="../shopify/assets/vaure-piece-tapisepais-marine.webp" alt="Le tapis épais, coloris Bleu profond" loading="lazy"><span><b>Le tapis épais</b><i>Bleu profond</i></span></a><a class="a8-cl" style="--bg:#BFDCDF" href="produit-tapis.html"><img src="../shopify/assets/vaure-piece-tapis-menthe.webp" alt="Le tapis, coloris Bleu menthe" loading="lazy"><span><b>Le tapis</b><i>Bleu menthe</i></span></a><a class="a8-cl" style="--bg:#CFE3E6" href="produit-rouleau.html"><img src="../shopify/assets/vaure-piece-rouleau-noir.webp" alt="Le rouleau, coloris Noir" loading="lazy"><span><b>Le rouleau</b><i>Noir</i></span></a><a class="a8-cl" style="--bg:#BFDCDF" href="produit-anneau.html"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau, coloris Gris-vert" loading="lazy"><span><b>L'anneau</b><i>Gris-vert</i></span></a><a class="a8-cl" style="--bg:#E4EFF0" href="produit-tapisepais.html"><img src="../shopify/assets/vaure-piece-tapisepais-brume.webp" alt="Le tapis épais, coloris Bleu brume" loading="lazy"><span><b>Le tapis épais</b><i>Bleu brume</i></span></a><a class="a8-cl" style="--bg:#EEF3F4" href="produit-barre.html"><img src="../shopify/assets/vaure-piece-barre-15kg-noir.webp" alt="La barre ondulée, coloris Noir" loading="lazy"><span><b>La barre ondulée</b><i>Noir</i></span></a></div></div>
 </section>
@@ -3292,6 +3322,7 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
   
   
   
@@ -3693,6 +3724,9 @@ function mesure(){if(!co)return;if(!big.matches||RM){co.style.removeProperty('--
  var l=Math.max(0,cr.scrollWidth-innerWidth+40);co.style.setProperty('--a8l',l+'px')}
 function tic(){if(px&&!RM){var r=px.parentNode.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;px.style.setProperty('--y',(-8+p*-8).toFixed(2)+'%')}
  if(co&&big.matches&&!RM){var r2=co.getBoundingClientRect(),tot=co.offsetHeight-innerHeight,p2=Math.min(1,Math.max(0,-r2.top/tot));cr.style.setProperty('--x',(-p2*(cr.scrollWidth-innerWidth+40)).toFixed(1)+'px')}}
+var pys=[].slice.call(D.querySelectorAll('[data-a8py]'));
+function tic2(){if(RM)return;pys.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.setProperty('--y',(-7+p*-(+im.dataset.a8py)*60).toFixed(2)+'%')})}
+var _t=tic;tic=function(){_t();tic2()};
 var f=0;addEventListener('scroll',function(){if(!f){f=1;requestAnimationFrame(function(){f=0;tic()})}},{passive:true});
 addEventListener('resize',function(){mesure();tic()});addEventListener('load',function(){mesure();tic()});mesure();tic();
 /* FAQ : ouverture et fermeture en douceur */

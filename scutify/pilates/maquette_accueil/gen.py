@@ -1650,7 +1650,7 @@ _A8PROD=f'''<section class="a8-pr" aria-labelledby="a8-pr-t">
 </section>
 
 <section class="a8-xp" aria-labelledby="a8-xp-t">
-  <figure class="a8-xf lx-r"><img data-a8px src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></figure>
+  <figure class="a8-xf lx-r"><img data-a8px src="{A}vaure-photo-contrejour-genou.webp" alt="Femme à genoux, un bras tendu vers le haut, à contre-jour sur fond bleu" loading="lazy"></figure>
   <div class="a8-xt">
     <h2 id="a8-xp-t" class="lx-r">Le Pilates,<br>à la maison</h2>
     <dl>
@@ -1663,13 +1663,20 @@ _A8PROD=f'''<section class="a8-pr" aria-labelledby="a8-pr-t">
   </div>
 </section>
 '''
+_A8IM=f'''<section class="a8-im" aria-labelledby="a8-im-t">
+  <div class="a8-it"><h2 id="a8-im-t" class="lx-r">Le geste, lentement</h2><p class="lx-r">En Pilates, on bouge doucement et avec précision. Le matériel suit le geste.</p></div>
+  <figure class="a8-i1 lx-r"><img data-a8py=".10" src="{A}vaure-photo-cambre-nuit.webp" alt="Femme cambrée, les bras au-dessus de la tête, dans la pénombre" loading="lazy"></figure>
+  <figure class="a8-i2 lx-r" style="--d:.08s"><img data-a8py=".18" src="{A}vaure-photo-contrejour-jambe.webp" alt="Femme en équilibre, une jambe tenue en l'air, à contre-jour sur fond bleu" loading="lazy"></figure>
+  <figure class="a8-i3 lx-r" style="--d:.16s"><img data-a8py=".06" src="{A}vaure-photo-poids-lumiere.webp" alt="Femme à genoux, un poids dans chaque main, dans un rayon de lumière" loading="lazy"></figure>
+</section>
+'''
 _A8COUL=f'''<section class="a8-co" aria-labelledby="a8-co-t">
   <div class="a8-cs"><h2 id="a8-co-t">Les couleurs</h2><div class="a8-cr">{_coul8}</div></div>
 </section>
 '''
 _x=LUXE.index('<section class="a7-eq"'); _y=LUXE.index('</section>',_x)+len('</section>')
 LUXE=LUXE[:_x]+_A8PROD+LUXE[_y:]
-_x=LUXE.index('<section class="a7-nuit"'); LUXE=LUXE[:_x]+_A8COUL+'\n'+LUXE[_x:]
+_x=LUXE.index('<section class="a7-nuit"'); LUXE=LUXE[:_x]+_A8IM+_A8COUL+'\n'+LUXE[_x:]
 LUXE=LUXE.replace("à l'heure qui vous va.</p>","à l'heure qui vous va.</p>\n      <a class=\"a7-btn a8-hb\" href=\"collection.html\">Voir la collection</a>",1)
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
