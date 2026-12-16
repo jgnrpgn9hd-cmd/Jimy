@@ -1759,3 +1759,10 @@ La cliente n'aimait pas a5 (« trop vide, trop blanc », « l'enchaînement des 
 6. « Pour commencer » : le tapis, l'essentiel (mis en avant), « Dans chaque commande ».
 7. Bloc sombre : « Vos avis » (texte honnête, aucun faux avis), « Vos questions », puis le pied avec le grand VAURE.
 Tests passés : lnk, allp, dbg, a4t, cmd. cmp.js n'a plus d'objet (sélecteur de séances retiré de l'accueil).
+
+## 16/12 : a7.1, encore plus près de la référence (« idem dans le même sens »)
+- Titres de l'accueil en Jost fin (comme la référence), Instrument Serif gardé ailleurs.
+- Pied de page : le grand nom VAURE passe au-dessus des liens et se répète, estompé, à gauche et à droite (copies ajoutées par a7.js).
+- Essai d'une photo fondue dans le ciel abandonné (tache sombre) : retour à l'arche.
+Ordre des blocs identique à la référence : ciel, titre + cartes, phrase deux tons, chiffres, bandeau, cartes, offres, bloc sombre avis + questions, grand nom, pied.
+Tests passés : lnk, allp, a4t.

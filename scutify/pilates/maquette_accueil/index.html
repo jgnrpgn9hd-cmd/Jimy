@@ -456,6 +456,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -685,6 +689,14 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
 
 
 
@@ -2801,6 +2813,20 @@ body.home{background:#fff}
 @media (max-width:900px){.a7-hd>p{color:#0F2E36}.a7-mes{background:rgba(255,255,255,.22)}}
 .a7-fig b em{font-style:normal}
 .a7-ph>p.a7-src{max-width:none;margin:40px 0 0;font:300 11.5px/1.5 'Jost',sans-serif;color:#8A989B;text-align:left}
+/* a7.1 : plus près de la référence : titres en Jost fin, objet qui flotte dans le ciel, grand nom répété au pied */
+.hero.lx-h.a7-h h1{font:300 clamp(38px,3.6vw,58px)/1.12 'Jost',sans-serif;letter-spacing:-.025em}
+.a7-int h2,.a7-eq h2,.a7-of h2,.a7-nuit>h2{font:400 clamp(28px,2.6vw,40px)/1.2 'Jost',sans-serif;letter-spacing:-.02em}
+.a7-ph>p{font:400 clamp(22px,2vw,30px)/1.35 'Jost',sans-serif;letter-spacing:-.015em}
+.a7-ph>p a{color:inherit;text-decoration-color:rgba(10,11,12,.35)}
+.a7-bd h2{font:300 clamp(36px,3.6vw,56px)/1.08 'Jost',sans-serif;letter-spacing:-.025em}
+.a7-av p{font:300 clamp(19px,1.6vw,24px)/1.45 'Jost',sans-serif}
+.a7-fq h2{font-weight:300}
+.a7-vitre{left:-12%;right:-12%;top:64%;height:17%}
+.home .ft .w{display:flex;flex-direction:column}
+.home .ft .geant{order:-1;margin:0 0 70px calc(50% - 50vw);gap:3vw;justify-content:center}
+.home .ft .geant svg{flex:0 0 62vw;width:62vw;opacity:1!important;display:block}
+.home .ft .geant svg.f{opacity:.14!important}
+@media (max-width:900px){.home .ft .geant{margin-bottom:40px}.home .ft .geant svg{flex-basis:80vw;width:80vw}}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -3255,6 +3281,8 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
   
   
   
+  
+  
   <div class="geant" aria-hidden="true"><svg aria-hidden="true" viewBox="-2 0 417.2 100"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="#5FB3B8"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><!--/geant-->
   <div class="bas"><span>© 2026 VAURE</span><span class="lgl"><a href="mentions.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a></span></div>
 </div></footer>
@@ -3481,6 +3509,8 @@ else if(rd)rd.classList.add('in');
 var h=D.querySelector('.a7-h'),f=D.querySelector('.a7-hf');
 if(f&&!RM&&matchMedia('(hover:hover)').matches){h.addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;f.style.transform='translate('+(x*-14).toFixed(1)+'px,'+(y*-10).toFixed(1)+'px)';f.querySelector('.a7-vitre').style.transform='translate('+(x*26).toFixed(1)+'px,'+(y*16).toFixed(1)+'px)'})}
 })();
+(function(){var g=document.querySelector('.home .ft .geant');if(!g||g.dataset.r)return;g.dataset.r=1;var s=g.querySelector('svg');if(!s)return;
+var a=s.cloneNode(true),b=s.cloneNode(true);a.classList.add('f');b.classList.add('f');g.insertBefore(a,s);g.appendChild(b)})();
 </script>
 <script id="transjs">(function(){var R=matchMedia('(prefers-reduced-motion:reduce)').matches;if(R)return;
 addEventListener('pageshow',function(){document.body.classList.remove('vh-out')});

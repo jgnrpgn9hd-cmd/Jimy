@@ -153,3 +153,17 @@
 @media (max-width:900px){.a7-hd>p{color:#0F2E36}.a7-mes{background:rgba(255,255,255,.22)}}
 .a7-fig b em{font-style:normal}
 .a7-ph>p.a7-src{max-width:none;margin:40px 0 0;font:300 11.5px/1.5 'Jost',sans-serif;color:#8A989B;text-align:left}
+/* a7.1 : plus près de la référence : titres en Jost fin, objet qui flotte dans le ciel, grand nom répété au pied */
+.hero.lx-h.a7-h h1{font:300 clamp(38px,3.6vw,58px)/1.12 'Jost',sans-serif;letter-spacing:-.025em}
+.a7-int h2,.a7-eq h2,.a7-of h2,.a7-nuit>h2{font:400 clamp(28px,2.6vw,40px)/1.2 'Jost',sans-serif;letter-spacing:-.02em}
+.a7-ph>p{font:400 clamp(22px,2vw,30px)/1.35 'Jost',sans-serif;letter-spacing:-.015em}
+.a7-ph>p a{color:inherit;text-decoration-color:rgba(10,11,12,.35)}
+.a7-bd h2{font:300 clamp(36px,3.6vw,56px)/1.08 'Jost',sans-serif;letter-spacing:-.025em}
+.a7-av p{font:300 clamp(19px,1.6vw,24px)/1.45 'Jost',sans-serif}
+.a7-fq h2{font-weight:300}
+.a7-vitre{left:-12%;right:-12%;top:64%;height:17%}
+.home .ft .w{display:flex;flex-direction:column}
+.home .ft .geant{order:-1;margin:0 0 70px calc(50% - 50vw);gap:3vw;justify-content:center}
+.home .ft .geant svg{flex:0 0 62vw;width:62vw;opacity:1!important;display:block}
+.home .ft .geant svg.f{opacity:.14!important}
+@media (max-width:900px){.home .ft .geant{margin-bottom:40px}.home .ft .geant svg{flex-basis:80vw;width:80vw}}

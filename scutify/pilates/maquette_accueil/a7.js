@@ -12,3 +12,5 @@ else if(rd)rd.classList.add('in');
 var h=D.querySelector('.a7-h'),f=D.querySelector('.a7-hf');
 if(f&&!RM&&matchMedia('(hover:hover)').matches){h.addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;f.style.transform='translate('+(x*-14).toFixed(1)+'px,'+(y*-10).toFixed(1)+'px)';f.querySelector('.a7-vitre').style.transform='translate('+(x*26).toFixed(1)+'px,'+(y*16).toFixed(1)+'px)'})}
 })();
+(function(){var g=document.querySelector('.home .ft .geant');if(!g||g.dataset.r)return;g.dataset.r=1;var s=g.querySelector('svg');if(!s)return;
+var a=s.cloneNode(true),b=s.cloneNode(true);a.classList.add('f');b.classList.add('f');g.insertBefore(a,s);g.appendChild(b)})();
