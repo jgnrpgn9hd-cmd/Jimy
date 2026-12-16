@@ -1647,3 +1647,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Tout le site suit la même règle : coins doux (16 à 22 px) sur photos et cartes, boutons et choix de taille en pilule. Le nom géant du pied de page est remis.
 - Fichier v3.css (accueil) ; trans.css (règles communes). Sauvegarde de la version d'avant dans le bloc-notes de session.
 - Notre histoire : titre « Pourquoi j'ai créé VAURE » (évite le doublon avec l'accueil). Recherche : « Tous les accessoires VAURE » au lieu de « Les 5 ». Panier : suggestions avec les nouvelles cartes.
+
+## Accueil v3.1 (16/12/2026)
+- « Nos produits » : le carrousel à une seule pièce est remplacé par une rangée de 10 cartes (kit + 9 produits) qui défile : photo, nom, mesure, prix, bouton rond. « + » ajoute au panier pour cercle, bandes, brique, ballon ; flèche vers la fiche pour les pièces à taille ou couleur. Flèches de défilement sur ordinateur, glisser au doigt sur iPhone.
+- Étapes resserrées (cadres plus petits, produit plus grand). Lettre d'info dans une carte gris-bleu. Pastilles d'ouverture plus courtes (9 accessoires à l'unité, 30 j pour changer d'avis, 0 abonnement). Bouton d'ouverture sur une ligne sur iPhone.
+- Tests : ajout au panier depuis la rangée (d/m), défilement des flèches, liens (25, aucun mort), pages, variantes.

@@ -1175,6 +1175,20 @@ _n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix'}.g
 _FQ=[q for _,l in FAQ for q in l]
 _FQ=[q for q in _FQ if q[0].startswith(('Comment sont vendus','J\'ai un petit','Je suis débutante','Et si un accessoire'))][:4]
 def _ic(f,alt=''): return f'<span class="v3-in"><img src="{A}{f}" alt="{alt}"></span>'
+def _rc(nom,img,info,prix,href,aj=''):
+    btn=aj or f'<a class="v3-pl" href="{href}" aria-label="Choisir : {nom}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>'
+    return (f'<article class="v3-rc"><a class="v3-ri" href="{href}" tabindex="-1"><img src="{A}{img}" alt="{nom}" loading="lazy"></a>'
+            f'<div class="v3-rt"><div><h3><a href="{href}">{nom}</a></h3><p>{info}</p></div><div class="v3-rp"><b>{prix}</b>{btn}</div></div></article>')
+_RC=[_rc('Le kit pour commencer','vaure-kit-beige.webp','Neuf pièces, beige ou gris-vert',f'{KIT_PRIX}&nbsp;€','produit-kit.html')]
+for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon'):
+    if _h in _P:
+        _p=_P[_h]; _pr=(_p.get('prix_carte',_p['prix']) or '').replace('À partir de','Dès').replace(' ','&nbsp;')
+        _aj=''
+        if not _p.get('coloris') and not _p.get('tailles') and _p.get('prix'):
+            _pv=''.join(ch for ch in _p['prix'] if ch.isdigit())
+            _aj=f'<button class="v3-pl vh-aj" type="button" data-h="{_h}" data-n="{_p["nom"]}" data-p="{_pv}" data-i="{A}{_p["ph"]}" aria-label="Ajouter au panier : {_p["nom"]}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>'
+        _RC.append(_rc(_p['nom'],_p['ph'],_PETIT.get(_h,''),_pr,purl(_p),_aj))
+RAIL=''.join(_RC)
 LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
   <div class="lx-hm"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" fetchpriority="high"></div>
   <div class="lx-ht v3-ht">
@@ -1182,9 +1196,9 @@ LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
   </div>
   <p class="v3-sub lx-ex">Les accessoires des cours de Pilates au sol, choisis un par un pour votre salon.</p>
   <ul class="v3-ch">
-    <li><b>{len(PRODUITS)}</b><span>accessoires, vendus un par un</span></li>
+    <li><b>{len(PRODUITS)}</b><span>accessoires à l'unité</span></li>
     <li><b>30 j</b><span>pour changer d'avis</span></li>
-    <li><b>1</b><span>seul paiement, sans abonnement</span></li>
+    <li><b>0</b><span>abonnement</span></li>
   </ul>
   <a class="v3-dec" href="collection.html">Découvrir la collection<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></i></a>
 </section>
@@ -1207,13 +1221,10 @@ LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
   </div>
 </div></section>
 
-<section class="ac-sel v3-pr2" id="collection" aria-labelledby="ac-sel-t"><div class="lx-w">
-  <div class="ac-hd ac-c lx-r"><h2 id="ac-sel-t">Nos produits</h2><p>Une pièce à la fois, ou le kit complet.</p><a class="ac-pill" href="collection.html">Tout voir</a></div>
-  <div class="ac-car lx-r" role="region" aria-roledescription="carrousel" aria-label="Les produits">{ACSLIDES}
-    <button class="ac-pv" type="button" aria-label="Produit précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="ac-nx" type="button" aria-label="Produit suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <div class="ac-pg" aria-hidden="true"><i></i></div>
-  </div>
+<section class="v3-pr2" id="collection" aria-labelledby="v3-pr-t"><div class="lx-w">
+  <div class="v3-hd lx-r"><div><h2 id="v3-pr-t">Nos produits</h2><p>Une pièce à la fois, ou le kit complet.</p></div>
+    <div class="v3-nav"><button type="button" class="v3-ar" data-r="-1" aria-label="Produits précédents"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="v3-ar" data-r="1" aria-label="Produits suivants"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a class="ac-pill v3-dk" href="collection.html">Tout voir</a></div></div>
+  <div class="v3-rail lx-r" id="v3rail">{RAIL}</div>
 </div></section>
 
 <section class="v3-cm" aria-labelledby="v3-cm-t"><div class="lx-w">
@@ -1240,7 +1251,7 @@ LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
   <p class="v3-av lx-r">Vos avis : la boutique ouvre bientôt. Les avis des clientes qui ont commandé s'afficheront ici, tous, sans modification.</p>
 </div></section>
 
-<section class="lx-nl" aria-labelledby="lx-nl-t"><div class="lx-w">
+<section class="lx-nl v3-nl" aria-labelledby="lx-nl-t"><div class="lx-w">
   <h2 id="lx-nl-t" class="lx-r">Une idée de séance, de temps en temps</h2>
   <p class="lx-r">Des exercices simples à refaire chez vous, et les nouveautés de la collection.</p>
   <form class="lx-r" novalidate><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button type="submit">S'inscrire</button></form>
