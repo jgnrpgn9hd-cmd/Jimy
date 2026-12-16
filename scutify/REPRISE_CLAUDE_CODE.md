@@ -1777,3 +1777,14 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - gen.py : PRODUITS, _ORDRE, INFOS, SERT, mots de recherche, _PETIT ; les listes de handles codées en dur passent par tuple(_ORDRE) ; « Et sept autres pièces » calculé. Le kit reste à neuf pièces, 580 €.
 - Tests : allp [], lnk 27 liens 0 mort, panier tapis épais + rouleau OK, cmd/kit/var/a4t OK.
 - À faire si validé : créer les deux produits en brouillon dans Shopify « Ma boutique ».
+
+## 16/12 — Accueil a8 : brief « refonte premium » avec les couleurs VAURE (bleus + noir)
+- Le brief proposait beige/chocolat : la fondatrice a demandé « avec notre couleur » → palette bleus + noir gardée.
+- Héros : bouton « Voir la collection » (toujours aucun prix ni produit sur le premier écran).
+- « Nos pièces » remplace « Pièce par pièce » : cartes avec photo, nom, description courte, pastilles de coloris, prix, bouton. Les pièces sans option (cercle, bandes, brique, ballon) s'ajoutent directement au panier ; les autres renvoient à la fiche (« Choisir »). Au survol, la photo passe au 2e coloris. Flèches sur ordinateur.
+- « Le Pilates, à la maison » : bloc bleu nuit (ambiance des photos de référence envoyées : contre-jour, bleu profond), photo allongée en blanc (Unsplash) avec léger mouvement au défilement, 4 points vrais.
+- « Les couleurs » : grandes cartes de coloris, défilement horizontal piloté par le scroll sur ordinateur, glissé au doigt sur téléphone.
+- FAQ : ouverture/fermeture animée.
+- Fichiers a8.css / a8.js, bloc « accueil a8 » dans gen.py (avant l'injection de LUXE).
+- Les 6 photos d'ambiance envoyées (format Pinterest) NE sont PAS mises sur le site : droits inconnus, une semble générée par IA, et deux montrent les produits d'autres marques. Servent seulement de référence d'ambiance.
+- Tests : allp [], lnk 27 liens 0 mort, a4t, cmd, ajout direct cercle, FAQ OK.

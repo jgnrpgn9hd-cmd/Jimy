@@ -470,6 +470,14 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -699,6 +707,22 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2857,6 +2881,87 @@ body.home{background:#fff}
 .home .ft .geant svg{flex:0 0 62vw;width:62vw;opacity:1!important;display:block}
 .home .ft .geant svg.f{opacity:.14!important}
 @media (max-width:900px){.home .ft .geant{margin-bottom:40px}.home .ft .geant svg{flex-basis:80vw;width:80vw}}
+/* a8 : cartes produits avec achat, l'expérience, les couleurs en grand */
+.a8-hb{justify-self:start;height:44px;padding:0 24px;background:rgba(255,255,255,.92)}
+.a8-pr{padding:clamp(90px,10vw,140px) 0 clamp(70px,8vw,110px)}
+.a8-hd{display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px 40px;padding:0 clamp(20px,4vw,48px);margin-bottom:clamp(30px,3.4vw,48px)}
+.a8-hd h2{font:300 clamp(28px,2.6vw,40px)/1.2 'Jost',sans-serif;letter-spacing:-.02em;color:var(--a7-ink);margin:0;grid-column:1}
+.a8-hd p{grid-column:1;font:300 14.5px/1.6 'Jost',sans-serif;color:var(--a7-doux);margin:0;max-width:34em}
+.a8-nav{grid-column:2;grid-row:1/3;display:flex;gap:10px}
+.a8-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(10,11,12,.16);background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.a8-nav button:hover{background:var(--a7-ink);border-color:var(--a7-ink)}
+.a8-nav svg{width:18px;height:18px;fill:none;stroke:var(--a7-ink);stroke-width:1.4;transition:stroke .3s}
+.a8-nav button:hover svg{stroke:#fff}
+.a8-nav button[disabled]{opacity:.35;pointer-events:none}
+.a8-pcs{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,23vw,330px);gap:16px;overflow-x:auto;padding:4px clamp(20px,4vw,48px) 18px;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,4vw,48px);scrollbar-width:none;outline:0}
+.a8-pcs::-webkit-scrollbar{display:none}
+.a8-pc{display:flex;flex-direction:column;scroll-snap-align:start;color:var(--a7-ink)}
+.a8-pim{position:relative;display:block;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#fff 0,var(--a7-pale) 70%,#E0ECEE 100%)}
+.a8-pim img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:contain!important;padding:13%;mix-blend-mode:multiply;filter:brightness(1.025);transition:transform 1.2s cubic-bezier(.16,1,.3,1),opacity .7s ease}
+.a8-pim img[src*="-barre-"]{padding:4%}
+.a8-pim .b{opacity:0}
+.a8-pc:hover .a8-pim img{transform:scale(1.05)}
+.a8-pc:hover .a8-pim .b{opacity:1}.a8-pc:hover .a8-pim .a:has(+.b){opacity:0}
+.a8-pt{padding:18px 4px 0;display:flex;flex-direction:column;flex:1}
+.a8-pt h3{font:400 16px/1.3 'Jost',sans-serif;margin:0 0 6px}
+.a8-pt h3 a,.home .a8-pt h3 a{color:var(--a7-ink);text-decoration:none}
+.a8-pt p{font:300 13.5px/1.5 'Jost',sans-serif;color:var(--a7-doux);margin:0 0 12px}
+.a8-pts{display:flex;gap:6px;margin:0 0 14px}
+.a8-pts i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(10,11,12,.12)}
+.a8-pb{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid rgba(10,11,12,.1)}
+.a8-pb b{font:400 15px/1 'Jost',sans-serif}
+.a8-ad{height:38px;padding:0 18px;border-radius:999px;border:1px solid var(--a7-ink);background:transparent;color:var(--a7-ink);font:400 13px/36px 'Jost',sans-serif;cursor:pointer;text-decoration:none;transition:background .3s,color .3s}
+.a8-ad:hover,.a8-ad.ok{background:var(--a7-ink);color:#fff}
+.a8-tout{display:table;margin:clamp(26px,3vw,40px) auto 0;font:400 14px/1 'Jost',sans-serif;color:var(--a7-ink);padding-bottom:6px;border-bottom:1px solid currentColor;text-decoration:none}
+/* l'expérience : photo haute à gauche, texte décalé à droite */
+.a8-xp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,120px);align-items:center;padding:clamp(40px,5vw,80px) clamp(20px,4vw,48px) clamp(100px,11vw,160px)}
+.a8-xf{margin:0;height:clamp(520px,52vw,760px);border-radius:0 160px 24px 24px;overflow:hidden;background:var(--a7-pale)}
+.a8-xf img{width:100%;height:118%!important;object-fit:cover;transform:translateY(var(--y,0));will-change:transform}
+.a8-xt{max-width:520px}
+.a8-xt h2{font:300 clamp(34px,3.4vw,52px)/1.08 'Jost',sans-serif;letter-spacing:-.03em;color:var(--a7-ink);margin:0 0 clamp(30px,3.6vw,50px)}
+.a8-xt dl{margin:0 0 36px}
+.a8-xt dl>div{display:grid;grid-template-columns:minmax(130px,.8fr) 1.4fr;gap:20px;padding:22px 0;border-top:1px solid rgba(10,11,12,.12)}
+.a8-xt dl>div:last-child{border-bottom:1px solid rgba(10,11,12,.12)}
+.a8-xt dt{font:400 15px/1.4 'Jost',sans-serif;color:var(--a7-ink)}
+.a8-xt dd{margin:0;font:300 14.5px/1.6 'Jost',sans-serif;color:var(--a7-doux)}
+/* les couleurs : défilement horizontal piloté par le scroll (ordinateur) */
+.a8-co{position:relative;height:calc(100vh + var(--a8l,2400px))}
+.a8-cs{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,3vw,40px)}
+.a8-cs h2{font:300 clamp(28px,2.6vw,40px)/1.2 'Jost',sans-serif;letter-spacing:-.02em;color:var(--a7-ink);margin:0;padding:0 clamp(20px,4vw,48px)}
+.a8-cr{display:flex;gap:16px;padding:0 clamp(20px,4vw,48px);will-change:transform;transform:translateX(var(--x,0))}
+.a8-cl{position:relative;flex:0 0 auto;width:clamp(300px,34vw,520px);height:min(66vh,640px);border-radius:26px;overflow:hidden;background:var(--bg);text-decoration:none;color:var(--a7-ink)}
+.a8-cl:nth-child(even){width:clamp(260px,26vw,400px);margin-top:6vh;height:min(58vh,560px)}
+.a8-cl.d{color:#fff}
+.a8-cl img{position:absolute;inset:8% 8% 18%;width:84%;height:74%!important;object-fit:contain!important;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.a8-cl img{mix-blend-mode:multiply;filter:brightness(1.025)}
+.a8-cl:hover img{transform:scale(1.04) rotate(-1deg)}
+.a8-cl span{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.a8-cl b{font:400 15px/1.3 'Jost',sans-serif}
+.a8-cl i{font:300 13px/1 'Jost',sans-serif;font-style:normal;opacity:.75}
+/* FAQ : ouverture douce */
+.a7-fl details p{overflow:hidden}
+@media (max-width:900px){
+ .a8-hb{background:var(--a7-ink);color:#fff}
+ .a8-hd{grid-template-columns:1fr}.a8-nav{display:none}
+ .a8-pcs{grid-auto-columns:76vw;gap:12px;padding:4px 20px 14px;scroll-padding:0 20px}
+ .a8-xp{grid-template-columns:1fr;padding:20px 20px 90px;gap:36px}
+ .a8-xf{height:118vw;border-radius:0 90px 22px 22px;margin:0 -4px}
+ .a8-xt dl>div{grid-template-columns:1fr;gap:6px;padding:18px 0}
+ .a8-co{height:auto}
+ .a8-cs{position:static;height:auto;padding:30px 0 80px}
+ .a8-cr{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:0 20px 6px;transform:none;scrollbar-width:none}
+ .a8-cr::-webkit-scrollbar{display:none}
+ .a8-cl,.a8-cl:nth-child(even){width:72vw;height:96vw;margin-top:0;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.a8-xf img{transform:none}.a8-co{height:auto}.a8-cs{position:static;height:auto;padding:60px 0}.a8-cr{overflow-x:auto;transform:none}}
+/* a8.1 : ambiance des photos de référence (contre-jour, bleu nuit) sur le bloc « à la maison » */
+.a8-xp{margin:0 12px clamp(60px,7vw,100px);border-radius:28px;padding:clamp(40px,5vw,80px) clamp(20px,4vw,64px);background:radial-gradient(70% 90% at 28% 45%,#2B6577 0,#163F49 45%,#0A1A1F 100%);color:#fff}
+.a8-xf{position:relative;background:#0A1A1F;box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}
+.a8-xt h2,.a8-xt dt{color:#fff}
+.a8-xt dd{color:rgba(255,255,255,.68)}
+.a8-xt dl>div,.a8-xt dl>div:last-child{border-color:rgba(255,255,255,.16)}
+.a8-xt .a7-btn.n{background:#fff;color:#0A0B0C}.a8-xt .a7-btn.n:hover{background:#BFDCDF}
+@media (max-width:900px){.a8-xp{margin:0 8px 60px;padding:16px 16px 40px}.a8-xf{margin:0}}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -3099,6 +3204,7 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
         <div><span>Une séance chez vous</span><b>0 €</b></div><p class="a7-seg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
       </div>
       <p>Le matériel des cours de Pilates au sol&nbsp;: tapis, cercle, bandes, ballon. Pour pratiquer à la maison, à l'heure qui vous va.</p>
+      <a class="a7-btn a8-hb" href="collection.html">Voir la collection</a>
     </div>
   </div>
   <a class="a7-pill a7-gl" href="#a7-int"><span class="a7-pt" aria-hidden="true"></span>Découvrir</a>
@@ -3129,10 +3235,27 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
   <div class="a7-bt lx-r"><p>En studio, une séance coûte 25 à 35&nbsp;€. Le kit complet coûte 580&nbsp;€, une seule fois. C'est à peu près le prix de dix-neuf séances, avec une séance à 30&nbsp;€.</p><a class="a7-btn" href="produit-kit.html">Voir le kit</a></div>
 </section>
 
-<section class="a7-eq" aria-labelledby="a7-eq-t">
-  <h2 id="a7-eq-t" class="lx-r">Pièce par pièce</h2>
-  <div class="a7-pcs"><a class="a7-pc lx-r" style="--d:0.00s" href="produit-anneau.html"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="" loading="lazy"><span class="a7-pl"><b>L'anneau</b><i>Dès 99 €</i></span></a><a class="a7-pc lx-r" style="--d:0.05s" href="produit-poids.html"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="" loading="lazy"><span class="a7-pl"><b>Les poids</b><i>Dès 49 €</i></span></a><a class="a7-pc lx-r" style="--d:0.10s" href="produit-bracelets.html"><img src="../shopify/assets/vaure-piece-bracelets-blanc.webp" alt="" loading="lazy"><span class="a7-pl"><b>Les bracelets lestés</b><i>59 €</i></span></a><a class="a7-pc lx-r" style="--d:0.15s" href="produit-barre.html"><img src="../shopify/assets/vaure-piece-barre-15kg-grisvert.webp" alt="" loading="lazy"><span class="a7-pl"><b>La barre ondulée</b><i>Dès 159 €</i></span></a><a class="a7-pc lx-r" style="--d:0.20s" href="produit-tapis.html"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="" loading="lazy"><span class="a7-pl"><b>Le tapis</b><i>89 €</i></span></a><a class="a7-pc lx-r" style="--d:0.25s" href="produit-tapisepais.html"><img src="../shopify/assets/vaure-piece-tapisepais-brume.webp" alt="" loading="lazy"><span class="a7-pl"><b>Le tapis épais</b><i>69 €</i></span></a><a class="a7-pc lx-r" style="--d:0.30s" href="produit-rouleau.html"><img src="../shopify/assets/vaure-piece-rouleau-bleu.webp" alt="" loading="lazy"><span class="a7-pl"><b>Le rouleau</b><i>39 €</i></span></a><a class="a7-pc lx-r" style="--d:0.35s" href="produit-cercle.html"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="" loading="lazy"><span class="a7-pl"><b>Le cercle</b><i>39 €</i></span></a><a class="a7-pc lx-r" style="--d:0.40s" href="produit-bandes.html"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="" loading="lazy"><span class="a7-pl"><b>Les 3 bandes</b><i>32 €</i></span></a><a class="a7-pc lx-r" style="--d:0.45s" href="produit-brique.html"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="" loading="lazy"><span class="a7-pl"><b>La brique</b><i>29 €</i></span></a><a class="a7-pc lx-r" style="--d:0.50s" href="produit-ballon.html"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" loading="lazy"><span class="a7-pl"><b>Le petit ballon</b><i>25 €</i></span></a></div>
+<section class="a8-pr" aria-labelledby="a8-pr-t">
+  <div class="a8-hd"><h2 id="a8-pr-t" class="lx-r">Nos pièces</h2><p class="lx-r">Onze accessoires, vendus un par un. Le prix est écrit sur chaque carte.</p>
+    <div class="a8-nav"><button type="button" data-a8n="-1" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-a8n="1" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="a8-pcs" tabindex="0" aria-label="Les accessoires, à faire défiler"><article class="a8-pc lx-r" style="--d:0.00s"><a class="a8-pim" href="produit-anneau.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-anneau-5lb-beige.webp" alt="" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-anneau.html">L'anneau</a></h3><p>5, 8, 10 ou 15 lb, trois coloris</p><div class=a8-pts><i style="background:#B5D3CF" title="Gris-vert"></i><i style="background:#E4DDCB" title="Beige"></i><i style="background:#1d1d1f" title="Noir"></i></div><div class="a8-pb"><b>Dès&nbsp;99&nbsp;€</b><a class="a8-ad" href="produit-anneau.html" aria-label="Choisir : L'anneau">Choisir</a></div></div></article><article class="a8-pc lx-r" style="--d:0.06s"><a class="a8-pim" href="produit-poids.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="Les poids" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-poids-1kg-grisvert.webp" alt="" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-poids.html">Les poids</a></h3><p>La paire, de 1 à 2,5 kg chacun</p><div class=a8-pts><i style="background:#E4DDCB" title="Beige"></i><i style="background:#B5D3CF" title="Gris-vert"></i><i style="background:#1d1d1f" title="Noir"></i></div><div class="a8-pb"><b>Dès&nbsp;49&nbsp;€</b><a class="a8-ad" href="produit-poids.html" aria-label="Choisir : Les poids">Choisir</a></div></div></article><article class="a8-pc lx-r" style="--d:0.12s"><a class="a8-pim" href="produit-bracelets.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-piece-bracelets-blanc.webp" alt="Les bracelets lestés" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-bracelets-thelait.webp" alt="" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-bracelets.html">Les bracelets lestés</a></h3><p>La paire, 450 g chacun</p><div class=a8-pts><i style="background:#EEEAE2" title="Blanc"></i><i style="background:#A89482" title="Thé au lait"></i></div><div class="a8-pb"><b>59&nbsp;€</b><a class="a8-ad" href="produit-bracelets.html" aria-label="Choisir : Les bracelets lestés">Choisir</a></div></div></article><article class="a8-pc lx-r" style="--d:0.18s"><a class="a8-pim" href="produit-barre.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-piece-barre-15kg-grisvert.webp" alt="La barre ondulée" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-barre-15kg-beige.webp" alt="" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-barre.html">La barre ondulée</a></h3><p>15 kg ou 25 kg, trois coloris</p><div class=a8-pts><i style="background:#B5D3CF" title="Gris-vert"></i><i style="background:#E4DDCB" title="Beige"></i><i style="background:#1d1d1f" title="Noir"></i></div><div class="a8-pb"><b>Dès&nbsp;159&nbsp;€</b><a class="a8-ad" href="produit-barre.html" aria-label="Choisir : La barre ondulée">Choisir</a></div></div></article><article class="a8-pc lx-r" style="--d:0.24s"><a class="a8-pim" href="produit-tapis.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="Le tapis" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-tapis-blanc.webp" alt="" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-tapis.html">Le tapis</a></h3><p>183 × 68 cm, 5 mm d'épaisseur</p><div class=a8-pts><i style="background:#EDE4D8" title="Beige"></i><i style="background:#ECECEC" title="Blanc"></i><i style="background:#94C1CB" title="Bleu menthe"></i></div><div class="a8-pb"><b>89&nbsp;€</b><a class="a8-ad" href="produit-tapis.html" aria-label="Choisir : Le tapis">Choisir</a></div></div></article><article class="a8-pc lx-r" style="--d:0.24s"><a class="a8-pim" href="produit-tapisepais.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-piece-tapisepais-brume.webp" alt="Le tapis épais" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-tapisepais-marine.webp" alt="" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-tapisepais.html">Le tapis épais</a></h3><p>183 × 61 cm, 6 ou 8 mm</p><div class=a8-pts><i style="background:#A1BBCB" title="Bleu brume"></i><i style="background:#4E73A4" title="Bleu profond"></i><i style="background:#9C9C9C" title="Gris"></i><i style="background:#474747" title="Noir"></i></div><div class="a8-pb"><b>69&nbsp;€</b><a class="a8-ad" href="produit-tapisepais.html" aria-label="Choisir : Le tapis épais">Choisir</a></div></div></article><article class="a8-pc lx-r" style="--d:0.24s"><a class="a8-pim" href="produit-rouleau.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-piece-rouleau-bleu.webp" alt="Le rouleau" loading="lazy"><img class="b" src="../shopify/assets/vaure-piece-rouleau-noir.webp" alt="" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-rouleau.html">Le rouleau</a></h3><p>30 × 10 cm, mousse EVA</p><div class=a8-pts><i style="background:#83A0BC" title="Bleu"></i><i style="background:#232322" title="Noir"></i><i style="background:#AF9682" title="Taupe"></i></div><div class="a8-pb"><b>39&nbsp;€</b><a class="a8-ad" href="produit-rouleau.html" aria-label="Choisir : Le rouleau">Choisir</a></div></div></article><article class="a8-pc lx-r" style="--d:0.24s"><a class="a8-pim" href="produit-cercle.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Le cercle" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-cercle.html">Le cercle</a></h3><p>38 cm, deux poignées</p><div class="a8-pb"><b>39&nbsp;€</b><button type="button" class="a8-ad" data-a8="cercle" data-n="Le cercle" data-p="39" data-i="../shopify/assets/vaure-photo-piece-cercle.webp">Ajouter</button></div></div></article><article class="a8-pc lx-r" style="--d:0.24s"><a class="a8-pim" href="produit-bandes.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Les 3 bandes" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-bandes.html">Les 3 bandes</a></h3><p>Légère, moyenne, forte</p><div class="a8-pb"><b>32&nbsp;€</b><button type="button" class="a8-ad" data-a8="bandes" data-n="Les 3 bandes" data-p="32" data-i="../shopify/assets/vaure-photo-piece-bandes.webp">Ajouter</button></div></div></article><article class="a8-pc lx-r" style="--d:0.24s"><a class="a8-pim" href="produit-brique.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-photo-piece-brique.webp" alt="La brique" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-brique.html">La brique</a></h3><p>22,8 × 15,2 × 7,2 cm, 180 g</p><div class="a8-pb"><b>29&nbsp;€</b><button type="button" class="a8-ad" data-a8="brique" data-n="La brique" data-p="29" data-i="../shopify/assets/vaure-photo-piece-brique.webp">Ajouter</button></div></div></article><article class="a8-pc lx-r" style="--d:0.24s"><a class="a8-pim" href="produit-ballon.html" tabindex="-1"><img class="a" src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="Le petit ballon" loading="lazy"></a><div class="a8-pt"><h3><a href="produit-ballon.html">Le petit ballon</a></h3><p>25 cm, tube de gonflage inclus</p><div class="a8-pb"><b>25&nbsp;€</b><button type="button" class="a8-ad" data-a8="ballon" data-n="Le petit ballon" data-p="25" data-i="../shopify/assets/vaure-photo-piece-ballon.webp">Ajouter</button></div></div></article></div>
+  <a class="a8-tout lx-r" href="collection.html">Toute la collection</a>
 </section>
+
+<section class="a8-xp" aria-labelledby="a8-xp-t">
+  <figure class="a8-xf lx-r"><img data-a8px src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></figure>
+  <div class="a8-xt">
+    <h2 id="a8-xp-t" class="lx-r">Le Pilates,<br>à la maison</h2>
+    <dl>
+      <div class="lx-r"><dt>À votre heure</dt><dd>Le matin avant le café, ou le soir quand la maison dort. Pas de réservation, pas de trajet.</dd></div>
+      <div class="lx-r" style="--d:.06s"><dt>La place d'un tapis</dt><dd>Un coin du salon suffit. Ensuite, tout se range dans un placard.</dd></div>
+      <div class="lx-r" style="--d:.12s"><dt>Un seul paiement</dt><dd>Vous achetez le matériel une fois. Rien ne se renouvelle chaque mois.</dd></div>
+      <div class="lx-r" style="--d:.18s"><dt>Une vraie personne</dt><dd>Une question sur un exercice ou sur une commande&nbsp;? Quelqu'un de l'équipe vous répond.</dd></div>
+    </dl>
+    <a class="a7-btn n lx-r" href="histoire.html">Notre histoire</a>
+  </div>
+</section>
+
 
 <section class="a7-of" id="collection" aria-labelledby="a7-of-t">
   <h2 id="a7-of-t" class="lx-r">Pour commencer</h2>
@@ -3147,6 +3270,10 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
       <button type="button" class="a7-btn" data-add="ess" data-ess="cercle|Le cercle|39|../shopify/assets/vaure-photo-piece-cercle.webp;bandes|Les 3 bandes|32|../shopify/assets/vaure-photo-piece-bandes.webp;ballon|Le petit ballon|25|../shopify/assets/vaure-photo-piece-ballon.webp">Ajouter les 4 pièces</button></article>
     <div class="a7-ol lx-r" style="--d:.16s"><h3>Dans chaque commande</h3><ul><li>Livraison suivie, en un seul colis</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne répond à vos questions</li></ul><a class="a7-lk" href="produit-kit.html">Ou le kit complet, 580&nbsp;€</a></div>
   </div>
+</section>
+
+<section class="a8-co" aria-labelledby="a8-co-t">
+  <div class="a8-cs"><h2 id="a8-co-t">Les couleurs</h2><div class="a8-cr"><a class="a8-cl" style="--bg:#DCEAEC" href="produit-tapisepais.html"><img src="../shopify/assets/vaure-piece-tapisepais-marine.webp" alt="Le tapis épais, coloris Bleu profond" loading="lazy"><span><b>Le tapis épais</b><i>Bleu profond</i></span></a><a class="a8-cl" style="--bg:#BFDCDF" href="produit-tapis.html"><img src="../shopify/assets/vaure-piece-tapis-menthe.webp" alt="Le tapis, coloris Bleu menthe" loading="lazy"><span><b>Le tapis</b><i>Bleu menthe</i></span></a><a class="a8-cl" style="--bg:#CFE3E6" href="produit-rouleau.html"><img src="../shopify/assets/vaure-piece-rouleau-noir.webp" alt="Le rouleau, coloris Noir" loading="lazy"><span><b>Le rouleau</b><i>Noir</i></span></a><a class="a8-cl" style="--bg:#BFDCDF" href="produit-anneau.html"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau, coloris Gris-vert" loading="lazy"><span><b>L'anneau</b><i>Gris-vert</i></span></a><a class="a8-cl" style="--bg:#E4EFF0" href="produit-tapisepais.html"><img src="../shopify/assets/vaure-piece-tapisepais-brume.webp" alt="Le tapis épais, coloris Bleu brume" loading="lazy"><span><b>Le tapis épais</b><i>Bleu brume</i></span></a><a class="a8-cl" style="--bg:#EEF3F4" href="produit-barre.html"><img src="../shopify/assets/vaure-piece-barre-15kg-noir.webp" alt="La barre ondulée, coloris Noir" loading="lazy"><span><b>La barre ondulée</b><i>Noir</i></span></a></div></div>
 </section>
 
 <section class="a7-nuit" aria-labelledby="a7-av-t">
@@ -3165,6 +3292,10 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
+  
   
   
   
@@ -3545,6 +3676,31 @@ if(f&&!RM&&matchMedia('(hover:hover)').matches){h.addEventListener('mousemove',f
 })();
 (function(){var g=document.querySelector('.home .ft .geant');if(!g||g.dataset.r)return;g.dataset.r=1;var s=g.querySelector('svg');if(!s)return;
 var a=s.cloneNode(true),b=s.cloneNode(true);a.classList.add('f');b.classList.add('f');g.insertBefore(a,s);g.appendChild(b)})();
+(function(){var D=document,R=D.querySelector('.a8-pcs');if(!R)return;
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* flèches du rail produits */
+var nb=D.querySelectorAll('[data-a8n]');
+function etat(){var m=R.scrollWidth-R.clientWidth-4;nb[0].disabled=R.scrollLeft<4;nb[1].disabled=R.scrollLeft>m}
+nb.forEach(function(b){b.addEventListener('click',function(){var c=R.querySelector('.a8-pc');R.scrollBy({left:(+b.dataset.a8n)*(c.offsetWidth+16)*2,behavior:RM?'auto':'smooth'})})});
+R.addEventListener('scroll',etat,{passive:true});etat();
+/* ajout direct des pièces sans option */
+D.addEventListener('click',function(e){var a=e.target.closest('[data-a8]');if(!a||!window.vaureAjout)return;
+ window.vaureAjout({k:a.dataset.a8+'-',n:a.dataset.n,c:'',p:+a.dataset.p,i:a.dataset.i},1);
+ var t=a.textContent;a.classList.add('ok');a.textContent='Ajouté';setTimeout(function(){a.classList.remove('ok');a.textContent=t},1800)});
+/* photo de l'expérience : léger mouvement au défilement ; couleurs : rail horizontal piloté par le scroll */
+var px=D.querySelector('[data-a8px]'),co=D.querySelector('.a8-co'),cr=co&&co.querySelector('.a8-cr'),big=matchMedia('(min-width:901px)');
+function mesure(){if(!co)return;if(!big.matches||RM){co.style.removeProperty('--a8l');return}
+ var l=Math.max(0,cr.scrollWidth-innerWidth+40);co.style.setProperty('--a8l',l+'px')}
+function tic(){if(px&&!RM){var r=px.parentNode.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;px.style.setProperty('--y',(-8+p*-8).toFixed(2)+'%')}
+ if(co&&big.matches&&!RM){var r2=co.getBoundingClientRect(),tot=co.offsetHeight-innerHeight,p2=Math.min(1,Math.max(0,-r2.top/tot));cr.style.setProperty('--x',(-p2*(cr.scrollWidth-innerWidth+40)).toFixed(1)+'px')}}
+var f=0;addEventListener('scroll',function(){if(!f){f=1;requestAnimationFrame(function(){f=0;tic()})}},{passive:true});
+addEventListener('resize',function(){mesure();tic()});addEventListener('load',function(){mesure();tic()});mesure();tic();
+/* FAQ : ouverture et fermeture en douceur */
+if(!RM)D.querySelectorAll('.a7-fl details').forEach(function(d){var s=d.querySelector('summary'),p=d.querySelector('p');
+ s.addEventListener('click',function(e){e.preventDefault();if(d.dataset.an)return;d.dataset.an=1;
+  if(d.open){var h=p.offsetHeight;p.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:380,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=function(){d.open=false;delete d.dataset.an}}
+  else{d.open=true;var h2=p.offsetHeight;p.animate([{height:'0px',opacity:0},{height:h2+'px',opacity:1}],{duration:460,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=function(){delete d.dataset.an}}})});
+})();
 </script>
 <script id="transjs">(function(){var R=matchMedia('(prefers-reduced-motion:reduce)').matches;if(R)return;
 addEventListener('pageshow',function(){document.body.classList.remove('vh-out')});

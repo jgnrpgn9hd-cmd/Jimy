@@ -1617,10 +1617,64 @@ LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
 </section>
 
 '''
+# ---------- accueil a8 (16/12) : brief « refonte premium », couleurs VAURE (bleus + noir) : cartes produits avec achat, l'expérience, les couleurs en grand
+def _a8c(i,p):
+    simple=not p.get('coloris') and not p.get('tailles')
+    pv=''.join(ch for ch in p['prix'] if ch.isdigit())
+    im2=''
+    if p.get('coloris') and len(p['coloris'])>1:
+        _t0=p['tailles'][0][2] if p.get('tailles') else ''
+        _f=[p['img'].format(t=_t0,c=c) for n,h,c in p['coloris']]
+        _x=next((f for f in _f if f!=p['ph']),None)
+        if _x: im2=f'<img class="b" src="{A}{_x}" alt="" loading="lazy">'
+    pts=''.join(f'<i style="background:{h}" title="{n}"></i>' for n,h,c in p.get('coloris',[]))
+    pr=p.get('prix_carte',p['prix']).replace('À partir de','Dès').replace(' ','&nbsp;')
+    btn=(f'<button type="button" class="a8-ad" data-a8="{p["h"]}" data-n="{p["nom"]}" data-p="{pv}" data-i="{A}{p["ph"]}">Ajouter</button>' if simple
+         else f'<a class="a8-ad" href="{purl(p)}" aria-label="Choisir : {p["nom"]}">Choisir</a>')
+    return (f'<article class="a8-pc lx-r" style="--d:{min(i,4)*.06:.2f}s"><a class="a8-pim" href="{purl(p)}" tabindex="-1"><img class="a" src="{A}{p["ph"]}" alt="{p["nom"]}" loading="lazy">{im2}</a>'
+            f'<div class="a8-pt"><h3><a href="{purl(p)}">{p["nom"]}</a></h3><p>{p["d"]}</p>{"<div class=a8-pts>"+pts+"</div>" if pts else ""}'
+            f'<div class="a8-pb"><b>{pr}</b>{btn}</div></div></article>')
+_cartes8=''.join(_a8c(i,p) for i,p in enumerate([p for p in PRODUITS if p['prix']]))
+_COUL8=[('vaure-piece-tapisepais-marine.webp','Le tapis épais','Bleu profond','#DCEAEC','tapisepais'),
+        ('vaure-piece-tapis-menthe.webp','Le tapis','Bleu menthe','#BFDCDF','tapis'),
+        ('vaure-piece-rouleau-noir.webp','Le rouleau','Noir','#CFE3E6','rouleau'),
+        ('vaure-piece-anneau-5lb-grisvert.webp',"L'anneau",'Gris-vert','#BFDCDF','anneau'),
+        ('vaure-piece-tapisepais-brume.webp','Le tapis épais','Bleu brume','#E4EFF0','tapisepais'),
+        ('vaure-piece-barre-15kg-noir.webp','La barre ondulée','Noir','#EEF3F4','barre')]
+_coul8=''.join(f'<a class="a8-cl{" d" if bg.startswith("#0") or bg.startswith("#1") else ""}" style="--bg:{bg}" href="{purl(_P[h])}"><img src="{A}{f}" alt="{n}, coloris {c}" loading="lazy"><span><b>{n}</b><i>{c}</i></span></a>' for f,n,c,bg,h in _COUL8)
+_A8PROD=f'''<section class="a8-pr" aria-labelledby="a8-pr-t">
+  <div class="a8-hd"><h2 id="a8-pr-t" class="lx-r">Nos pièces</h2><p class="lx-r">{_LET(len([p for p in PRODUITS if p["prix"]])).capitalize()} accessoires, vendus un par un. Le prix est écrit sur chaque carte.</p>
+    <div class="a8-nav"><button type="button" data-a8n="-1" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-a8n="1" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="a8-pcs" tabindex="0" aria-label="Les accessoires, à faire défiler">{_cartes8}</div>
+  <a class="a8-tout lx-r" href="collection.html">Toute la collection</a>
+</section>
+
+<section class="a8-xp" aria-labelledby="a8-xp-t">
+  <figure class="a8-xf lx-r"><img data-a8px src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></figure>
+  <div class="a8-xt">
+    <h2 id="a8-xp-t" class="lx-r">Le Pilates,<br>à la maison</h2>
+    <dl>
+      <div class="lx-r"><dt>À votre heure</dt><dd>Le matin avant le café, ou le soir quand la maison dort. Pas de réservation, pas de trajet.</dd></div>
+      <div class="lx-r" style="--d:.06s"><dt>La place d'un tapis</dt><dd>Un coin du salon suffit. Ensuite, tout se range dans un placard.</dd></div>
+      <div class="lx-r" style="--d:.12s"><dt>Un seul paiement</dt><dd>Vous achetez le matériel une fois. Rien ne se renouvelle chaque mois.</dd></div>
+      <div class="lx-r" style="--d:.18s"><dt>Une vraie personne</dt><dd>Une question sur un exercice ou sur une commande&nbsp;? Quelqu'un de l'équipe vous répond.</dd></div>
+    </dl>
+    <a class="a7-btn n lx-r" href="histoire.html">Notre histoire</a>
+  </div>
+</section>
+'''
+_A8COUL=f'''<section class="a8-co" aria-labelledby="a8-co-t">
+  <div class="a8-cs"><h2 id="a8-co-t">Les couleurs</h2><div class="a8-cr">{_coul8}</div></div>
+</section>
+'''
+_x=LUXE.index('<section class="a7-eq"'); _y=LUXE.index('</section>',_x)+len('</section>')
+LUXE=LUXE[:_x]+_A8PROD+LUXE[_y:]
+_x=LUXE.index('<section class="a7-nuit"'); LUXE=LUXE[:_x]+_A8COUL+'\n'+LUXE[_x:]
+LUXE=LUXE.replace("à l'heure qui vous va.</p>","à l'heure qui vous va.</p>\n      <a class=\"a7-btn a8-hb\" href=\"collection.html\">Voir la collection</a>",1)
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
-s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+open('a5.css').read()+open('a7.css').read()+'</style>\n</head>',1)
-s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+open('a4.js').read()+open('a5.js').read()+open('a7.js').read()+'</script>\n</body>',1)
+s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+open('a5.css').read()+open('a7.css').read()+open('a8.css').read()+'</style>\n</head>',1)
+s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+open('a4.js').read()+open('a5.js').read()+open('a7.js').read()+open('a8.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')
 
