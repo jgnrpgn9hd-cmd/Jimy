@@ -1342,10 +1342,81 @@ LUXE=f'''<section class="hero lx-h a3-h" aria-label="Accueil">
 </div></section>
 
 '''
+# ---------- accueil a4 (16/12) : une pièce vedette, une promesse (structure « un produit » type Aerly), faits réels seulement
+_T=_P['tapis']; _TP=int(''.join(ch for ch in _T['prix'] if ch.isdigit()))
+_ESS=[('tapis',None),('cercle',None),('bandes',None),('ballon',None)]
+_ESSP=sum(int(''.join(ch for ch in _P[h]['prix'] if ch.isdigit())) for h,_ in _ESS)
+def _sw(n):
+    return ''.join(f'<button type="button" class="a4-sw{" on" if i==0 else ""}" data-c="{c}" data-f="{f}" aria-pressed="{"true" if i==0 else "false"}" style="--c:{h}"><span class="vh">{c}</span></button>' for i,(c,h,f) in enumerate(_T['coloris']))
+_ESSJ=';'.join(f"{h}|{_P[h]['nom']}|{''.join(ch for ch in _P[h]['prix'] if ch.isdigit())}|{A}{_P[h]['ph']}" for h,_ in _ESS if h!='tapis')
+LUXE=f'''<section class="hero lx-h a4-h" aria-label="Accueil">
+  <div class="a4-in">
+    <div class="a4-tx">
+      <h1><span class="lx-l"><span>Le studio.</span></span><span class="lx-l"><span><em>Chez vous.</em></span></span></h1>
+      <p class="a4-sub">Le tapis VAURE. 183 × 68 cm, 5 mm d'épaisseur, en beige, blanc ou bleu menthe. Assez long pour s'allonger dessus de tout son long.</p>
+      <div class="a4-buy" data-coul>
+        <b class="a4-px">{_TP}&nbsp;€</b>
+        <div class="a4-sws" role="group" aria-label="Couleur du tapis">{_sw('h')}</div>
+        <span class="a4-cn">Beige</span>
+      </div>
+      <div class="a4-ct"><button type="button" class="a4-btn" data-add="tapis" data-p="{_TP}">Ajouter au panier</button><a class="a4-lk" href="{purl(_T)}">Voir le tapis</a></div>
+      <p class="a4-rs"><span>Livraison suivie</span><span>Retours 30 jours</span><span>Garantie légale 2 ans</span></p>
+    </div>
+    <div class="a4-trio" aria-label="Le tapis, les bandes et le petit ballon">
+      <img class="a4-t1" src="{A}vaure-piece-tapis-beige.webp" alt="Le tapis VAURE roulé" data-tapis fetchpriority="high">
+      <img class="a4-t2" src="{A}{_P['bandes']['ph']}" alt="Les trois bandes">
+      <img class="a4-t3" src="{A}{_P['ballon']['ph']}" alt="Le petit ballon">
+    </div>
+  </div>
+</section>
+
+<section class="a4-chif" aria-label="Le tapis en chiffres"><div class="lx-w"><ul>
+  <li class="lx-r"><b>5&nbsp;mm</b><span>d'épaisseur</span></li>
+  <li class="lx-r" style="--d:.08s"><b>183&nbsp;cm</b><span>de long, 68 de large</span></li>
+  <li class="lx-r" style="--d:.16s"><b>3</b><span>coloris : beige, blanc, bleu menthe</span></li>
+</ul></div></section>
+
+<section class="a4-pq" aria-labelledby="a4-pq-t"><div class="lx-w">
+  <div class="im lx-r"><img data-px src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"></div>
+  <div class="tx lx-r" style="--d:.1s"><h2 id="a4-pq-t">Pour celles qui reviennent sur le tapis.</h2>
+    <p>Trois couleurs douces, choisies pour un salon. Le tapis se roule et se range. Ou il reste au sol, parce qu'il est joli.</p>
+    <p>Le reste du matériel des cours au sol existe aussi : le cercle, les bandes, le ballon, la brique, et des pièces lestées.</p>
+    <a class="a4-lk" href="collection.html">Voir les {len(PRODUITS)} accessoires</a></div>
+</div></section>
+
+<section class="a4-how" aria-labelledby="a4-how-t"><div class="lx-w">
+  <h2 id="a4-how-t" class="a3-h2 lx-r">Comment ça marche</h2>
+  <ol>
+    <li class="lx-r"><b>Vous commandez</b><span>Le tapis seul, ou avec les accessoires.</span></li>
+    <li class="lx-r" style="--d:.08s"><b>Vous recevez</b><span>Un colis suivi jusqu'à votre porte.</span></li>
+    <li class="lx-r" style="--d:.16s"><b>Vous déroulez</b><span>Et la séance commence, à l'heure qui vous va.</span></li>
+  </ol>
+</div></section>
+
+<section class="a4-off" id="collection" aria-labelledby="a4-off-t"><div class="lx-w">
+  <h2 id="a4-off-t" class="a3-h2 lx-r">Trois façons de commencer</h2>
+  <div class="a4-cl lx-r" data-coul><span>Couleur du tapis</span><div class="a4-sws" role="group" aria-label="Couleur du tapis">{_sw('o')}</div><span class="a4-cn">Beige</span></div>
+  <div class="a4-g">
+    <article class="lx-r"><h3>Le tapis</h3><b class="pr">{_TP}&nbsp;€</b><p>Le tapis seul, dans la couleur de votre choix.</p><ul><li>Tapis 183 × 68 cm, 5 mm</li></ul><button type="button" class="a4-btn l" data-add="tapis" data-p="{_TP}">Ajouter au panier</button></article>
+    <article class="lx-r mid" style="--d:.08s"><span class="tag">Pour commencer</span><h3>L'essentiel</h3><b class="pr">{_ESSP}&nbsp;€</b><p>Quatre pièces. Le prix est la somme des quatre, sans remise.</p><ul><li>Le tapis</li><li>Le cercle</li><li>Les 3 bandes</li><li>Le petit ballon</li></ul><button type="button" class="a4-btn" data-add="ess" data-ess="{_ESSJ}">Ajouter les 4 pièces</button></article>
+    <article class="lx-r" style="--d:.16s"><h3>Le kit</h3><b class="pr">{KIT_PRIX}&nbsp;€</b><p>Les neuf accessoires, en beige ou en gris-vert.</p><ul><li>Tapis, cercle, bandes, ballon, brique</li><li>Anneau, poids, bracelets, barre</li></ul><a class="a4-btn l" href="produit-kit.html">Voir le kit</a></article>
+  </div>
+</div></section>
+
+<section class="a3-nuit" aria-labelledby="a3-fq-t"><div class="lx-w">
+  <div class="a3-av lx-r"><h2>Avis</h2><p>Les avis arriveront avec les premières commandes. Ils seront tous affichés ici, sans tri ni retouche.</p></div>
+  <div class="a3-fq">
+    <div class="lx-r"><h2 id="a3-fq-t">Vos<br>questions</h2><a class="a3-pill" href="faq.html">Toutes les réponses</a></div>
+    <div class="a3-fl lx-r">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in _FQ)}</div>
+  </div>
+  <ul class="a4-rs2"><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li></ul>
+</div></section>
+
+'''
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
-s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+'</style>\n</head>',1)
-s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+'</script>\n</body>',1)
+s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+'</style>\n</head>',1)
+s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+open('a4.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')
 

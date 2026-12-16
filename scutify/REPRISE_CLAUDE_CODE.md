@@ -1683,3 +1683,12 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Ciel de l'ouverture prolongé jusqu'en bas (plus de bande blanche vide), bouton remonté.
 - Menu de l'accueil dans une capsule de verre arrondie tant qu'on est en haut (comme le modèle), il redevient la barre blanche en défilant.
 - Petite ligne de la carte de prix lisible ; cartes « Comment ça se passe » moins hautes ; pastille « 9 pièces » du kit déplacée en bas à droite.
+
+## Accueil a4 : une pièce vedette, une promesse (16/12/2026)
+- L'utilisateur a collé un brief (venu d'un autre assistant) : landing « un produit » sur le modèle Aerly, « Le studio. Chez toi. », 3 chiffres, pourquoi nous, comment ça marche, 3 offres avec celle du milieu en avant, avis, réassurance.
+- Repris : la structure. Pièce vedette = le tapis (89 €, 183 × 68 cm, 5 mm, beige/blanc/bleu menthe), choix de couleur et ajout au panier direct depuis l'ouverture.
+- 3 offres réelles : Le tapis 89 € ; L'essentiel 185 € = tapis + cercle + bandes + ballon, somme exacte sans remise, ajoute les 4 pièces au panier (pas de nouveau produit Shopify) ; Le kit 580 €. Étiquette « Pour commencer » (pas « le plus choisi » : aucune vente encore).
+- NON repris car faux ou inexistant : 8 mm, 149 €, livraison 48 h, matériaux « nobles »/antidérapant, QR code et séances filmées, Reformer, cours en ligne, faux avis « Léa, 29 ans », « 1 seul produit ». « Garantie légale 2 ans » gardée : c'est la garantie légale de conformité, vraie pour toute vente pro → particulier.
+- Gardé : palette bleue (pas le noir/crème du brief), vouvoiement, les 9 accessoires accessibles par un lien.
+- Fichiers : bloc « accueil a4 » dans gen.py (après a3, qui reste défini), a4.css, a4.js. Sauvegarde : scratchpad gen.before_a4.py.
+- Tests : liens de l'accueil OK (17), ajout tapis couleur + essentiel OK, tunnel de commande OK.
