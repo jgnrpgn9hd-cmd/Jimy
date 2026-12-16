@@ -336,10 +336,19 @@ PRODUITS = [
        ey='Accessoire de Pilates', lead="Un tapis de 183 × 68 cm et 5 mm d'épaisseur, pour les exercices au sol. Trois coloris.",
        img='vaure-piece-tapis-{c}.webp', coloris=[('Beige','#EDE4D8','beige'),('Blanc','#ECECEC','blanc'),('Bleu menthe','#94C1CB','menthe')],
        car=[('Dimensions','183 × 68 cm'),('Épaisseur','5 mm'),('Coloris','Beige, blanc, bleu menthe')]),
+  dict(h='tapisepais', nom='Le tapis épais', ph='vaure-piece-tapisepais-brume.webp', d='183 × 61 cm, 6 ou 8 mm', prix='69 €', prix_carte='69 €', type='acc', genre='il',
+       ey='Accessoire de Pilates', lead="Un tapis plus épais, 6 ou 8 mm : plus de confort sous les genoux et le dos. 183 × 61 cm, quatre coloris.",
+       img='vaure-piece-tapisepais-{c}.webp', coloris=[('Bleu brume','#A1BBCB','brume'),('Bleu profond','#4E73A4','marine'),('Gris','#9C9C9C','gris'),('Noir','#474747','noir')],
+       tailles=[('6 mm',69,'6mm'),('8 mm',69,'8mm')], tlab='Épaisseur', aide="Le 8 mm est plus moelleux sous les genoux. Le 6 mm est plus stable debout.",
+       car=[('Dimensions','183 × 61 cm'),('Épaisseur','6 ou 8 mm'),('Matière','TPE'),('Coloris','Bleu brume, bleu profond, gris, noir')]),
+  dict(h='rouleau', nom='Le rouleau', ph='vaure-piece-rouleau-bleu.webp', d='30 × 10 cm, mousse EVA', prix='39 €', type='acc', genre='il',
+       ey='Accessoire de Pilates', lead="Un rouleau en mousse de 30 cm, à glisser sous le dos, les mollets ou les mains. Trois coloris.",
+       img='vaure-piece-rouleau-{c}.webp', coloris=[('Bleu','#83A0BC','bleu'),('Noir','#232322','noir'),('Taupe','#AF9682','marron')],
+       car=[('Dimensions','30 × 10 cm'),('Matière','Mousse EVA'),('Coloris','Bleu, noir, taupe')]),
 ]
 
 # Ordre d'affichage : les pièces lestées, puis le tapis, puis les bases
-_ORDRE=['anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon']
+_ORDRE=['anneau','poids','bracelets','barre','tapis','tapisepais','rouleau','cercle','bandes','brique','ballon']
 PRODUITS.sort(key=lambda p: _ORDRE.index(p['h']) if p['h'] in _ORDRE else 99)
 LEST=('anneau','poids','bracelets')
 
@@ -408,6 +417,20 @@ INFOS = {
    ex=[("Respiration allongée","Sur le dos, genoux pliés, mains sur les côtes. Inspirez par le nez, expirez longuement par la bouche. 1 minute."),
        ("Enroulé du dos","Assise, genoux pliés. Descendez le dos vers le tapis vertèbre par vertèbre en expirant, remontez. 6 fois."),
        ("Levée de jambe sur le côté","Allongée sur le côté, la tête sur le bras. Montez la jambe du dessus en expirant, redescendez. 12 fois de chaque côté.")]),
+ 'tapisepais': dict(
+   desc=["Un tapis de 183 × 61 cm en TPE, en 6 ou 8 mm d'épaisseur. Quatre coloris : bleu brume, bleu profond, gris et noir.",
+         "Plus épais que notre tapis de 5 mm, il amortit davantage sous les genoux, les poignets et le dos. Il se roule pour se ranger."],
+   pour=["Plus de confort sous les genoux et le dos","Un sol dur, comme un parquet ou un carrelage","Les exercices à quatre pattes et à genoux"],
+   ex=[("Chat et vache","À quatre pattes, mains sous les épaules. Arrondissez le dos en expirant, creusez-le doucement en inspirant. 8 fois."),
+       ("Gainage sur les genoux","Avant-bras au sol, genoux posés sur le tapis, le corps droit des épaules aux genoux. Tenez 20 secondes, 3 fois."),
+       ("Levée de jambe à quatre pattes","À quatre pattes, tendez une jambe en arrière à hauteur du bassin, reposez-la. 8 fois de chaque côté.")]),
+ 'rouleau': dict(
+   desc=["Un rouleau de 30 cm de long et 10 cm de diamètre, en mousse EVA. Trois coloris : bleu, noir et taupe.",
+         "Il se glisse sous le dos, sous les mollets ou sous les mains, pour soutenir ou pour ajouter un peu d'instabilité. Il est léger et tient dans un sac."],
+   pour=["Détendre le dos après la séance","Ajouter un peu d'équilibre aux exercices","Les petits espaces : il se range partout"],
+   ex=[("Ouverture de la poitrine","Sur le dos, le rouleau en travers sous le haut du dos, mains derrière la tête. Respirez lentement, 1 minute."),
+       ("Pont, pieds sur le rouleau","Sur le dos, les talons posés sur le rouleau. Montez le bassin en expirant, redescendez. 8 fois."),
+       ("Mollets sur le rouleau","Assise, le rouleau sous les mollets, mains au sol derrière vous. Roulez doucement des chevilles aux genoux. 1 minute.")]),
  'planche': dict(
    desc=["La planche 7 en 1 mesure 52 × 41 × 11,5 cm et existe en rose, violet ou noir. Les poignées se placent dans les encoches de la planche : selon l'endroit, vos mains sont plus serrées, plus écartées ou décalées.",
          "Changer la position des mains change les muscles qui travaillent le plus : bras, épaules, poitrine ou dos. Elle est livrée avec une corde de résistance pour ajouter des exercices de tirage."],
@@ -537,7 +560,7 @@ def card(p, tag=True, cls='pc rv'):
     return f'<a class="{cls}" data-type="{p["type"]}" href="{purl(p)}"><div class="im">{t}<img src="{A}{img}" alt="{p["nom"]}">{alt}<span class="vo">Voir</span></div><h3>{p["nom"]}</h3><p class="d">{p["d"]}</p><p class="pr">{prix}</p></a>'
 
 
-SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.', 'anneau': "Ajouter de l'effort aux bras, aux épaules et au centre du corps.", 'poids': 'Un peu de charge dans les mains pendant les exercices de bras.', 'bracelets': 'Un peu de charge aux poignets ou aux chevilles, mains libres.', 'barre': 'De la charge à deux mains, debout ou au sol.', 'tapis': 'Un endroit à vous pour tous les exercices au sol.'}
+SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.', 'anneau': "Ajouter de l'effort aux bras, aux épaules et au centre du corps.", 'poids': 'Un peu de charge dans les mains pendant les exercices de bras.', 'bracelets': 'Un peu de charge aux poignets ou aux chevilles, mains libres.', 'barre': 'De la charge à deux mains, debout ou au sol.', 'tapis': 'Un endroit à vous pour tous les exercices au sol.', 'tapisepais': 'Plus de confort sous les genoux et le dos.', 'rouleau': 'Soutenir le dos ou les jambes, ou ajouter un peu d\'équilibre.'}
 def gligne(p):
     prix = p.get('prix_carte', p['prix']) or 'Prix à venir'
     return f'<a class="tr rv" role="row" href="{purl(p)}"><span role="cell" class="nm"><img src="{A}{p["ph"]}" alt="" loading="lazy"><b>{p["nom"]}</b></span><span role="cell" data-l="À quoi il sert">{SERT[p["h"]]}</span><span role="cell" data-l="Idéal pour">{INFOS[p["h"]]["pour"][0]}</span><span role="cell" data-l="En bref">{p["d"]}</span><span role="cell" class="px">{prix}</span></a>'
@@ -942,7 +965,7 @@ page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section cla
 <h2 class="vh">Résultats</h2><div class="cgrid" id="srg">{''.join(card(p) for p in PRODUITS)}</div>
 <div class="srv" id="srv" hidden><p>Aucun accessoire ne correspond. Essayez un autre mot, ou <a href="contact.html">écrivez-nous</a> : quelqu'un de l'équipe vous répond.</p></div></div></main>
 <script>
-(function(){{var K={{'cercle':'anneau magic circle debuter','bandes':'elastique elastiques resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','anneau':'ring cercle lb poids','poids':'haltere halteres kg lest','bracelets':'lest lestes cheville poignet poids','barre':'bar ondulee lestee kg poids','tapis':'mat sol yoga','planche':'board reformer resistance corde rose violet noir'}};
+(function(){{var K={{'cercle':'anneau magic circle debuter','bandes':'elastique elastiques resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','anneau':'ring cercle lb poids','poids':'haltere halteres kg lest','bracelets':'lest lestes cheville poignet poids','barre':'bar ondulee lestee kg poids','tapis':'mat sol yoga','tapisepais':'tapis mat sol yoga epais confort tpe','rouleau':'foam roller mousse massage','planche':'board reformer resistance corde rose violet noir'}};
 var q=document.getElementById('srq'),n=document.getElementById('srn'),v=document.getElementById('srv'),cs=[].slice.call(document.querySelectorAll('#srg .pc'));
 function nm(t){{return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}}
 function kw(c){{var h=c.getAttribute('href');for(var k in K)if(h.indexOf(k)>=0||(k==='planche'&&h==='produit.html'))return K[k];return ''}}
@@ -1156,7 +1179,7 @@ for _id in ('tapisjs','carjs','rwjs','unejs'):
     s=_re.sub(r'<script id="'+_id+r'">.*?</script>\n?','',s,flags=_re.S)
 _P={p['h']:p for p in PRODUITS}
 _PETIT={'anneau':'5, 8, 10 ou 15 lb','poids':'La paire, de 1 à 2,5 kg','bracelets':'La paire, 450 g chacun','barre':'15 kg ou 25 kg',
-        'tapis':'183 × 68 cm, 5 mm','cercle':'38 cm, deux poignées','bandes':'Légère, moyenne et forte','brique':'22,8 × 15,2 cm','ballon':'25 cm de diamètre'}
+        'tapis':'183 × 68 cm, 5 mm','tapisepais':'183 × 61 cm, 6 ou 8 mm','rouleau':'30 × 10 cm','cercle':'38 cm, deux poignées','bandes':'Légère, moyenne et forte','brique':'22,8 × 15,2 cm','ballon':'25 cm de diamètre'}
 def _tuile(p,k):
     a=p['ph']; b=''
     if p.get('coloris') and len(p['coloris'])>1:
@@ -1175,7 +1198,7 @@ def _slide(k,nom,img,lead,info,prix,href,aj=''):
             f'<a class="ac-sm" href="{href}" tabindex="{0 if k==0 else -1}"><img src="{A}{img}" alt="" loading="lazy"></a>'
             f'<div class="ac-sb"><p>{lead}</p><b>{prix}</b><div class="vh-ab">{aj}<a class="ac-pill ac-f" href="{href}" tabindex="{0 if k==0 else -1}">{"Voir la fiche" if not aj else "Détails"}</a></div></div></div>')
 _SLD=[_slide(0,'Le kit pour commencer','vaure-kit-beige.webp',"Une pièce de chaque accessoire, pour tout avoir dès la première séance.",'Neuf pièces, en beige ou en gris-vert',f'{KIT_PRIX}&nbsp;€','produit-kit.html')]
-for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon'):
+for _h in tuple(_ORDRE):
     if _h in _P:
         _p=_P[_h]; _pr=(_p.get('prix_carte',_p['prix']) or '').replace('À partir de','Dès')
         _aj=''
@@ -1184,8 +1207,8 @@ for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','briqu
             _aj=f'<button class="ac-pill vh-aj" type="button" data-h="{_h}" data-n="{_p["nom"]}" data-p="{_pv}" data-i="{A}{_p["ph"]}" tabindex="{0 if len(_SLD)==0 else -1}">Ajouter au panier</button>'
         _SLD.append(_slide(len(_SLD),_p['nom'],_p['ph'],_p['lead'],_PETIT.get(_h,''),_pr.replace(' ','&nbsp;'),purl(_p),_aj))
 ACSLIDES=''.join(_SLD)
-_tous=[_P[h] for h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon') if h in _P]
-_n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix'}.get(len(PRODUITS),str(len(PRODUITS)))
+_tous=[_P[h] for h in tuple(_ORDRE) if h in _P]
+_n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix',11:'Onze',12:'Douze'}.get(len(PRODUITS),str(len(PRODUITS)))
 _FQ=[q for _,l in FAQ for q in l]
 _FQ=[q for q in _FQ if q[0].startswith(('Comment sont vendus','J\'ai un petit','Je suis débutante','Et si un accessoire'))][:4]
 def _ic(f,alt=''): return f'<span class="v3-in"><img src="{A}{f}" alt="{alt}"></span>'
@@ -1194,7 +1217,7 @@ def _rc(nom,img,info,prix,href,aj=''):
     return (f'<article class="v3-rc"><a class="v3-ri" href="{href}" tabindex="-1"><img src="{A}{img}" alt="{nom}" loading="lazy"></a>'
             f'<div class="v3-rt"><div><h3><a href="{href}">{nom}</a></h3><p>{info}</p></div><div class="v3-rp"><b>{prix}</b>{btn}</div></div></article>')
 _RC=[_rc('Le kit pour commencer','vaure-kit-beige.webp','Neuf pièces, beige ou gris-vert',f'{KIT_PRIX}&nbsp;€','produit-kit.html')]
-for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon'):
+for _h in tuple(_ORDRE):
     if _h in _P:
         _p=_P[_h]; _pr=(_p.get('prix_carte',_p['prix']) or '').replace('À partir de','Dès').replace(' ','&nbsp;')
         _aj=''
@@ -1279,7 +1302,7 @@ def _a3c(nom,img,info,prix,href,k):
     return (f'<a class="a3-c v3-rc lx-r" style="--d:{min(k,4)*.07:.2f}s" href="{href}"><span class="im"><img src="{A}{img}" alt="{nom}" loading="lazy"></span>'
             f'<span class="nf"><b>{nom}</b><small>{info}</small><span>{prix}</span></span></a>')
 _A3=[]
-for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon'):
+for _h in tuple(_ORDRE):
     if _h in _P:
         _p=_P[_h]; _pr=(_p.get('prix_carte',_p['prix']) or '').replace('À partir de','Dès').replace(' ','&nbsp;')
         _A3.append(_a3c(_p['nom'],_p['ph'],_PETIT.get(_h,''),_pr,purl(_p),len(_A3)))
@@ -1549,7 +1572,7 @@ LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
 </section>
 
 <section class="a7-ph" aria-label="Les accessoires">
-  <p class="lx-r">Un tapis pour s'allonger, un {_lien('cercle','cercle')} à serrer, des {_lien('bandes','bandes')} qui résistent, <span>un {_lien('ballon','ballon')} à glisser sous le dos. Et cinq autres pièces, vendues une par une.</span></p>
+  <p class="lx-r">Un tapis pour s'allonger, un {_lien('cercle','cercle')} à serrer, des {_lien('bandes','bandes')} qui résistent, <span>un {_lien('ballon','ballon')} à glisser sous le dos. Et {_LET(len(PRODUITS)-4)} autres pièces, vendues une par une.</span></p>
   <ul class="a7-fig">
     <li class="lx-r"><b><em data-cpt="61">61</em>&nbsp;%</b><span>Font du sport chaque semaine</span><small>Des Français de 15 ans et plus pratiquent une activité physique au moins une fois par semaine.</small></li>
     <li class="lx-r" style="--d:.08s"><b><em data-cpt="4">4</em>&nbsp;ans</b><span>Le Pilates en tête</span><small>Quatre années de suite, le Pilates est le cours le plus réservé au monde sur ClassPass.</small></li>

@@ -1769,3 +1769,11 @@ Tests passés : lnk, allp, a4t.
 
 ## 16/12 : sources sur une page cachée
 Demande : « les sources tu les mets dans une page cachée ». La ligne des sources est retirée de l'accueil. Nouvelle page `sources.html` (générée par `gen.py`, juste avant « histoire ») : 61 % (INJEP 2025), 4 ans (ClassPass 2026), 150 min (OMS 2020), 25 à 35 € (étude de marché VAURE). Aucun lien vers elle dans le site, et `noindex, nofollow` pour que les moteurs de recherche ne l'affichent pas. On y accède seulement par son adresse.
+
+## 16/12 — Deux nouveaux produits (devis Scutify du 03.12)
+- « Le tapis épais » (handle tapisepais) : 183 × 61 cm, TPE, 6 ou 8 mm, 4 coloris (bleu brume, bleu profond, gris, noir), 69 €. Coût livré 36,23 € → reste ≈ 23 € après 12 % cotisations et 2 % paiement.
+- « Le rouleau » (handle rouleau) : 30 × 10 cm, mousse EVA, 3 coloris (bleu, noir, taupe), 39 €. Coût livré 21,26 € → reste ≈ 12 €.
+- Détourages rembg depuis les photos du devis : assets vaure-piece-tapisepais-*.webp et vaure-piece-rouleau-*.webp.
+- gen.py : PRODUITS, _ORDRE, INFOS, SERT, mots de recherche, _PETIT ; les listes de handles codées en dur passent par tuple(_ORDRE) ; « Et sept autres pièces » calculé. Le kit reste à neuf pièces, 580 €.
+- Tests : allp [], lnk 27 liens 0 mort, panier tapis épais + rouleau OK, cmd/kit/var/a4t OK.
+- À faire si validé : créer les deux produits en brouillon dans Shopify « Ma boutique ».
