@@ -1194,7 +1194,7 @@ LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
   <div class="lx-ht v3-ht">
     <h1><span class="lx-l"><span><em>Le Pilates,</em></span></span><span class="lx-l"><span>chez vous</span></span></h1>
   </div>
-  <p class="v3-sub lx-ex">Les accessoires des cours de Pilates au sol, choisis un par un pour votre salon.</p>
+  <p class="v3-sub lx-ex">Tout le matériel d'un cours de Pilates au sol, pour le faire à la maison.</p>
   <ul class="v3-ch">
     <li><b>{len(PRODUITS)}</b><span>accessoires à l'unité</span></li>
     <li><b>30 j</b><span>pour changer d'avis</span></li>
@@ -1204,35 +1204,35 @@ LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
 </section>
 
 <section class="v3-int" aria-label="VAURE en bref"><div class="lx-w">
-  <p class="v3-big lx-r">Le matériel des cours de Pilates {_ic('vaure-piece-anneau-5lb-grisvert.webp')} rangé chez vous, pour pratiquer {_ic('vaure-piece-tapis-menthe.webp')} à l'heure qui vous va.</p>
+  <p class="v3-big lx-r">Un tapis {_ic('vaure-piece-tapis-menthe.webp')} qu'on déroule, un anneau {_ic('vaure-piece-anneau-5lb-grisvert.webp')} qu'on serre entre les genoux, et le cours peut commencer.</p>
   <ul class="v3-st">
     <li class="lx-r"><b>{len(PRODUITS)}</b><span>Accessoires</span><small>Tapis, anneau, poids, bracelets, barre, cercle, bandes, brique, ballon.</small></li>
-    <li class="lx-r" style="--d:.08s"><b>{KIT_PRIX}&nbsp;€</b><span>Le kit complet</span><small>Une pièce de chaque, en beige ou en gris-vert.</small></li>
-    <li class="lx-r" style="--d:.16s"><b>30 jours</b><span>Pour changer d'avis</span><small>Après réception, sur tous les accessoires.</small></li>
+    <li class="lx-r" style="--d:.08s"><b>{KIT_PRIX}&nbsp;€</b><span>Le kit complet</span><small>Une pièce de chaque, beige ou gris-vert.</small></li>
+    <li class="lx-r" style="--d:.16s"><b>30 jours</b><span>Pour changer d'avis</span><small>À compter de la réception, sur toutes les pièces.</small></li>
   </ul>
 </div></section>
 
 <section class="v3-pq" aria-labelledby="v3-pq-t"><div class="lx-w">
-  <div class="v3-hd lx-r"><h2 id="v3-pq-t">Pourquoi VAURE</h2><p>On s'occupe du matériel. Vous n'avez plus qu'à dérouler le tapis.</p></div>
+  <div class="v3-hd lx-r"><h2 id="v3-pq-t">Pourquoi VAURE</h2><p>Le cours se fait chez vous. Nous envoyons ce qu'il faut.</p></div>
   <div class="v3-g3">
-    <figure class="lx-r"><div class="v3-im"><img data-px src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div><figcaption><b>À votre heure</b><span>Pas de créneau à réserver, pas de trajet.</span></figcaption></figure>
-    <figure class="lx-r" style="--d:.08s"><div class="v3-im v3-pr"><img src="{A}vaure-kit-grisvert.webp" alt="Les accessoires VAURE rangés à plat, en gris-vert" loading="lazy"></div><figcaption><b>Le matériel des cours</b><span>Les pièces qu'on utilise en Pilates au sol.</span></figcaption></figure>
-    <figure class="lx-r" style="--d:.16s"><div class="v3-im"><img data-px src="{A}vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer" loading="lazy"></div><figcaption><b>Un seul paiement</b><span>Pas d'abonnement. Tout reste à vous.</span></figcaption></figure>
+    <figure class="lx-r"><div class="v3-im"><img data-px src="{A}vaure-photo-allongee-blanc.webp" alt="Femme allongée sur un tapis, en tenue blanche" loading="lazy"></div><figcaption><b>À votre heure</b><span>Le matin avant le travail, ou le soir quand la maison dort.</span></figcaption></figure>
+    <figure class="lx-r" style="--d:.08s"><div class="v3-im v3-pr"><img src="{A}vaure-kit-grisvert.webp" alt="Les accessoires VAURE rangés à plat, en gris-vert" loading="lazy"></div><figcaption><b>Les vraies pièces</b><span>Celles qu'une professeure sort pour un cours au sol.</span></figcaption></figure>
+    <figure class="lx-r" style="--d:.16s"><div class="v3-im"><img data-px src="{A}vaure-photo-studio-coach.webp" alt="Une professeure corrige la posture d'une élève sur un reformer" loading="lazy"></div><figcaption><b>Un seul paiement</b><span>Vous payez une fois. Rien ne se renouvelle chaque mois.</span></figcaption></figure>
   </div>
 </div></section>
 
 <section class="v3-pr2" id="collection" aria-labelledby="v3-pr-t"><div class="lx-w">
-  <div class="v3-hd lx-r"><div><h2 id="v3-pr-t">Nos produits</h2><p>Une pièce à la fois, ou le kit complet.</p></div>
+  <div class="v3-hd lx-r"><div><h2 id="v3-pr-t">Nos produits</h2><p>Prenez seulement ce qui vous manque. Ou le kit, avec une pièce de chaque.</p></div>
     <div class="v3-nav"><button type="button" class="v3-ar" data-r="-1" aria-label="Produits précédents"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="v3-ar" data-r="1" aria-label="Produits suivants"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a class="ac-pill v3-dk" href="collection.html">Tout voir</a></div></div>
   <div class="v3-rail lx-r" id="v3rail">{RAIL}</div>
 </div></section>
 
 <section class="v3-cm" aria-labelledby="v3-cm-t"><div class="lx-w">
-  <div class="v3-hd v3-c lx-r"><h2 id="v3-cm-t">De la commande à la séance</h2><p>Trois moments, et le salon devient un studio.</p></div>
+  <div class="v3-hd v3-c lx-r"><h2 id="v3-cm-t">De la commande à la séance</h2><p>Du panier au tapis, sans détour.</p></div>
   <div class="v3-zz">
-    <div class="v3-sp lx-r"><div class="v3-tx"><h3>Vous choisissez</h3><p>Le poids et la couleur. Une pièce, ou le kit.</p></div><div class="v3-si"><img src="{A}vaure-piece-anneau-8lb-beige.webp" alt="" loading="lazy"></div></div>
-    <div class="v3-sp lx-r"><div class="v3-tx"><h3>Vous recevez</h3><p>Livraison suivie, en un seul colis. Retour possible pendant 30 jours.</p></div><div class="v3-si"><img src="{A}vaure-photo-piece-cercle.webp" alt="" loading="lazy"></div></div>
-    <div class="v3-sp lx-r"><div class="v3-tx"><h3>Vous déroulez le tapis</h3><p>La séance commence. Chez vous, quand vous voulez.</p></div><div class="v3-si"><img src="{A}vaure-piece-tapis-menthe.webp" alt="" loading="lazy"></div></div>
+    <div class="v3-sp lx-r"><div class="v3-tx"><h3>Vous choisissez</h3><p>Le poids, la couleur. Une pièce ou le kit.</p></div><div class="v3-si"><img src="{A}vaure-piece-anneau-8lb-beige.webp" alt="" loading="lazy"></div></div>
+    <div class="v3-sp lx-r"><div class="v3-tx"><h3>Vous recevez</h3><p>Un seul colis, suivi jusqu'à votre porte. Vous avez 30 jours pour changer d'avis.</p></div><div class="v3-si"><img src="{A}vaure-photo-piece-cercle.webp" alt="" loading="lazy"></div></div>
+    <div class="v3-sp lx-r"><div class="v3-tx"><h3>Vous déroulez le tapis</h3><p>Et vous commencez. Ce soir, ou demain matin.</p></div><div class="v3-si"><img src="{A}vaure-piece-tapis-menthe.webp" alt="" loading="lazy"></div></div>
   </div>
   <p class="v3-c lx-r"><a class="ac-pill v3-dk" href="collection.html">Voir la collection</a></p>
 </div></section>
@@ -1240,20 +1240,20 @@ LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
 <section class="v3-ex" aria-labelledby="v3-ex-t"><div class="lx-w">
   <h2 id="v3-ex-t" class="lx-r">L'expérience VAURE</h2>
   <div class="v3-cards">
-    <article class="lx-r"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis" loading="lazy"><div><h3>Mouvement</h3><p>Des gestes lents et précis. Le cercle, les bandes et l'anneau ajoutent juste ce qu'il faut de résistance.</p></div></article>
-    <article class="lx-r" style="--d:.08s"><img src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"><div><h3>Équilibre</h3><p>On cherche la bonne position, du bassin aux épaules. La brique et le petit ballon aident à la trouver.</p></div></article>
-    <article class="lx-r" style="--d:.16s"><img src="{A}vaure-photo-tapis-roules.webp" alt="Tapis roulés les uns contre les autres" loading="lazy"><div><h3>Bien-être</h3><p>Un moment à vous, sur votre tapis. Sans trajet, sans horaire, sans abonnement.</p></div></article>
+    <article class="lx-r"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis" loading="lazy"><div><h3>Mouvement</h3><p>Des gestes lents et précis. L'anneau et les bandes résistent un peu sous vos mains.</p></div></article>
+    <article class="lx-r" style="--d:.08s"><img src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"><div><h3>Équilibre</h3><p>La brique se glisse sous la main, le petit ballon sous le dos. Ils vous aident à bien vous placer.</p></div></article>
+    <article class="lx-r" style="--d:.16s"><img src="{A}vaure-photo-tapis-roules.webp" alt="Tapis roulés les uns contre les autres" loading="lazy"><div><h3>Bien-être</h3><p>Un moment pour vous, sur votre tapis. Personne à attendre, nulle part où aller.</p></div></article>
   </div>
   <div class="v3-fq">
     <div class="v3-fq-h lx-r"><h2>Vos questions</h2><a class="ac-pill v3-cl" href="faq.html">Toutes les réponses</a></div>
     <div class="v3-fq-l lx-r">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in _FQ)}</div>
   </div>
-  <p class="v3-av lx-r">Vos avis : la boutique ouvre bientôt. Les avis des clientes qui ont commandé s'afficheront ici, tous, sans modification.</p>
+  <p class="v3-av lx-r">Les avis arriveront avec les premières commandes. Ils seront tous affichés ici, sans tri ni retouche.</p>
 </div></section>
 
 <section class="lx-nl v3-nl" aria-labelledby="lx-nl-t"><div class="lx-w">
   <h2 id="lx-nl-t" class="lx-r">Une idée de séance, de temps en temps</h2>
-  <p class="lx-r">Des exercices simples à refaire chez vous, et les nouveautés de la collection.</p>
+  <p class="lx-r">Un exercice à faire sur le tapis, et les nouvelles pièces quand elles arrivent.</p>
   <form class="lx-r" novalidate><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button type="submit">S'inscrire</button></form>
   <p class="ok" tabindex="-1">Merci. Dans cet aperçu, rien n'est envoyé : l'inscription fonctionnera à l'ouverture de la boutique.</p>
   <small>Désinscription en un clic, à tout moment.</small>

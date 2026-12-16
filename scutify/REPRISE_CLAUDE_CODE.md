@@ -1652,3 +1652,8 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - « Nos produits » : le carrousel à une seule pièce est remplacé par une rangée de 10 cartes (kit + 9 produits) qui défile : photo, nom, mesure, prix, bouton rond. « + » ajoute au panier pour cercle, bandes, brique, ballon ; flèche vers la fiche pour les pièces à taille ou couleur. Flèches de défilement sur ordinateur, glisser au doigt sur iPhone.
 - Étapes resserrées (cadres plus petits, produit plus grand). Lettre d'info dans une carte gris-bleu. Pastilles d'ouverture plus courtes (9 accessoires à l'unité, 30 j pour changer d'avis, 0 abonnement). Bouton d'ouverture sur une ligne sur iPhone.
 - Tests : ajout au panier depuis la rangée (d/m), défilement des flèches, liens (25, aucun mort), pages, variantes.
+
+## Accueil : textes revus (16/12/2026)
+- Accroche sous le titre, grande phrase (tapis qu'on déroule, anneau entre les genoux), « Pourquoi VAURE », « Nos produits », étapes, cartes Mouvement/Équilibre/Bien-être, ligne des avis et lettre réécrites.
+- But : moins de répétitions (« chez vous », « sans abonnement », « 30 jours » revenaient partout), des détails concrets à la place des formules, aucune promesse nouvelle.
+- Sauvegarde avant changement : scratchpad gen.before_txt.py.
