@@ -1370,11 +1370,22 @@ LUXE=f'''<section class="hero lx-h a4-h" aria-label="Accueil">
   </div>
 </section>
 
-<section class="a4-chif" aria-label="Le tapis en chiffres"><div class="lx-w"><ul>
-  <li class="lx-r"><b>5&nbsp;mm</b><span>d'épaisseur</span></li>
-  <li class="lx-r" style="--d:.08s"><b>183&nbsp;cm</b><span>de long, 68 de large</span></li>
-  <li class="lx-r" style="--d:.16s"><b>3</b><span>coloris : beige, blanc, bleu menthe</span></li>
-</ul></div></section>
+<section class="a4-spec" aria-labelledby="a4-spec-t"><div class="lx-w">
+  <h2 id="a4-spec-t" class="lx-r">Le tapis, en détail</h2>
+  <dl class="lx-r">
+    <div><dt>Longueur</dt><dd>183 cm</dd></div>
+    <div><dt>Largeur</dt><dd>68 cm</dd></div>
+    <div><dt>Épaisseur</dt><dd>5 mm</dd></div>
+    <div><dt>Coloris</dt><dd>Beige, blanc, bleu menthe</dd></div>
+    <div><dt>Prix</dt><dd>{_TP}&nbsp;€</dd></div>
+    <div><dt>Retours</dt><dd>30 jours après réception</dd></div>
+  </dl>
+</div></section>
+
+<section class="a4-full" aria-label="Le tapis d'abord">
+  <img data-px src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis" loading="lazy">
+  <p class="lx-r">On commence par le tapis.<br>Le cercle, les bandes et le ballon viennent après, si vous en avez envie.</p>
+</section>
 
 <section class="a4-pq" aria-labelledby="a4-pq-t"><div class="lx-w">
   <div class="im lx-r"><img data-px src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"></div>
@@ -1386,11 +1397,12 @@ LUXE=f'''<section class="hero lx-h a4-h" aria-label="Accueil">
 
 <section class="a4-how" aria-labelledby="a4-how-t"><div class="lx-w">
   <h2 id="a4-how-t" class="a3-h2 lx-r">Comment ça marche</h2>
+  <div class="a4-tl"><span class="a4-ln" aria-hidden="true"><i></i></span>
   <ol>
     <li class="lx-r"><b>Vous commandez</b><span>Le tapis seul, ou avec les accessoires.</span></li>
     <li class="lx-r" style="--d:.08s"><b>Vous recevez</b><span>Un colis suivi jusqu'à votre porte.</span></li>
     <li class="lx-r" style="--d:.16s"><b>Vous déroulez</b><span>Et la séance commence, à l'heure qui vous va.</span></li>
-  </ol>
+  </ol></div>
 </div></section>
 
 <section class="a4-off" id="collection" aria-labelledby="a4-off-t"><div class="lx-w">

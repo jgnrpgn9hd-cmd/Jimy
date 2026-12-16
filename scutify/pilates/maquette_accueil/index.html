@@ -398,6 +398,8 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -627,6 +629,10 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
 
 
 
@@ -2230,6 +2236,42 @@ body.home{background:#fff}
  .a4-rs2{margin-top:60px;justify-content:flex-start}
 }
 .a4-trio{isolation:isolate}.a4-trio img{mix-blend-mode:darken}
+
+/* a4.1 : noir + bleu clair + bleu foncé ; fiche technique, grande photo, parcours relié */
+:root{--a4-noir:#0A0B0C;--a4-clair:#BFDCDF}
+.a4-in{background:radial-gradient(70% 90% at 85% 35%,#174E5C 0,#0F2E36 38%,#0A0B0C 78%)}
+.a4-tx h1 em{color:var(--a4-clair)}
+.a4-g article.mid{background:linear-gradient(180deg,#0F2E36,#0A0B0C)}
+.a4-g .a4-btn.l{background:var(--a4-noir)}
+.a3-nuit{background:linear-gradient(180deg,#174E5C 0,#0F2E36 35%,#0A0B0C 100%)}
+.home .ft{background:var(--a4-noir)}
+
+.a4-spec{padding:130px 0 120px}
+.a4-spec h2{font:400 clamp(30px,3vw,46px)/1.1 var(--serif);color:var(--a3-ink);margin:0 0 50px}
+.a4-spec dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--a4-noir)}
+.a4-spec dl div{padding:22px 24px 30px 0;border-bottom:1px solid #D6E0E1}
+.a4-spec dt{font:400 12.5px/1 'Jost',sans-serif;color:var(--a3-doux);margin-bottom:14px}
+.a4-spec dd{margin:0;font:300 clamp(22px,2vw,30px)/1.2 'Jost',sans-serif;color:var(--a4-noir);letter-spacing:-.01em}
+
+.a4-full{position:relative;height:min(88vh,860px);min-height:520px;overflow:hidden;background:var(--a4-noir)}
+.a4-full img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;opacity:.82}
+.a4-full:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,12,.78),rgba(10,11,12,0) 55%)}
+.a4-full p{position:absolute;z-index:1;left:max(48px,calc((100vw - 1360px)/2 + 48px));bottom:64px;margin:0;max-width:22em;color:#fff;font:400 clamp(28px,2.8vw,44px)/1.15 var(--serif)}
+
+.a4-tl{position:relative;margin-top:60px}
+.a4-ln{position:absolute;left:0;right:0;top:0;height:1px;background:#D6E0E1}
+.a4-ln i{position:absolute;left:0;top:0;height:1px;width:calc(var(--tl,0)*100%);background:var(--a4-noir)}
+.a4-tl ol{margin:0;padding-top:34px}
+.a4-how li{background:none;border-radius:0;padding:0 30px 0 0;position:relative}
+.a4-how li:before{content:"";position:absolute;left:0;top:-39px;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid var(--a4-noir)}
+@media (max-width:900px){
+ .a4-spec{padding:80px 0}.a4-spec dl{grid-template-columns:1fr 1fr}
+ .a4-full{height:72vh;min-height:440px}.a4-full p{left:22px;right:22px;bottom:36px}
+ .a4-tl{padding-left:26px}.a4-ln{left:4px;right:auto;top:0;bottom:0;width:1px;height:auto}
+ .a4-ln i{width:1px;height:calc(var(--tl,0)*100%)}
+ .a4-tl ol{padding-top:0;gap:34px}
+ .a4-how li:before{left:-26px;top:6px}
+}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -2482,11 +2524,22 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
   </div>
 </section>
 
-<section class="a4-chif" aria-label="Le tapis en chiffres"><div class="lx-w"><ul>
-  <li class="lx-r"><b>5&nbsp;mm</b><span>d'épaisseur</span></li>
-  <li class="lx-r" style="--d:.08s"><b>183&nbsp;cm</b><span>de long, 68 de large</span></li>
-  <li class="lx-r" style="--d:.16s"><b>3</b><span>coloris : beige, blanc, bleu menthe</span></li>
-</ul></div></section>
+<section class="a4-spec" aria-labelledby="a4-spec-t"><div class="lx-w">
+  <h2 id="a4-spec-t" class="lx-r">Le tapis, en détail</h2>
+  <dl class="lx-r">
+    <div><dt>Longueur</dt><dd>183 cm</dd></div>
+    <div><dt>Largeur</dt><dd>68 cm</dd></div>
+    <div><dt>Épaisseur</dt><dd>5 mm</dd></div>
+    <div><dt>Coloris</dt><dd>Beige, blanc, bleu menthe</dd></div>
+    <div><dt>Prix</dt><dd>89&nbsp;€</dd></div>
+    <div><dt>Retours</dt><dd>30 jours après réception</dd></div>
+  </dl>
+</div></section>
+
+<section class="a4-full" aria-label="Le tapis d'abord">
+  <img data-px src="../shopify/assets/vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis" loading="lazy">
+  <p class="lx-r">On commence par le tapis.<br>Le cercle, les bandes et le ballon viennent après, si vous en avez envie.</p>
+</section>
 
 <section class="a4-pq" aria-labelledby="a4-pq-t"><div class="lx-w">
   <div class="im lx-r"><img data-px src="../shopify/assets/vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"></div>
@@ -2498,11 +2551,12 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
 
 <section class="a4-how" aria-labelledby="a4-how-t"><div class="lx-w">
   <h2 id="a4-how-t" class="a3-h2 lx-r">Comment ça marche</h2>
+  <div class="a4-tl"><span class="a4-ln" aria-hidden="true"><i></i></span>
   <ol>
     <li class="lx-r"><b>Vous commandez</b><span>Le tapis seul, ou avec les accessoires.</span></li>
     <li class="lx-r" style="--d:.08s"><b>Vous recevez</b><span>Un colis suivi jusqu'à votre porte.</span></li>
     <li class="lx-r" style="--d:.16s"><b>Vous déroulez</b><span>Et la séance commence, à l'heure qui vous va.</span></li>
-  </ol>
+  </ol></div>
 </div></section>
 
 <section class="a4-off" id="collection" aria-labelledby="a4-off-t"><div class="lx-w">
@@ -2531,6 +2585,7 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
   
   
   
@@ -2806,6 +2861,10 @@ D.addEventListener('click',function(e){var b=e.target.closest('.a4-sw');if(b){st
  else{window.vaureAjout(tp,1);(a.dataset.ess||'').split(';').forEach(function(x){var p=x.split('|');if(p.length>3)window.vaureAjout({k:p[0]+'-',n:p[1],c:'',p:+p[2],i:p[3]},1)})}
  var t=a.textContent;a.classList.add('ok');a.textContent='Ajouté au panier';setTimeout(function(){a.classList.remove('ok');a.textContent=t},1800)});
 maj()})();
+(function(){var t=document.querySelector('.a4-tl');if(!t)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){t.style.setProperty('--tl',1);return}
+var k=0;function f(){k=0;var r=t.getBoundingClientRect(),H=innerHeight,v=Math.max(0,Math.min(1,(H*.85-r.top)/(H*.5)));t.style.setProperty('--tl',v.toFixed(3))}
+addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(f)}},{passive:true});f()})();
 </script>
 <script id="transjs">(function(){var R=matchMedia('(prefers-reduced-motion:reduce)').matches;if(R)return;
 addEventListener('pageshow',function(){document.body.classList.remove('vh-out')});

@@ -1692,3 +1692,10 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Gardé : palette bleue (pas le noir/crème du brief), vouvoiement, les 9 accessoires accessibles par un lien.
 - Fichiers : bloc « accueil a4 » dans gen.py (après a3, qui reste défini), a4.css, a4.js. Sauvegarde : scratchpad gen.before_a4.py.
 - Tests : liens de l'accueil OK (17), ajout tapis couleur + essentiel OK, tunnel de commande OK.
+
+## Accueil a4.1 : noir + bleu clair + bleu foncé, idées du site industriel (16/12/2026)
+- Palette demandée : « noir et bleu clair et foncé ». Noir #0A0B0C ajouté : fond de l'ouverture (bleu foncé qui finit en noir), offre du milieu, boutons des offres, bloc avis/questions qui descend en noir, pied de page noir. Bleu clair #BFDCDF pour « Chez vous. ».
+- Inspiré du site industriel (mécanismes seulement, aucun texte repris) :
+  - « Le tapis, en détail » : fiche technique en grille à traits fins (longueur, largeur, épaisseur, coloris, prix, retours) à la place des 3 chiffres ;
+  - grande photo pleine largeur (gainage latéral) avec une phrase : « On commence par le tapis. Le cercle, les bandes et le ballon viennent après, si vous en avez envie. » ;
+  - « Comment ça marche » en parcours relié par une ligne qui se remplit au défilement (verticale sur téléphone).

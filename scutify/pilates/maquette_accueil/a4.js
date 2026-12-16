@@ -11,3 +11,7 @@ D.addEventListener('click',function(e){var b=e.target.closest('.a4-sw');if(b){st
  else{window.vaureAjout(tp,1);(a.dataset.ess||'').split(';').forEach(function(x){var p=x.split('|');if(p.length>3)window.vaureAjout({k:p[0]+'-',n:p[1],c:'',p:+p[2],i:p[3]},1)})}
  var t=a.textContent;a.classList.add('ok');a.textContent='Ajouté au panier';setTimeout(function(){a.classList.remove('ok');a.textContent=t},1800)});
 maj()})();
+(function(){var t=document.querySelector('.a4-tl');if(!t)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){t.style.setProperty('--tl',1);return}
+var k=0;function f(){k=0;var r=t.getBoundingClientRect(),H=innerHeight,v=Math.max(0,Math.min(1,(H*.85-r.top)/(H*.5)));t.style.setProperty('--tl',v.toFixed(3))}
+addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(f)}},{passive:true});f()})();
