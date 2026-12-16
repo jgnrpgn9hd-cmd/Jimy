@@ -1747,3 +1747,15 @@ Toutes les pages sauf l'accueil (bloc « s5 » en fin de `gen.py`) :
 - cartes, lignes du comparatif, blocs de texte : apparition en cascade au défilement ; photos de l'histoire et image du kit : se découvrent par le bas ; photo de la citation : léger décalage au défilement (l'image couvre toujours le cadre, vérifié) ;
 - `prefers-reduced-motion` : rien ne bouge.
 Tests passés : lnk, allp, dbg, a4t, cmp, cmd, var, av2, kit.
+
+## 16/12 : accueil a7, même suite de blocs que la référence envoyée (capture Instagram « Aiheal »)
+La cliente n'aimait pas a5 (« trop vide, trop blanc », « l'enchaînement des blocs ») puis a demandé « fait exactement ça avec nos couleurs, les mêmes blocs, même style ». On copie la structure et le style, jamais les textes, photos ou logo. `a7.css`, `a7.js`, bloc « accueil a7 » dans `gen.py` (le bloc a6 abandonné a été retiré).
+1. Ciel bleu VAURE avec nuages lents, titre à gauche, photo « dos étiré » en arche au centre avec une vitre en verre, carte en verre à droite (séance studio 25 à 35 € / chez vous 0 €), pastille « Découvrir ».
+2. Titre centré + trois grandes cartes arrondies (tapis roulé, gainage avec carte verre « 183 cm », cercle).
+3. Phrase en deux tons avec liens (cercle, bandes, ballon), puis trois chiffres, sources en petit :
+   61 % des Français de 15 ans et plus pratiquent chaque semaine (INJEP, baromètre 2025) ; Pilates cours le plus réservé sur ClassPass 4 ans de suite (bilan 2026) ; 150 min par semaine conseillées par l'OMS (2020).
+4. Bandeau sombre « Le prix d'une séance » avec rond en verre « 19 séances » qui se remplit.
+5. « Pièce par pièce » : cartes des 9 accessoires (à la place des portraits de médecins de la référence).
+6. « Pour commencer » : le tapis, l'essentiel (mis en avant), « Dans chaque commande ».
+7. Bloc sombre : « Vos avis » (texte honnête, aucun faux avis), « Vos questions », puis le pied avec le grand VAURE.
+Tests passés : lnk, allp, dbg, a4t, cmd. cmp.js n'a plus d'objet (sélecteur de séances retiré de l'accueil).

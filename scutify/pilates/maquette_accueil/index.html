@@ -446,6 +446,16 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -675,6 +685,26 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2616,6 +2646,161 @@ body.home{background:#fff}
  .a5-mot p .w5{opacity:1}.a5-pqi{clip-path:none}.a5-sc:after{animation:none}
  .a5-rail{height:auto}.a5-rs-in{position:static;height:auto}.a5-track{transform:none;overflow-x:auto}
 }
+/* a7 : même suite de blocs que la référence (ciel, verre, cartes arrondies, bloc sombre), couleurs VAURE */
+.home{--a7-nuit:#0F2E36;--a7-bleu:#174E5C;--a7-ink:#0A0B0C;--a7-doux:#5E6E72;--a7-pale:#EEF3F4;--a7-clair:#BFDCDF;background:#fff}
+.a7-gl{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 40px rgba(15,46,54,.12)}
+.a7-btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;border-radius:999px;background:#fff;color:var(--a7-ink);border:0;font:400 14px/1 'Jost',sans-serif;text-decoration:none;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.a7-btn:hover{background:var(--a7-clair)}
+.a7-btn.n{background:var(--a7-ink);color:#fff}.a7-btn.n:hover{background:var(--a7-bleu)}
+.a7-btn.ok{background:var(--a7-bleu)!important;color:#fff!important}
+.a7-lk{font:400 14px/1 'Jost',sans-serif;color:inherit;padding-bottom:5px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;text-decoration:none}
+/* 1. ciel */
+.hero.lx-h.a7-h{position:relative;height:var(--hh,100svh);min-height:660px;max-height:980px;margin:0;padding:0;overflow:hidden;color:#fff;
+ background:linear-gradient(180deg,#2F5E69 0%,#5F8F99 34%,#9CC3C9 70%,#E4EFF0 100%)}
+.a7-ciel{position:absolute;inset:0;pointer-events:none}
+.a7-ciel i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(10px);animation:a7nu 38s ease-in-out infinite alternate}
+.a7-ciel i:nth-child(1){width:70vw;height:22vw;left:-18vw;bottom:6%}
+.a7-ciel i:nth-child(2){width:60vw;height:18vw;right:-16vw;bottom:-2%;animation-duration:46s;animation-direction:alternate-reverse}
+.a7-ciel i:nth-child(3){width:40vw;height:12vw;left:30vw;top:18%;opacity:.45;animation-duration:54s}
+@keyframes a7nu{to{transform:translateX(8vw)}}
+.a7-hw{position:relative;z-index:2;height:100%;max-width:1320px;margin:0 auto;padding:120px clamp(20px,4vw,48px) 110px;display:grid;grid-template-columns:1fr minmax(280px,30vw) 1fr;align-items:center;gap:clamp(24px,3vw,48px)}
+.hero.lx-h.a7-h h1{font:400 clamp(44px,4.6vw,76px)/1.02 'Instrument Serif',serif;color:#fff;margin:0;letter-spacing:-.01em}
+.a7-hf{position:relative;margin:0;align-self:stretch;max-height:600px;border-radius:999px 999px 28px 28px;overflow:visible}
+.a7-hf img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover!important;object-position:50% 20%;border-radius:inherit;box-shadow:0 40px 80px rgba(15,46,54,.3)}
+.a7-vitre{position:absolute;left:-14%;right:-14%;top:46%;height:28%;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.a7-hd{justify-self:end;max-width:300px;display:grid;gap:22px}
+.a7-hd>p{font:300 14.5px/1.6 'Jost',sans-serif;color:rgba(255,255,255,.92);margin:0}
+.a7-mes{border-radius:18px;padding:18px 18px 14px}
+.a7-mes div{display:flex;justify-content:space-between;gap:12px;font:300 12.5px/1.2 'Jost',sans-serif;color:rgba(255,255,255,.9)}
+.a7-mes b{font-weight:400;color:#fff}
+.a7-seg{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 0 16px}
+.a7-seg i{height:9px;border-radius:2px;background:rgba(255,255,255,.22)}
+.a7-seg.on10 i{background:#fff;animation:a7seg .5s ease both}
+.a7-seg.on10 i:nth-child(n){animation-delay:calc(var(--k,0)*1s)}
+@keyframes a7seg{from{background:rgba(255,255,255,.22)}}
+.a7-pill{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 10px;border-radius:999px;color:#fff;font:400 13.5px/1 'Jost',sans-serif;text-decoration:none}
+.a7-pt{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:a7tr 1.6s linear infinite}
+@keyframes a7tr{to{transform:rotate(360deg)}}
+/* 2. titre centré + cartes */
+.a7-int{padding:clamp(90px,10vw,150px) 0 clamp(70px,8vw,120px);overflow:hidden}
+.a7-int h2,.a7-eq h2,.a7-of h2,.a7-nuit>h2{font:400 clamp(36px,3.6vw,56px)/1.08 'Instrument Serif',serif;color:var(--a7-ink);text-align:center;margin:0 auto clamp(44px,5vw,70px);letter-spacing:-.01em}
+.a7-car{display:grid;grid-template-columns:.42fr 1fr .42fr;gap:18px;width:calc(100% + 18vw);margin-left:-9vw}
+.a7-c{position:relative;height:clamp(360px,34vw,500px);border-radius:24px;overflow:hidden;background:var(--a7-nuit);color:#fff}
+.a7-c img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover!important;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.a7-c:hover img{transform:scale(1.04)}
+.a7-c:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,12,.45) 0,rgba(10,11,12,0) 40%,rgba(10,11,12,.25));pointer-events:none}
+.a7-cb{background:radial-gradient(90% 70% at 50% 50%,#2F5E69,#0F2E36)}
+.a7-cb img{object-fit:contain!important;padding:18%}
+.a7-ct{position:absolute;z-index:2;left:24px;top:22px;right:24px;max-width:300px}
+.a7-ct h3{font:400 20px/1.2 'Jost',sans-serif;margin:0 0 8px;color:#fff}
+.a7-ct p{font:300 13.5px/1.5 'Jost',sans-serif;color:rgba(255,255,255,.86);margin:0}
+.a7-chif{position:absolute;z-index:2;right:22px;bottom:22px;width:210px;border-radius:18px;padding:16px 18px;color:#fff}
+.a7-chif span{font:300 12.5px/1 'Jost',sans-serif;opacity:.85}
+.a7-chif b{display:block;font:300 52px/1 'Jost',sans-serif;letter-spacing:-.03em;margin:10px 0 8px}
+.a7-chif small{font:300 11.5px/1.45 'Jost',sans-serif;opacity:.8}
+/* 3. phrase en deux tons + chiffres */
+.a7-ph{max-width:1180px;margin:0 auto;padding:clamp(30px,4vw,60px) clamp(20px,4vw,48px) clamp(100px,11vw,170px)}
+.a7-ph>p{font:400 clamp(26px,2.6vw,40px)/1.3 'Instrument Serif',serif;color:var(--a7-ink);text-align:center;max-width:24em;margin:0 auto clamp(80px,9vw,130px)}
+.a7-ph>p span{color:#9AA8AB}
+.a7-ph>p a{color:var(--a7-bleu);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.a7-fig{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px)}
+.a7-fig b{display:block;font:300 clamp(46px,4.4vw,68px)/1 'Jost',sans-serif;letter-spacing:-.03em;color:var(--a7-ink);padding-bottom:22px;border-bottom:1px solid rgba(10,11,12,.14);margin-bottom:18px}
+.a7-fig span{display:block;font:400 14px/1.3 'Jost',sans-serif;color:var(--a7-ink);margin-bottom:8px}
+.a7-fig small{font:300 13px/1.55 'Jost',sans-serif;color:var(--a7-doux)}
+/* 4. bandeau prix d'une séance */
+.a7-bd{position:relative;margin:0 12px;border-radius:28px;overflow:hidden;min-height:clamp(420px,42vw,560px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(56px,6vw,90px) clamp(24px,5vw,80px);color:#fff;
+ background:radial-gradient(70% 90% at 50% 40%,#3B6E79 0,#174E5C 40%,#0F2E36 75%,#0A0B0C 100%)}
+.a7-bdi{position:absolute;left:50%;top:50%;width:min(640px,60vw);height:auto!important;transform:translate(-50%,-50%) rotate(-12deg);opacity:.35;filter:blur(3px) brightness(1.6);pointer-events:none}
+.a7-bd h2{position:relative;font:400 clamp(40px,4.4vw,68px)/1 'Instrument Serif',serif;color:#fff;margin:0;align-self:end}
+.a7-rond{position:relative;width:clamp(200px,18vw,250px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center}
+.a7-rond svg{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);transform:rotate(-90deg)}
+.a7-rond circle{fill:none;stroke:rgba(255,255,255,.18);stroke-width:3}
+.a7-rond circle.v{stroke:#fff;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 2s cubic-bezier(.16,1,.3,1)}
+.a7-rond.in circle.v{stroke-dashoffset:calc(327 - 327*var(--p,.72))}
+.a7-rond b{font:300 64px/1 'Jost',sans-serif;letter-spacing:-.03em}
+.a7-rond span{font:300 13px/1.2 'Jost',sans-serif;opacity:.85;margin-top:6px}
+.a7-bt{position:relative;align-self:end;max-width:300px;justify-self:end}
+.a7-bt p{font:300 14.5px/1.65 'Jost',sans-serif;color:rgba(255,255,255,.88);margin:0 0 22px}
+/* 5. cartes des accessoires */
+.a7-eq{padding:clamp(100px,11vw,170px) 0 clamp(60px,7vw,100px)}
+.a7-pcs{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(210px,19vw,260px);gap:14px;overflow-x:auto;padding:0 clamp(20px,4vw,48px) 14px;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,4vw,48px);scrollbar-width:none}
+.a7-pcs::-webkit-scrollbar{display:none}
+.a7-pc{position:relative;display:block;aspect-ratio:3/4;border-radius:22px;background:linear-gradient(180deg,#fff 0,var(--a7-pale) 100%);border:1px solid #E3ECED;overflow:hidden;scroll-snap-align:start;text-decoration:none;color:var(--a7-ink)}
+.a7-pc img{position:absolute;inset:0 0 18%;width:100%;height:82%!important;object-fit:contain!important;padding:14%;mix-blend-mode:multiply;filter:brightness(1.035);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.a7-pc:hover img{transform:scale(1.06)}
+.a7-pc img[src*="-barre-"]{padding:0 4%}
+.a7-pl{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.a7-pl b{font:400 14px/1.2 'Jost',sans-serif}.a7-pl i{font:300 12.5px/1.2 'Jost',sans-serif;font-style:normal;color:var(--a7-doux)}
+/* 6. offres */
+.a7-of{padding:clamp(60px,7vw,100px) clamp(20px,4vw,48px) clamp(100px,11vw,160px)}
+.a7-og{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px;align-items:stretch}
+.a7-og article{position:relative;display:flex;flex-direction:column;border-radius:24px;padding:28px 26px 26px;background:#fff;border:1px solid #E3ECED;color:var(--a7-ink)}
+.a7-og article.mid{background:linear-gradient(170deg,#5F8F99 0%,#174E5C 55%,#0F2E36 100%);border-color:transparent;color:#fff;box-shadow:0 30px 60px rgba(15,46,54,.2)}
+.a7-og h3{font:400 15px/1.2 'Jost',sans-serif;margin:0 0 10px}
+.a7-og article>p{font:300 13px/1.55 'Jost',sans-serif;opacity:.75;margin:0 0 18px;max-width:22em}
+.a7-og .a4-t1{width:70%;height:auto!important;margin:0 auto 6px;mix-blend-mode:multiply;display:block}
+.a7-og .a4-sws{display:flex;gap:8px;justify-content:center}
+.a7-og .a4-cn{display:block;text-align:center;font:300 12.5px/1 'Jost',sans-serif;color:var(--a7-doux);margin:8px 0 0}
+.a7-n{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:auto 0 22px;padding-top:26px}
+.a7-n b{display:block;font:300 36px/1 'Jost',sans-serif;letter-spacing:-.02em}
+.a7-n small{font:300 12px/1.3 'Jost',sans-serif;opacity:.7}
+.a7-og .a7-btn{width:100%}
+.a7-ol{border-radius:24px;padding:28px 26px;background:var(--a7-pale)}
+.a7-ol h3{font:400 15px/1.2 'Jost',sans-serif;margin:0 0 18px}
+.a7-ol ul{list-style:none;margin:0 0 26px;padding:0}
+.a7-ol li{position:relative;padding:10px 0 10px 28px;font:300 14px/1.4 'Jost',sans-serif;color:var(--a7-ink);border-top:1px solid rgba(10,11,12,.08)}
+.a7-ol li:before{content:"";position:absolute;left:0;top:12px;width:16px;height:16px;border-radius:50%;background:var(--a7-bleu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/100% no-repeat}
+.a7-ol .a7-lk{color:var(--a7-ink)}
+/* 7. bloc sombre : avis honnêtes + questions, puis le pied */
+.a7-nuit{margin:0 12px;border-radius:28px 28px 0 0;padding:clamp(90px,10vw,140px) clamp(20px,4vw,64px) clamp(70px,8vw,110px);color:#fff;background:linear-gradient(180deg,#2F5E69 0%,#174E5C 30%,#0F2E36 100%)}
+.a7-nuit>h2{color:#fff}
+.a7-av{max-width:760px;margin:0 auto clamp(90px,10vw,140px);border-radius:24px;padding:34px 36px;text-align:center}
+.a7-av p{font:400 clamp(22px,2vw,28px)/1.35 'Instrument Serif',serif;margin:0 0 14px;color:#fff}
+.a7-av small{font:300 13px/1.5 'Jost',sans-serif;color:rgba(255,255,255,.7)}
+.a7-fq{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(30px,5vw,80px);align-items:start}
+.a7-fq h2{font:400 clamp(30px,2.6vw,40px)/1.05 'Jost',sans-serif;font-weight:300;color:#fff;margin:0 0 22px}
+.a7-fq .a7-btn{height:36px;padding:0 18px;font-size:12.5px}
+.a7-fl details{border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);margin-bottom:10px;transition:background .3s}
+.a7-fl details[open]{background:rgba(255,255,255,.1)}
+.a7-fl summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 20px;font:400 15px/1.35 'Jost',sans-serif;color:#fff}
+.a7-fl summary::-webkit-details-marker{display:none}
+.a7-fl summary:after{content:"+";font-weight:300;font-size:20px;line-height:1;transition:transform .4s}
+.a7-fl details[open] summary:after{transform:rotate(45deg)}
+.a7-fl p{font:300 14px/1.65 'Jost',sans-serif;color:rgba(255,255,255,.78);margin:0;padding:0 20px 20px}
+.home .ft{margin:0 12px 12px!important;border-radius:0 0 28px 28px!important;background:#0F2E36!important}
+.home .ft .geant svg{opacity:.9!important}
+@media (max-width:900px){
+ .hero.lx-h.a7-h{min-height:720px;max-height:none;height:auto}
+ .a7-hw{grid-template-columns:1fr;padding:110px 20px 100px;gap:26px}
+ .hero.lx-h.a7-h h1{font-size:46px}
+ .hero.lx-h.a7-h .lx-l{display:inline}
+ .a7-hf{height:360px;width:72%;justify-self:center}
+ .a7-hd{justify-self:stretch;max-width:none}
+ .a7-car{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82vw;width:auto;margin:0;overflow-x:auto;padding:0 20px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+ .a7-car::-webkit-scrollbar{display:none}
+ .a7-c{height:440px;scroll-snap-align:start}
+ .a7-c.a7-cm{order:-1}
+ .a7-int h2,.a7-eq h2,.a7-of h2,.a7-nuit>h2{padding:0 20px}
+ .a7-fig{grid-template-columns:1fr;gap:34px}
+ .a7-bd{grid-template-columns:1fr;margin:0 8px;text-align:left;gap:30px}
+ .a7-rond{justify-self:center}
+ .a7-bt{justify-self:start}
+ .a7-og{grid-template-columns:1fr}
+ .a7-og article.mid{order:-1}
+ .a7-nuit{margin:0 8px}
+ .a7-fq{grid-template-columns:1fr}
+ .home .ft{margin:0 8px 8px!important}
+}
+@media (prefers-reduced-motion:reduce){.a7-ciel i,.a7-pt{animation:none}.a7-rond circle.v{transition:none}}
+.a7-vitre{top:64%;height:17%;left:-12%;right:-12%;background:rgba(255,255,255,.08);backdrop-filter:blur(2.5px) saturate(1.3);-webkit-backdrop-filter:blur(2.5px) saturate(1.3)}
+.a7-pill{color:#0F2E36;background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.7)}
+.a7-pt{border-color:rgba(15,46,54,.2);border-top-color:#0F2E36}
+.a7-og article h3,.a7-ol h3{color:var(--a7-ink)}
+.a7-og article.mid h3,.a7-og article.mid>p{color:#fff}
+.a7-og .a4-t1{background:none!important;border:0!important;filter:brightness(1.04)}
+@media (max-width:900px){.a7-hd>p{color:#0F2E36}.a7-mes{background:rgba(255,255,255,.22)}}
+.a7-fig b em{font-style:normal}
+.a7-ph>p.a7-src{max-width:none;margin:40px 0 0;font:300 11.5px/1.5 'Jost',sans-serif;color:#8A989B;text-align:left}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -2847,80 +3032,76 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
   <footer data-pied><div class="tt"><span>Sous-total</span><span class="st">0 €</span></div><small>Livraison calculée à l'étape suivante.</small><a class="btn" href="commande.html">Commander</a><a class="lien pa-vp" href="panier.html">Voir le panier</a><ul class="rass"><li>Livraison suivie</li><li>30 jours pour changer d'avis</li><li>Sans abonnement</li></ul></footer>
 </div></div>
 
-<section class="hero lx-h a5-h" aria-label="Accueil">
-  <img class="a5-hi" src="../shopify/assets/vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis, un bras tendu vers le haut" fetchpriority="high">
-  <div class="a5-ht">
-    <h1><span class="lx-l"><span>Le studio.</span></span><span class="lx-l"><span>Chez vous.</span></span></h1>
-    <div class="a5-hb"><p>Le matériel des cours de Pilates au sol, pour pratiquer à la maison.</p><a class="a5-btn" href="#le-tapis">Découvrir</a></div>
+<section class="hero lx-h a7-h" aria-label="Accueil">
+  <div class="a7-ciel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="a7-hw">
+    <h1><span class="lx-l"><span>Le studio</span></span> <span class="lx-l"><span>de Pilates,</span></span> <span class="lx-l"><span>chez vous.</span></span></h1>
+    <figure class="a7-hf"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" fetchpriority="high"><span class="a7-vitre" aria-hidden="true"></span></figure>
+    <div class="a7-hd">
+      <div class="a7-gl a7-mes">
+        <div><span>Une séance en studio</span><b>25 à 35 €</b></div><p class="a7-seg on10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+        <div><span>Une séance chez vous</span><b>0 €</b></div><p class="a7-seg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+      </div>
+      <p>Le matériel des cours de Pilates au sol&nbsp;: tapis, cercle, bandes, ballon. Pour pratiquer à la maison, à l'heure qui vous va.</p>
+    </div>
+  </div>
+  <a class="a7-pill a7-gl" href="#a7-int"><span class="a7-pt" aria-hidden="true"></span>Découvrir</a>
+</section>
+
+<section class="a7-int" id="a7-int" aria-labelledby="a7-int-t">
+  <h2 id="a7-int-t" class="lx-r">Le matériel du studio,<br>pour pratiquer chez vous.</h2>
+  <div class="a7-car">
+    <article class="a7-c a7-cs lx-r"><img src="../shopify/assets/vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"><div class="a7-ct"><h3>Il se roule</h3><p>Le tapis se range en quelques secondes, ou part sous le bras.</p></div></article>
+    <article class="a7-c a7-cm lx-r" style="--d:.08s"><img src="../shopify/assets/vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis" loading="lazy"><div class="a7-ct"><h3>Le tapis</h3><p>Assez long pour s'allonger dessus de tout son long. En beige, blanc ou bleu menthe.</p></div><div class="a7-gl a7-chif"><span>Longueur</span><b data-cpt="183">183</b><small>centimètres, pour 68 de large et 5 mm d'épaisseur</small></div></article>
+    <article class="a7-c a7-cs a7-cb lx-r" style="--d:.16s"><img src="../shopify/assets/vaure-cercle-detoure.webp" alt="Le cercle VAURE" loading="lazy"><div class="a7-ct"><h3>Le cercle</h3><p>38 cm, deux poignées. À serrer entre les mains ou les genoux.</p></div></article>
   </div>
 </section>
 
-<section class="a5-mot" aria-label="VAURE"><div class="lx-w">
-  <p class="lx-r">Un tapis, un cercle, des bandes, un ballon. Ce qu'on trouve sur le sol d'un studio de Pilates, vendu pièce par pièce, pour le salon.</p>
-</div></section>
-
-<section class="a5-tp" id="le-tapis" aria-labelledby="a5-tp-t">
-  <div class="a5-tpi lx-r"><img class="a4-t1" src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="Le tapis VAURE roulé" loading="lazy"></div>
-  <div class="a5-tpt lx-r" style="--d:.1s">
-    <h2 id="a5-tp-t">Le tapis</h2>
-    <p>183 × 68 cm, 5 mm d'épaisseur. Assez long pour s'allonger dessus de tout son long.</p>
-    <dl><div><dt>Prix</dt><dd>89&nbsp;€</dd></div><div><dt>Couleur</dt><dd class="a4-cn">Beige</dd></div></dl>
-    <div class="a4-sws" role="group" aria-label="Couleur du tapis"><button type="button" class="a4-sw on" data-c="Beige" data-f="beige" aria-pressed="true" style="--c:#EDE4D8"><span class="vh">Beige</span></button><button type="button" class="a4-sw" data-c="Blanc" data-f="blanc" aria-pressed="false" style="--c:#ECECEC"><span class="vh">Blanc</span></button><button type="button" class="a4-sw" data-c="Bleu menthe" data-f="menthe" aria-pressed="false" style="--c:#94C1CB"><span class="vh">Bleu menthe</span></button></div>
-    <div class="a5-ct"><button type="button" class="a5-btn n" data-add="tapis" data-p="89">Ajouter au panier</button><a class="a5-lk" href="produit-tapis.html">Voir le tapis</a></div>
-    <small>Livraison suivie. Retours sous 30 jours. Garantie légale de 2 ans.</small>
-  </div>
-</section>
-
-<section class="a4-cmp" aria-labelledby="a4-cmp-t"><div class="lx-w">
-  <h2 id="a4-cmp-t" class="lx-r">Le prix d'une séance</h2>
-  <dl class="a4-carte lx-r">
-    <div><dt>Une séance de Pilates en studio</dt><dd>25 à 35&nbsp;€</dd></div>
-    <div><dt>Une séance chez vous, avec votre matériel</dt><dd>0&nbsp;€</dd></div>
-  </dl>
-  <ul class="a4-eq">
-    <li class="lx-r"><span>Le tapis</span><b>89&nbsp;€</b><em>soit trois séances</em></li>
-    <li class="lx-r" style="--d:.08s"><span>L'essentiel</span><b>185&nbsp;€</b><em>soit six séances</em></li>
-    <li class="lx-r" style="--d:.16s"><span>Le kit complet</span><b>580&nbsp;€</b><em>soit dix-neuf séances</em></li>
+<section class="a7-ph" aria-label="Les accessoires">
+  <p class="lx-r">Un tapis pour s'allonger, un <a href="produit-cercle.html">cercle</a> à serrer, des <a href="produit-bandes.html">bandes</a> qui résistent, <span>un <a href="produit-ballon.html">ballon</a> à glisser sous le dos. Et cinq autres pièces, vendues une par une.</span></p>
+  <ul class="a7-fig">
+    <li class="lx-r"><b><em data-cpt="61">61</em>&nbsp;%</b><span>Font du sport chaque semaine</span><small>Des Français de 15 ans et plus pratiquent une activité physique au moins une fois par semaine.</small></li>
+    <li class="lx-r" style="--d:.08s"><b><em data-cpt="4">4</em>&nbsp;ans</b><span>Le Pilates en tête</span><small>Quatre années de suite, le Pilates est le cours le plus réservé au monde sur ClassPass.</small></li>
+    <li class="lx-r" style="--d:.16s"><b><em data-cpt="150">150</em>&nbsp;min</b><span>Par semaine, au minimum</span><small>Le temps d'activité modérée que l'OMS conseille aux adultes.</small></li>
   </ul>
-  <div class="a4-an lx-r" data-kit="580">
-    <div class="a4-fr" role="group" aria-label="Séances par semaine"><button type="button" data-n="1" aria-pressed="false">une</button><button type="button" data-n="2" class="on" aria-pressed="true">deux</button><button type="button" data-n="3" aria-pressed="false">trois</button><small>séances par semaine</small></div>
-    <p class="a4-ph"><span class="a4-nb">Deux séances</span> par semaine en studio, c'est <b class="v-st">3&nbsp;120&nbsp;€</b> sur une année. Le kit, 580&nbsp;€, une seule fois.</p>
-    <div class="a4-bar"><i class="b-st"></i></div>
-    <div class="a4-bar"><i class="b-kt"></i></div>
-    <p class="a4-nt">Calcul fait avec 30&nbsp;€ la séance et 52 semaines. Le matériel ne remplace pas un professeur&nbsp;: il vous permet de pratiquer entre deux cours, ou seule quand vous connaissez les mouvements.</p>
-  </div>
-</div></section>
-
-
-<section class="a5-pq" aria-labelledby="a5-pq-t">
-  <div class="a5-pqi"><img data-px src="../shopify/assets/vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"></div>
-  <div class="a5-pqt lx-r"><h2 id="a5-pq-t">Il reste au sol, ou il part sous le bras.</h2>
-    <p>Trois couleurs douces, choisies pour aller dans un salon. Le tapis se roule en quelques secondes.</p>
-    <p>Le reste du matériel des cours au sol existe aussi&nbsp;: le cercle, les bandes, le ballon, la brique, et des pièces lestées.</p>
-    <a class="a5-lk" href="collection.html">Voir les 9 accessoires</a></div>
+  <p class="a7-src">Sources&nbsp;: INJEP, Baromètre national des pratiques sportives 2025. ClassPass, bilan annuel 2026. OMS, lignes directrices sur l'activité physique, 2020.</p>
 </section>
 
-<section class="a5-rail" aria-labelledby="a5-rail-t"><div class="a5-rs-in">
-  <div class="a5-rail-hd"><h2 id="a5-rail-t">Les 9 accessoires</h2><p>Chacun se vend seul. Faites glisser.</p></div>
-  <div class="a5-track"><a class="a5-c" href="produit-anneau.html"><span class="a5-ci"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau" loading="lazy"></span><span class="a5-cn"><b>L'anneau</b><i>Dès 99 €</i></span></a><a class="a5-c" href="produit-poids.html"><span class="a5-ci"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="Les poids" loading="lazy"></span><span class="a5-cn"><b>Les poids</b><i>Dès 49 €</i></span></a><a class="a5-c" href="produit-bracelets.html"><span class="a5-ci"><img src="../shopify/assets/vaure-piece-bracelets-blanc.webp" alt="Les bracelets lestés" loading="lazy"></span><span class="a5-cn"><b>Les bracelets lestés</b><i>59 €</i></span></a><a class="a5-c" href="produit-barre.html"><span class="a5-ci"><img src="../shopify/assets/vaure-piece-barre-15kg-grisvert.webp" alt="La barre ondulée" loading="lazy"></span><span class="a5-cn"><b>La barre ondulée</b><i>Dès 159 €</i></span></a><a class="a5-c" href="produit-tapis.html"><span class="a5-ci"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="Le tapis" loading="lazy"></span><span class="a5-cn"><b>Le tapis</b><i>89 €</i></span></a><a class="a5-c" href="produit-cercle.html"><span class="a5-ci"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="Le cercle" loading="lazy"></span><span class="a5-cn"><b>Le cercle</b><i>39 €</i></span></a><a class="a5-c" href="produit-bandes.html"><span class="a5-ci"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="Les 3 bandes" loading="lazy"></span><span class="a5-cn"><b>Les 3 bandes</b><i>32 €</i></span></a><a class="a5-c" href="produit-brique.html"><span class="a5-ci"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="La brique" loading="lazy"></span><span class="a5-cn"><b>La brique</b><i>29 €</i></span></a><a class="a5-c" href="produit-ballon.html"><span class="a5-ci"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="Le petit ballon" loading="lazy"></span><span class="a5-cn"><b>Le petit ballon</b><i>25 €</i></span></a></div>
-</div></section>
-<section class="a4-off" id="collection" aria-labelledby="a4-off-t"><div class="lx-w">
-  <h2 id="a4-off-t" class="a3-h2 lx-r">Trois façons de commencer</h2>
-  <div class="a4-cl lx-r" data-coul><span>Couleur du tapis</span><div class="a4-sws" role="group" aria-label="Couleur du tapis"><button type="button" class="a4-sw on" data-c="Beige" data-f="beige" aria-pressed="true" style="--c:#EDE4D8"><span class="vh">Beige</span></button><button type="button" class="a4-sw" data-c="Blanc" data-f="blanc" aria-pressed="false" style="--c:#ECECEC"><span class="vh">Blanc</span></button><button type="button" class="a4-sw" data-c="Bleu menthe" data-f="menthe" aria-pressed="false" style="--c:#94C1CB"><span class="vh">Bleu menthe</span></button></div><span class="a4-cn">Beige</span></div>
-  <div class="a4-g">
-    <article class="lx-r"><h3>Le tapis</h3><b class="pr">89&nbsp;€</b><p>Le tapis seul, dans la couleur de votre choix.</p><ul><li>Tapis 183 × 68 cm, 5 mm</li></ul><button type="button" class="a4-btn l" data-add="tapis" data-p="89">Ajouter au panier</button></article>
-    <article class="lx-r mid" style="--d:.08s"><span class="tag">Pour commencer</span><h3>L'essentiel</h3><b class="pr">185&nbsp;€</b><p>Quatre pièces. Le prix est la somme des quatre, sans remise.</p><ul><li>Le tapis</li><li>Le cercle</li><li>Les 3 bandes</li><li>Le petit ballon</li></ul><button type="button" class="a4-btn" data-add="ess" data-ess="cercle|Le cercle|39|../shopify/assets/vaure-photo-piece-cercle.webp;bandes|Les 3 bandes|32|../shopify/assets/vaure-photo-piece-bandes.webp;ballon|Le petit ballon|25|../shopify/assets/vaure-photo-piece-ballon.webp">Ajouter les 4 pièces</button></article>
-    <article class="lx-r" style="--d:.16s"><h3>Le kit</h3><b class="pr">580&nbsp;€</b><p>Les neuf accessoires, en beige ou en gris-vert.</p><ul><li>Tapis, cercle, bandes, ballon, brique</li><li>Anneau, poids, bracelets, barre</li></ul><a class="a4-btn l" href="produit-kit.html">Voir le kit</a></article>
+<section class="a7-bd" aria-labelledby="a7-bd-t">
+  <img class="a7-bdi" src="../shopify/assets/vaure-cercle-detoure.webp" alt="" aria-hidden="true" loading="lazy">
+  <h2 id="a7-bd-t" class="lx-r">Le prix<br>d'une séance</h2>
+  <div class="a7-rond a7-gl lx-r" data-n="19"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52"/></svg><b>19</b><span>séances</span></div>
+  <div class="a7-bt lx-r"><p>En studio, une séance coûte 25 à 35&nbsp;€. Le kit complet coûte 580&nbsp;€, une seule fois. C'est à peu près le prix de dix-neuf séances, avec une séance à 30&nbsp;€.</p><a class="a7-btn" href="produit-kit.html">Voir le kit</a></div>
+</section>
+
+<section class="a7-eq" aria-labelledby="a7-eq-t">
+  <h2 id="a7-eq-t" class="lx-r">Pièce par pièce</h2>
+  <div class="a7-pcs"><a class="a7-pc lx-r" style="--d:0.00s" href="produit-anneau.html"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="" loading="lazy"><span class="a7-pl"><b>L'anneau</b><i>Dès 99 €</i></span></a><a class="a7-pc lx-r" style="--d:0.05s" href="produit-poids.html"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="" loading="lazy"><span class="a7-pl"><b>Les poids</b><i>Dès 49 €</i></span></a><a class="a7-pc lx-r" style="--d:0.10s" href="produit-bracelets.html"><img src="../shopify/assets/vaure-piece-bracelets-blanc.webp" alt="" loading="lazy"><span class="a7-pl"><b>Les bracelets lestés</b><i>59 €</i></span></a><a class="a7-pc lx-r" style="--d:0.15s" href="produit-barre.html"><img src="../shopify/assets/vaure-piece-barre-15kg-grisvert.webp" alt="" loading="lazy"><span class="a7-pl"><b>La barre ondulée</b><i>Dès 159 €</i></span></a><a class="a7-pc lx-r" style="--d:0.20s" href="produit-tapis.html"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="" loading="lazy"><span class="a7-pl"><b>Le tapis</b><i>89 €</i></span></a><a class="a7-pc lx-r" style="--d:0.25s" href="produit-cercle.html"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="" loading="lazy"><span class="a7-pl"><b>Le cercle</b><i>39 €</i></span></a><a class="a7-pc lx-r" style="--d:0.30s" href="produit-bandes.html"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt="" loading="lazy"><span class="a7-pl"><b>Les 3 bandes</b><i>32 €</i></span></a><a class="a7-pc lx-r" style="--d:0.35s" href="produit-brique.html"><img src="../shopify/assets/vaure-photo-piece-brique.webp" alt="" loading="lazy"><span class="a7-pl"><b>La brique</b><i>29 €</i></span></a><a class="a7-pc lx-r" style="--d:0.40s" href="produit-ballon.html"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" loading="lazy"><span class="a7-pl"><b>Le petit ballon</b><i>25 €</i></span></a></div>
+</section>
+
+<section class="a7-of" id="collection" aria-labelledby="a7-of-t">
+  <h2 id="a7-of-t" class="lx-r">Pour commencer</h2>
+  <div class="a7-og">
+    <article class="lx-r"><h3>Le tapis</h3><p>Le tapis seul, dans la couleur de votre choix.</p>
+      <img class="a4-t1" src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="Le tapis VAURE" loading="lazy">
+      <div class="a4-sws" role="group" aria-label="Couleur du tapis"><button type="button" class="a4-sw on" data-c="Beige" data-f="beige" aria-pressed="true" style="--c:#EDE4D8"><span class="vh">Beige</span></button><button type="button" class="a4-sw" data-c="Blanc" data-f="blanc" aria-pressed="false" style="--c:#ECECEC"><span class="vh">Blanc</span></button><button type="button" class="a4-sw" data-c="Bleu menthe" data-f="menthe" aria-pressed="false" style="--c:#94C1CB"><span class="vh">Bleu menthe</span></button></div><span class="a4-cn">Beige</span>
+      <div class="a7-n"><div><b>183</b><small>cm de long</small></div><div><b>89&nbsp;€</b><small>une seule fois</small></div></div>
+      <button type="button" class="a7-btn n" data-add="tapis" data-p="89">Ajouter au panier</button></article>
+    <article class="mid lx-r" style="--d:.08s"><h3>L'essentiel</h3><p>Le tapis, le cercle, les 3 bandes et le petit ballon. Le prix est la somme des quatre.</p>
+      <div class="a7-n"><div><b>4</b><small>pièces</small></div><div><b>185&nbsp;€</b><small>une seule fois</small></div></div>
+      <button type="button" class="a7-btn" data-add="ess" data-ess="cercle|Le cercle|39|../shopify/assets/vaure-photo-piece-cercle.webp;bandes|Les 3 bandes|32|../shopify/assets/vaure-photo-piece-bandes.webp;ballon|Le petit ballon|25|../shopify/assets/vaure-photo-piece-ballon.webp">Ajouter les 4 pièces</button></article>
+    <div class="a7-ol lx-r" style="--d:.16s"><h3>Dans chaque commande</h3><ul><li>Livraison suivie, en un seul colis</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne répond à vos questions</li></ul><a class="a7-lk" href="produit-kit.html">Ou le kit complet, 580&nbsp;€</a></div>
   </div>
-</div></section>
+</section>
 
-
-<section class="a5-fq" aria-labelledby="a5-fq-t"><div class="lx-w">
-  <h2 id="a5-fq-t" class="lx-r">Vos questions</h2>
-  <div class="a5-fl lx-r"><details><summary>Comment sont vendus les accessoires ?</summary><p>À l'unité, sans abonnement : vous prenez seulement ce qui vous manque. Il existe aussi un kit, avec une pièce de chaque, à 580 €.</p></details><details><summary>J'ai un petit appartement, j'ai la place ?</summary><p>Oui : la place d'un tapis suffit, et tout se range dans un placard.</p></details><details><summary>Je suis débutante, c'est pour moi ?</summary><p>Oui. Le cercle, la brique et le ballon servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi.</p></details><details><summary>Et si un accessoire ne me convient pas ?</summary><p>Vous avez 30 jours après réception pour le retourner. Voir <a href="retours.html">Retours et remboursements</a>.</p></details></div>
-  <a class="a5-lk lx-r" href="faq.html">Toutes les réponses</a>
-  <ul class="a5-rs"><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li></ul>
-</div></section>
+<section class="a7-nuit" aria-labelledby="a7-av-t">
+  <h2 id="a7-av-t" class="lx-r">Vos avis</h2>
+  <div class="a7-av a7-gl lx-r"><p>La boutique ouvre. Les avis arriveront avec les premières commandes, et ils seront tous affichés ici, sans tri ni retouche.</p><small>Seules les clientes qui ont commandé peuvent publier un avis.</small></div>
+  <div class="a7-fq">
+    <div class="lx-r"><h2>Vos<br>questions</h2><a class="a7-btn" href="faq.html">Toutes les réponses</a></div>
+    <div class="a7-fl lx-r"><details><summary>Comment sont vendus les accessoires ?</summary><p>À l'unité, sans abonnement : vous prenez seulement ce qui vous manque. Il existe aussi un kit, avec une pièce de chaque, à 580 €.</p></details><details><summary>J'ai un petit appartement, j'ai la place ?</summary><p>Oui : la place d'un tapis suffit, et tout se range dans un placard.</p></details><details><summary>Je suis débutante, c'est pour moi ?</summary><p>Oui. Le cercle, la brique et le ballon servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi.</p></details><details><summary>Et si un accessoire ne me convient pas ?</summary><p>Vous avez 30 jours après réception pour le retourner. Voir <a href="retours.html">Retours et remboursements</a>.</p></details></div>
+  </div>
+</section>
 
 <footer class="ft"><div class="w">
   <div class="g">
@@ -2929,6 +3110,11 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
+  
+  
   
   
   
@@ -3280,6 +3466,20 @@ if('IntersectionObserver' in W){var io=new IntersectionObserver(function(es){es.
   if(x.target===pq)pq.classList.add('in');else if(!RM)compte(x.target)})},{threshold:.35});
  if(pq)io.observe(pq);nums.forEach(function(n){io.observe(n)})}
 else if(pq)pq.classList.add('in');
+})();
+(function(){var D=document;if(!D.querySelector('.a7-h'))return;
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+D.querySelectorAll('.a7-seg.on10 i').forEach(function(e,i){e.style.setProperty('--k',(.6+i*.08).toFixed(2))});
+var rd=D.querySelector('.a7-rond');if(rd)rd.style.setProperty('--p',(+rd.dataset.n/24).toFixed(3));
+function compte(el){var fin=+el.dataset.cpt,t0=null;if(RM){el.textContent=fin;return}
+ function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(fin*e);if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+var tg=[].slice.call(D.querySelectorAll('[data-cpt]'));if(rd)tg.push(rd);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);
+ if(x.target===rd){rd.classList.add('in');var b=rd.querySelector('b');b.dataset.cpt=rd.dataset.n;compte(b)}else compte(x.target)})},{threshold:.4});tg.forEach(function(e){io.observe(e)})}
+else if(rd)rd.classList.add('in');
+/* la vitre et la photo bougent un peu avec la souris */
+var h=D.querySelector('.a7-h'),f=D.querySelector('.a7-hf');
+if(f&&!RM&&matchMedia('(hover:hover)').matches){h.addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;f.style.transform='translate('+(x*-14).toFixed(1)+'px,'+(y*-10).toFixed(1)+'px)';f.querySelector('.a7-vitre').style.transform='translate('+(x*26).toFixed(1)+'px,'+(y*16).toFixed(1)+'px)'})}
 })();
 </script>
 <script id="transjs">(function(){var R=matchMedia('(prefers-reduced-motion:reduce)').matches;if(R)return;

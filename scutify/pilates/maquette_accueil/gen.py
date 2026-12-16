@@ -1505,10 +1505,86 @@ LUXE=f'''<section class="hero lx-h a5-h" aria-label="Accueil">
 </div></section>
 
 '''
+# ---------- accueil a7 (16/12) : même suite de blocs que la référence envoyée (ciel, verre, cartes arrondies, bloc sombre), couleurs et contenus VAURE
+_TPm=_P['tapis']
+_cartes7=''.join(f'<a class="a7-pc lx-r" style="--d:{i*.05:.2f}s" href="{purl(p)}"><img src="{A}{p["ph"]}" alt="" loading="lazy"><span class="a7-pl"><b>{p["nom"]}</b><i>{p.get("prix_carte",p["prix"]).replace("À partir de","Dès")}</i></span></a>' for i,p in enumerate(PRODUITS) if p['prix'])
+_lien=lambda h,t: f'<a href="{purl(_P[h])}">{t}</a>'
+LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
+  <div class="a7-ciel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="a7-hw">
+    <h1><span class="lx-l"><span>Le studio</span></span> <span class="lx-l"><span>de Pilates,</span></span> <span class="lx-l"><span>chez vous.</span></span></h1>
+    <figure class="a7-hf"><img src="{A}vaure-photo-dos-etire.webp" alt="Femme de dos en body blanc, les bras tendus au-dessus de la tête" fetchpriority="high"><span class="a7-vitre" aria-hidden="true"></span></figure>
+    <div class="a7-hd">
+      <div class="a7-gl a7-mes">
+        <div><span>Une séance en studio</span><b>25 à 35 €</b></div><p class="a7-seg on10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+        <div><span>Une séance chez vous</span><b>0 €</b></div><p class="a7-seg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+      </div>
+      <p>Le matériel des cours de Pilates au sol&nbsp;: tapis, cercle, bandes, ballon. Pour pratiquer à la maison, à l'heure qui vous va.</p>
+    </div>
+  </div>
+  <a class="a7-pill a7-gl" href="#a7-int"><span class="a7-pt" aria-hidden="true"></span>Découvrir</a>
+</section>
+
+<section class="a7-int" id="a7-int" aria-labelledby="a7-int-t">
+  <h2 id="a7-int-t" class="lx-r">Le matériel du studio,<br>pour pratiquer chez vous.</h2>
+  <div class="a7-car">
+    <article class="a7-c a7-cs lx-r"><img src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"><div class="a7-ct"><h3>Il se roule</h3><p>Le tapis se range en quelques secondes, ou part sous le bras.</p></div></article>
+    <article class="a7-c a7-cm lx-r" style="--d:.08s"><img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis" loading="lazy"><div class="a7-ct"><h3>Le tapis</h3><p>Assez long pour s'allonger dessus de tout son long. En beige, blanc ou bleu menthe.</p></div><div class="a7-gl a7-chif"><span>Longueur</span><b data-cpt="183">183</b><small>centimètres, pour 68 de large et 5 mm d'épaisseur</small></div></article>
+    <article class="a7-c a7-cs a7-cb lx-r" style="--d:.16s"><img src="{A}vaure-cercle-detoure.webp" alt="Le cercle VAURE" loading="lazy"><div class="a7-ct"><h3>Le cercle</h3><p>38 cm, deux poignées. À serrer entre les mains ou les genoux.</p></div></article>
+  </div>
+</section>
+
+<section class="a7-ph" aria-label="Les accessoires">
+  <p class="lx-r">Un tapis pour s'allonger, un {_lien('cercle','cercle')} à serrer, des {_lien('bandes','bandes')} qui résistent, <span>un {_lien('ballon','ballon')} à glisser sous le dos. Et cinq autres pièces, vendues une par une.</span></p>
+  <ul class="a7-fig">
+    <li class="lx-r"><b><em data-cpt="61">61</em>&nbsp;%</b><span>Font du sport chaque semaine</span><small>Des Français de 15 ans et plus pratiquent une activité physique au moins une fois par semaine.</small></li>
+    <li class="lx-r" style="--d:.08s"><b><em data-cpt="4">4</em>&nbsp;ans</b><span>Le Pilates en tête</span><small>Quatre années de suite, le Pilates est le cours le plus réservé au monde sur ClassPass.</small></li>
+    <li class="lx-r" style="--d:.16s"><b><em data-cpt="150">150</em>&nbsp;min</b><span>Par semaine, au minimum</span><small>Le temps d'activité modérée que l'OMS conseille aux adultes.</small></li>
+  </ul>
+  <p class="a7-src">Sources&nbsp;: INJEP, Baromètre national des pratiques sportives 2025. ClassPass, bilan annuel 2026. OMS, lignes directrices sur l'activité physique, 2020.</p>
+</section>
+
+<section class="a7-bd" aria-labelledby="a7-bd-t">
+  <img class="a7-bdi" src="{A}vaure-cercle-detoure.webp" alt="" aria-hidden="true" loading="lazy">
+  <h2 id="a7-bd-t" class="lx-r">Le prix<br>d'une séance</h2>
+  <div class="a7-rond a7-gl lx-r" data-n="19"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52"/></svg><b>19</b><span>séances</span></div>
+  <div class="a7-bt lx-r"><p>En studio, une séance coûte 25 à 35&nbsp;€. Le kit complet coûte {KIT_PRIX}&nbsp;€, une seule fois. C'est à peu près le prix de dix-neuf séances, avec une séance à 30&nbsp;€.</p><a class="a7-btn" href="produit-kit.html">Voir le kit</a></div>
+</section>
+
+<section class="a7-eq" aria-labelledby="a7-eq-t">
+  <h2 id="a7-eq-t" class="lx-r">Pièce par pièce</h2>
+  <div class="a7-pcs">{_cartes7}</div>
+</section>
+
+<section class="a7-of" id="collection" aria-labelledby="a7-of-t">
+  <h2 id="a7-of-t" class="lx-r">Pour commencer</h2>
+  <div class="a7-og">
+    <article class="lx-r"><h3>Le tapis</h3><p>Le tapis seul, dans la couleur de votre choix.</p>
+      <img class="a4-t1" src="{A}vaure-piece-tapis-beige.webp" alt="Le tapis VAURE" loading="lazy">
+      <div class="a4-sws" role="group" aria-label="Couleur du tapis">{_sw('o')}</div><span class="a4-cn">Beige</span>
+      <div class="a7-n"><div><b>183</b><small>cm de long</small></div><div><b>{_TP}&nbsp;€</b><small>une seule fois</small></div></div>
+      <button type="button" class="a7-btn n" data-add="tapis" data-p="{_TP}">Ajouter au panier</button></article>
+    <article class="mid lx-r" style="--d:.08s"><h3>L'essentiel</h3><p>Le tapis, le cercle, les 3 bandes et le petit ballon. Le prix est la somme des quatre.</p>
+      <div class="a7-n"><div><b>4</b><small>pièces</small></div><div><b>{_ESSP}&nbsp;€</b><small>une seule fois</small></div></div>
+      <button type="button" class="a7-btn" data-add="ess" data-ess="{_ESSJ}">Ajouter les 4 pièces</button></article>
+    <div class="a7-ol lx-r" style="--d:.16s"><h3>Dans chaque commande</h3><ul><li>Livraison suivie, en un seul colis</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne répond à vos questions</li></ul><a class="a7-lk" href="produit-kit.html">Ou le kit complet, {KIT_PRIX}&nbsp;€</a></div>
+  </div>
+</section>
+
+<section class="a7-nuit" aria-labelledby="a7-av-t">
+  <h2 id="a7-av-t" class="lx-r">Vos avis</h2>
+  <div class="a7-av a7-gl lx-r"><p>La boutique ouvre. Les avis arriveront avec les premières commandes, et ils seront tous affichés ici, sans tri ni retouche.</p><small>Seules les clientes qui ont commandé peuvent publier un avis.</small></div>
+  <div class="a7-fq">
+    <div class="lx-r"><h2>Vos<br>questions</h2><a class="a7-btn" href="faq.html">Toutes les réponses</a></div>
+    <div class="a7-fl lx-r">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in _FQ)}</div>
+  </div>
+</section>
+
+'''
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
-s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+open('a5.css').read()+'</style>\n</head>',1)
-s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+open('a4.js').read()+open('a5.js').read()+'</script>\n</body>',1)
+s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+open('a4.css').read()+open('a5.css').read()+open('a7.css').read()+'</style>\n</head>',1)
+s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+open('a4.js').read()+open('a5.js').read()+open('a7.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')
 
