@@ -1699,3 +1699,9 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
   - « Le tapis, en détail » : fiche technique en grille à traits fins (longueur, largeur, épaisseur, coloris, prix, retours) à la place des 3 chiffres ;
   - grande photo pleine largeur (gainage latéral) avec une phrase : « On commence par le tapis. Le cercle, les bandes et le ballon viennent après, si vous en avez envie. » ;
   - « Comment ça marche » en parcours relié par une ligne qui se remplit au défilement (verticale sur téléphone).
+
+## Accueil : « Combien coûte une séance ? » (16/12/2026)
+- Demande : faire comprendre pourquoi ça coûte cher, en comparant au prix d'une séance.
+- Nouveau bloc noir après la fiche technique : studio 25 à 35 € la séance (fourchette déjà retenue dans le projet), puis tapis 89 € = 3 séances, L'essentiel 185 € = 6 séances, kit 580 € = 19 séances (à 30 €, calcul fait par gen.py depuis les prix).
+- « Sur un an » : choix 1, 2 ou 3 séances par semaine → coût studio (n × 52 × 30 €) face au kit 580 € une fois, barres animées. Mention honnête : un tapis ne remplace pas un professeur.
+- Piège évité : la classe .st était déjà prise par le sous-total du panier (le texte « 0 € » s'y écrivait) → barres en .b-st / .b-kt.
