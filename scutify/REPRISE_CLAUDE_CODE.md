@@ -1661,3 +1661,17 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 ## Bug téléphone : première image géante (16/12/2026)
 - Dans l'aperçu ouvert sur iPhone, la page peut recevoir une hauteur d'écran énorme : l'ouverture (100svh) devenait immense, photo floue, texte perdu.
 - Correctif : hauteur bornée (960 px ordinateur, 820 px téléphone) dans v3.css, positions en min(30vh,290px), et garde-fou .hero / .e404 dans trans.css (toutes les pages).
+
+## Accueil a3 : structure Aiheal adaptée au Pilates, en bleu (16/12/2026)
+- Demande : « Minimaliste, moderne, luxueux » + captures Aiheal « Regarde ça ».
+- Nouvel accueil (bloc « accueil a3 » dans gen.py, styles a3.css, script a3.js ; v3.css n'est plus chargé sur l'accueil) :
+  1. ouverture claire : ciel bleu pâle, le cercle VAURE détouré qui flotte au centre (vaure-cercle-detoure.webp, fait depuis la photo fournisseur du cercle), titre à gauche, carte en verre avec 4 vrais prix, bouton blanc ;
+  2. « Le Pilates au sol, à la maison » : carrousel de photos arrondies, la carte du milieu en grand ;
+  3. phrase qui s'éclaire mot par mot au défilement + 3 chiffres sous un trait ;
+  4. bande bleue « Le kit pour commencer » (cercle en verre, 580 €) ;
+  5. « Comment ça se passe » : 3 cartes claires avec les pièces ;
+  6. « La collection » : cartes blanches, nom, taille, prix ;
+  7. lettre ; 8. bloc nuit : avis (texte honnête) + questions, qui descend dans le pied de page avec le grand VAURE.
+- Hauteur d'ouverture : min(hauteur fenêtre, hauteur écran) pour éviter l'image géante dans l'aperçu iPhone.
+- Fichiers non utilisés gardés : v3.css, imm.css/imm.js, l2 (supprimé du générateur). Sauvegardes : scratchpad gen.before_l2.py.
+- Tests : 25 liens OK, pages OK, tunnel de commande OK (test cmd.js mis à jour).

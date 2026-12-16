@@ -1260,10 +1260,92 @@ LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
 </div></section>
 
 '''
+# ---------- accueil a3 (16/12) : structure Aiheal adaptée (ciel bleu clair, objet flottant, verre, cartes arrondies, bloc nuit en bas)
+def _a3c(nom,img,info,prix,href,k):
+    return (f'<a class="a3-c v3-rc lx-r" style="--d:{min(k,4)*.07:.2f}s" href="{href}"><span class="im"><img src="{A}{img}" alt="{nom}" loading="lazy"></span>'
+            f'<span class="nf"><b>{nom}</b><small>{info}</small><span>{prix}</span></span></a>')
+_A3=[]
+for _h in ('anneau','poids','bracelets','barre','tapis','cercle','bandes','brique','ballon'):
+    if _h in _P:
+        _p=_P[_h]; _pr=(_p.get('prix_carte',_p['prix']) or '').replace('À partir de','Dès').replace(' ','&nbsp;')
+        _A3.append(_a3c(_p['nom'],_p['ph'],_PETIT.get(_h,''),_pr,purl(_p),len(_A3)))
+A3RAIL=''.join(_A3)
+def _pz(h):
+    p=_P.get(h);return (p.get('prix_carte',p['prix']) or '').replace('À partir de','dès').replace(' ','&nbsp;') if p else ''
+def _ph(img,t,l,alt):
+    return f'<figure class="a3-ph"><img src="{A}{img}" alt="{alt}" loading="lazy"><figcaption><b>{t}</b><span>{l}</span></figcaption></figure>'
+LUXE=f'''<section class="hero lx-h a3-h" aria-label="Accueil">
+  <div class="a3-sky" aria-hidden="true"></div>
+  <img class="a3-obj" src="{A}vaure-cercle-detoure.webp" alt="Le cercle de Pilates VAURE, noir, avec deux poignées" fetchpriority="high">
+  <h1 class="a3-t"><span class="lx-l"><span>Le Pilates,</span></span><span class="lx-l"><span>chez vous</span></span></h1>
+  <aside class="a3-gl" aria-label="Quelques prix">
+    <ul><li><span>Tapis</span><b>{_pz('tapis')}</b></li><li><span>Anneau</span><b>{_pz('anneau')}</b></li><li><span>Poids</span><b>{_pz('poids')}</b></li><li><span>Cercle</span><b>{_pz('cercle')}</b></li></ul>
+    <p>Le matériel d'un cours au sol, vendu à l'unité.</p>
+  </aside>
+  <a class="a3-pill" href="collection.html">Découvrir la collection</a>
+</section>
+
+<section class="a3-s1" aria-labelledby="a3-s1-t">
+  <h2 id="a3-s1-t" class="a3-h2 lx-r">Le Pilates au sol,<br>à la maison</h2>
+  <div class="a3-car" id="a3car">
+    {_ph('vaure-photo-allongee-blanc.webp','À votre heure','Le matin avant le travail, ou le soir quand la maison dort.','Femme allongée sur un tapis, en tenue blanche')}
+    {_ph('vaure-photo-gainage-lateral.webp','Des gestes lents et précis','L\'anneau et les bandes résistent un peu sous vos mains.','Femme en gainage latéral sur un tapis')}
+    {_ph('vaure-photo-tapis-roule-sac.webp','Le tapis sous le bras','183 × 68 cm, il se roule et se range.','Femme souriante, un tapis roulé sous le bras')}
+    {_ph('vaure-photo-studio-coach.webp','Les pièces des cours','Celles qu\'une professeure sort pour un cours au sol.','Une professeure corrige la posture d\'une élève')}
+    {_ph('vaure-photo-tapis-roules.webp','Un seul paiement','Rien ne se renouvelle chaque mois.','Tapis roulés les uns contre les autres')}
+  </div>
+</section>
+
+<section class="a3-s2" aria-label="VAURE en bref"><div class="lx-w">
+  <p class="a3-big v3-big">Un tapis {_ic('vaure-piece-tapis-menthe.webp')} qu'on déroule, un anneau {_ic('vaure-piece-anneau-5lb-grisvert.webp')} qu'on serre entre les genoux, et le cours peut commencer.</p>
+  <ul class="a3-st">
+    <li class="lx-r"><b>{len(PRODUITS)}</b><span>Accessoires</span><small>Tapis, anneau, poids, bracelets, barre, cercle, bandes, brique, ballon.</small></li>
+    <li class="lx-r" style="--d:.08s"><b>{KIT_PRIX}&nbsp;€</b><span>Le kit complet</span><small>Une pièce de chaque, beige ou gris-vert.</small></li>
+    <li class="lx-r" style="--d:.16s"><b>30 jours</b><span>Pour changer d'avis</span><small>À compter de la réception, sur toutes les pièces.</small></li>
+  </ul>
+</div></section>
+
+<section class="a3-band" aria-labelledby="a3-kit-t">
+  <h2 id="a3-kit-t" class="lx-r">Le kit<br>pour commencer</h2>
+  <div class="a3-kim lx-r"><img src="{A}vaure-kit-grisvert.webp" alt="Les neuf accessoires VAURE en gris-vert" loading="lazy"><span class="a3-kb"><b>9</b>pièces</span></div>
+  <div class="a3-ktx lx-r"><p>Une pièce de chaque accessoire, en beige ou en gris-vert. Le prix est la somme des pièces.</p><b>{KIT_PRIX}&nbsp;€</b><a class="a3-pill s" href="produit-kit.html">Voir le kit</a></div>
+</section>
+
+<section class="a3-s3" aria-labelledby="a3-s3-t"><div class="lx-w">
+  <h2 id="a3-s3-t" class="a3-h2 lx-r">Comment ça se passe</h2>
+  <div class="a3-how">
+    <article class="lx-r"><div><h3>Vous choisissez</h3><p>Le poids, la couleur. Une pièce ou le kit.</p><a class="a3-pill d" href="collection.html">Voir la collection</a></div><img src="{A}vaure-piece-anneau-8lb-beige.webp" alt="" loading="lazy"></article>
+    <article class="lx-r" style="--d:.08s"><div><h3>Vous recevez</h3><p>Un seul colis, suivi jusqu'à votre porte.</p></div><img src="{A}vaure-piece-bracelets-thelait.webp" alt="" loading="lazy"></article>
+    <article class="lx-r" style="--d:.16s"><div><h3>Vous déroulez le tapis</h3><p>Et vous commencez. Ce soir, ou demain matin.</p></div><img src="{A}vaure-piece-tapis-beige.webp" alt="" loading="lazy"></article>
+  </div>
+</div></section>
+
+<section class="a3-s4" id="collection" aria-labelledby="a3-s4-t"><div class="lx-w">
+  <div class="a3-hd lx-r"><h2 id="a3-s4-t" class="a3-h2">La collection</h2>
+    <div class="a3-nv"><button type="button" class="v3-ar" data-r="-1" aria-label="Pièces précédentes"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="v3-ar" data-r="1" aria-label="Pièces suivantes"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="a3-rail" id="v3rail">{A3RAIL}</div>
+</div></section>
+
+<section class="lx-nl a3-nl" aria-labelledby="lx-nl-t"><div class="lx-w">
+  <h2 id="lx-nl-t" class="a3-h2 lx-r">La lettre VAURE</h2>
+  <p class="lx-r">Un exercice à faire sur le tapis, et les nouvelles pièces quand elles arrivent.</p>
+  <form class="lx-r" novalidate><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button type="submit">S'inscrire</button></form>
+  <p class="ok" tabindex="-1">Merci. Dans cet aperçu, rien n'est envoyé : l'inscription fonctionnera à l'ouverture de la boutique.</p>
+</div></section>
+
+<section class="a3-nuit" aria-labelledby="a3-fq-t"><div class="lx-w">
+  <div class="a3-av lx-r"><h2>Vos avis</h2><p>Les avis arriveront avec les premières commandes. Ils seront tous affichés ici, sans tri ni retouche.</p></div>
+  <div class="a3-fq">
+    <div class="lx-r"><h2 id="a3-fq-t">Vos<br>questions</h2><a class="a3-pill" href="faq.html">Toutes les réponses</a></div>
+    <div class="a3-fl lx-r">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in _FQ)}</div>
+  </div>
+</div></section>
+
+'''
 _a=s.index('<section class="hero">'); _b=s.index('<footer class="ft"',_a)
 s=s[:_a]+LUXE+s[_b:]
-s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('v3.css').read()+'</style>\n</head>',1)
-s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+'</script>\n</body>',1)
+s=s.replace('</head>','<style id="luxe">'+open('luxe.css').read()+open('ac2.css').read()+open('vh.css').read()+open('a3.css').read()+'</style>\n</head>',1)
+s=s.replace('</body>','<script id="luxejs">'+open('luxe.js').read()+open('ac2.js').read()+open('vh.js').read()+open('a3.js').read()+'</script>\n</body>',1)
 open('index.html','w').write(s)
 print('luxe ok')
 
