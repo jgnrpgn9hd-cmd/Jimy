@@ -1818,3 +1818,6 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - Fiches produits : nouvelle bande sombre « [nom], idéal pour » (liste INFOS['pour']) + grande photo avec léger mouvement au défilement (_AMB / _amb dans gen.py, styles .pp-am dans pp.css, script en fin de pp.js) :
   poids → poids-lumiere ; bracelets → bracelets-poignets ; ballon → ballon-chevilles ; tapis → cambre-nuit ; tapis épais → contrejour-jambe ; kit → silhouettes-gris.
 - Chaque photo reste à un seul endroit du site.
+
+## 16/12 — Grande carte « Le tapis » de l'accueil changée
+- La fondatrice n'aimait pas la photo du gainage sur fond gris. Remplacée par le tapis bleu menthe détouré (rembg u2net, fond transparent : assets/vaure-tapis-menthe-detoure.webp) qui flotte doucement sur un fond bleu nuit, comme la carte du cercle. Carte « 183 cm » gardée.

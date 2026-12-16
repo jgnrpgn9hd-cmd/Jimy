@@ -1701,6 +1701,8 @@ LUXE=LUXE.replace('vaure-photo-contrejour-genou.webp" alt="Femme à genoux, un b
 # accents bleu très clair dans les titres
 for _o,_n in [('Le Pilates,<br>à la maison','Le Pilates,<br><em>à la maison</em>'),('Le prix<br>d\'une séance','Le prix<br><em>d\'une séance</em>'),('Le matériel du studio,<br>pour pratiquer chez vous.','Le matériel du studio,<br><em>pour pratiquer chez vous.</em>'),('>Le geste, lentement<','>Le geste, <em>lentement</em><'),('>Vos<br>questions<','>Vos<br><em>questions</em><')]:
     LUXE=LUXE.replace(_o,_n,1)
+# a9.3 : grande carte « Le tapis » : tapis détouré sur fond bleu nuit à la place du gainage sur fond gris (demande de la fondatrice)
+LUXE=LUXE.replace('<img src="{A}vaure-photo-gainage-lateral.webp" alt="Femme en gainage latéral sur un tapis"'.replace('{A}',A),'<img class="a9-cmi" src="{A}vaure-tapis-menthe-detoure.webp" alt="Le tapis VAURE en bleu menthe, roulé à moitié"'.replace('{A}',A),1)
 # a9 : la maison passe après les offres (ordre de la référence) ; « Les couleurs » retiré de l'accueil (les pastilles restent sur les cartes)
 _x=LUXE.index('<section class="a8-xp"'); _y=LUXE.index('</section>',_x)+len('</section>'); _XP=LUXE[_x:_y]; LUXE=LUXE[:_x]+LUXE[_y:]
 _x=LUXE.index('<section class="a7-nuit"'); LUXE=LUXE[:_x]+_XP+'\n'+LUXE[_x:]
