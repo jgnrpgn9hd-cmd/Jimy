@@ -480,6 +480,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -709,6 +713,14 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
 
 
 
@@ -2986,6 +2998,26 @@ body.home{background:#fff}
  .a8-i3{grid-column:3/7;grid-row:auto;height:84vw;margin-top:-30vw!important;position:relative;box-shadow:0 0 0 6px #0A0B0C}
 }
 @media (prefers-reduced-motion:reduce){.a8-im img{transform:none}}
+/* a8.3 : studio en fond du prix d'une séance ; 2e rangée de photos */
+.a7-bd.a7-bd{background:#0A1A1F}
+.a8-bdi.a8-bdi{left:0;top:-8%;width:100%;height:116%!important;object-fit:cover;transform:translateY(var(--y,0));opacity:.42;filter:grayscale(.35) brightness(.7);mix-blend-mode:luminosity}
+.a7-bd:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,26,31,.92) 0,rgba(15,46,54,.55) 55%,rgba(10,26,31,.85) 100%);pointer-events:none}
+.a8-bdg{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.a8-bdf{margin:0;width:clamp(150px,13vw,200px)}
+.a8-bdf img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block}
+.a8-bdf figcaption{font:300 12.5px/1.4 'Jost',sans-serif;color:rgba(255,255,255,.7);margin-top:10px}
+.a8-ig{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:inherit;margin-top:clamp(40px,6vw,90px);align-items:start}
+.a8-ig .a8-i4{grid-column:1/6;height:clamp(440px,42vw,640px)}
+.a8-ig .a8-i5{grid-column:7/11;height:clamp(360px,32vw,500px);margin-top:clamp(60px,9vw,140px)!important}
+.a8-ig .a8-i6{grid-column:3/8;height:clamp(420px,38vw,580px);margin-top:clamp(-120px,-6vw,-60px)!important}
+@media (max-width:900px){
+ .a8-bdg{align-self:auto}.a8-bdf{width:46vw}
+ .a8-ig{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px}
+ .a8-ig .a8-i4{grid-column:1/-1;height:110vw}
+ .a8-ig .a8-i5{grid-column:1/5;height:90vw;margin-top:0!important}
+ .a8-ig .a8-i6{grid-column:3/7;height:96vw;margin-top:-34vw!important;position:relative;box-shadow:0 0 0 6px #0A0B0C}
+}
+.a8-bdg{text-align:left}.a8-bdg h2{align-self:flex-start}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -3253,8 +3285,8 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
 </section>
 
 <section class="a7-bd" aria-labelledby="a7-bd-t">
-  <img class="a7-bdi" src="../shopify/assets/vaure-cercle-detoure.webp" alt="" aria-hidden="true" loading="lazy">
-  <h2 id="a7-bd-t" class="lx-r">Le prix<br>d'une séance</h2>
+  <img class="a7-bdi a8-bdi" data-a8py=".08" src="../shopify/assets/vaure-photo-studio-reformers.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="a8-bdg"><h2 id="a7-bd-t" class="lx-r">Le prix<br>d'une séance</h2><figure class="a8-bdf lx-r"><img src="../shopify/assets/vaure-photo-reformer-detail.webp" alt="Détail d'un reformer de studio, ressorts et bois clair" loading="lazy"><figcaption>En studio, chaque cours se paie.</figcaption></figure></div>
   <div class="a7-rond a7-gl lx-r" data-n="19"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52"/></svg><b>19</b><span>séances</span></div>
   <div class="a7-bt lx-r"><p>En studio, une séance coûte 25 à 35&nbsp;€. Le kit complet coûte 580&nbsp;€, une seule fois. C'est à peu près le prix de dix-neuf séances, avec une séance à 30&nbsp;€.</p><a class="a7-btn" href="produit-kit.html">Voir le kit</a></div>
 </section>
@@ -3301,6 +3333,11 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
   <figure class="a8-i1 lx-r"><img data-a8py=".10" src="../shopify/assets/vaure-photo-cambre-nuit.webp" alt="Femme cambrée, les bras au-dessus de la tête, dans la pénombre" loading="lazy"></figure>
   <figure class="a8-i2 lx-r" style="--d:.08s"><img data-a8py=".18" src="../shopify/assets/vaure-photo-contrejour-jambe.webp" alt="Femme en équilibre, une jambe tenue en l'air, à contre-jour sur fond bleu" loading="lazy"></figure>
   <figure class="a8-i3 lx-r" style="--d:.16s"><img data-a8py=".06" src="../shopify/assets/vaure-photo-poids-lumiere.webp" alt="Femme à genoux, un poids dans chaque main, dans un rayon de lumière" loading="lazy"></figure>
+  <div class="a8-ig">
+    <figure class="a8-i4 lx-r"><img data-a8py=".12" src="../shopify/assets/vaure-photo-silhouettes-gris.webp" alt="Deux femmes en tenue de sport, de profil, en mouvement" loading="lazy"></figure>
+    <figure class="a8-i5 lx-r" style="--d:.08s"><img data-a8py=".05" src="../shopify/assets/vaure-photo-bracelets-poignets.webp" alt="Bracelets lestés crème autour des poignets" loading="lazy"></figure>
+    <figure class="a8-i6 lx-r" style="--d:.16s"><img data-a8py=".16" src="../shopify/assets/vaure-photo-ballon-chevilles.webp" alt="Femme en appui sur les mains, un petit ballon entre les jambes, des bracelets aux chevilles" loading="lazy"></figure>
+  </div>
 </section>
 <section class="a8-co" aria-labelledby="a8-co-t">
   <div class="a8-cs"><h2 id="a8-co-t">Les couleurs</h2><div class="a8-cr"><a class="a8-cl" style="--bg:#DCEAEC" href="produit-tapisepais.html"><img src="../shopify/assets/vaure-piece-tapisepais-marine.webp" alt="Le tapis épais, coloris Bleu profond" loading="lazy"><span><b>Le tapis épais</b><i>Bleu profond</i></span></a><a class="a8-cl" style="--bg:#BFDCDF" href="produit-tapis.html"><img src="../shopify/assets/vaure-piece-tapis-menthe.webp" alt="Le tapis, coloris Bleu menthe" loading="lazy"><span><b>Le tapis</b><i>Bleu menthe</i></span></a><a class="a8-cl" style="--bg:#CFE3E6" href="produit-rouleau.html"><img src="../shopify/assets/vaure-piece-rouleau-noir.webp" alt="Le rouleau, coloris Noir" loading="lazy"><span><b>Le rouleau</b><i>Noir</i></span></a><a class="a8-cl" style="--bg:#BFDCDF" href="produit-anneau.html"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau, coloris Gris-vert" loading="lazy"><span><b>L'anneau</b><i>Gris-vert</i></span></a><a class="a8-cl" style="--bg:#E4EFF0" href="produit-tapisepais.html"><img src="../shopify/assets/vaure-piece-tapisepais-brume.webp" alt="Le tapis épais, coloris Bleu brume" loading="lazy"><span><b>Le tapis épais</b><i>Bleu brume</i></span></a><a class="a8-cl" style="--bg:#EEF3F4" href="produit-barre.html"><img src="../shopify/assets/vaure-piece-barre-15kg-noir.webp" alt="La barre ondulée, coloris Noir" loading="lazy"><span><b>La barre ondulée</b><i>Noir</i></span></a></div></div>
@@ -3322,6 +3359,8 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
   
   
   

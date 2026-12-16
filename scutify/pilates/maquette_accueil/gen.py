@@ -1581,8 +1581,8 @@ LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
 </section>
 
 <section class="a7-bd" aria-labelledby="a7-bd-t">
-  <img class="a7-bdi" src="{A}vaure-cercle-detoure.webp" alt="" aria-hidden="true" loading="lazy">
-  <h2 id="a7-bd-t" class="lx-r">Le prix<br>d'une séance</h2>
+  <img class="a7-bdi a8-bdi" data-a8py=".08" src="{A}vaure-photo-studio-reformers.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="a8-bdg"><h2 id="a7-bd-t" class="lx-r">Le prix<br>d'une séance</h2><figure class="a8-bdf lx-r"><img src="{A}vaure-photo-reformer-detail.webp" alt="Détail d'un reformer de studio, ressorts et bois clair" loading="lazy"><figcaption>En studio, chaque cours se paie.</figcaption></figure></div>
   <div class="a7-rond a7-gl lx-r" data-n="19"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52"/></svg><b>19</b><span>séances</span></div>
   <div class="a7-bt lx-r"><p>En studio, une séance coûte 25 à 35&nbsp;€. Le kit complet coûte {KIT_PRIX}&nbsp;€, une seule fois. C'est à peu près le prix de dix-neuf séances, avec une séance à 30&nbsp;€.</p><a class="a7-btn" href="produit-kit.html">Voir le kit</a></div>
 </section>
@@ -1668,6 +1668,11 @@ _A8IM=f'''<section class="a8-im" aria-labelledby="a8-im-t">
   <figure class="a8-i1 lx-r"><img data-a8py=".10" src="{A}vaure-photo-cambre-nuit.webp" alt="Femme cambrée, les bras au-dessus de la tête, dans la pénombre" loading="lazy"></figure>
   <figure class="a8-i2 lx-r" style="--d:.08s"><img data-a8py=".18" src="{A}vaure-photo-contrejour-jambe.webp" alt="Femme en équilibre, une jambe tenue en l'air, à contre-jour sur fond bleu" loading="lazy"></figure>
   <figure class="a8-i3 lx-r" style="--d:.16s"><img data-a8py=".06" src="{A}vaure-photo-poids-lumiere.webp" alt="Femme à genoux, un poids dans chaque main, dans un rayon de lumière" loading="lazy"></figure>
+  <div class="a8-ig">
+    <figure class="a8-i4 lx-r"><img data-a8py=".12" src="{A}vaure-photo-silhouettes-gris.webp" alt="Deux femmes en tenue de sport, de profil, en mouvement" loading="lazy"></figure>
+    <figure class="a8-i5 lx-r" style="--d:.08s"><img data-a8py=".05" src="{A}vaure-photo-bracelets-poignets.webp" alt="Bracelets lestés crème autour des poignets" loading="lazy"></figure>
+    <figure class="a8-i6 lx-r" style="--d:.16s"><img data-a8py=".16" src="{A}vaure-photo-ballon-chevilles.webp" alt="Femme en appui sur les mains, un petit ballon entre les jambes, des bracelets aux chevilles" loading="lazy"></figure>
+  </div>
 </section>
 '''
 _A8COUL=f'''<section class="a8-co" aria-labelledby="a8-co-t">

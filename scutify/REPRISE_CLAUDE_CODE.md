@@ -1792,3 +1792,9 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 ## 16/12 — Photos d'ambiance de la fondatrice (droits confirmés par elle)
 - Ajoutées : vaure-photo-contrejour-genou (bloc « Le Pilates, à la maison », remplace la photo allongée en blanc), vaure-photo-cambre-nuit, vaure-photo-contrejour-jambe, vaure-photo-poids-lumiere (nouvelle section noire « Le geste, lentement », 3 photos décalées, mouvement au défilement à des vitesses différentes).
 - Pas utilisées : le reformer (VAURE n'en vend pas), les deux silhouettes grises (aspect IA), la photo au tapis avec logo et celle des bracelets (produits d'une autre marque).
+
+## 16/12 — Toutes les photos validées par la fondatrice (« Toutes les images sont bonnes »)
+- « Le prix d'une séance » : photo de la rangée de reformers en fond (assombrie, bleu nuit, mouvement au défilement) + petit gros plan du reformer en bois, légende « En studio, chaque cours se paie. » Les reformers illustrent le studio, VAURE n'en vend pas.
+- « Le geste, lentement » : 2e rangée de photos (silhouettes en gris, bracelets crème aux poignets, ballon entre les jambes avec bracelets aux chevilles).
+- Assets : vaure-photo-studio-reformers, -reformer-detail, -silhouettes-gris, -bracelets-poignets, -ballon-chevilles.
+- À vérifier par la fondatrice : les bracelets crème des photos doivent être les nôtres (sinon la cliente s'attend à recevoir ceux-là).
