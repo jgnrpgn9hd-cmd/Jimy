@@ -3,14 +3,14 @@
 .home{background:#fff}
 
 /* 1. ouverture : grande carte arrondie */
-.hero.lx-h.v3-h{height:100vh;height:100svh;min-height:640px;background:#fff;padding:0}
+.hero.lx-h.v3-h{height:100vh;height:100svh;min-height:640px;max-height:960px;background:#fff;padding:0}
 .v3-h .lx-hm{inset:12px;border-radius:var(--v3-r);overflow:hidden;background:var(--v3-nuit)}
 .v3-h .lx-hm img{object-position:50% 28%}
 .v3-h .lx-hm:after{background:linear-gradient(90deg,rgba(15,46,54,.72) 0,rgba(15,46,54,.25) 55%,rgba(15,46,54,.1)),linear-gradient(to top,rgba(15,46,54,.45),rgba(15,46,54,0) 40%)}
-.lx-h .v3-ht{left:max(56px,calc((100vw - 1360px)/2 + 56px));right:auto;top:auto;bottom:30vh;transform:none}
+.lx-h .v3-ht{left:max(56px,calc((100vw - 1360px)/2 + 56px));right:auto;top:auto;bottom:min(30vh,290px);transform:none}
 .hero.lx-h.v3-h h1{font-family:var(--serif);font-weight:400;color:#fff;font-size:clamp(62px,8.2vw,138px);line-height:.92;letter-spacing:-.02em}
 .hero.lx-h.v3-h h1 em{font-style:italic;color:#CFE3E5}
-.v3-sub.lx-ex{position:absolute;left:max(56px,calc((100vw - 1360px)/2 + 56px));bottom:calc(30vh - 70px);margin:0;max-width:380px;color:rgba(255,255,255,.88);z-index:2}
+.v3-sub.lx-ex{position:absolute;left:max(56px,calc((100vw - 1360px)/2 + 56px));bottom:calc(min(30vh,290px) - 70px);margin:0;max-width:380px;color:rgba(255,255,255,.88);z-index:2}
 .v3-ch{position:absolute;right:max(40px,calc((100vw - 1360px)/2 + 40px));top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:grid;gap:10px;z-index:2}
 .v3-ch li{width:180px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#fff}
 .v3-ch b{display:block;font:400 26px/1 var(--serif);margin-bottom:6px}
@@ -96,7 +96,7 @@
 .v3-av{margin:70px 0 0;text-align:center;font:300 14px/1.6 'Jost',sans-serif;color:rgba(255,255,255,.65)}
 
 @media (max-width:900px){
- .hero.lx-h.v3-h{min-height:600px}
+ .hero.lx-h.v3-h{min-height:600px;max-height:820px}
  .v3-h .lx-hm{inset:8px;border-radius:18px}
  .v3-h .lx-hm img{object-position:50% 25%}
  .v3-h .lx-hm:after{background:linear-gradient(to top,rgba(15,46,54,.85) 0,rgba(15,46,54,.2) 60%,rgba(15,46,54,.3))}

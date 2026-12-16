@@ -1657,3 +1657,7 @@ Offres : kit 39,90 € (≈26 €), kit + chaussettes 44,90 € (≈30 €), duo
 - Accroche sous le titre, grande phrase (tapis qu'on déroule, anneau entre les genoux), « Pourquoi VAURE », « Nos produits », étapes, cartes Mouvement/Équilibre/Bien-être, ligne des avis et lettre réécrites.
 - But : moins de répétitions (« chez vous », « sans abonnement », « 30 jours » revenaient partout), des détails concrets à la place des formules, aucune promesse nouvelle.
 - Sauvegarde avant changement : scratchpad gen.before_txt.py.
+
+## Bug téléphone : première image géante (16/12/2026)
+- Dans l'aperçu ouvert sur iPhone, la page peut recevoir une hauteur d'écran énorme : l'ouverture (100svh) devenait immense, photo floue, texte perdu.
+- Correctif : hauteur bornée (960 px ordinateur, 820 px téléphone) dans v3.css, positions en min(30vh,290px), et garde-fou .hero / .e404 dans trans.css (toutes les pages).
