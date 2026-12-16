@@ -1156,6 +1156,38 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
 /* écran très haut (aperçu dans une app iPhone) : les blocs en hauteur d'écran restent bornés */
 .hero{max-height:1000px}.e404{min-height:min(70vh,700px)}
 </style>
+<style id="s5">/* s5 : pages intérieures alignées sur l'accueil a5 (noir, bleus VAURE, Instrument Serif + Jost) et rendues vivantes */
+body:not(.home){--lx-ink:#0A0B0C;--choco:#0A0B0C;--lx-doux:#5E6E72;--doux:#5E6E72;--lx-tuile:#EEF3F4;--lx-trait:rgba(10,11,12,.12);--ligne:rgba(10,11,12,.12);background:#fff}
+body:not(.home) h1 em,body:not(.home) h2 em{font-style:normal;color:#174E5C}
+body:not(.home) .hd.so{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(10,11,12,.08)}
+body:not(.home) .hd nav a,body:not(.home) .hd .ic a{color:#0A0B0C}
+body:not(.home) .ph1{padding:clamp(70px,9vw,140px) 0 clamp(50px,6vw,90px)}
+body:not(.home) .ph1 h1{font-size:clamp(60px,8vw,132px)!important;line-height:.92;letter-spacing:-.02em;color:#0A0B0C}
+body:not(.home) .ph1 p{font-size:17px}
+body:not(.home) .btn{border-radius:999px;background:#0A0B0C;color:#fff;border-color:#0A0B0C}
+body:not(.home) .btn:hover{background:#174E5C;border-color:#174E5C}
+body:not(.home) .ft{background:#0A0B0C!important;color:#fff;margin:0 12px 12px!important;border-radius:28px}
+body:not(.home) .pv .im,body:not(.home) .kit-im{background:#EEF3F4;border-radius:24px}
+body:not(.home) .pv:hover .im img{transform:scale(1.06) rotate(-2deg)}
+body:not(.home) .kit-tx h2{font-size:clamp(40px,4.4vw,72px);line-height:1}
+body:not(.home) .gui h2,body:not(.home) .lx-hd h2{font-size:clamp(40px,4.4vw,72px)!important;line-height:1;color:#0A0B0C}
+body:not(.home) .hi h2,body:not(.home) .hi .rv>h2{font-size:clamp(36px,3.8vw,60px);line-height:1;color:#0A0B0C}
+body:not(.home) .hi .ph,body:not(.home) .hi .ph img{border-radius:28px}
+body:not(.home) .cit blockquote{font-size:clamp(30px,3.4vw,54px)!important;line-height:1.1}
+/* vivant : apparitions au défilement */
+.s5-rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1) var(--d,0s),transform 1.1s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+.s5-rv.in{opacity:1;transform:none}
+.s5-cl{clip-path:inset(14% 0 0 0 round 28px);transition:clip-path 1.6s cubic-bezier(.16,1,.3,1)}
+.s5-cl.in{clip-path:inset(0 0 0 0 round 28px)}
+.s5-cl img{transform:scale(1.12);transition:transform 2s cubic-bezier(.16,1,.3,1)}
+.s5-cl.in img{transform:scale(1)}
+.s5-ti{display:block;overflow:hidden;padding-bottom:.06em}
+.s5-ti>span{display:block;transform:translateY(105%);transition:transform 1.3s cubic-bezier(.16,1,.3,1) .1s}
+.s5-go .s5-ti>span{transform:none}
+.s5-px{will-change:transform}
+@media (prefers-reduced-motion:reduce){.s5-rv,.s5-cl,.s5-cl img,.s5-ti>span{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
+.cit img.s5-px{top:-12%!important;bottom:auto!important;height:124%!important;max-height:none!important}
+</style>
 </head>
 <body>
 <header class="hd so"><div class="w">
@@ -1299,6 +1331,23 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');
 var h=a.getAttribute('href');if(!h||h[0]==='#'||/^(https?:|mailto:|tel:)/.test(h)||a.hasAttribute('download'))return;
 var u=new URL(a.href,location.href);if(u.pathname===location.pathname&&u.hash)return;
 e.preventDefault();document.body.classList.add('vh-out');setTimeout(function(){location.href=a.href},260)})})();
+</script>
+<script id="s5js">(function(){var D=document;if(D.body.classList.contains('home'))return;
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;if(RM)return;
+/* grand titre : monte depuis sous la ligne */
+var h=D.querySelector('.ph1 h1, .fp .in h1');if(h&&!h.querySelector('.s5-ti')){h.innerHTML='<span class="s5-ti"><span>'+h.innerHTML+'</span></span>';requestAnimationFrame(function(){requestAnimationFrame(function(){D.body.classList.add('s5-go')})})}
+/* cartes et blocs : apparaissent en cascade */
+var els=[].slice.call(D.querySelectorAll('.cgrid>.pv,.gui .tr,.hi .bl>div:not(.ph),.kit-tx,.ph1 p,.acc details,.av .rv,.faq details,.cp .top'));
+var prev=null,i=0;els.forEach(function(e){if(e.parentNode!==prev){prev=e.parentNode;i=0}e.classList.add('s5-rv');e.style.setProperty('--d',(Math.min(i,3)*.08)+'s');i++});
+/* images : se découvrent par le bas */
+var cl=[].slice.call(D.querySelectorAll('.hi .ph,.kit-im'));cl.forEach(function(e){e.classList.remove('rv');e.classList.add('s5-cl')});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -10% 0px'});
+els.concat(cl).forEach(function(e){io.observe(e)});
+/* photo pleine largeur : léger décalage au défilement */
+var px=[].slice.call(D.querySelectorAll('.cit img'));px.forEach(function(e){e.classList.add('s5-px')});
+if(px.length){var k=0;function f(){k=0;px.forEach(function(e){var r=e.parentNode.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;e.style.transform='translateY('+(c*-60).toFixed(1)+'px)'})}
+ addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(f)}},{passive:true});f()}
+})();
 </script>
 </body>
 </html>

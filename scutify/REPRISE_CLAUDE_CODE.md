@@ -1739,3 +1739,11 @@ Demande : « rend le truc vivant, on veut une expérience ». Tout répond au d�
 - la photo « tapis sous le bras » se découvre en entrant ; les prix du bloc séance comptent jusqu'à leur valeur.
 - `prefers-reduced-motion` : tout reste fixe.
 Tests passés : lnk (25 liens, 0 mort), allp, dbg, a4t, cmp, cmd.
+
+## 16/12 : pages intérieures alignées et vivantes (s5.css / s5.js)
+Toutes les pages sauf l'accueil (bloc « s5 » en fin de `gen.py`) :
+- couleurs retouchées par variables : texte noir, cartes bleu très pâle arrondies, boutons noirs arrondis, en-tête en verre clair, pied de page noir arrondi ; les mots en `em` des titres en bleu foncé, non italiques ;
+- très grands titres de page (collection, histoire, pages simples) qui montent depuis sous la ligne au chargement ;
+- cartes, lignes du comparatif, blocs de texte : apparition en cascade au défilement ; photos de l'histoire et image du kit : se découvrent par le bas ; photo de la citation : léger décalage au défilement (l'image couvre toujours le cadre, vérifié) ;
+- `prefers-reduced-motion` : rien ne bouge.
+Tests passés : lnk, allp, dbg, a4t, cmp, cmd, var, av2, kit.

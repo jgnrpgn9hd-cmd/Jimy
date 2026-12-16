@@ -1607,3 +1607,13 @@ for _p in PRODUITS:
     _pp(purl(_p), _p['nom'], _px, bool(_p.get('tailles')), [(k,v) for k,v in _p['car']])
 _pp('produit-kit.html','Le kit',KIT_PRIX,False,[],kit=True)
 print('pp ok')
+
+# ---------- s5 : pages intérieures alignées sur l'accueil a5, et vivantes (s5.css / s5.js)
+for _f in _gl3.glob('*.html'):
+    if _f in ('index.html','verre.html','tapis.html','phrase.html'): continue
+    _s=open(_f).read()
+    _s=_re.sub(r'<style id="s5">.*?</style>\n?','',_s,flags=_re.S); _s=_re.sub(r'<script id="s5js">.*?</script>\n?','',_s,flags=_re.S)
+    _s=_s.replace('</head>','<style id="s5">'+open('s5.css').read()+'</style>\n</head>',1)
+    _s=_s.replace('</body>','<script id="s5js">'+open('s5.js').read()+'</script>\n</body>',1)
+    open(_f,'w').write(_s)
+print('s5 ok')
