@@ -406,6 +406,12 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -635,6 +641,18 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2291,32 +2309,41 @@ body.home{background:#fff}
  .a4-how li:before{left:-26px;top:6px}
 }
 
-/* comparatif : prix d'une séance en studio, prix du matériel */
-.a4-cmp{background:var(--a4-noir);color:#fff;margin:0 12px;border-radius:var(--a3-r);padding:120px 0 110px}
-.a4-cmp h2{font:400 clamp(36px,4vw,64px)/1.02 var(--serif);margin:0 0 22px;color:#fff}
-.a4-cmp-l{max-width:34em;font:300 16px/1.65 'Jost',sans-serif;color:rgba(255,255,255,.75);margin:0 0 70px}
-.a4-eq{list-style:none;margin:0 0 80px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.a4-eq li{border-top:1px solid rgba(255,255,255,.22);padding-top:22px}
-.a4-eq b{display:block;font:300 clamp(40px,4vw,62px)/1 'Jost',sans-serif;letter-spacing:-.03em;margin-bottom:14px}
-.a4-eq span{display:block;font:400 14px/1.3 'Jost',sans-serif;margin-bottom:6px}
-.a4-eq em{font:400 italic 22px/1.2 var(--serif);color:var(--a4-clair)}
-.a4-an{border-radius:calc(var(--a3-r) - 4px);background:linear-gradient(160deg,#123A44,#0F2E36);padding:36px 36px 30px}
-.a4-an-h{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:34px}
-.a4-an h3{font:400 28px/1 var(--serif);margin:0;color:#fff}
-.a4-fr{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08)}
-.a4-fr button{border:0;background:none;color:rgba(255,255,255,.75);font:400 12.5px/1 'Jost',sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
-.a4-fr button.on{background:#fff;color:var(--a4-noir)}
-.a4-bar{display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:20px;margin-bottom:18px;font:300 14px/1 'Jost',sans-serif}
-.a4-bar>div{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
-.a4-bar i{display:block;height:100%;border-radius:999px;width:0;transition:width 1.2s var(--lx-ease)}
-.a4-bar i.b-st{background:rgba(255,255,255,.55)}.a4-bar i.b-kt{background:var(--a4-clair)}
-.a4-bar b{font:300 22px/1 'Jost',sans-serif;min-width:9.5em;text-align:right}
-.a4-nt{margin:26px 0 0;font:300 12.5px/1.6 'Jost',sans-serif;color:rgba(255,255,255,.6);max-width:52em}
+/* le prix d'une séance : carte de prix, traits fins, chiffres en lettres */
+.a4-cmp{background:var(--a4-noir);color:#fff;margin:0 12px;border-radius:var(--a3-r);padding:150px 0 140px}
+.a4-cmp .lx-w{max-width:980px}
+.a4-cmp h2{font:400 clamp(40px,4.6vw,72px)/1 var(--serif);margin:0 0 80px;color:#fff;text-align:center;letter-spacing:-.01em}
+.a4-carte{margin:0 0 110px;border-top:1px solid rgba(255,255,255,.28)}
+.a4-carte div{display:flex;justify-content:space-between;align-items:baseline;gap:30px;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.a4-carte dt{font:300 16px/1.4 'Jost',sans-serif;color:rgba(255,255,255,.72)}
+.a4-carte dd{margin:0;font:400 clamp(34px,3.4vw,52px)/1 var(--serif);white-space:nowrap}
+.a4-carte div:last-child dd{color:var(--a4-clair);font-style:italic}
+.a4-eq{list-style:none;margin:0 0 120px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.a4-eq li{text-align:center;padding:10px 20px;border-left:1px solid rgba(255,255,255,.14)}
+.a4-eq li:first-child{border-left:0}
+.a4-eq span{display:block;font:300 15px/1 'Jost',sans-serif;color:rgba(255,255,255,.66);margin-bottom:20px}
+.a4-eq b{display:block;font:400 clamp(40px,3.8vw,58px)/1 var(--serif);margin-bottom:12px;font-weight:400}
+.a4-eq em{font:400 italic 19px/1.3 var(--serif);color:var(--a4-clair)}
+.a4-an{text-align:center;max-width:760px;margin:0 auto}
+.a4-ph{font:400 clamp(24px,2.3vw,34px)/1.45 var(--serif);margin:0 0 44px;color:rgba(255,255,255,.92)}
+.a4-ph b{font-weight:400;color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
+.a4-fr{display:flex;justify-content:center;align-items:baseline;gap:22px;margin:0 0 34px;font:400 26px/1 var(--serif)}
+.a4-fr small{font:400 12px/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-left:6px}
+.a4-fr button{border:0;background:none;padding:0;font:inherit;font-style:italic;color:rgba(255,255,255,.38);cursor:pointer;transition:color .4s}
+.a4-fr button.on{color:var(--a4-clair);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.a4-fr button:hover{color:#fff}
+.a4-bar{height:1px;background:rgba(255,255,255,.12);margin:0 0 16px;position:relative}
+.a4-bar i{position:absolute;left:0;top:-1px;height:3px;width:0;border-radius:3px;transition:width 1.6s var(--lx-ease)}
+.a4-bar i.b-st{background:rgba(255,255,255,.7)}.a4-bar i.b-kt{background:var(--a4-clair)}
+.a4-nt{margin:40px auto 0;font:300 12.5px/1.7 'Jost',sans-serif;color:rgba(255,255,255,.5);max-width:44em}
 @media (max-width:900px){
- .a4-cmp{margin:0 8px;padding:80px 0 70px}
- .a4-eq{grid-template-columns:1fr;gap:24px;margin-bottom:50px}
- .a4-an{padding:26px 20px}
- .a4-bar{grid-template-columns:1fr auto;gap:10px}.a4-bar>div{grid-column:1/-1;grid-row:2}.a4-bar b{min-width:0;font-size:18px}
+ .a4-cmp{margin:0 8px;padding:100px 0 90px}
+ .a4-cmp h2{margin-bottom:50px}
+ .a4-carte{margin-bottom:70px}.a4-carte div{flex-direction:column;align-items:flex-start;gap:10px;padding:24px 0}
+ .a4-eq{grid-template-columns:1fr;margin-bottom:80px}
+ .a4-eq li{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding:30px 0}
+ .a4-eq li:first-child{border-top:0}
+ .a4-fr{flex-wrap:wrap;gap:18px}.a4-fr small{flex-basis:100%;text-align:center;margin:4px 0 0}
 }
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
@@ -2583,18 +2610,22 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
 </div></section>
 
 <section class="a4-cmp" aria-labelledby="a4-cmp-t"><div class="lx-w">
-  <h2 id="a4-cmp-t" class="lx-r">Combien coûte une séance&nbsp;?</h2>
-  <p class="a4-cmp-l lx-r">En studio, un cours de Pilates au sol coûte en général 25 à 35&nbsp;€ la séance. Chez vous, une fois le matériel acheté, la séance ne coûte plus rien.</p>
+  <h2 id="a4-cmp-t" class="lx-r">Le prix d'une séance</h2>
+  <dl class="a4-carte lx-r">
+    <div><dt>Une séance de Pilates en studio</dt><dd>25 à 35&nbsp;€</dd></div>
+    <div><dt>Une séance chez vous, avec votre matériel</dt><dd>0&nbsp;€</dd></div>
+  </dl>
   <ul class="a4-eq">
-    <li class="lx-r"><b>89&nbsp;€</b><span>Le tapis</span><em>le prix de 3 séances à 30&nbsp;€</em></li>
-    <li class="lx-r" style="--d:.08s"><b>185&nbsp;€</b><span>L'essentiel</span><em>le prix de 6 séances à 30&nbsp;€</em></li>
-    <li class="lx-r" style="--d:.16s"><b>580&nbsp;€</b><span>Le kit complet</span><em>le prix de 19 séances à 30&nbsp;€</em></li>
+    <li class="lx-r"><span>Le tapis</span><b>89&nbsp;€</b><em>soit trois séances</em></li>
+    <li class="lx-r" style="--d:.08s"><span>L'essentiel</span><b>185&nbsp;€</b><em>soit six séances</em></li>
+    <li class="lx-r" style="--d:.16s"><span>Le kit complet</span><b>580&nbsp;€</b><em>soit dix-neuf séances</em></li>
   </ul>
   <div class="a4-an lx-r" data-kit="580">
-    <div class="a4-an-h"><h3>Sur un an</h3><div class="a4-fr" role="group" aria-label="Séances par semaine"><button type="button" data-n="1" aria-pressed="false">1 par semaine</button><button type="button" data-n="2" class="on" aria-pressed="true">2 par semaine</button><button type="button" data-n="3" aria-pressed="false">3 par semaine</button></div></div>
-    <div class="a4-bar"><span>En studio</span><div><i class="b-st"></i></div><b class="v-st">3&nbsp;120&nbsp;€</b></div>
-    <div class="a4-bar"><span>Le kit VAURE</span><div><i class="b-kt"></i></div><b>580&nbsp;€, une fois</b></div>
-    <p class="a4-nt">Calcul avec 30&nbsp;€ la séance, le milieu de la fourchette, sur 52 semaines. Un tapis ne remplace pas un professeur : il vous permet de pratiquer entre deux cours, ou chez vous quand vous connaissez les mouvements.</p>
+    <div class="a4-fr" role="group" aria-label="Séances par semaine"><button type="button" data-n="1" aria-pressed="false">une</button><button type="button" data-n="2" class="on" aria-pressed="true">deux</button><button type="button" data-n="3" aria-pressed="false">trois</button><small>séances par semaine</small></div>
+    <p class="a4-ph"><span class="a4-nb">Deux séances</span> par semaine en studio, c'est <b class="v-st">3&nbsp;120&nbsp;€</b> sur une année. Le kit, 580&nbsp;€, une seule fois.</p>
+    <div class="a4-bar"><i class="b-st"></i></div>
+    <div class="a4-bar"><i class="b-kt"></i></div>
+    <p class="a4-nt">Calcul fait avec 30&nbsp;€ la séance et 52 semaines. Le matériel ne remplace pas un professeur&nbsp;: il vous permet de pratiquer entre deux cours, ou seule quand vous connaissez les mouvements.</p>
   </div>
 </div></section>
 
@@ -2647,6 +2678,9 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
   
   
   
@@ -2933,7 +2967,7 @@ addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(f)}},{pass
 (function(){var a=document.querySelector('.a4-an');if(!a)return;var K=+a.dataset.kit,P=30;
 var st=a.querySelector('.b-st'),kt=a.querySelector('.b-kt'),v=a.querySelector('.v-st'),n=2,vu=false;
 function fm(x){return x.toLocaleString('fr-FR').replace(/\s/g,' ')+' €'}
-function maj(){var y=n*52*P,mx=Math.max(y,K);v.textContent=fm(y);if(vu){st.style.width=(y/mx*100)+'%';kt.style.width=(K/mx*100)+'%'}}
+function maj(){var y=n*52*P,mx=Math.max(y,K);v.textContent=fm(y);var nb=a.querySelector('.a4-nb');if(nb)nb.textContent={1:'Une séance',2:'Deux séances',3:'Trois séances'}[n];if(vu){st.style.width=(y/mx*100)+'%';kt.style.width=(K/mx*100)+'%'}}
 a.querySelectorAll('.a4-fr button').forEach(function(b){b.addEventListener('click',function(){n=+b.dataset.n;a.querySelectorAll('.a4-fr button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});maj()})});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){vu=true;maj();io.disconnect()}},{threshold:.3});io.observe(a)}else{vu=true}
 maj()})();

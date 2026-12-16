@@ -1342,6 +1342,8 @@ LUXE=f'''<section class="hero lx-h a3-h" aria-label="Accueil">
 </div></section>
 
 '''
+_LETTRES={1:'une',2:'deux',3:'trois',4:'quatre',5:'cinq',6:'six',7:'sept',8:'huit',9:'neuf',10:'dix',11:'onze',12:'douze',13:'treize',14:'quatorze',15:'quinze',16:'seize',17:'dix-sept',18:'dix-huit',19:'dix-neuf',20:'vingt'}
+def _LET(n): return _LETTRES.get(n,str(n))
 # ---------- accueil a4 (16/12) : une pièce vedette, une promesse (structure « un produit » type Aerly), faits réels seulement
 _T=_P['tapis']; _TP=int(''.join(ch for ch in _T['prix'] if ch.isdigit()))
 _ESS=[('tapis',None),('cercle',None),('bandes',None),('ballon',None)]
@@ -1383,18 +1385,22 @@ LUXE=f'''<section class="hero lx-h a4-h" aria-label="Accueil">
 </div></section>
 
 <section class="a4-cmp" aria-labelledby="a4-cmp-t"><div class="lx-w">
-  <h2 id="a4-cmp-t" class="lx-r">Combien coûte une séance&nbsp;?</h2>
-  <p class="a4-cmp-l lx-r">En studio, un cours de Pilates au sol coûte en général 25 à 35&nbsp;€ la séance. Chez vous, une fois le matériel acheté, la séance ne coûte plus rien.</p>
+  <h2 id="a4-cmp-t" class="lx-r">Le prix d'une séance</h2>
+  <dl class="a4-carte lx-r">
+    <div><dt>Une séance de Pilates en studio</dt><dd>25 à 35&nbsp;€</dd></div>
+    <div><dt>Une séance chez vous, avec votre matériel</dt><dd>0&nbsp;€</dd></div>
+  </dl>
   <ul class="a4-eq">
-    <li class="lx-r"><b>{_TP}&nbsp;€</b><span>Le tapis</span><em>le prix de {round(_TP/30)} séances à 30&nbsp;€</em></li>
-    <li class="lx-r" style="--d:.08s"><b>{_ESSP}&nbsp;€</b><span>L'essentiel</span><em>le prix de {round(_ESSP/30)} séances à 30&nbsp;€</em></li>
-    <li class="lx-r" style="--d:.16s"><b>{KIT_PRIX}&nbsp;€</b><span>Le kit complet</span><em>le prix de {round(KIT_PRIX/30)} séances à 30&nbsp;€</em></li>
+    <li class="lx-r"><span>Le tapis</span><b>{_TP}&nbsp;€</b><em>soit {_LET(round(_TP/30))} séances</em></li>
+    <li class="lx-r" style="--d:.08s"><span>L'essentiel</span><b>{_ESSP}&nbsp;€</b><em>soit {_LET(round(_ESSP/30))} séances</em></li>
+    <li class="lx-r" style="--d:.16s"><span>Le kit complet</span><b>{KIT_PRIX}&nbsp;€</b><em>soit {_LET(round(KIT_PRIX/30))} séances</em></li>
   </ul>
   <div class="a4-an lx-r" data-kit="{KIT_PRIX}">
-    <div class="a4-an-h"><h3>Sur un an</h3><div class="a4-fr" role="group" aria-label="Séances par semaine"><button type="button" data-n="1" aria-pressed="false">1 par semaine</button><button type="button" data-n="2" class="on" aria-pressed="true">2 par semaine</button><button type="button" data-n="3" aria-pressed="false">3 par semaine</button></div></div>
-    <div class="a4-bar"><span>En studio</span><div><i class="b-st"></i></div><b class="v-st">3&nbsp;120&nbsp;€</b></div>
-    <div class="a4-bar"><span>Le kit VAURE</span><div><i class="b-kt"></i></div><b>{KIT_PRIX}&nbsp;€, une fois</b></div>
-    <p class="a4-nt">Calcul avec 30&nbsp;€ la séance, le milieu de la fourchette, sur 52 semaines. Un tapis ne remplace pas un professeur : il vous permet de pratiquer entre deux cours, ou chez vous quand vous connaissez les mouvements.</p>
+    <div class="a4-fr" role="group" aria-label="Séances par semaine"><button type="button" data-n="1" aria-pressed="false">une</button><button type="button" data-n="2" class="on" aria-pressed="true">deux</button><button type="button" data-n="3" aria-pressed="false">trois</button><small>séances par semaine</small></div>
+    <p class="a4-ph"><span class="a4-nb">Deux séances</span> par semaine en studio, c'est <b class="v-st">3&nbsp;120&nbsp;€</b> sur une année. Le kit, {KIT_PRIX}&nbsp;€, une seule fois.</p>
+    <div class="a4-bar"><i class="b-st"></i></div>
+    <div class="a4-bar"><i class="b-kt"></i></div>
+    <p class="a4-nt">Calcul fait avec 30&nbsp;€ la séance et 52 semaines. Le matériel ne remplace pas un professeur&nbsp;: il vous permet de pratiquer entre deux cours, ou seule quand vous connaissez les mouvements.</p>
   </div>
 </div></section>
 
