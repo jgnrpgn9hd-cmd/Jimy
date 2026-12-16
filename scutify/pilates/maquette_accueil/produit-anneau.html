@@ -1309,6 +1309,71 @@ body:not(.home) .cit blockquote{font-size:clamp(30px,3.4vw,54px)!important;line-
 .s5-px{will-change:transform}
 @media (prefers-reduced-motion:reduce){.s5-rv,.s5-cl,.s5-cl img,.s5-ti>span{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
 .cit img.s5-px{top:-12%!important;bottom:auto!important;height:124%!important;max-height:none!important}
+/* s9 : pages intérieures en sombre et chic, comme l'accueil a9 */
+body:not(.home){--neige:#07090A;--fond:#07090A;--creme:#0E1517;--beige:#0E1517;--pale:#0E1517;--txt:#F2F6F7;--choco:#F2F6F7;--doux:rgba(242,246,247,.6);--ligne:rgba(255,255,255,.1);--lx-ink:#F2F6F7;--lx-doux:rgba(242,246,247,.6);--lx-tuile:#0E1517;--lx-trait:rgba(255,255,255,.1);--s9-vit:radial-gradient(120% 90% at 50% 35%,#fff 0,#E6EEF0 70%,#D5E2E5 100%);background:#07090A!important;color:#F2F6F7}
+body:not(.home) main,body:not(.home) section{background-color:transparent}
+body:not(.home) h1,body:not(.home) h2,body:not(.home) h3,body:not(.home) .ph1 h1,body:not(.home) .gui h2,body:not(.home) .lx-hd h2,body:not(.home) .hi h2,body:not(.home) .hi .rv>h2{color:#F2F6F7}
+body:not(.home) h1 em,body:not(.home) h2 em{color:#BFDCDF!important;font-style:normal}
+body:not(.home) p{color:inherit}
+body:not(.home) a{color:inherit}
+/* en-tête et pied */
+body:not(.home) .hd,body:not(.home) .hd.so{background:rgba(7,9,10,.7)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:rgba(255,255,255,.06)!important;--logoE:#BFDCDF}
+body:not(.home) .hd nav a,body:not(.home) .hd .ic a,body:not(.home) .hd .ic,body:not(.home) .hd a{color:#F2F6F7!important}
+body:not(.home) .ft{background:#0A1A1F!important;border:1px solid rgba(255,255,255,.05)}
+/* boutons clairs */
+body:not(.home) .btn,body.pp .ach .btn,body.pp .bar .btn,body.pp .av .btn,body.pp .ecr summary.btn,body.pp .fm .btn{background:#F2F6F7!important;color:#07090A!important;border-color:#F2F6F7!important}
+body:not(.home) .btn:hover,body.pp .ach .btn:hover{background:#BFDCDF!important;border-color:#BFDCDF!important}
+body.pp .ach .btn.ok{background:#BFDCDF!important}
+/* vitrines produits claires */
+body:not(.home) .pv .im,body:not(.home) .kit-im,body:not(.home) .pc .im,body.pp .cp .pv .im{background:var(--s9-vit)!important}
+body:not(.home) .pv .nf,body:not(.home) .pv .nf b{color:#F2F6F7}
+body:not(.home) .pv .nf span{color:rgba(242,246,247,.6)}
+/* formulaires */
+body:not(.home) input,body:not(.home) select,body:not(.home) textarea{background:#0E1517!important;color:#F2F6F7!important;border-color:rgba(255,255,255,.16)!important}
+body:not(.home) input::placeholder,body:not(.home) textarea::placeholder{color:rgba(242,246,247,.4)}
+body:not(.home) label{color:rgba(242,246,247,.8)}
+/* tiroir panier */
+.pa .pa-b,.pa aside,body:not(.home) .pa>div:not(.vo2){background:#0B1113!important;color:#F2F6F7}
+/* fiches produits */
+body.pp{--pp-ink:#F2F6F7;--pp-doux:rgba(242,246,247,.6);--pp-pale:#0E1517;--pp-trait:rgba(255,255,255,.14);background:#07090A!important}
+body.pp .ga .mn,body.pp .ga .th button,body.pp .mt{background:var(--s9-vit)!important}
+body.pp .ga .th button.on{outline-color:#F2F6F7}
+body.pp .spx div{border-top-color:rgba(255,255,255,.3)}
+body.pp .tl button{background:transparent;color:#F2F6F7;border-color:rgba(255,255,255,.2)}
+body.pp .tl button.on{background:#F2F6F7;border-color:#F2F6F7;color:#07090A}
+body.pp .tl button span{color:inherit;opacity:.7}
+body.pp .sw button.on{outline-color:#F2F6F7!important;box-shadow:0 0 0 2px #07090A,0 0 0 3px #F2F6F7}
+body.pp .ach .qt{border-color:rgba(255,255,255,.2)!important;color:#F2F6F7}
+body.pp .ach .qt button{color:#F2F6F7}
+body.pp .acc details{border-color:rgba(255,255,255,.12)}
+body.pp .acc summary{color:#F2F6F7}
+body.pp .fil,body.pp .fil a{color:rgba(242,246,247,.5)!important}
+.pp-ex>.pp-w{background:#0E1517!important;border:1px solid rgba(255,255,255,.06)}
+.pp-cb{border:1px solid rgba(255,255,255,.06)}
+.pp-fin>.pp-w{background:radial-gradient(70% 90% at 50% 0,#163F49 0,#0A1A1F 60%,#07090A 100%)!important;border:1px solid rgba(255,255,255,.06)}
+.pp-btn{background:#F2F6F7;color:#07090A}
+body.pp .av,body.pp .cp{background:transparent!important}
+body.pp .bar{background:rgba(7,9,10,.82)!important;color:#F2F6F7;border-top:1px solid rgba(255,255,255,.08)}
+body.pp .bar img{background:#E6EEF0!important}
+body.pp .ft{background:#0A1A1F!important}
+body:not(.home) .ft .logo{color:#F2F6F7!important}
+.pp-btn{color:#07090A!important}
+/* titres en Jost fin, comme l'accueil */
+body:not(.home) h1,body:not(.home) h2,body:not(.home) .ph1 h1,body.pp .in h1,.pp-h2,.pp-fin h2,body:not(.home) .cit blockquote{font-family:'Jost',sans-serif!important;font-weight:300!important;letter-spacing:-.035em!important}
+body:not(.home) h3,.pp-ex h3{font-family:'Jost',sans-serif!important;font-weight:400!important;letter-spacing:-.01em!important}
+body:not(.home) .ph1 h1{font-size:clamp(48px,6.4vw,104px)!important;line-height:1!important}
+body.pp .spx dd,.pp-spec dd,.pp-cb .pp-ph,.pp-cb li b{font-family:'Jost',sans-serif!important;font-weight:300!important;letter-spacing:-.02em}
+.pp-cb .pp-ph{color:#BFDCDF}
+/* commande, panier, tiroir */
+body:not(.home) .cmd-r,body:not(.home) .cmd-f .cmd-av{background:#0E1517!important;color:#F2F6F7!important;border:1px solid rgba(255,255,255,.08)}
+body:not(.home) .cmd-i{background:#E6EEF0!important}
+body:not(.home) .cmd-i i{background:#BFDCDF!important;color:#07090A!important}
+body:not(.home) .cmd-b .lien,body:not(.home) .lien{color:#F2F6F7!important}
+body:not(.home) .btn[disabled],body:not(.home) .btn:disabled{opacity:.45}
+body:not(.home) .car-n button{background:transparent!important;color:#F2F6F7!important;border-color:rgba(255,255,255,.2)!important}
+body:not(.home) .nl form{background:#0E1517!important;border:1px solid rgba(255,255,255,.14)!important}
+body:not(.home) .pc{background:#0E1517!important;border-color:rgba(255,255,255,.08)!important}
+body:not(.home) .cpt .so2 button{background:transparent!important;color:#F2F6F7!important;border-color:rgba(255,255,255,.25)!important}
 </style>
 </head>
 <body class="pp">

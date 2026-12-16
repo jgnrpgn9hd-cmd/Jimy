@@ -1821,3 +1821,11 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 
 ## 16/12 — Grande carte « Le tapis » de l'accueil changée
 - La fondatrice n'aimait pas la photo du gainage sur fond gris. Remplacée par le tapis bleu menthe détouré (rembg u2net, fond transparent : assets/vaure-tapis-menthe-detoure.webp) qui flotte doucement sur un fond bleu nuit, comme la carte du cercle. Carte « 183 cm » gardée.
+
+## 16/12 — Tout le site en sombre et chic (s9)
+- Nouveau fichier s9.css, ajouté après s5.css sur toutes les pages sauf l'accueil (bloc s5 en fin de gen.py).
+- Variables passées au sombre (--neige/--fond #07090A, --creme/--beige/--pale #0E1517, --txt/--choco #F2F6F7, --doux blanc à 60 %, lignes blanches à 10 %), en-tête en verre sombre, pied #0A1A1F, boutons clairs, titres en Jost fin (comme l'accueil), accents em en bleu très clair #BFDCDF.
+- Vitrines produits claires (fiches, collection, « Vous aimerez aussi », barre d'achat, panier) car les photos détourées ont un fond blanc.
+- Fiches : variables pp au sombre, tailles/épaisseurs en pilules claires, exercices sur carte #0E1517, « Le prix d'une séance » et bande finale en dégradé bleu nuit.
+- Panier, tiroir, commande : récapitulatif et champs en sombre, lisibles.
+- Tests : allp [], lnk 0 mort, cmd (paiement 39 €), var, av2, np OK.
