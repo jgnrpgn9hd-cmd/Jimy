@@ -1829,3 +1829,7 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - Fiches : variables pp au sombre, tailles/épaisseurs en pilules claires, exercices sur carte #0E1517, « Le prix d'une séance » et bande finale en dégradé bleu nuit.
 - Panier, tiroir, commande : récapitulatif et champs en sombre, lisibles.
 - Tests : allp [], lnk 0 mort, cmd (paiement 39 €), var, av2, np OK.
+
+## 17/12 — Gouttes de transpiration sur le bleu du premier écran
+- Gouttes d'eau (effet buée, reflet + ombre + léger flou de réfraction) posées sur la photo à contre-jour, surtout dans la zone bleue éclairée : 110 sur ordinateur, 55 sur téléphone. Quelques grosses gouttes glissent lentement en laissant une traînée. Apparition douce après le zoom de la photo. Rien ne bouge si « réduire les animations » est activé.
+- CSS en fin de a9.css (a9.4), script en fin de a8.js (positions fixes, pas de hasard d'une visite à l'autre).

@@ -105,3 +105,11 @@
 @keyframes a9fl{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-14px) rotate(0deg)}}
 @media (max-width:900px){.a7-c img.a9-cmi{width:78%;left:11%;bottom:46%}}
 @media (prefers-reduced-motion:reduce){.a7-c img.a9-cmi{animation:none}}
+/* a9.4 : gouttes de transpiration sur le bleu du premier écran */
+.a9-gts{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;animation:a9in 2s 1.4s ease forwards}
+.a9-gt{position:absolute;border-radius:50% 50% 48% 52%/56% 58% 42% 44%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.9) 0,rgba(255,255,255,.25) 11%,rgba(255,255,255,0) 26%),radial-gradient(circle at 62% 78%,rgba(200,236,250,.38) 0,rgba(200,236,250,0) 52%),radial-gradient(circle at 50% 50%,rgba(120,190,220,.08) 0,rgba(10,40,60,.18) 100%);box-shadow:inset 0 -1px 2px rgba(255,255,255,.35),inset 0 2px 3px rgba(0,18,36,.5),0 1px 2px rgba(0,10,20,.45);-webkit-backdrop-filter:blur(.6px) brightness(1.22) saturate(1.25);backdrop-filter:blur(.6px) brightness(1.22) saturate(1.25)}
+.a9-gt.c{animation:a9cl var(--t,9s) var(--dl,0s) cubic-bezier(.55,0,.8,.4) infinite}
+.a9-gt.c:after{content:"";position:absolute;left:50%;bottom:70%;width:34%;height:0;margin-left:-17%;border-radius:999px;background:linear-gradient(180deg,rgba(200,236,250,0),rgba(200,236,250,.22));animation:a9tr var(--t,9s) var(--dl,0s) cubic-bezier(.55,0,.8,.4) infinite}
+@keyframes a9cl{0%,18%{transform:translateY(0)}86%{transform:translateY(var(--d,90px));opacity:1}100%{transform:translateY(calc(var(--d,90px) + 10px));opacity:0}}
+@keyframes a9tr{0%,18%{height:0}86%{height:var(--d,90px)}100%{height:var(--d,90px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.a9-gt.c,.a9-gt.c:after{animation:none}.a9-gts{animation:none;opacity:1}}
