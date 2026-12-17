@@ -516,6 +516,8 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -745,6 +747,10 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
 
 
 
@@ -3221,18 +3227,13 @@ body.home{background:#fff}
 @keyframes a9fl{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-14px) rotate(0deg)}}
 @media (max-width:900px){.a7-c img.a9-cmi{width:78%;left:11%;bottom:46%}}
 @media (prefers-reduced-motion:reduce){.a7-c img.a9-cmi{animation:none}}
-/* a9.4 : gouttes de transpiration sur le bleu du premier écran */
-.a9-gts{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
-.a8-xp,.a7-nuit,.a7-bd{position:relative;overflow:hidden}
-.a8-xp>*:not(.a9-gts),.a7-nuit>*:not(.a9-gts){position:relative;z-index:1}
-.a7-bd>.a9-gts{z-index:1}.a7-bd>.a8-bdg,.a7-bd>.a7-rond,.a7-bd>.a7-bt{z-index:2}
-.a7-c>.a9-gts{z-index:1}.a7-c img{z-index:0}.a7-c .a7-ct,.a7-c .a7-chif{z-index:3}
-.a9-gt{position:absolute;border-radius:50% 50% 48% 52%/56% 58% 42% 44%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.9) 0,rgba(255,255,255,.25) 11%,rgba(255,255,255,0) 26%),radial-gradient(circle at 62% 78%,rgba(200,236,250,.38) 0,rgba(200,236,250,0) 52%),radial-gradient(circle at 50% 50%,rgba(120,190,220,.08) 0,rgba(10,40,60,.18) 100%);box-shadow:inset 0 -1px 2px rgba(255,255,255,.35),inset 0 2px 3px rgba(0,18,36,.5),0 1px 2px rgba(0,10,20,.45);-webkit-backdrop-filter:blur(.6px) brightness(1.22) saturate(1.25);backdrop-filter:blur(.6px) brightness(1.22) saturate(1.25)}
-.a9-gt.c{animation:a9cl var(--t,9s) var(--dl,0s) cubic-bezier(.55,0,.8,.4) infinite}
-.a9-gt.c:after{content:"";position:absolute;left:50%;bottom:70%;width:34%;height:0;margin-left:-17%;border-radius:999px;background:linear-gradient(180deg,rgba(200,236,250,0),rgba(200,236,250,.22));animation:a9tr var(--t,9s) var(--dl,0s) cubic-bezier(.55,0,.8,.4) infinite}
-@keyframes a9cl{0%,18%{transform:translateY(0);opacity:1}86%{transform:translateY(var(--d,90px));opacity:1}100%{transform:translateY(calc(var(--d,90px) + 10px));opacity:0}}
-@keyframes a9tr{0%,18%{height:0}86%{height:var(--d,90px)}100%{height:var(--d,90px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.a9-gt.c,.a9-gt.c:after{animation:none}.a9-gts{animation:none;opacity:1}}
+/* a9.5 : reflet humide sur les fonds bleus (les gouttes sont retirées) */
+.a8-xp,.a7-nuit{position:relative;overflow:hidden}
+.a8-xp>*:not(.a9-hu),.a7-nuit>*:not(.a9-hu){position:relative;z-index:1}
+.a7-c>.a9-hu{z-index:1}.a7-c .a7-ct,.a7-c .a7-chif{z-index:3}.a7-c img.a9-cmi,.a7-cb img{z-index:2}
+.a9-hu{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(38% 26% at 30% 40%,rgba(170,225,240,.11),transparent 70%),radial-gradient(30% 22% at 70% 65%,rgba(191,220,223,.08),transparent 70%),linear-gradient(115deg,transparent 40%,rgba(210,240,250,.07) 48%,rgba(210,240,250,.12) 50%,rgba(210,240,250,.07) 52%,transparent 60%);background-size:100% 100%,100% 100%,260% 100%;mix-blend-mode:screen;animation:a9hu 14s ease-in-out infinite alternate}
+@keyframes a9hu{0%{background-position:0 0,0 0,120% 0;transform:translate(-2%,-1%)}100%{background-position:0 0,0 0,-20% 0;transform:translate(2%,1%)}}
+@media (prefers-reduced-motion:reduce){.a9-hu{animation:none}}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -3732,6 +3733,7 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
   
   
   
+  
   <div class="geant" aria-hidden="true"><svg aria-hidden="true" viewBox="-2 0 417.2 100"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="#5FB3B8"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><!--/geant-->
   <div class="bas"><span>© 2026 VAURE</span><span class="lgl"><a href="mentions.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a></span></div>
 </div></footer>
@@ -3991,19 +3993,9 @@ if(!RM)D.querySelectorAll('.a7-fl details').forEach(function(d){var s=d.querySel
 (function(){var h=document.querySelector('.a9-h'),im=h&&h.querySelector('.a9-hp img');if(!im||matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover)').matches)return;
 im.addEventListener('animationend',function(){im.style.animation='none';im.style.transition='transform 1.2s cubic-bezier(.16,1,.3,1)'});
 h.addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;im.style.setProperty('--mx',(x*-18).toFixed(1)+'px');im.style.setProperty('--my',(y*-12).toFixed(1)+'px')})})();
-/* gouttes de transpiration sur les fonds bleus : jamais sur un texte, une photo ou un produit */
-(function(){var D=document,s=11;function r(){s=(s*9301+49297)%233280;return s/233280}
-function pose(f,n,evite){if(!f||f.querySelector(':scope>.a9-gts'))return;var R=f.getBoundingClientRect();if(!R.width)return;
- var zs=[].slice.call(f.querySelectorAll(evite)).map(function(e){var b=e.getBoundingClientRect();return [b.left-R.left-14,b.top-R.top-14,b.right-R.left+14,b.bottom-R.top+14]});
- var w=D.createElement('div');w.className='a9-gts';w.setAttribute('aria-hidden','true');var h='',k=0,t=0;
- while(k<n&&t<n*40){t++;var x=r()*R.width,y=r()*R.height,z=r(),d=z<.7?2+r()*4:z<.93?6+r()*5:11+r()*6,cl=d>9&&r()<.5,L=cl?y+200:y+d;
-  if(zs.some(function(q){return x+d>q[0]&&x<q[2]&&L>q[1]&&y<q[3]}))continue;k++;
-  h+='<i class="a9-gt'+(cl?' c':'')+'" style="left:'+(x/R.width*100).toFixed(2)+'%;top:'+(y/R.height*100).toFixed(2)+'%;width:'+d.toFixed(1)+'px;height:'+(d*1.12).toFixed(1)+'px'+(cl?';--t:'+(7+r()*7).toFixed(1)+'s;--dl:'+(r()*6).toFixed(1)+'s;--d:'+(60+r()*120).toFixed(0)+'px':'')+'"></i>'}
- w.innerHTML=h;f.insertBefore(w,f.firstChild)}
-function go(){var m=innerWidth<900?.55:1;
- pose(D.querySelector('.a7-cm'),Math.round(34*m),'img,.a7-ct,.a7-chif');pose(D.querySelector('.a7-cb'),Math.round(22*m),'img,.a7-ct');
- pose(D.querySelector('.a8-xp'),Math.round(60*m),'figure,h2,dl,.a7-btn');pose(D.querySelector('.a7-nuit'),Math.round(80*m),'h2,.a7-av,.a7-fq>div,.a7-btn')}
-if(D.readyState==='complete')go();else addEventListener('load',go)})();
+/* reflet humide : un voile de lumière qui passe lentement sur les fonds bleus (remplace les gouttes) */
+(function(){var D=document;['.a7-cm','.a7-cb','.a8-xp','.a7-nuit'].forEach(function(q){var f=D.querySelector(q);if(!f||f.querySelector(':scope>.a9-hu'))return;
+ var e=D.createElement('span');e.className='a9-hu';e.setAttribute('aria-hidden','true');f.insertBefore(e,f.firstChild)})})();
 </script>
 <script id="transjs">(function(){var R=matchMedia('(prefers-reduced-motion:reduce)').matches;if(R)return;
 addEventListener('pageshow',function(){document.body.classList.remove('vh-out')});
