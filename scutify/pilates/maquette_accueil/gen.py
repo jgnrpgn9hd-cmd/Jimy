@@ -345,10 +345,19 @@ PRODUITS = [
        ey='Accessoire de Pilates', lead="Un rouleau en mousse de 30 cm, à glisser sous le dos, les mollets ou les mains. Trois coloris.",
        img='vaure-piece-rouleau-{c}.webp', coloris=[('Bleu','#83A0BC','bleu'),('Noir','#232322','noir'),('Taupe','#AF9682','marron')],
        car=[('Dimensions','30 × 10 cm'),('Matière','Mousse EVA'),('Coloris','Bleu, noir, taupe')]),
+  dict(h='kitmarron', nom='Le kit marron', ph='vaure-piece-kitmarron-marron.webp', d='Sept accessoires, tout en marron', prix='229 €', type='acc', genre='il', lot=True,
+       ey='Kit de Pilates', lead="Tout pour commencer, dans un seul coloris marron : le tapis, l'anneau, le petit ballon, la brique, les 3 bandes en tissu, les poids de cheville et les haltères.",
+       img='vaure-piece-kitmarron-{c}.webp', coloris=[('Marron','#6E3A26','marron')],
+       car=[('Contenu',"Tapis, anneau, petit ballon et sa paille de gonflage, brique, 3 bandes en tissu, poids de cheville, haltères en silicone"),('Coloris','Marron')]),
+  dict(h='coffret', nom='Le petit coffret', ph='vaure-piece-coffret-cafe.webp', d="L'anneau, le ballon et 4 autres pièces", prix='79 €', type='acc', genre='il', lot=True,
+       ey='Coffret de Pilates', lead="Un coffret couleur café : l'anneau, le petit ballon, les chaussettes, la sangle, les 3 bandes et 5 fiches de postures.",
+       img='vaure-piece-coffret-{c}.webp', coloris=[('Café','#7A5A48','cafe')],
+       car=[('Contenu',"Anneau, petit ballon, chaussettes, sangle, 3 bandes, boîte, 5 fiches de postures"),('Coloris','Café')]),
 ]
+_NACC=len([p for p in PRODUITS if not p.get('lot')])
 
 # Ordre d'affichage : les pièces lestées, puis le tapis, puis les bases
-_ORDRE=['anneau','poids','bracelets','barre','tapis','tapisepais','rouleau','cercle','bandes','brique','ballon']
+_ORDRE=['anneau','poids','bracelets','barre','tapis','tapisepais','rouleau','cercle','bandes','brique','ballon','kitmarron','coffret']
 PRODUITS.sort(key=lambda p: _ORDRE.index(p['h']) if p['h'] in _ORDRE else 99)
 LEST=('anneau','poids','bracelets')
 
@@ -431,6 +440,20 @@ INFOS = {
    ex=[("Ouverture de la poitrine","Sur le dos, le rouleau en travers sous le haut du dos, mains derrière la tête. Respirez lentement, 1 minute."),
        ("Pont, pieds sur le rouleau","Sur le dos, les talons posés sur le rouleau. Montez le bassin en expirant, redescendez. 8 fois."),
        ("Mollets sur le rouleau","Assise, le rouleau sous les mollets, mains au sol derrière vous. Roulez doucement des chevilles aux genoux. 1 minute.")]),
+ 'kitmarron': dict(
+   desc=["Sept accessoires dans un seul coloris marron : un tapis, un anneau, un petit ballon avec sa paille de gonflage, une brique, 3 bandes en tissu, des poids de cheville et des haltères en silicone.",
+         "C'est le kit pour tout avoir d'un coup, avec des couleurs qui vont ensemble. Il est livré entre 6 et 12 jours après la commande."],
+   pour=["Commencer le Pilates avec tout le matériel","Offrir un cadeau complet","Un coin Pilates aux couleurs assorties"],
+   ex=[("Le cent, avec le ballon","Sur le dos, le ballon entre les genoux, la tête et les épaules levées. Battez des bras en respirant. 5 fois 10 battements."),
+       ("Serrer l'anneau","Assise, l'anneau entre les mains devant la poitrine. Serrez en expirant, relâchez doucement. 10 fois."),
+       ("Pont avec la bande","Sur le dos, une bande autour des cuisses. Montez le bassin en écartant un peu les genoux, redescendez. 10 fois.")]),
+ 'coffret': dict(
+   desc=["Un coffret couleur café avec l'anneau, le petit ballon, une paire de chaussettes, une sangle, 3 bandes de résistance et 5 fiches qui montrent des postures.",
+         "Les fiches vous aident à savoir quoi faire dès la première séance. Le tout tient dans sa boîte.","La photo montre un modèle très proche. Le contenu exact est celui écrit ici."],
+   pour=["Essayer le Pilates à la maison sans tout acheter","Un cadeau prêt à offrir","Suivre des postures simples avec les fiches"],
+   ex=[("Serrer l'anneau entre les genoux","Sur le dos, pieds au sol, l'anneau entre les genoux. Serrez en expirant, relâchez. 10 fois."),
+       ("Le ballon sous le bassin","Sur le dos, le ballon sous le bas du dos. Levez une jambe puis l'autre, lentement. 8 fois de chaque côté."),
+       ("Étirement avec la sangle","Sur le dos, la sangle sous un pied, la jambe tendue vers le plafond. Tenez 30 secondes, puis changez de jambe.")]),
  'planche': dict(
    desc=["La planche 7 en 1 mesure 52 × 41 × 11,5 cm et existe en rose, violet ou noir. Les poignées se placent dans les encoches de la planche : selon l'endroit, vos mains sont plus serrées, plus écartées ou décalées.",
          "Changer la position des mains change les muscles qui travaillent le plus : bras, épaules, poitrine ou dos. Elle est livrée avec une corde de résistance pour ajouter des exercices de tirage."],
@@ -560,7 +583,7 @@ def card(p, tag=True, cls='pc rv'):
     return f'<a class="{cls}" data-type="{p["type"]}" href="{purl(p)}"><div class="im">{t}<img src="{A}{img}" alt="{p["nom"]}">{alt}<span class="vo">Voir</span></div><h3>{p["nom"]}</h3><p class="d">{p["d"]}</p><p class="pr">{prix}</p></a>'
 
 
-SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.', 'anneau': "Ajouter de l'effort aux bras, aux épaules et au centre du corps.", 'poids': 'Un peu de charge dans les mains pendant les exercices de bras.', 'bracelets': 'Un peu de charge aux poignets ou aux chevilles, mains libres.', 'barre': 'De la charge à deux mains, debout ou au sol.', 'tapis': 'Un endroit à vous pour tous les exercices au sol.', 'tapisepais': 'Plus de confort sous les genoux et le dos.', 'rouleau': 'Soutenir le dos ou les jambes, ou ajouter un peu d\'équilibre.'}
+SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.', 'anneau': "Ajouter de l'effort aux bras, aux épaules et au centre du corps.", 'poids': 'Un peu de charge dans les mains pendant les exercices de bras.', 'bracelets': 'Un peu de charge aux poignets ou aux chevilles, mains libres.', 'barre': 'De la charge à deux mains, debout ou au sol.', 'tapis': 'Un endroit à vous pour tous les exercices au sol.', 'tapisepais': 'Plus de confort sous les genoux et le dos.', 'rouleau': 'Soutenir le dos ou les jambes, ou ajouter un peu d\'équilibre.', 'kitmarron': 'Tout avoir pour commencer, dans un seul coloris.', 'coffret': 'Essayer le Pilates avec l\'essentiel, dans sa boîte.'}
 def gligne(p):
     prix = p.get('prix_carte', p['prix']) or 'Prix à venir'
     return f'<a class="tr rv" role="row" href="{purl(p)}"><span role="cell" class="nm"><img src="{A}{p["ph"]}" alt="" loading="lazy"><b>{p["nom"]}</b></span><span role="cell" data-l="À quoi il sert">{SERT[p["h"]]}</span><span role="cell" data-l="Idéal pour">{INFOS[p["h"]]["pour"][0]}</span><span role="cell" data-l="En bref">{p["d"]}</span><span role="cell" class="px">{prix}</span></a>'
@@ -965,7 +988,7 @@ page('recherche.html','Recherche','Rechercher sur VAURE.',f'''<main><section cla
 <h2 class="vh">Résultats</h2><div class="cgrid" id="srg">{''.join(card(p) for p in PRODUITS)}</div>
 <div class="srv" id="srv" hidden><p>Aucun accessoire ne correspond. Essayez un autre mot, ou <a href="contact.html">écrivez-nous</a> : quelqu'un de l'équipe vous répond.</p></div></div></main>
 <script>
-(function(){{var K={{'cercle':'anneau magic circle debuter','bandes':'elastique elastiques resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','anneau':'ring cercle lb poids','poids':'haltere halteres kg lest','bracelets':'lest lestes cheville poignet poids','barre':'bar ondulee lestee kg poids','tapis':'mat sol yoga','tapisepais':'tapis mat sol yoga epais confort tpe','rouleau':'foam roller mousse massage','planche':'board reformer resistance corde rose violet noir'}};
+(function(){{var K={{'cercle':'anneau magic circle debuter','bandes':'elastique elastiques resistance debuter','brique':'bloc yoga debuter','ballon':'balle debuter','anneau':'ring cercle lb poids','poids':'haltere halteres kg lest','bracelets':'lest lestes cheville poignet poids','barre':'bar ondulee lestee kg poids','tapis':'mat sol yoga','tapisepais':'tapis mat sol yoga epais confort tpe','rouleau':'foam roller mousse massage','kitmarron':'kit lot pack marron complet cadeau','coffret':'pack coffret boite cadeau chaussettes sangle','planche':'board reformer resistance corde rose violet noir'}};
 var q=document.getElementById('srq'),n=document.getElementById('srn'),v=document.getElementById('srv'),cs=[].slice.call(document.querySelectorAll('#srg .pc'));
 function nm(t){{return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}}
 function kw(c){{var h=c.getAttribute('href');for(var k in K)if(h.indexOf(k)>=0||(k==='planche'&&h==='produit.html'))return K[k];return ''}}
@@ -1179,7 +1202,7 @@ for _id in ('tapisjs','carjs','rwjs','unejs'):
     s=_re.sub(r'<script id="'+_id+r'">.*?</script>\n?','',s,flags=_re.S)
 _P={p['h']:p for p in PRODUITS}
 _PETIT={'anneau':'5, 8, 10 ou 15 lb','poids':'La paire, de 1 à 2,5 kg','bracelets':'La paire, 450 g chacun','barre':'15 kg ou 25 kg',
-        'tapis':'183 × 68 cm, 5 mm','tapisepais':'183 × 61 cm, 6 ou 8 mm','rouleau':'30 × 10 cm','cercle':'38 cm, deux poignées','bandes':'Légère, moyenne et forte','brique':'22,8 × 15,2 cm','ballon':'25 cm de diamètre'}
+        'tapis':'183 × 68 cm, 5 mm','tapisepais':'183 × 61 cm, 6 ou 8 mm','rouleau':'30 × 10 cm','cercle':'38 cm, deux poignées','bandes':'Légère, moyenne et forte','brique':'22,8 × 15,2 cm','ballon':'25 cm de diamètre','kitmarron':'Sept accessoires','coffret':'Six pièces et sa boîte'}
 def _tuile(p,k):
     a=p['ph']; b=''
     if p.get('coloris') and len(p['coloris'])>1:
@@ -1208,7 +1231,7 @@ for _h in tuple(_ORDRE):
         _SLD.append(_slide(len(_SLD),_p['nom'],_p['ph'],_p['lead'],_PETIT.get(_h,''),_pr.replace(' ','&nbsp;'),purl(_p),_aj))
 ACSLIDES=''.join(_SLD)
 _tous=[_P[h] for h in tuple(_ORDRE) if h in _P]
-_n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix',11:'Onze',12:'Douze'}.get(len(PRODUITS),str(len(PRODUITS)))
+_n={3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf',10:'Dix',11:'Onze',12:'Douze'}.get(_NACC,str(_NACC))
 _FQ=[q for _,l in FAQ for q in l]
 _FQ=[q for q in _FQ if q[0].startswith(('Comment sont vendus','J\'ai un petit','Je suis débutante','Et si un accessoire'))][:4]
 def _ic(f,alt=''): return f'<span class="v3-in"><img src="{A}{f}" alt="{alt}"></span>'
@@ -1233,7 +1256,7 @@ LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
   </div>
   <p class="v3-sub lx-ex">Tout le matériel d'un cours de Pilates au sol, pour le faire à la maison.</p>
   <ul class="v3-ch">
-    <li><b>{len(PRODUITS)}</b><span>accessoires à l'unité</span></li>
+    <li><b>{_NACC}</b><span>accessoires à l'unité</span></li>
     <li><b>30 j</b><span>pour changer d'avis</span></li>
     <li><b>0</b><span>abonnement</span></li>
   </ul>
@@ -1243,7 +1266,7 @@ LUXE=f'''<section class="hero lx-h v3-h" aria-label="Accueil">
 <section class="v3-int" aria-label="VAURE en bref"><div class="lx-w">
   <p class="v3-big lx-r">Un tapis {_ic('vaure-piece-tapis-menthe.webp')} qu'on déroule, un anneau {_ic('vaure-piece-anneau-5lb-grisvert.webp')} qu'on serre entre les genoux, et le cours peut commencer.</p>
   <ul class="v3-st">
-    <li class="lx-r"><b>{len(PRODUITS)}</b><span>Accessoires</span><small>Tapis, anneau, poids, bracelets, barre, cercle, bandes, brique, ballon.</small></li>
+    <li class="lx-r"><b>{_NACC}</b><span>Accessoires</span><small>Tapis, anneau, poids, bracelets, barre, cercle, bandes, brique, ballon.</small></li>
     <li class="lx-r" style="--d:.08s"><b>{KIT_PRIX}&nbsp;€</b><span>Le kit complet</span><small>Une pièce de chaque, beige ou gris-vert.</small></li>
     <li class="lx-r" style="--d:.16s"><b>30 jours</b><span>Pour changer d'avis</span><small>À compter de la réception, sur toutes les pièces.</small></li>
   </ul>
@@ -1336,7 +1359,7 @@ LUXE=f'''<section class="hero lx-h a3-h" aria-label="Accueil">
 <section class="a3-s2" aria-label="VAURE en bref"><div class="lx-w">
   <p class="a3-big v3-big">Un <a class="a3-lk" href="{purl(_P['tapis'])}">tapis</a> qu'on déroule, un <a class="a3-lk" href="{purl(_P['anneau'])}">anneau</a> qu'on serre entre les genoux, et le cours peut commencer.</p>
   <ul class="a3-st">
-    <li class="lx-r"><b>{len(PRODUITS)}</b><span>Accessoires</span><small>Tapis, anneau, poids, bracelets, barre, cercle, bandes, brique, ballon.</small></li>
+    <li class="lx-r"><b>{_NACC}</b><span>Accessoires</span><small>Tapis, anneau, poids, bracelets, barre, cercle, bandes, brique, ballon.</small></li>
     <li class="lx-r" style="--d:.08s"><b>{KIT_PRIX}&nbsp;€</b><span>Le kit complet</span><small>Une pièce de chaque, beige ou gris-vert.</small></li>
     <li class="lx-r" style="--d:.16s"><b>30 jours</b><span>Pour changer d'avis</span><small>À compter de la réception, sur toutes les pièces.</small></li>
   </ul>
@@ -1460,7 +1483,7 @@ LUXE=f'''<section class="hero lx-h a4-h0" aria-label="Accueil">
   <div class="tx lx-r" style="--d:.1s"><h2 id="a4-pq-t">Pour celles qui reviennent sur le tapis.</h2>
     <p>Trois couleurs douces, choisies pour un salon. Le tapis se roule et se range. Ou il reste au sol, parce qu'il est joli.</p>
     <p>Le reste du matériel des cours au sol existe aussi : le cercle, les bandes, le ballon, la brique, et des pièces lestées.</p>
-    <a class="a4-lk" href="collection.html">Voir les {len(PRODUITS)} accessoires</a></div>
+    <a class="a4-lk" href="collection.html">Voir les {_NACC} accessoires</a></div>
 </div></section>
 
 <section class="a4-how" aria-labelledby="a4-how-t"><div class="lx-w">
@@ -1526,11 +1549,11 @@ LUXE=f'''<section class="hero lx-h a5-h" aria-label="Accueil">
   <div class="a5-pqt lx-r"><h2 id="a5-pq-t">Il reste au sol, ou il part sous le bras.</h2>
     <p>Trois couleurs douces, choisies pour aller dans un salon. Le tapis se roule en quelques secondes.</p>
     <p>Le reste du matériel des cours au sol existe aussi&nbsp;: le cercle, les bandes, le ballon, la brique, et des pièces lestées.</p>
-    <a class="a5-lk" href="collection.html">Voir les {len(PRODUITS)} accessoires</a></div>
+    <a class="a5-lk" href="collection.html">Voir les {_NACC} accessoires</a></div>
 </section>
 
 <section class="a5-rail" aria-labelledby="a5-rail-t"><div class="a5-rs-in">
-  <div class="a5-rail-hd"><h2 id="a5-rail-t">Les {len(PRODUITS)} accessoires</h2><p>Chacun se vend seul. Faites glisser.</p></div>
+  <div class="a5-rail-hd"><h2 id="a5-rail-t">Les {_NACC} accessoires</h2><p>Chacun se vend seul. Faites glisser.</p></div>
   <div class="a5-track">{''.join(f'<a class="a5-c" href="{purl(p)}"><span class="a5-ci"><img src="{A}{p['ph']}" alt="{p['nom']}" loading="lazy"></span><span class="a5-cn"><b>{p['nom']}</b><i>{p.get('prix_carte',p['prix']).replace('À partir de','Dès')}</i></span></a>' for p in PRODUITS if p['prix'])}</div>
 </div></section>
 {_off}
@@ -1572,7 +1595,7 @@ LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
 </section>
 
 <section class="a7-ph" aria-label="Les accessoires">
-  <p class="lx-r">Un tapis pour s'allonger, un {_lien('cercle','cercle')} à serrer, des {_lien('bandes','bandes')} qui résistent, <span>un {_lien('ballon','ballon')} à glisser sous le dos. Et {_LET(len(PRODUITS)-4)} autres pièces, vendues une par une.</span></p>
+  <p class="lx-r">Un tapis pour s'allonger, un {_lien('cercle','cercle')} à serrer, des {_lien('bandes','bandes')} qui résistent, <span>un {_lien('ballon','ballon')} à glisser sous le dos. Et {_LET(_NACC-4)} autres pièces, vendues une par une.</span></p>
   <ul class="a7-fig">
     <li class="lx-r"><b><em data-cpt="61">61</em>&nbsp;%</b><span>Font du sport chaque semaine</span><small>Des Français de 15 ans et plus pratiquent une activité physique au moins une fois par semaine.</small></li>
     <li class="lx-r" style="--d:.08s"><b><em data-cpt="4">4</em>&nbsp;ans</b><span>Le Pilates en tête</span><small>Quatre années de suite, le Pilates est le cours le plus réservé au monde sur ClassPass.</small></li>
@@ -1643,7 +1666,7 @@ _COUL8=[('vaure-piece-tapisepais-marine.webp','Le tapis épais','Bleu profond','
         ('vaure-piece-barre-15kg-noir.webp','La barre ondulée','Noir','#EEF3F4','barre')]
 _coul8=''.join(f'<a class="a8-cl{" d" if bg.startswith("#0") or bg.startswith("#1") else ""}" style="--bg:{bg}" href="{purl(_P[h])}"><img src="{A}{f}" alt="{n}, coloris {c}" loading="lazy"><span><b>{n}</b><i>{c}</i></span></a>' for f,n,c,bg,h in _COUL8)
 _A8PROD=f'''<section class="a8-pr" aria-labelledby="a8-pr-t">
-  <div class="a8-hd"><h2 id="a8-pr-t" class="lx-r">Nos pièces</h2><p class="lx-r">{_LET(len([p for p in PRODUITS if p["prix"]])).capitalize()} accessoires, vendus un par un. Le prix est écrit sur chaque carte.</p>
+  <div class="a8-hd"><h2 id="a8-pr-t" class="lx-r">Nos pièces</h2><p class="lx-r">{_LET(_NACC).capitalize()} accessoires vendus un par un, et deux kits. Le prix est écrit sur chaque carte.</p>
     <div class="a8-nav"><button type="button" data-a8n="-1" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-a8n="1" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   <div class="a8-pcs" tabindex="0" aria-label="Les accessoires, à faire défiler">{_cartes8}</div>
   <a class="a8-tout lx-r" href="collection.html">Toute la collection</a>

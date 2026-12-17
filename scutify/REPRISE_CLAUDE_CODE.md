@@ -1835,3 +1835,11 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - CSS en fin de a9.css (a9.4), script en fin de a8.js (positions fixes, pas de hasard d'une visite à l'autre).
 - 17/12 (suite) : « pas là, plus loin, sur des fonds » → gouttes retirées de la photo du premier écran. Elles sont maintenant sur les fonds bleus : carte « Le tapis », carte « Le cercle », bloc « Le Pilates, à la maison », bloc « Vos avis / Vos questions ». Le script évite les textes, photos, produits et boutons (zones calculées au chargement, marge de 14 px). Pas de gouttes sur « Le prix d'une séance » (fond photo).
 - 17/12 (suite) : « enlève les gouttes, c'est bizarre, mais tu vois où je veux en venir » → gouttes supprimées (CSS a9.4 et script retirés). À la place, idée « peau humide / fraîcheur » en très discret : un voile de lumière qui passe lentement sur les fonds bleus (cartes Tapis et Cercle, « à la maison », « Vos avis / Vos questions »). Classe .a9-hu (a9.css a9.5 + fin de a8.js). Rien sur les photos ni les textes. Fixe si « réduire les animations ».
+
+## 17.12.2026 : deux kits du devis Scutify du 24.11.2026
+- Ajout de « Le kit marron » (h=kitmarron, 229 €, sept accessoires en marron) et « Le petit coffret » (h=coffret, 79 €, couleur café).
+- Coût livré au devis : kit 109,78 €, coffret 31,86 €. Reste après 12 % de cotisations et ~2 % de paiement : environ 87 € et 36 €.
+- Le devis n'était valable que jusqu'au 08.12.2026 : redemander les prix. Le kit a un minimum de 10 pièces. Le coffret est un « produit similaire » : faire confirmer le contenu exact et demander une vraie photo.
+- Photos : kit = photo fournisseur, « LOGO » et flèches effacés (OpenCV), détouré sur fond blanc. Coffret = objets isolés à la main de la photo fournisseur (boîte d'une autre marque, mannequin et texte retirés). La page dit que la photo montre un modèle très proche.
+- Champ lot=True : ces deux produits ne comptent pas dans « onze accessoires » (_NACC).
+- « Écarteur » du devis écrit « sangle » (à confirmer avec Scutify).
