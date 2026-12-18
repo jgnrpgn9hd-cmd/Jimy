@@ -1569,6 +1569,13 @@ LUXE=f'''<section class="hero lx-h a5-h" aria-label="Accueil">
 _TPm=_P['tapis']
 _cartes7=''.join(f'<a class="a7-pc lx-r" style="--d:{i*.05:.2f}s" href="{purl(p)}"><img src="{A}{p["ph"]}" alt="" loading="lazy"><span class="a7-pl"><b>{p["nom"]}</b><i>{p.get("prix_carte",p["prix"]).replace("À partir de","Dès")}</i></span></a>' for i,p in enumerate(PRODUITS) if p['prix'])
 _lien=lambda h,t: f'<a href="{purl(_P[h])}">{t}</a>'
+
+def _lot9(h,txt):
+    p=_P[h];pv=''.join(c for c in p['prix'] if c.isdigit())
+    return (f'<article class="a9-lot lx-r"><a class="a9-lim" href="{purl(p)}" tabindex="-1"><img src="{A}{p["ph"]}" alt="{p["nom"]}" loading="lazy"></a>'
+            f'<div class="a9-ltx"><h3><a href="{purl(p)}">{p["nom"]}</a></h3><p>{txt}</p>'
+            f'<div class="a9-lb"><b>{p["prix"].replace(" ","&nbsp;")}</b><button type="button" class="a8-ad" data-a8="{h}" data-n="{p["nom"]}" data-p="{pv}" data-i="{A}{p["ph"]}">Ajouter</button></div></div></article>')
+_LOTS9=_lot9('coffret',"L'anneau, le petit ballon, les 3 bandes, une sangle, des chaussettes et 5 fiches de postures, dans une boîte.")+_lot9('kitmarron',"Sept accessoires en marron : le tapis, l'anneau, le ballon, la brique, les bandes, les poids de cheville et les haltères.")
 LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
   <div class="a7-ciel" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="a7-hw">
@@ -1628,6 +1635,7 @@ LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
       <button type="button" class="a7-btn" data-add="ess" data-ess="{_ESSJ}">Ajouter les 4 pièces</button></article>
     <div class="a7-ol lx-r" style="--d:.16s"><h3>Dans chaque commande</h3><ul><li>Livraison suivie, en un seul colis</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne répond à vos questions</li></ul><a class="a7-lk" href="produit-kit.html">Ou le kit complet, {KIT_PRIX}&nbsp;€</a></div>
   </div>
+  <div class="a9-lots">{_LOTS9}</div>
 </section>
 
 <section class="a7-nuit" aria-labelledby="a7-av-t">

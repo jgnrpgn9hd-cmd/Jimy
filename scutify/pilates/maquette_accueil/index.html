@@ -522,6 +522,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -751,6 +755,14 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
 
 
 
@@ -3246,6 +3258,22 @@ body.home{background:#fff}
 .a9-hu{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(38% 26% at 30% 40%,rgba(170,225,240,.11),transparent 70%),radial-gradient(30% 22% at 70% 65%,rgba(191,220,223,.08),transparent 70%),linear-gradient(115deg,transparent 40%,rgba(210,240,250,.07) 48%,rgba(210,240,250,.12) 50%,rgba(210,240,250,.07) 52%,transparent 60%);background-size:100% 100%,100% 100%,260% 100%;mix-blend-mode:screen;animation:a9hu 14s ease-in-out infinite alternate}
 @keyframes a9hu{0%{background-position:0 0,0 0,120% 0;transform:translate(-2%,-1%)}100%{background-position:0 0,0 0,-20% 0;transform:translate(2%,1%)}}
 @media (prefers-reduced-motion:reduce){.a9-hu{animation:none}}
+/* a9.6 : les coffrets sous les offres */
+.a9-lots{max-width:1180px;margin:clamp(28px,3vw,44px) auto 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,24px)}
+.a9-lot{display:grid;grid-template-columns:minmax(0,46%) 1fr;align-items:stretch;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.035);border:1px solid rgba(191,220,223,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.a9-lim{display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#F4F8F8 0,#DCE6E7 100%);padding:clamp(16px,2vw,26px);aspect-ratio:1}
+.a9-lim img{width:100%;height:100%;object-fit:contain;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.a9-lot:hover .a9-lim img{transform:scale(1.04)}
+.a9-ltx{display:flex;flex-direction:column;padding:clamp(20px,2.4vw,32px)}
+.a9-ltx h3{font:300 clamp(22px,1.9vw,28px)/1.15 'Jost',sans-serif;letter-spacing:-.01em;margin:0 0 12px}
+.a9-ltx h3 a{color:#F2F6F7;text-decoration:none}
+.a9-ltx p{font:300 14.5px/1.6 'Jost',sans-serif;color:rgba(242,246,247,.66);margin:0 0 20px}
+.a9-lb{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.a9-lb b{font:400 20px 'Jost',sans-serif;color:#BFDCDF}
+@media(max-width:860px){.a9-lots{grid-template-columns:1fr}}
+@media(max-width:520px){.a9-lot{grid-template-columns:1fr}.a9-lim{aspect-ratio:4/3}}
+.a9-lim{position:relative;overflow:hidden;min-height:0}
+.a9-lim img{position:absolute;left:9%;top:9%;width:82%;height:82%}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -3539,6 +3567,7 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
       <button type="button" class="a7-btn" data-add="ess" data-ess="cercle|Le cercle|39|../shopify/assets/vaure-photo-piece-cercle.webp;bandes|Les 3 bandes|32|../shopify/assets/vaure-photo-piece-bandes.webp;ballon|Le petit ballon|25|../shopify/assets/vaure-photo-piece-ballon.webp">Ajouter les 4 pièces</button></article>
     <div class="a7-ol lx-r" style="--d:.16s"><h3>Dans chaque commande</h3><ul><li>Livraison suivie, en un seul colis</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne répond à vos questions</li></ul><a class="a7-lk" href="produit-kit.html">Ou le kit complet, 580&nbsp;€</a></div>
   </div>
+  <div class="a9-lots"><article class="a9-lot lx-r"><a class="a9-lim" href="produit-coffret.html" tabindex="-1"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le petit coffret" loading="lazy"></a><div class="a9-ltx"><h3><a href="produit-coffret.html">Le petit coffret</a></h3><p>L'anneau, le petit ballon, les 3 bandes, une sangle, des chaussettes et 5 fiches de postures, dans une boîte.</p><div class="a9-lb"><b>79&nbsp;€</b><button type="button" class="a8-ad" data-a8="coffret" data-n="Le petit coffret" data-p="79" data-i="../shopify/assets/vaure-piece-coffret-cafe.webp">Ajouter</button></div></div></article><article class="a9-lot lx-r"><a class="a9-lim" href="produit-kitmarron.html" tabindex="-1"><img src="../shopify/assets/vaure-piece-kitmarron-marron.webp" alt="Le kit marron" loading="lazy"></a><div class="a9-ltx"><h3><a href="produit-kitmarron.html">Le kit marron</a></h3><p>Sept accessoires en marron : le tapis, l'anneau, le ballon, la brique, les bandes, les poids de cheville et les haltères.</p><div class="a9-lb"><b>229&nbsp;€</b><button type="button" class="a8-ad" data-a8="kitmarron" data-n="Le kit marron" data-p="229" data-i="../shopify/assets/vaure-piece-kitmarron-marron.webp">Ajouter</button></div></div></article></div>
 </section>
 
 <section class="a8-xp" aria-labelledby="a8-xp-t">
@@ -3570,6 +3599,8 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
   
   
   

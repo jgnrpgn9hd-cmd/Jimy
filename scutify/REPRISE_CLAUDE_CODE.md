@@ -1843,3 +1843,4 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - Photos : kit = photo fournisseur, « LOGO » et flèches effacés (OpenCV), détouré sur fond blanc. Coffret = objets isolés à la main de la photo fournisseur (boîte d'une autre marque, mannequin et texte retirés). La page dit que la photo montre un modèle très proche.
 - Champ lot=True : ces deux produits ne comptent pas dans « onze accessoires » (_NACC).
 - « Écarteur » du devis écrit « sangle » (à confirmer avec Scutify).
+- 18.12 : accueil, section « Pour commencer » : nouvelle rangée .a9-lots avec le petit coffret (79 €) et le kit marron (229 €), photo sur fond clair, bouton « Ajouter » direct (data-a8). Styles a9.6 dans a9.css.
