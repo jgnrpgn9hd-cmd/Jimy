@@ -534,6 +534,12 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -763,6 +769,18 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -3321,6 +3339,78 @@ body.home{background:#fff}
 .a9-pil img{object-fit:cover;padding:0;transform:scale(1.35)}
 .a9-pil{width:2.3em;height:1.25em}
 .a9-pil img{object-fit:contain;transform:scale(1.12);padding:.04em .1em}
+/* a9l : haut de l'accueil clair, comme la référence (bleu ciel, puis blanc, puis bleu nuit en bas) */
+.home{--l-ink:#0F2E36;--l-doux:rgba(15,46,54,.6);--l-ligne:rgba(15,46,54,.12);--l-fond:#F2F6F7;background:var(--l-fond)!important}
+.home main{background:var(--l-fond)}
+/* 1. ouverture : ciel */
+.home .hero.lx-h.a7-h.a9-h{background:linear-gradient(180deg,#365F72 0%,#5A8599 38%,#8FB1C1 70%,#C9DBE2 88%,var(--l-fond) 100%)!important}
+.home .a9-hp img{filter:saturate(.62) brightness(1.5) contrast(.9) hue-rotate(-4deg)}
+.home .a9-hp{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(0deg,transparent 0,#000 30%)}
+.home .a9-lu{opacity:.35}
+.home .a9-t{text-shadow:0 1px 30px rgba(15,46,54,.25)}
+.home .a9-t em{color:#E4F2F4!important}
+.home .a9-p{color:rgba(255,255,255,.86)!important}
+.home .a9-mes{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.38)!important;box-shadow:0 30px 60px rgba(15,46,54,.18)!important}
+/* titres et textes des sections claires */
+.home .a7-int h2,.home .a7-of h2,.home .a8-hd h2,.home .a9-moh h2{color:var(--l-ink)!important}
+.home .a7-int h2 em,.home .a7-of h2 em,.home .a8-hd h2 em,.home .a9-moh h2 em,.home .a7-ph em{color:#2B6577!important}
+.home .a9-moh p,.home .a8-hd p{color:var(--l-doux)}
+/* 2. cartes : bleues sur blanc */
+.home .a7-c{background:linear-gradient(165deg,#2B6577 0%,#174E5C 55%,#0F2E36 100%);box-shadow:0 30px 60px -20px rgba(15,46,54,.35)}
+/* 3. phrase + chiffres */
+.home .a7-ph>p{color:var(--l-ink)}
+.home .a7-ph>p span{color:rgba(15,46,54,.4)}
+.home .a7-ph>p a{color:inherit;text-decoration-color:rgba(15,46,54,.3)}
+.home .a9-pil{background:#fff;box-shadow:0 0 0 1px var(--l-ligne)}
+.home .a7-fig b{color:var(--l-ink);border-bottom-color:var(--l-ligne)}
+.home .a7-fig span{color:var(--l-ink)}
+.home .a7-fig small{color:var(--l-doux)}
+/* 4. prix d'une séance : carte sombre posée sur le blanc */
+.home .a7-bd{border:0;box-shadow:0 40px 80px -30px rgba(15,46,54,.45)}
+/* 5. photos */
+.home .a9-mc{border:0;box-shadow:0 30px 60px -28px rgba(15,46,54,.45)}
+/* 6. nos pièces */
+.home .a8-nav button{border-color:var(--l-ligne)}
+.home .a8-nav svg{stroke:var(--l-ink)}
+.home .a8-nav button:hover{background:var(--l-ink);border-color:var(--l-ink)}.home .a8-nav button:hover svg{stroke:#fff}
+.home .a8-pim{background:radial-gradient(120% 90% at 50% 30%,#fff 0,#EDF3F4 70%,#E1EBED 100%);box-shadow:0 0 0 1px var(--l-ligne)}
+.home .a8-pt h3 a{color:var(--l-ink)!important}
+.home .a8-pt p{color:var(--l-doux)}
+.home .a8-pts i{box-shadow:inset 0 0 0 1px rgba(15,46,54,.2)}
+.home .a8-pb{border-top-color:var(--l-ligne)}
+.home .a8-pb b{color:var(--l-ink)}
+.home .a8-pr .a8-ad,.home .a9-lot .a8-ad{border-color:rgba(15,46,54,.3);color:var(--l-ink)}
+.home .a8-pr .a8-ad:hover,.home .a8-pr .a8-ad.ok,.home .a9-lot .a8-ad:hover,.home .a9-lot .a8-ad.ok{background:var(--l-ink);color:#fff;border-color:var(--l-ink)}
+.home .a8-tout{color:var(--l-ink)}
+/* 7. offres : carte blanche, carte bleue, carte blanche */
+.home .a7-og article{background:#fff;border:1px solid var(--l-ligne);color:var(--l-ink);box-shadow:0 30px 60px -36px rgba(15,46,54,.35)}
+.home .a7-og article h3,.home .a7-ol h3{color:var(--l-ink)!important}
+.home .a7-og article p,.home .a7-og article small,.home .a7-og .a4-cn{color:var(--l-doux)}
+.home .a7-og article b{color:var(--l-ink)}
+.home .a7-og article.mid{border:0;color:#fff;background:linear-gradient(170deg,#5A8599 0%,#2B6577 40%,#0F2E36 100%);box-shadow:0 40px 80px -30px rgba(15,46,54,.55)}
+.home .a7-og article.mid h3,.home .a7-og article.mid b{color:#fff!important}
+.home .a7-og article.mid p,.home .a7-og article.mid small{color:rgba(255,255,255,.75)}
+.home .a7-og article:not(.mid) .a7-btn{background:var(--l-ink);color:#fff}
+.home .a7-og article:not(.mid) .a7-btn:hover{background:#2B6577}
+.home .a7-og .a4-t1{background:#F2F6F7!important}
+.home .a7-ol{background:#fff;border:1px solid var(--l-ligne)}
+.home .a7-ol li{color:var(--l-ink);border-top-color:var(--l-ligne)}
+.home .a7-ol .a7-lk{color:var(--l-ink)}
+.home .a9-lot{background:#fff;border:1px solid var(--l-ligne);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 30px 60px -36px rgba(15,46,54,.35)}
+.home .a9-ltx h3 a{color:var(--l-ink)}
+.home .a9-ltx p{color:var(--l-doux)}
+.home .a9-lb b{color:#2B6577}
+/* 8. la maison : carte bleue sur blanc */
+.home .a8-xp{border:0;box-shadow:0 40px 80px -30px rgba(15,46,54,.45)}
+/* en-tête : verre clair quand on descend sur le blanc */
+.home .hd.fx{background:rgba(242,246,247,.72)!important;color:var(--l-ink)!important;--logoE:#2B6577!important;box-shadow:0 1px 0 var(--l-ligne)!important;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.home .hd.fx .ic,.home .hd.fx a,.home .hd.fx .nav a,.home .hd.fx .logo{color:var(--l-ink)!important}
+/* pastilles visibles sur blanc */
+.home .a9-pil{background:#E3ECEE;box-shadow:inset 0 0 0 1px rgba(15,46,54,.08)}
+/* ouverture : texte plus net */
+.home .a9-p{color:#fff!important;opacity:.92}
+.home .a9-b2{color:#fff!important;border-color:rgba(255,255,255,.7)!important}
+.home .hero.a9-h{border:0!important;box-shadow:none!important}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -3647,6 +3737,9 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
   
   
   

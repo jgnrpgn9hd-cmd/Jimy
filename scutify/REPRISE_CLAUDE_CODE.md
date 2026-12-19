@@ -1848,3 +1848,10 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
   - nouvelle section .a9-mo « Du studio à votre salon » avant « Nos pièces » : 4 grandes photos verticales avec légende (studio-coach, allongee-blanc, gainage-vert, objets-marques ; toutes jusque-là inutilisées, origine connue) ;
   - phrase .a7-ph : petites pastilles .a9-pil avec le cercle, les bandes et le ballon dans le texte ;
   - styles a9.7 dans a9.css.
+- 19.12 (suite) : l'utilisateur répond « oui » pour le haut clair comme Aiheal. Nouveau fichier a9l.css (chargé après a9.css, accueil seulement) :
+  - ouverture en bleu ciel qui fond vers le blanc (photo éclaircie par filtre CSS) ;
+  - sections du milieu sur #F2F6F7, texte bleu nuit #0F2E36, accents #2B6577 ;
+  - cartes « Le matériel du studio », « Le prix d'une séance », « Le Pilates, à la maison » : cartes bleues/sombres posées sur le blanc ;
+  - offres : carte blanche, carte bleue, carte blanche ; coffrets en cartes blanches ;
+  - en-tête en verre clair au défilement ; avis, questions et pied restent bleu nuit.
+  - Les pages intérieures restent sombres (s9).
