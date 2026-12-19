@@ -128,3 +128,26 @@
 @media(max-width:520px){.a9-lot{grid-template-columns:1fr}.a9-lim{aspect-ratio:4/3}}
 .a9-lim{position:relative;overflow:hidden;min-height:0}
 .a9-lim img{position:absolute;left:9%;top:9%;width:82%;height:82%}
+/* a9.7 : petites images dans la phrase, comme une ligne de magazine */
+.a9-pil{display:inline-block;vertical-align:middle;width:1.9em;height:1.05em;margin:0 .22em;border-radius:999px;overflow:hidden;background:#E9F1F2;box-shadow:0 0 0 1px rgba(191,220,223,.25);transform:translateY(-.06em)}
+.a9-pil img{width:100%;height:100%;object-fit:contain;padding:.08em;mix-blend-mode:multiply}
+/* a9.7 : rangée de photos « Du studio à votre salon » */
+.a9-mo{padding:clamp(70px,8vw,120px) 0 clamp(40px,5vw,70px)}
+.a9-moh{text-align:center;padding:0 20px;margin-bottom:clamp(36px,4vw,56px)}
+.a9-moh h2{font:300 clamp(30px,3vw,46px)/1.12 'Jost',sans-serif;letter-spacing:-.02em;color:#F2F6F7;margin:0 0 14px}
+.a9-moh p{font:300 15px/1.6 'Jost',sans-serif;color:rgba(242,246,247,.6);margin:0}
+.a9-mor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.a9-mc{position:relative;margin:0;aspect-ratio:3/4.1;border-radius:20px;overflow:hidden;background:#0E1517;border:1px solid rgba(191,220,223,.1)}
+.a9-mc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+.a9-mc:nth-child(2) img{object-position:30% 50%}
+.a9-mc:nth-child(3) img{object-position:50% 30%}
+.a9-mc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,10,0) 52%,rgba(7,9,10,.78) 100%);pointer-events:none}
+.a9-mc figcaption{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:5px}
+.a9-mc b{font:400 15px/1.2 'Jost',sans-serif;color:#fff}
+.a9-mc span{font:300 12.5px/1.5 'Jost',sans-serif;color:rgba(242,246,247,.72)}
+.a9-mc:hover img{transform:scale(1.045)}
+@media(max-width:900px){.a9-mor{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 6px;scrollbar-width:none}.a9-mor::-webkit-scrollbar{display:none}.a9-mc{flex:0 0 72%;scroll-snap-align:center}}
+.a9-pil{width:2.5em;height:1.2em;margin:0 .05em 0 .3em;background:#EEF4F4}
+.a9-pil img{object-fit:cover;padding:0;transform:scale(1.35)}
+.a9-pil{width:2.3em;height:1.25em}
+.a9-pil img{object-fit:contain;transform:scale(1.12);padding:.04em .1em}

@@ -1844,3 +1844,7 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - Champ lot=True : ces deux produits ne comptent pas dans « onze accessoires » (_NACC).
 - « Écarteur » du devis écrit « sangle » (à confirmer avec Scutify).
 - 18.12 : accueil, section « Pour commencer » : nouvelle rangée .a9-lots avec le petit coffret (79 €) et le kit marron (229 €), photo sur fond clair, bouton « Ajouter » direct (data-a8). Styles a9.6 dans a9.css.
+- 19.12 : accueil plus proche de la référence Aiheal (gardé sombre) :
+  - nouvelle section .a9-mo « Du studio à votre salon » avant « Nos pièces » : 4 grandes photos verticales avec légende (studio-coach, allongee-blanc, gainage-vert, objets-marques ; toutes jusque-là inutilisées, origine connue) ;
+  - phrase .a7-ph : petites pastilles .a9-pil avec le cercle, les bandes et le ballon dans le texte ;
+  - styles a9.7 dans a9.css.

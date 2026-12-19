@@ -1602,7 +1602,7 @@ LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
 </section>
 
 <section class="a7-ph" aria-label="Les accessoires">
-  <p class="lx-r">Un tapis pour s'allonger, un {_lien('cercle','cercle')} à serrer, des {_lien('bandes','bandes')} qui résistent, <span>un {_lien('ballon','ballon')} à glisser sous le dos. Et {_LET(_NACC-4)} autres pièces, vendues une par une.</span></p>
+  <p class="lx-r">Un tapis pour s'allonger, un {_lien('cercle','cercle')}<span class="a9-pil" aria-hidden="true"><img src="{A}vaure-photo-piece-cercle.webp" alt=""></span> à serrer, des {_lien('bandes','bandes')}<span class="a9-pil" aria-hidden="true"><img src="{A}vaure-photo-piece-bandes.webp" alt=""></span> qui résistent, <span>un {_lien('ballon','ballon')}<span class="a9-pil" aria-hidden="true"><img src="{A}vaure-photo-piece-ballon.webp" alt=""></span> à glisser sous le dos. Et {_LET(_NACC-4)} autres pièces, vendues une par une.</span></p>
   <ul class="a7-fig">
     <li class="lx-r"><b><em data-cpt="61">61</em>&nbsp;%</b><span>Font du sport chaque semaine</span><small>Des Français de 15 ans et plus pratiquent une activité physique au moins une fois par semaine.</small></li>
     <li class="lx-r" style="--d:.08s"><b><em data-cpt="4">4</em>&nbsp;ans</b><span>Le Pilates en tête</span><small>Quatre années de suite, le Pilates est le cours le plus réservé au monde sur ClassPass.</small></li>
@@ -1711,6 +1711,15 @@ _A8COUL=f'''<section class="a8-co" aria-labelledby="a8-co-t">
 </section>
 '''
 _x=LUXE.index('<section class="a7-eq"'); _y=LUXE.index('</section>',_x)+len('</section>')
+_MO9=[('vaure-photo-studio-coach.webp',"Deux femmes autour d'un reformer, dans un studio lumineux",'En studio',"Un cours sur reformer, avec une coach. Entre 25 et 35&nbsp;€ la séance."),
+      ('vaure-photo-allongee-blanc.webp',"Femme en blanc allongée sur le dos, les genoux pliés",'Sur le tapis',"Allongée, on prend le temps de respirer avant chaque geste."),
+      ('vaure-photo-gainage-vert.webp',"Taille d'une femme en brassière vert clair, en plein mouvement",'Le centre du corps',"Le ventre et le dos travaillent ensemble, sans à-coups."),
+      ('vaure-photo-objets-marques.webp',"L'anneau, les poids et les bracelets noirs posés sur un tapis VAURE",'Chez vous',"L'anneau, les poids et les bracelets, posés sur le tapis. Rien d'autre.")]
+_A9MO=('<section class="a9-mo" aria-labelledby="a9-mo-t"><div class="a9-moh"><h2 id="a9-mo-t" class="lx-r">Du studio<br><em>à votre salon</em></h2>'
+       '<p class="lx-r">Les mêmes gestes qu\'en cours. Seul le lieu change.</p></div><div class="a9-mor" tabindex="0" aria-label="Photos, à faire défiler">'
+       +''.join(f'<figure class="a9-mc lx-r" style="--d:{k*.07:.2f}s"><img src="{A}{f}" alt="{a}" loading="lazy"><figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for k,(f,a,t,d) in enumerate(_MO9))
+       +'</div></section>\n')
+_A8PROD=_A9MO+_A8PROD
 LUXE=LUXE[:_x]+_A8PROD+LUXE[_y:]
 # a9.2 : section « Le geste, lentement » retirée de l'accueil, ses photos vont sur les fiches (_AMB)
 # a9.1 : premier écran refait (photo à contre-jour, grand titre, accent bleu très clair) ; la photo de dos passe dans « à la maison »
