@@ -1985,3 +1985,6 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 
 ## Photos manquantes Shopify
 - 15 photos vaure-photo-* ajoutées dans Fichiers Shopify (elles manquaient, d'où les images vides sur le thème VAURE).
+
+## Photos de la cliente sur 4 fiches
+- tapis-deroule (tapis), cercle-mains (cercle), tapis-soleil (kit marron), jambe-ombre (bandes). Photo dos en sueur non utilisée (rendu qui ressemble à une image IA).

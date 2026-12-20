@@ -1841,7 +1841,10 @@ if False:  # palette chocolat désactivée
 _AMB={'produit-poids.html':('vaure-photo-poids-lumiere.webp',"Femme à genoux, un poids dans chaque main, dans un rayon de lumière",'poids'),
  'produit-bracelets.html':('vaure-photo-bracelets-poignets.webp',"Bracelets lestés crème autour des poignets",'bracelets'),
  'produit-ballon.html':('vaure-photo-ballon-chevilles.webp',"Femme en appui sur les mains, un petit ballon entre les jambes",'ballon'),
- 'produit-tapis.html':('vaure-photo-cambre-nuit.webp',"Femme cambrée, les bras au-dessus de la tête, dans la pénombre",'tapis'),
+ 'produit-tapis.html':('vaure-photo-tapis-deroule.webp',"Femme en legging taupe qui déroule un tapis gris",'tapis'),
+ 'produit-cercle.html':('vaure-photo-cercle-mains.webp',"Femme en tenue crème qui tient un cercle de Pilates gris",'cercle'),
+ 'produit-kitmarron.html':('vaure-photo-tapis-soleil.webp',"Femme en fente sur un tapis, dans un rayon de soleil",'kitmarron'),
+ 'produit-bandes.html':('vaure-photo-jambe-ombre.webp',"Femme qui étire sa jambe en tenant son pied, à contre-jour",'bandes'),
  'produit-tapisepais.html':('vaure-photo-contrejour-jambe.webp',"Femme en équilibre, une jambe tenue en l'air, à contre-jour sur fond bleu",'tapisepais'),
  'produit-kit.html':('vaure-photo-silhouettes-gris.webp',"Deux femmes en tenue de sport, de profil, en mouvement",None)}
 def _amb(fn,nom):
