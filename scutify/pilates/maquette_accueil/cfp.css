@@ -1,0 +1,4 @@
+html:not(#e):not(#f):not(#g):not(#h) body .fp:has(.mn img[src*="coffret-cafe"]) .ga{background:#DAE5E8!important}
+html:not(#e):not(#f):not(#g):not(#h) body .fp:has(.mn img[src*="coffret-cafe"]) .ga .pp-big{display:none!important}
+html:not(#e):not(#f):not(#g):not(#h) body .fp:has(.mn img[src*="coffret-cafe"]) .mn img{mix-blend-mode:normal!important;filter:none!important;max-height:88vh!important;max-width:100%!important;border-radius:0!important}
+html:not(#e):not(#f):not(#g):not(#h) body .fp:has(.mn img[src*="coffret-cafe"]) .th img{filter:none!important}

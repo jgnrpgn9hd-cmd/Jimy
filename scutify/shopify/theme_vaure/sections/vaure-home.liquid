@@ -68,6 +68,17 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
     <li class="lx-r"><p>Les bases du Pilates, chez vous, sans personne pour regarder.</p><small>La brique et le ballon aident à bien se placer.</small></li>
   </ul>
 </section>
+<section class="cf" aria-labelledby="cf-t">
+  <div class="cf-t">
+    <p class="cf-e">Le coffret de Pilates</p>
+    <h2 id="cf-t">Tout pour commencer,<br><em>dans une boîte.</em></h2>
+    <p class="cf-p">Le matériel d'un cours, pour le prix de deux à trois séances en studio.</p>
+    <ul class="cf-l"><li>L'anneau</li><li>Le petit ballon</li><li>Les chaussettes</li><li>La sangle</li><li>Les 3 bandes</li><li>5 fiches de postures</li></ul>
+    <div class="cf-b"><span class="cf-px">79 €</span><button type="button" class="cf-ad" data-a8="coffret" data-n="Le coffret de Pilates" data-p="79" data-i="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-coffret-cafe.webp">Ajouter au panier</button><a class="cf-d" href="/products/coffret">Découvrir</a></div>
+    <p class="cf-n">La photo montre un modèle très proche.</p>
+  </div>
+  <figure class="cf-f"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"></figure>
+</section>
 <section class="a8-pr" aria-labelledby="a8-pr-t">
   <div class="a8-hd"><h2 id="a8-pr-t" class="lx-r">Nos pièces,<br><span>dans votre couleur.</span></h2><p class="lx-r">Touchez une couleur : chaque pièce qui existe dans ce coloris s'y affiche.</p>
     <div class="a8-nav"><button type="button" data-a8n="-1" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-a8n="1" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -106,6 +117,10 @@ s.querySelector('.co-pick').addEventListener('keydown',function(e){if(e.key!=='A
     <div><p class="fth">Service client</p><ul><li><a href="/pages/contact">Contact</a></li><li><a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a></li><li><a href="/policies/shipping-policy">Livraison</a></li><li><a href="/policies/refund-policy">Retours</a></li><li><a href="/pages/faq">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
+  
   
   
   
@@ -647,7 +662,12 @@ var t=0;function f(){t=0;var r=s.getBoundingClientRect(),h=s.offsetHeight-innerH
 s.style.setProperty('--p',p.toFixed(3));s.classList.toggle('fin',p>.86)}
 addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()})();
 </script>
-
+<script>(function(){var s=document.querySelector('.cf');if(!s)return;var f=s.querySelector('.cf-f');
+var L=[].slice.call(s.querySelectorAll('.cf-l li'));L.forEach(function(l,i){l.style.transitionDelay=(i*70)+'ms'});
+if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){s.classList.add('v');o.disconnect()}})},{threshold:.25}).observe(s)}else s.classList.add('v');
+function u(){var r=s.getBoundingClientRect(),h=innerHeight;var k=Math.min(1,Math.max(0,(h-r.top)/(h+r.height*.5)));f.style.setProperty('--s',k.toFixed(3))}
+addEventListener('scroll',u,{passive:true});u()})();
+</script>
 {% schema %}
 {"name":"Accueil VAURE","tag":"div","class":"vaure-sec"}
 {% endschema %}

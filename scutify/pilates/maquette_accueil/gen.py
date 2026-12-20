@@ -2077,3 +2077,33 @@ for _f in _g3.glob('*.html'):
     _t=_re3.sub(r'<a href="produit-tapis\.html">(.*?)</a>',r'\1',_t,flags=_re3.S)
     if _t!=_o: open(_f,'w').write(_t)
 print('tapis retiré')
+
+# --- ag.15 : coffret mis en avant sur l'accueil ---
+import pathlib as _p15
+_d15=_p15.Path(__file__).parent
+_h15=_d15/'index.html'; _t15=_h15.read_text()
+_CF='''<section class="cf" aria-labelledby="cf-t">
+  <div class="cf-t">
+    <p class="cf-e">Le coffret de Pilates</p>
+    <h2 id="cf-t">Tout pour commencer,<br><em>dans une boîte.</em></h2>
+    <p class="cf-p">Le matériel d'un cours, pour le prix de deux à trois séances en studio.</p>
+    <ul class="cf-l"><li>L'anneau</li><li>Le petit ballon</li><li>Les chaussettes</li><li>La sangle</li><li>Les 3 bandes</li><li>5 fiches de postures</li></ul>
+    <div class="cf-b"><span class="cf-px">79 €</span><button type="button" class="cf-ad" data-a8="coffret" data-n="Le coffret de Pilates" data-p="79" data-i="../shopify/assets/vaure-piece-coffret-cafe.webp">Ajouter au panier</button><a class="cf-d" href="produit-coffret.html">Découvrir</a></div>
+    <p class="cf-n">La photo montre un modèle très proche.</p>
+  </div>
+  <figure class="cf-f"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"></figure>
+</section>
+'''
+if 'class="cf"' not in _t15 and '<section class="a8-pr"' in _t15:
+    _t15=_t15.replace('<section class="a8-pr"',_CF+'<section class="a8-pr"',1)
+    _t15=_t15.replace('</head>','<style id="cf-css">'+(_d15/'cf.css').read_text()+'</style></head>',1)
+    _t15=_t15.replace('</body>','<script>'+(_d15/'cf.js').read_text()+'</script></body>',1)
+    _h15.write_text(_t15)
+print('coffret ok')
+_CSS15='<style id="cf-img">'+'\n'.join(l for l in (_d15/'cf.css').read_text().splitlines() if 'coffret-cafe' in l)+'\n'+(_d15/'cfp.css').read_text()+'</style>'
+for _f15 in _d15.glob('*.html'):
+    _x=_f15.read_text(); _o=_x
+    if 'id="cf-img"' not in _x and '</head>' in _x:
+        _x=_x.replace('</head>',_CSS15+'</head>',1)
+    if _x!=_o: _f15.write_text(_x)
+print('coffret img ok')

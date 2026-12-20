@@ -2018,3 +2018,8 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Carrés blancs autour des produits (vus sur téléphone : mix-blend-mode non appliqué) : fond #FAFAFA de 48 photos produits (vaure-piece-*, vaure-photo-piece-*, vaure-kit-beige/grisvert) rendu transparent par « couleur vers alpha » (bords et ombres gardés). Remplacées aussi dans Shopify Files (REPLACE).
 - Produit « Le tapis » (5 mm, handle tapis) retiré : cartes et lignes supprimées partout (bloc en fin de gen.py), produit passé en brouillon dans Shopify.
 - Logos Instagram : scutify/vaure-logo-instagram-fonce.png et -clair.png (1080 px).
+
+## 20.12.2026 (soir) : coffret mis en avant
+- Photo du coffret (79 €) remplacée par l'image envoyée par Jairo (fond bleu clair, objets café) ; textes « TITRE / LIGNE / VAURE » effacés (inpaint OpenCV). Même nom de fichier : vaure-piece-coffret-cafe.webp (1200 px), l'ancienne photo détourée est supprimée.
+- Accueil : nouvelle section `.cf` avant « Nos pièces » (ag.15, cf.css + cf.js) : fond #DAE5E8 identique à la photo, titre « Tout pour commencer, dans une boîte. », 6 pièces du contenu, 79 €, « Ajouter au panier » (data-a8="coffret") et « Découvrir ». Note « La photo montre un modèle très proche. »
+- Partout : image du coffret sans multiply ni filtre (sinon le fond devient plus foncé) ; fiche coffret : scène au même bleu, image plus grande (cfp.css, ciblé par :has, identique sur toutes les pages pour conv.py).
