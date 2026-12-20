@@ -2015,3 +2015,6 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Accueil : « Choisissez votre couleur » fusionné dans « Nos pièces » (titre « Nos pièces, dans votre couleur. »). Pastilles Toutes / Beige / Gris-vert / Noir : les cartes des pièces qui existent dans ce coloris changent de photo, les autres s'estompent, le fond se teinte, le carrousel revient à la première pièce concernée. Boutons « Choisir » → « Découvrir » (vers la fiche). co.js = script de la section.
 - Fiche produit (ag.14) : « Trois exercices » reprend la mise en page de « Ce qui change à la maison » (titre collant à gauche, lignes fines à droite) ; titres en Instrument Serif partout.
 - 6 avis demandés : non écrits (faux avis interdits, règle du projet). À ajouter seulement avec de vrais avis de clientes.
+- Carrés blancs autour des produits (vus sur téléphone : mix-blend-mode non appliqué) : fond #FAFAFA de 48 photos produits (vaure-piece-*, vaure-photo-piece-*, vaure-kit-beige/grisvert) rendu transparent par « couleur vers alpha » (bords et ombres gardés). Remplacées aussi dans Shopify Files (REPLACE).
+- Produit « Le tapis » (5 mm, handle tapis) retiré : cartes et lignes supprimées partout (bloc en fin de gen.py), produit passé en brouillon dans Shopify.
+- Logos Instagram : scutify/vaure-logo-instagram-fonce.png et -clair.png (1080 px).

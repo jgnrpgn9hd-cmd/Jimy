@@ -2067,3 +2067,13 @@ _js=open('co.js').read()
 _s=_s[:_i]+_sec+_s[_j:_j+10]+'<script>'+_js+'</script>'+_s[_j+10:]
 open('index.html','w').write(_s)
 print('co ok')
+
+# ---------- produit retiré : le tapis 5 mm (handle tapis)
+import glob as _g3, re as _re3
+for _f in _g3.glob('*.html'):
+    _t=open(_f).read();_o=_t
+    _t=_re3.sub(r'<article(?:(?!</article>).)*?href="produit-tapis\.html".*?</article>','',_t,flags=_re3.S)
+    _t=_re3.sub(r'<a class="(?:pv|tr|pc)\b[^"]*"[^>]*href="produit-tapis\.html"[^>]*>.*?</a>','',_t,flags=_re3.S)
+    _t=_re3.sub(r'<a href="produit-tapis\.html">(.*?)</a>',r'\1',_t,flags=_re3.S)
+    if _t!=_o: open(_f,'w').write(_t)
+print('tapis retiré')
