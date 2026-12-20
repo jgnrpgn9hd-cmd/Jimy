@@ -2005,3 +2005,5 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Modèles bien-être Framer regardés (Stillroom, Harmonise, Flowra, Nidra, Halcyra). Repris la mécanique seulement : une phrase en grand qui se colore mot à mot au défilement (section .ws, avant .bn2, ag.9 dans ag.css). Aucun texte, photo ou couleur copiés.
 - Le grand logo de pied existait déjà : pas de doublon.
 - Hero : titre plus grand, « salon. » en Instrument Serif italique, photo qui se pose à l'ouverture (zoom + flou qui s'efface, coupé si mouvement réduit). ag.10.
+- Vérif livraison (20 déc.) : 14 produits actifs, publiés sur la boutique en ligne, prix en place ; 5 pages publiées ; thème VAURE à jour (non publié).
+- Bloqué par l'accès : conditions de retour / livraison (scope write_legal_policies manquant) → à coller dans Paramètres > Politiques. Seule la politique de confidentialité existe (nom « Ma boutique », e-mail perso à remplacer).
