@@ -2042,24 +2042,21 @@ print('pp im ok')
 
 # ---------- accueil : le kit marron qui se range au défilement (ag.12)
 _A='../shopify/assets/'
-_AP_IT=[('vaure-kit-rouleau.webp',4,8,14,0,-30,-24,-25,'Le tapis roulé'),
- ('vaure-kit-ballon.webp',21,34,19,0,-30,24,15,'Le petit ballon'),
- ('vaure-kit-cercle.webp',43,4,31,0,4,-40,30,"L'anneau"),
- ('vaure-kit-brique.webp',45,56,18,0,-8,38,-20,'La brique'),
- ('vaure-kit-sliders.webp',68,60,21,-6,26,30,28,'Les haltères'),
- ('vaure-kit-bande-chocolat.webp',79,2,5.6,0,36,-30,-40,'Une bande'),
- ('vaure-kit-bande-taupe.webp',86,2,5.6,0,42,-8,22,'Une bande'),
- ('vaure-kit-bande-creme.webp',93,2,5.6,0,28,12,-16,'Une bande')]
-_li=''.join(f'<li style="--l:{l}%;--t:{t}%;--w:{w}%;--r0:{r0}deg;--x:{x}vw;--y:{y}vh;--r:{r}deg"><img src="{_A}{f}" alt="" loading="lazy"></li>' for f,l,t,w,r0,x,y,r,_n in _AP_IT)
+_AP_IT=[('vaure-kit-grisvert.webp','produit-kit.html','Le kit pour commencer','580&nbsp;€',0,10,18.4,40,0,58,0,62,-34,-26,-14),
+ ('vaure-piece-tapis-menthe.webp','produit-tapis.html','Le tapis','89&nbsp;€',20.4,10,18.4,0,52,23.4,-30,-30,18,-12,-34),
+ ('vaure-piece-anneau-5lb-grisvert.webp','produit-anneau.html',"L'anneau",'dès 99&nbsp;€',40.8,10,18.4,25.5,52,23.4,4,-38,26,8,34),
+ ('vaure-piece-poids-1kg-grisvert.webp','produit-poids.html','Les poids','dès 49&nbsp;€',61.2,10,18.4,51,52,23.4,-6,40,-22,22,-30),
+ ('vaure-piece-barre-15kg-grisvert.webp','produit-barre.html','La barre ondulée','dès 159&nbsp;€',81.6,10,18.4,76.5,52,23.4,30,26,24,20,30)]
+_li=''.join(f'<li style="--l:{l}%;--t:{t}%;--w:{w}%;--lm:{lm}%;--tm:{tm}%;--wm:{wm}%;--x:{x}vw;--y:{y}vh;--r:{r}deg;--xm:{xm}vw;--ym:{ym}vh;--r0:0deg"><a href="{h}"><img src="{_A}{f}" alt="{n}" loading="lazy"><b>{n}</b><span>{p}</span></a></li>' for f,h,n,p,l,t,w,lm,tm,wm,x,y,r,xm,ym in _AP_IT)
 _AP=f'''<section class="ap" aria-labelledby="ap-t"><div class="ap-s">
-  <h2 id="ap-t" class="ap-t">Sept pièces,<br><span>une seule couleur.</span></h2>
-  <ul class="ap-st" aria-hidden="true">{_li}</ul>
-  <div class="ap-c"><p>Le kit de Pilates marron : tapis, anneau, petit ballon, brique, 3 bandes, poids de cheville et haltères.</p><b>229&nbsp;€</b><a class="a7-btn" href="produit-kitmarron.html">Voir le kit</a></div>
+  <h2 id="ap-t" class="ap-t">Tout va<br><span>ensemble.</span></h2>
+  <ul class="ap-st">{_li}</ul>
+  <div class="ap-c"><p>Un tapis bleu menthe, et l'anneau, les poids et la barre en gris-vert. Le kit réunit une pièce de chaque accessoire.</p><a class="a7-btn" href="collection.html">Voir la collection</a></div>
 </div></section>
 <script>(function(){{var a=document.querySelector('.ap');if(!a||a.dataset.ok)return;a.dataset.ok=1;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){{a.classList.add('ap-rm');a.style.setProperty('--p',1);a.style.setProperty('--c',1);return}}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){{a.classList.add('ap-rm','on');a.style.setProperty('--p',1);a.style.setProperty('--c',1);return}}
 function f(){{var r=a.getBoundingClientRect(),H=innerHeight,p=Math.max(0,Math.min(1,-r.top/(r.height-H)));
-var k=Math.max(0,Math.min(1,(p-.06)/.6));k=1-Math.pow(1-k,3);a.style.setProperty('--p',k.toFixed(4));a.style.setProperty('--c',Math.max(0,Math.min(1,(p-.66)/.2)).toFixed(3))}}
+var k=Math.max(0,Math.min(1,(p-.06)/.6));k=1-Math.pow(1-k,3);a.style.setProperty('--p',k.toFixed(4));var c=Math.max(0,Math.min(1,(p-.66)/.2));a.style.setProperty('--c',c.toFixed(3));a.classList.toggle('on',c>.6)}}
 addEventListener('scroll',f,{{passive:true}});addEventListener('resize',f);f()}})();</script>
 '''
 _s=open('index.html').read()
