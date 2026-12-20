@@ -2041,29 +2041,29 @@ for _f in _g.glob('produit-*.html'):
 print('pp im ok')
 
 
-# ---------- accueil : choisir sa couleur (ag.13)
-_CO=[('beige','Beige'),('grisvert','Gris-vert'),('noir','Noir')]
-_CP=[('anneau','5lb',"L'anneau",'dès 99&nbsp;€','produit-anneau.html'),('poids','1kg','Les poids','dès 49&nbsp;€','produit-poids.html'),('barre','15kg','La barre ondulée','dès 159&nbsp;€','produit-barre.html')]
-_cl=''
-for h,t,n,p,u in _CP:
-    ims=''.join(f'<img src="../shopify/assets/vaure-piece-{h}-{t}-{c}.webp" alt="{n}, coloris {lab}" data-c="{c}"{" class=on" if c=="grisvert" else ""} loading="lazy">' for c,lab in _CO)
-    _cl+=f'<li><a href="{u}"><span class="co-im">{ims}</span><b>{n}</b><small>{p}</small></a></li>'
-_cb=''.join(f'<button type="button" role="radio" aria-checked="{"true" if c=="grisvert" else "false"}" data-c="{c}" class="co-{c}" aria-label="{lab}"></button>' for c,lab in _CO)
-_CO_H=f'''<section class="co" data-c="grisvert" aria-labelledby="co-t">
-  <div class="co-h"><h2 id="co-t">Choisissez<br><span>votre couleur.</span></h2><p>L'anneau, les poids et la barre existent en trois coloris. Prenez-les dans la même couleur, ils iront ensemble.</p></div>
-  <ul class="co-l">{_cl}</ul>
-  <div class="co-pick"><div role="radiogroup" aria-label="Coloris">{_cb}</div><p class="co-n" aria-live="polite">Gris-vert</p></div>
-</section>
-<script>(function(){{var s=document.querySelector('.co');if(!s||s.dataset.ok)return;s.dataset.ok=1;var N={{beige:'Beige',grisvert:'Gris-vert',noir:'Noir'}},n=s.querySelector('.co-n');
-s.querySelectorAll('.co-pick button').forEach(function(b){{b.addEventListener('click',function(){{var c=b.dataset.c;if(s.dataset.c===c)return;s.dataset.c=c;
-s.querySelectorAll('.co-pick button').forEach(function(x){{x.setAttribute('aria-checked',x===b?'true':'false')}});
-s.querySelectorAll('.co-im img').forEach(function(i){{i.classList.toggle('on',i.dataset.c===c)}});
-n.classList.remove('in');void n.offsetWidth;n.textContent=N[c];n.classList.add('in')}})}});
-s.querySelector('.co-pick [role=radiogroup]').addEventListener('keydown',function(e){{var b=[].slice.call(this.children),i=b.findIndex(function(x){{return x.getAttribute('aria-checked')==='true'}});
-if(e.key==='ArrowRight'||e.key==='ArrowLeft'){{e.preventDefault();var j=(i+(e.key==='ArrowRight'?1:b.length-1))%b.length;b[j].click();b[j].focus()}}}})}})();</script>
-'''
+# ---------- accueil : Nos pièces + choix de couleur (ag.13)
+import json as _json, re as _re2
+_A2='../shopify/assets/'
+_COL={'produit-anneau.html':{c:f'vaure-piece-anneau-5lb-{c}.webp' for c in ('beige','grisvert','noir')},
+ 'produit-poids.html':{c:f'vaure-piece-poids-1kg-{c}.webp' for c in ('beige','grisvert','noir')},
+ 'produit-barre.html':{c:f'vaure-piece-barre-15kg-{c}.webp' for c in ('beige','grisvert','noir')},
+ 'produit-tapis.html':{'beige':'vaure-piece-tapis-beige.webp'},
+ 'produit-tapisepais.html':{'noir':'vaure-piece-tapisepais-noir.webp'},
+ 'produit-rouleau.html':{'noir':'vaure-piece-rouleau-noir.webp'}}
 _s=open('index.html').read()
-if 'class="co"' not in _s:
-    _s=_s.replace('<section class="a8-pr"',_CO_H+'<section class="a8-pr"',1)
-    open('index.html','w').write(_s)
+_i=_s.find('<section class="a8-pr"');_j=_s.find('</section>',_i)
+_sec=_s[_i:_j]
+def _card(m):
+    t=m.group(0);h=_re2.search(r'class="a8-pim" href="([^"]+)"',t).group(1)
+    d=_COL.get(h,{})
+    return t.replace('<article class="a8-pc','<article data-co=\''+_json.dumps({k:_A2+v for k,v in d.items()})+'\' class="a8-pc',1)
+_sec=_re2.sub(r'<article class="a8-pc.*?</article>',_card,_sec,flags=_re2.S)
+_sec=_sec.replace('aria-label="Choisir : ','aria-label="Découvrir : ').replace('>Choisir</a>','>Découvrir</a>')
+_sec=_re2.sub(r'(<h2 id="a8-pr-t" class="lx-r">)Nos pièces(</h2>)',r'\1Nos pièces,<br><span>dans votre couleur.</span>\2',_sec)
+_sec=_re2.sub(r'(<div class="a8-hd">.*?<p class="lx-r">).*?(</p>)',r"\1Touchez une couleur : chaque pièce qui existe dans ce coloris s'y affiche.\2",_sec,count=1,flags=_re2.S)
+_pick='<div class="co-pick" role="radiogroup" aria-label="Coloris"><button type="button" role="radio" aria-checked="true" data-c="" class="co-all">Toutes</button><button type="button" role="radio" aria-checked="false" data-c="beige" class="co-dot co-beige" aria-label="Beige"></button><button type="button" role="radio" aria-checked="false" data-c="grisvert" class="co-dot co-grisvert" aria-label="Gris-vert"></button><button type="button" role="radio" aria-checked="false" data-c="noir" class="co-dot co-noir" aria-label="Noir"></button><span class="co-n" aria-live="polite"></span></div>'
+_sec=_sec.replace('<div class="a8-pcs"',_pick+'<div class="a8-pcs"',1)
+_js=open('co.js').read()
+_s=_s[:_i]+_sec+_s[_j:_j+10]+'<script>'+_js+'</script>'+_s[_j+10:]
+open('index.html','w').write(_s)
 print('co ok')
