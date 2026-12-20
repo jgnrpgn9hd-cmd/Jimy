@@ -666,6 +666,8 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -895,6 +897,10 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
 
 
 
@@ -4594,37 +4600,6 @@ html:not(#e):not(#f) .pp-am figure::after{background:linear-gradient(0deg,rgba(1
 html:not(#e):not(#f) .fp>.in{position:static!important;height:auto!important;display:block!important}
 html:not(#e):not(#f) .fp>.in .acc{display:block!important;height:auto!important}
 html:not(#e):not(#f) .fp>.in .acc details{min-height:0!important;margin:0!important}
-/* ag.12 pièces assorties qui se rangent */
-html:not(#e):not(#f) .ap{height:330vh;position:relative;background:#0F2E36;margin:0 12px!important;border-radius:28px;overflow:clip visible}
-html:not(#e):not(#f) .ap-s{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:0 4vw}
-html:not(#e):not(#f) .ap-t{font-family:"Instrument Serif",serif!important;font-weight:400!important;color:#F3F5F4!important;font-size:clamp(48px,6vw,100px)!important;line-height:.96!important;text-align:center;margin:0 0 3vh!important;letter-spacing:-.015em;position:relative;z-index:2;transform:translateY(calc((1 - var(--p,0))*20vh)) scale(calc(1.2 - var(--p,0)*.2))}
-html:not(#e):not(#f) .ap-t span{color:#BFDCDF;font-style:italic}
-html:not(#e):not(#f) .ap-st{list-style:none;margin:0!important;padding:0!important;position:relative;width:min(1080px,92vw);height:44vh;z-index:1}
-html:not(#e):not(#f) .ap-st li{position:absolute;left:var(--l);top:var(--t);width:var(--w);transform:translate(calc((1 - var(--p,0))*var(--x)),calc((1 - var(--p,0))*var(--y))) rotate(calc((1 - var(--p,0))*var(--r))) scale(calc(1.15 - var(--p,0)*.15));will-change:transform}
-html:not(#e):not(#f) .ap-st a{display:block;color:#F3F5F4!important;text-decoration:none!important;pointer-events:none}
-html:not(#e):not(#f) .ap-st img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:18px;background:#FAFAFA;box-shadow:0 calc(12px + (1 - var(--p,0))*30px) calc(30px + (1 - var(--p,0))*40px) rgba(0,0,0,.35);animation:apf 6s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-html:not(#e):not(#f) .ap-st li:nth-child(2n) img{animation-duration:7.5s;animation-delay:-2s}
-html:not(#e):not(#f) .ap-st li:nth-child(3n) img{animation-duration:8.5s;animation-delay:-4s}
-@keyframes apf{50%{translate:0 calc((1 - var(--p,0))*-16px)}}
-html:not(#e):not(#f) .ap-st b,html:not(#e):not(#f) .ap-st span{display:block;opacity:var(--c,0);font-weight:400;font-size:14px;margin-top:12px;color:#F3F5F4}
-html:not(#e):not(#f) .ap-st span{margin-top:2px;font-size:13px;color:rgba(243,245,244,.6)}
-html:not(#e):not(#f) .ap.on .ap-st a{pointer-events:auto}
-html:not(#e):not(#f) .ap.on .ap-st a:hover img{transform:translateY(-6px)}
-html:not(#e):not(#f) .ap-c{position:relative;z-index:2;display:flex;align-items:center;gap:28px;margin-top:2vh;max-width:min(1080px,92vw);width:100%;opacity:var(--c,0);transform:translateY(calc((1 - var(--c,0))*24px));pointer-events:none}
-html:not(#e):not(#f) .ap.on .ap-c{pointer-events:auto}
-html:not(#e):not(#f) .ap-c p{color:rgba(243,245,244,.72)!important;font-size:15px!important;line-height:1.55!important;margin:0!important;flex:1;max-width:560px}
-html:not(#e):not(#f) .ap-c .a7-btn{background:#F3F5F4!important;color:#0F2E36!important;white-space:nowrap;margin-left:auto}
-@media(max-width:800px){
-html:not(#e):not(#f) .ap{margin:0 8px!important;border-radius:22px;height:300vh}
-html:not(#e):not(#f) .ap-st{height:50vh}
-html:not(#e):not(#f) .ap-st li{left:var(--lm);top:var(--tm);width:var(--wm);transform:translate(calc((1 - var(--p,0))*var(--xm)),calc((1 - var(--p,0))*var(--ym))) rotate(calc((1 - var(--p,0))*var(--r))) scale(calc(1.15 - var(--p,0)*.15))}
-html:not(#e):not(#f) .ap-st img{border-radius:12px}
-html:not(#e):not(#f) .ap-st b{font-size:11px;margin-top:6px;line-height:1.25}
-html:not(#e):not(#f) .ap-st span{font-size:11px}
-html:not(#e):not(#f) .ap-c{flex-wrap:wrap;gap:14px}
-html:not(#e):not(#f) .ap-c p{flex-basis:100%;font-size:14px!important}
-html:not(#e):not(#f) .ap-c .a7-btn{margin-left:0}}
-html:not(#e):not(#f) .ap-rm{height:auto}html:not(#e):not(#f) .ap-rm .ap-s{position:relative;height:auto;padding:110px 4vw}
 </style>
 </head>
 <body class="home">
@@ -4668,7 +4643,10 @@ html:not(#e):not(#f) .ap-rm{height:auto}html:not(#e):not(#f) .ap-rm .ap-s{positi
   <div class="ag-sct"><p>Vous déroulez votre tapis.<br><em>Votre séance commence.</em></p><a class="ag-b1 ag-cl" href="collection.html">Découvrir</a></div>
 </div></section>
 
-
+<section class="a7-ph" aria-label="Les accessoires">
+  <p class="lx-r">Un tapis pour s'allonger, un <a href="produit-cercle.html">cercle</a><span class="a9-pil" aria-hidden="true"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt=""></span> à serrer, des <a href="produit-bandes.html">bandes</a><span class="a9-pil" aria-hidden="true"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt=""></span> qui tirent en douceur, <span>un <a href="produit-ballon.html">ballon</a><span class="a9-pil" aria-hidden="true"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt=""></span> à glisser sous le dos. Et sept autres pièces, vendues une par une.</span></p>
+  
+</section>
 
 
 
@@ -4694,16 +4672,6 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
     <li class="lx-r"><p>Les bases du Pilates, chez vous, sans personne pour regarder.</p><small>La brique et le ballon aident à bien se placer.</small></li>
   </ul>
 </section>
-<section class="ap" aria-labelledby="ap-t"><div class="ap-s">
-  <h2 id="ap-t" class="ap-t">Tout va<br><span>ensemble.</span></h2>
-  <ul class="ap-st"><li style="--l:0%;--t:10%;--w:18.4%;--lm:40%;--tm:0%;--wm:58%;--x:0vw;--y:62vh;--r:-34deg;--xm:-26vw;--ym:-14vh;--r0:0deg"><a href="produit-kit.html"><img src="../shopify/assets/vaure-kit-grisvert.webp" alt="Le kit pour commencer" loading="lazy"><b>Le kit pour commencer</b><span>580&nbsp;€</span></a></li><li style="--l:20.4%;--t:10%;--w:18.4%;--lm:0%;--tm:52%;--wm:23.4%;--x:-30vw;--y:-30vh;--r:18deg;--xm:-12vw;--ym:-34vh;--r0:0deg"><a href="produit-tapis.html"><img src="../shopify/assets/vaure-piece-tapis-menthe.webp" alt="Le tapis" loading="lazy"><b>Le tapis</b><span>89&nbsp;€</span></a></li><li style="--l:40.8%;--t:10%;--w:18.4%;--lm:25.5%;--tm:52%;--wm:23.4%;--x:4vw;--y:-38vh;--r:26deg;--xm:8vw;--ym:34vh;--r0:0deg"><a href="produit-anneau.html"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau" loading="lazy"><b>L'anneau</b><span>dès 99&nbsp;€</span></a></li><li style="--l:61.2%;--t:10%;--w:18.4%;--lm:51%;--tm:52%;--wm:23.4%;--x:-6vw;--y:40vh;--r:-22deg;--xm:22vw;--ym:-30vh;--r0:0deg"><a href="produit-poids.html"><img src="../shopify/assets/vaure-piece-poids-1kg-grisvert.webp" alt="Les poids" loading="lazy"><b>Les poids</b><span>dès 49&nbsp;€</span></a></li><li style="--l:81.6%;--t:10%;--w:18.4%;--lm:76.5%;--tm:52%;--wm:23.4%;--x:30vw;--y:26vh;--r:24deg;--xm:20vw;--ym:30vh;--r0:0deg"><a href="produit-barre.html"><img src="../shopify/assets/vaure-piece-barre-15kg-grisvert.webp" alt="La barre ondulée" loading="lazy"><b>La barre ondulée</b><span>dès 159&nbsp;€</span></a></li></ul>
-  <div class="ap-c"><p>Un tapis bleu menthe, et l'anneau, les poids et la barre en gris-vert. Le kit réunit une pièce de chaque accessoire.</p><a class="a7-btn" href="collection.html">Voir la collection</a></div>
-</div></section>
-<script>(function(){var a=document.querySelector('.ap');if(!a||a.dataset.ok)return;a.dataset.ok=1;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){a.classList.add('ap-rm','on');a.style.setProperty('--p',1);a.style.setProperty('--c',1);return}
-function f(){var r=a.getBoundingClientRect(),H=innerHeight,p=Math.max(0,Math.min(1,-r.top/(r.height-H)));
-var k=Math.max(0,Math.min(1,(p-.06)/.6));k=1-Math.pow(1-k,3);a.style.setProperty('--p',k.toFixed(4));var c=Math.max(0,Math.min(1,(p-.66)/.2));a.style.setProperty('--c',c.toFixed(3));a.classList.toggle('on',c>.6)}
-addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();</script>
 <section class="a8-pr" aria-labelledby="a8-pr-t">
   <div class="a8-hd"><h2 id="a8-pr-t" class="lx-r">Nos pièces</h2><p class="lx-r">Chaque pièce fait travailler une partie du corps : le centre, les bras, les fessiers ou les jambes.</p>
     <div class="a8-nav"><button type="button" data-a8n="-1" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-a8n="1" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -4734,6 +4702,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
   
   
   

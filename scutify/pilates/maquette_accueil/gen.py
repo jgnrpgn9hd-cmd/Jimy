@@ -2040,28 +2040,3 @@ for _f in _g.glob('produit-*.html'):
     open(_f,'w').write(_t)
 print('pp im ok')
 
-# ---------- accueil : le kit marron qui se range au défilement (ag.12)
-_A='../shopify/assets/'
-_AP_IT=[('vaure-kit-grisvert.webp','produit-kit.html','Le kit pour commencer','580&nbsp;€',0,10,18.4,40,0,58,0,62,-34,-26,-14),
- ('vaure-piece-tapis-menthe.webp','produit-tapis.html','Le tapis','89&nbsp;€',20.4,10,18.4,0,52,23.4,-30,-30,18,-12,-34),
- ('vaure-piece-anneau-5lb-grisvert.webp','produit-anneau.html',"L'anneau",'dès 99&nbsp;€',40.8,10,18.4,25.5,52,23.4,4,-38,26,8,34),
- ('vaure-piece-poids-1kg-grisvert.webp','produit-poids.html','Les poids','dès 49&nbsp;€',61.2,10,18.4,51,52,23.4,-6,40,-22,22,-30),
- ('vaure-piece-barre-15kg-grisvert.webp','produit-barre.html','La barre ondulée','dès 159&nbsp;€',81.6,10,18.4,76.5,52,23.4,30,26,24,20,30)]
-_li=''.join(f'<li style="--l:{l}%;--t:{t}%;--w:{w}%;--lm:{lm}%;--tm:{tm}%;--wm:{wm}%;--x:{x}vw;--y:{y}vh;--r:{r}deg;--xm:{xm}vw;--ym:{ym}vh;--r0:0deg"><a href="{h}"><img src="{_A}{f}" alt="{n}" loading="lazy"><b>{n}</b><span>{p}</span></a></li>' for f,h,n,p,l,t,w,lm,tm,wm,x,y,r,xm,ym in _AP_IT)
-_AP=f'''<section class="ap" aria-labelledby="ap-t"><div class="ap-s">
-  <h2 id="ap-t" class="ap-t">Tout va<br><span>ensemble.</span></h2>
-  <ul class="ap-st">{_li}</ul>
-  <div class="ap-c"><p>Un tapis bleu menthe, et l'anneau, les poids et la barre en gris-vert. Le kit réunit une pièce de chaque accessoire.</p><a class="a7-btn" href="collection.html">Voir la collection</a></div>
-</div></section>
-<script>(function(){{var a=document.querySelector('.ap');if(!a||a.dataset.ok)return;a.dataset.ok=1;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){{a.classList.add('ap-rm','on');a.style.setProperty('--p',1);a.style.setProperty('--c',1);return}}
-function f(){{var r=a.getBoundingClientRect(),H=innerHeight,p=Math.max(0,Math.min(1,-r.top/(r.height-H)));
-var k=Math.max(0,Math.min(1,(p-.06)/.6));k=1-Math.pow(1-k,3);a.style.setProperty('--p',k.toFixed(4));var c=Math.max(0,Math.min(1,(p-.66)/.2));a.style.setProperty('--c',c.toFixed(3));a.classList.toggle('on',c>.6)}}
-addEventListener('scroll',f,{{passive:true}});addEventListener('resize',f);f()}})();</script>
-'''
-_s=open('index.html').read()
-if 'class="ap"' not in _s:
-    _s=_ote(_s,'a7-ph')
-    _s=_s.replace('<section class="a8-pr"',_AP+'<section class="a8-pr"',1)
-    open('index.html','w').write(_s)
-print('ap ok')
