@@ -1935,3 +1935,8 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
   - fin de page « Tout le matériel, en une fois » en panneau clair, pour ne plus enchaîner trois blocs sombres ;
   - sur mobile, la galerie ne colle plus aux bords.
 - Fondu léger entre les pages (`@view-transition`, navigateurs récents ; ignoré ailleurs ou si l'appareil réduit les animations).
+
+## Adresse de contact (20.12.2026)
+- Adresse publique de la boutique : contact@studio-vaure.com (domaine studio-vaure.com). C'est l'adresse de la marque, pas l'e-mail personnel de l'utilisateur.
+- Ajoutée : pied de page (toutes les pages, dont l'accueil via l'étape ag), page contact, retours, mentions légales (« Nous contacter »).
+- Le formulaire de contact ne fait plus semblant d'envoyer : il ouvre la messagerie de la cliente avec un mailto prérempli (sujet, n° de commande, message, prénom, e-mail). Bouton « Préparer mon message ». Le message de confirmation dit la vérité.

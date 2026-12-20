@@ -520,7 +520,7 @@ FOOTER = '''
   <div class="g">
     <div><div class="logo">LOGO_SVG</div><p>Accessoires de Pilates pour pratiquer chez vous, vendus à l'unité.</p></div>
     <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="collection.html#guide">Comparer les accessoires</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
-    <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+    <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
   <div class="bas"><span>© 2026 VAURE</span><span class="lgl"><a href="mentions.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a></span></div>
@@ -893,16 +893,16 @@ page('contact.html','Contact','Une question avant ou après votre commande ? Éc
 <section class="ph1"><div class="w rv"><h1>Une <em>question ?</em></h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
 <div class="w ct2">
   <div class="rv"><div class="ph cph"><img src="{A}vaure-photo-tapis-roule-brun.webp" alt="Tapis que l'on déroule avant la séance"></div><div class="ph0"><h2>Une vraie personne <em>vous répond.</em></h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div></div>
-  <div class="rv"><form class="fm" id="ctf">
+  <div class="rv"><p class="ctm">Écrivez-nous directement à <a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a>, ou remplissez ce formulaire : votre messagerie s'ouvrira avec le message prêt à partir.</p><form class="fm" id="ctf">
     <label>Votre prénom<input type="text" name="prenom" autocomplete="given-name" required></label>
     <label>Votre e-mail<input type="email" name="email" autocomplete="email" required></label>
-    <label>Sujet<select><option>Une question sur un accessoire</option><option>Ma commande</option><option>Un retour</option><option>Autre</option></select></label>
-    <label>Numéro de commande (si vous en avez un)<input type="text"></label>
+    <label>Sujet<select name="sujet"><option>Une question sur un accessoire</option><option>Ma commande</option><option>Un retour</option><option>Autre</option></select></label>
+    <label>Numéro de commande (si vous en avez un)<input type="text" name="cmd"></label>
     <label>Votre message<textarea name="message" required minlength="10"></textarea></label>
-    <button class="btn">Envoyer</button>
+    <button class="btn">Préparer mon message</button>
   </form>
-  <div class="ctok" id="ctok" hidden role="status" tabindex="-1"><h2>Merci, <em>c'est bien reçu.</em></h2><p>Nous vous répondons par e-mail, à l'adresse indiquée. Pensez à regarder vos courriers indésirables si rien n'arrive.</p></div>
-  <script>(function(){{var f=document.getElementById('ctf'),ok=document.getElementById('ctok');f.addEventListener('submit',function(e){{e.preventDefault();if(!f.checkValidity()){{f.reportValidity();return}}f.hidden=true;ok.hidden=false;ok.focus()}})}})();</script>
+  <div class="ctok" id="ctok" hidden role="status" tabindex="-1"><h2>Votre messagerie <em>s'est ouverte.</em></h2><p>Le message est prêt, adressé à <a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a>. Il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, écrivez-nous directement à cette adresse.</p></div>
+  <script>(function(){{var f=document.getElementById('ctf'),ok=document.getElementById('ctok');f.addEventListener('submit',function(e){{e.preventDefault();if(!f.checkValidity()){{f.reportValidity();return}}var d=new FormData(f),s=(d.get('sujet')||'Question')+(d.get('cmd')?' (commande '+d.get('cmd')+')':''),b=(d.get('message')||'')+'\\n\\n'+(d.get('prenom')||'')+'\\n'+(d.get('email')||'');location.href='mailto:contact@studio-vaure.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);f.hidden=true;ok.hidden=false;ok.focus()}})}})();</script>
   <div class="li2"><a href="faq.html">Questions fréquentes</a><a href="livraison.html">Livraison</a><a href="retours.html">Retours et remboursements</a></div></div>
 </div>
 </main>''')
@@ -917,13 +917,13 @@ txt('livraison.html','Livraison','Livraison','suivie.',"Votre commande est livr�
 <h2>Frais</h2><p>Les frais de livraison sont calculés selon votre adresse et affichés clairement avant la validation de la commande. Aucun frais caché.</p><p>Hors Union européenne, des droits de douane ou des taxes locales peuvent être demandés à la livraison par le transporteur.</p>
 <h2>Suivi</h2><p>Vous pouvez suivre votre colis à tout moment sur la page Suivre ma commande, avec votre numéro de commande et votre e-mail.</p>''')
 txt('retours.html','Retours et remboursements','30 jours pour','changer d\'avis.',"Vous avez 30 jours après réception pour changer d'avis (la loi en impose 14).",
-'''<h2>Comment faire</h2><ol><li>Écrivez-nous via le <a href="contact.html">formulaire de contact</a> avec votre numéro de commande.</li><li>Nous vous envoyons l'adresse de retour.</li><li>Renvoyez l'article non utilisé, dans son emballage d'origine.</li></ol>
+'''<h2>Comment faire</h2><ol><li>Écrivez-nous à <a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a> ou via le <a href="contact.html">formulaire de contact</a> avec votre numéro de commande.</li><li>Nous vous envoyons l'adresse de retour.</li><li>Renvoyez l'article non utilisé, dans son emballage d'origine.</li></ol>
 <h2>Remboursement</h2><p>Sous 14 jours après réception du retour, sur le moyen de paiement utilisé.</p>
-<h2>Article abîmé ou manquant</h2><p>Envoyez-nous une photo via le <a href="contact.html">formulaire de contact</a> : nous trouvons une solution rapidement.</p>''')
+<h2>Article abîmé ou manquant</h2><p>Envoyez-nous une photo à <a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a> ou via le <a href="contact.html">formulaire de contact</a> : nous trouvons une solution rapidement.</p>''')
 
 # ---------- pages légales (texte à fournir par l'entreprise : aucune donnée personnelle dans le dépôt)
 _LEG="<p>Cette page sera remplie avec les informations de l'entreprise avant l'ouverture de la boutique.</p>"
-txt('mentions.html','Mentions légales','Mentions','légales.',"Les informations sur l'éditeur du site et son hébergeur.",'<h2>Éditeur</h2>'+_LEG+"<h2>Hébergement</h2><p>La boutique est hébergée par Shopify.</p>")
+txt('mentions.html','Mentions légales','Mentions','légales.',"Les informations sur l'éditeur du site et son hébergeur.",'<h2>Éditeur</h2>'+_LEG+"<h2>Nous contacter</h2><p>Par e-mail : <a href='mailto:contact@studio-vaure.com'>contact@studio-vaure.com</a>.</p><h2>Hébergement</h2><p>La boutique est hébergée par Shopify.</p>")
 txt('cgv.html','Conditions générales de vente','Conditions','de vente.',"Les règles de la commande, du paiement, de la livraison et des retours.","<h2>Commande et paiement</h2><p>Les prix sont affichés en euros. Le paiement se fait en une fois, sans abonnement.</p><h2>Livraison</h2><p>Voir la page <a href=\"livraison.html\">Livraison</a>.</p><h2>Retours</h2><p>Vous avez 30 jours après réception pour changer d'avis. Voir la page <a href=\"retours.html\">Retours</a>.</p><h2>Le reste</h2>"+_LEG)
 txt('confidentialite.html','Confidentialité','Vos','données.',"Ce que nous faisons de vos informations.","<p>Vos informations servent à préparer et livrer votre commande, et à vous écrire si vous vous inscrivez aux nouvelles. Elles ne sont jamais vendues.</p>"+_LEG)
 
@@ -1941,6 +1941,7 @@ _si=__import__('re').sub(r'<section class="a7-int".*?</section>',lambda m:_AGSC,
 _si=__import__('re').sub(r'<section class="a9-mo".*?</section>',lambda m:_AGM+'\n'+_AGB,_si,count=1,flags=__import__('re').S)
 _si=_si.replace('</body>','<script id="agjs">'+open('ag.js').read()+'</script>\n</body>',1)
 _si=_si.replace('href="#a7-int"','href="#a7-int"')
+_si=_si.replace('<li><a href="contact.html">Contact</a></li><li><a href="livraison.html">','<li><a href="contact.html">Contact</a></li><li><a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a></li><li><a href="livraison.html">')
 open('index.html','w').write(_si)
 
 # ---------- ed : direction artistique « édition », chargée en dernier partout (ed.css)

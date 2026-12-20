@@ -253,3 +253,5 @@ html:not(#e) body.pp .pp-ex h3{font:400 clamp(20px,1.7vw,24px)/1.2 var(--e-serif
 @media (max-width:860px){html:not(#e) body.pp .ga{padding:0 12px!important}html:not(#e) body.pp .ga .mn{border-radius:20px!important}}
 /* menu mobile : vignette fondue dans sa carte */
 html:not(#e) body .pn>a.card img{mix-blend-mode:multiply!important;filter:brightness(1.045)!important;background:transparent!important}
+html:not(#e) body .ctm{margin:0 0 22px;font:300 15px/1.6 var(--e-sans);color:var(--e-encre2)}
+html:not(#e) body .ctm a,html:not(#e) body .ctok a{color:var(--e-encre);text-decoration:underline;text-underline-offset:.2em}

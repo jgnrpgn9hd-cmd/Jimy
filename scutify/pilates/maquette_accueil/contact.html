@@ -1745,6 +1745,8 @@ html:not(#e) body.pp .pp-ex h3{font:400 clamp(20px,1.7vw,24px)/1.2 var(--e-serif
 @media (max-width:860px){html:not(#e) body.pp .ga{padding:0 12px!important}html:not(#e) body.pp .ga .mn{border-radius:20px!important}}
 /* menu mobile : vignette fondue dans sa carte */
 html:not(#e) body .pn>a.card img{mix-blend-mode:multiply!important;filter:brightness(1.045)!important;background:transparent!important}
+html:not(#e) body .ctm{margin:0 0 22px;font:300 15px/1.6 var(--e-sans);color:var(--e-encre2)}
+html:not(#e) body .ctm a,html:not(#e) body .ctok a{color:var(--e-encre);text-decoration:underline;text-underline-offset:.2em}
 </style>
 </head>
 <body>
@@ -1776,16 +1778,16 @@ html:not(#e) body .pn>a.card img{mix-blend-mode:multiply!important;filter:bright
 <section class="ph1"><div class="w rv"><h1>Une question ?</h1><p>Sur un accessoire, une commande ou un retour : écrivez-nous, quelqu'un de l'équipe vous répond.</p></div></section>
 <div class="w ct2">
   <div class="rv"><div class="ph cph"><img src="../shopify/assets/vaure-photo-tapis-roule-brun.webp" alt="Tapis que l'on déroule avant la séance"></div><div class="ph0"><h2>Une vraie personne vous répond</h2><p>Pas de robot ni de réponse toute faite. Donnez-nous votre numéro de commande si vous en avez un, ça nous aide à aller plus vite.</p></div></div>
-  <div class="rv"><form class="fm" id="ctf">
+  <div class="rv"><p class="ctm">Écrivez-nous directement à <a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a>, ou remplissez ce formulaire : votre messagerie s'ouvrira avec le message prêt à partir.</p><form class="fm" id="ctf">
     <label>Votre prénom<input type="text" name="prenom" autocomplete="given-name" required></label>
     <label>Votre e-mail<input type="email" name="email" autocomplete="email" required></label>
-    <label>Sujet<select><option>Une question sur un accessoire</option><option>Ma commande</option><option>Un retour</option><option>Autre</option></select></label>
-    <label>Numéro de commande (si vous en avez un)<input type="text"></label>
+    <label>Sujet<select name="sujet"><option>Une question sur un accessoire</option><option>Ma commande</option><option>Un retour</option><option>Autre</option></select></label>
+    <label>Numéro de commande (si vous en avez un)<input type="text" name="cmd"></label>
     <label>Votre message<textarea name="message" required minlength="10"></textarea></label>
-    <button class="btn">Envoyer</button>
+    <button class="btn">Préparer mon message</button>
   </form>
-  <div class="ctok" id="ctok" hidden role="status" tabindex="-1"><h2>Merci, c'est bien reçu</h2><p>Nous vous répondons par e-mail, à l'adresse indiquée. Pensez à regarder vos courriers indésirables si rien n'arrive.</p></div>
-  <script>(function(){var f=document.getElementById('ctf'),ok=document.getElementById('ctok');f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}f.hidden=true;ok.hidden=false;ok.focus()})})();</script>
+  <div class="ctok" id="ctok" hidden role="status" tabindex="-1"><h2>Votre messagerie s'est ouverte</h2><p>Le message est prêt, adressé à <a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a>. Il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, écrivez-nous directement à cette adresse.</p></div>
+  <script>(function(){var f=document.getElementById('ctf'),ok=document.getElementById('ctok');f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}var d=new FormData(f),s=(d.get('sujet')||'Question')+(d.get('cmd')?' (commande '+d.get('cmd')+')':''),b=(d.get('message')||'')+'\n\n'+(d.get('prenom')||'')+'\n'+(d.get('email')||'');location.href='mailto:contact@studio-vaure.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);f.hidden=true;ok.hidden=false;ok.focus()})})();</script>
   <div class="li2"><a href="faq.html">Questions fréquentes</a><a href="livraison.html">Livraison</a><a href="retours.html">Retours et remboursements</a></div></div>
 </div>
 </main>
@@ -1793,7 +1795,7 @@ html:not(#e) body .pn>a.card img{mix-blend-mode:multiply!important;filter:bright
   <div class="g">
     <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous, vendus à l'unité.</p></div>
     <div><p class="fth">Boutique</p><ul><li><a href="collection.html">La collection</a></li><li><a href="collection.html#guide">Comparer les accessoires</a></li><li><a href="journal.html">Journal</a></li><li><a href="histoire.html">Notre histoire</a></li></ul></div>
-    <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+    <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
   <div class="geant" aria-hidden="true"><svg aria-hidden="true" viewBox="-2 0 417.2 100"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="#5FB3B8"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><!--/geant-->
