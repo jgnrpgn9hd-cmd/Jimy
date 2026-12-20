@@ -1895,3 +1895,12 @@ print('s5 ok')
 _s=open('sources.html').read()
 if 'name="robots"' not in _s: _s=_s.replace('</title>','</title><meta name="robots" content="noindex, nofollow">',1)
 open('sources.html','w').write(_s)
+
+# ---------- ed : direction artistique « édition », chargée en dernier partout (ed.css)
+import glob as _gle, re as _ree
+for _f in _gle.glob('*.html'):
+    if _f in ('verre.html','tapis.html','phrase.html'): continue
+    _s=open(_f).read()
+    _s=_ree.sub(r'<style id="ed">.*?</style>\n?','',_s,flags=_ree.S)
+    _s=_s.replace('</head>','<style id="ed">'+open('ed.css').read()+'</style>\n</head>',1)
+    open(_f,'w').write(_s)

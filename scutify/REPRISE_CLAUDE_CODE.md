@@ -1869,3 +1869,23 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - Grille « Les accessoires » (11) puis rangée « Les coffrets » (kit marron + coffret, 2 grandes tuiles, classe `s10-lt` / `s10-l2`). Compteur « 11 accessoires, 2 coffrets ».
 - Comparatif : noms et prix en Jost ; « Idéal pour » ne répète plus « À quoi il sert » (tapis épais).
 - Tests : allp, lnk, cmd, var, np2 OK.
+
+## ed : refonte de la direction artistique « édition » (20.12.2026)
+Demande : un rendu d'agence haut de gamme, sans aspect « modèle IA » (pas de dégradés, de cartes arrondies, d'ombres, de verre, d'icônes génériques).
+- Nouveau fichier `maquette_accueil/ed.css`, injecté EN DERNIER sur toutes les pages (bloc `<style id="ed">`, étape finale de gen.py). Les anciennes couches restent, ed.css les corrige. Les règles qui doivent gagner sont préfixées `html:not(#e)` (spécificité d'un id).
+- Système :
+  - Fond papier froid #F3F5F4, photos produit sur pierre #E3EAEB, encre #0F2E36, mer #174E5C, ciel #BFDCDF.
+  - Titres h1/h2 en Instrument Serif (italique pour les em), texte en Jost 300.
+  - Plus aucun arrondi ni flou ni ombre portée. Les nuanciers deviennent de petits carrés.
+  - Boutons rectangulaires fins (plein encre ou contour), qui s'inversent au survol. Liens soulignés dont le trait se retire au survol.
+  - Apparitions : 18 px de montée, 1 s, sans rebond. Le zoom des images au survol est très léger (1.035).
+- Accueil :
+  - Haut de page en deux colonnes : titre serif sur papier à gauche, photo contre-jour sans filtre ni dégradé à droite. La comparaison 25 à 35 € / 0 € devient une note sous filet.
+  - Supprimés : halos, pastilles d'image dans la phrase, barres segmentées, flèche de défilement, anneau SVG du « 19 ».
+  - La phrase passe en grand serif.
+  - Sections sombres : aplats pleine largeur, sans dégradé.
+  - « Du studio à votre salon » : légendes sous les photos, rangée décalée.
+  - « Pour commencer » : colonnes séparées par des filets.
+  - Avis et FAQ : filets, plus d'icônes de coche.
+- Pages intérieures : grands titres serif, comparatif en filets, champs de formulaire carrés, pied de page pleine largeur.
+- Tests : allp, lnk, cmd, var, av2, np2 OK.
