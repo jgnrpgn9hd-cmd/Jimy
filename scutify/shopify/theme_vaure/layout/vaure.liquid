@@ -10,10 +10,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("mo")</script>
-{{ 'vaure.css' | asset_url | stylesheet_tag }}
+{%- if template.name == 'index' -%}{{ 'vaure.css' | asset_url | stylesheet_tag }}{%- else -%}{{ 'vaure-pp.css' | asset_url | stylesheet_tag }}{%- endif %}
 {{ content_for_header }}
 </head>
-<body class="home">
+<body class="{% if template.name == 'index' %}home{% else %}pp{% endif %}">
 {{ content_for_layout }}
+<script id="vaureshop">window.VV={ {%- for p in collections.all.products -%}{%- for v in p.variants -%}"{{ p.handle }}|{{ v.options | join: '|' | downcase | remove: ' ' | remove: '-' }}":{{ v.id }},{%- endfor -%}{%- endfor -%}"_":0};
+(function(){var AL={barre:'barre-ondulee'};
+function nz(t){return (t||'').toLowerCase().replace(/[\s-]/g,'')}
+function id(k){var i=k.indexOf('-'),h=k.slice(0,i),c=k.slice(i+1);h=AL[h]||h;
+var vs=c?c.split(',').map(nz).filter(Boolean).sort():[],seul=null,n=0;
+for(var key in window.VV){var p=key.split('|');if(p[0]!==h)continue;n++;seul=window.VV[key];
+var o=p.slice(1).filter(function(x){return x&&x!=='defaulttitle'}).sort();if(o.join('|')===vs.join('|'))return window.VV[key]}
+return n===1?seul:null}
+function go(e){var a=e.target.closest('[data-vco]');if(!a)return;e.preventDefault();
+var P=[];try{P=JSON.parse(localStorage.getItem('vaure_panier'))||[]}catch(x){}
+var it=[],man=[];P.forEach(function(x){var v=id(x.k);if(v)it.push({id:v,quantity:x.q});else man.push(x.n)});
+if(man.length){alert('Cet article n\u2019est plus disponible : '+man.join(', ')+'. Retirez-le du panier pour continuer.');return}
+if(!it.length){location.href='/collections/all';return}
+fetch('/cart/clear.js',{method:'POST'}).then(function(){return fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:it})})})
+.then(function(r){if(!r.ok)throw 0;location.href='/checkout'}).catch(function(){alert('Un souci est survenu. Merci de réessayer dans un instant.')})}
+document.addEventListener('click',go)})();</script>
 </body>
 </html>

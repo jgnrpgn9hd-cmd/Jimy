@@ -1,0 +1,20 @@
+{%- case product.handle -%}
+{%- when 'anneau' -%}{%- render 'vp-anneau' -%}
+{%- when 'ballon' -%}{%- render 'vp-ballon' -%}
+{%- when 'bandes' -%}{%- render 'vp-bandes' -%}
+{%- when 'barre-ondulee' -%}{%- render 'vp-barre' -%}
+{%- when 'bracelets' -%}{%- render 'vp-bracelets' -%}
+{%- when 'brique' -%}{%- render 'vp-brique' -%}
+{%- when 'cercle' -%}{%- render 'vp-cercle' -%}
+{%- when 'coffret' -%}{%- render 'vp-coffret' -%}
+{%- when 'kit' -%}{%- render 'vp-kit' -%}
+{%- when 'kitmarron' -%}{%- render 'vp-kitmarron' -%}
+{%- when 'poids' -%}{%- render 'vp-poids' -%}
+{%- when 'rouleau' -%}{%- render 'vp-rouleau' -%}
+{%- when 'tapis' -%}{%- render 'vp-tapis' -%}
+{%- when 'tapisepais' -%}{%- render 'vp-tapisepais' -%}
+{%- else -%}<main style="padding:140px 24px;text-align:center"><h1>{{ product.title }}</h1><p>{{ product.price | money }}</p><a href="/collections/all">Voir la collection</a></main>
+{%- endcase -%}
+{% schema %}
+{"name":"Fiche VAURE","tag":"div","class":"vaure-sec"}
+{% endschema %}
