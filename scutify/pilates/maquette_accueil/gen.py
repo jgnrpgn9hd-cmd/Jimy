@@ -2087,11 +2087,11 @@ _CF='''<section class="cf" aria-labelledby="cf-t">
     <p class="cf-e">Le coffret de Pilates</p>
     <h2 id="cf-t">Tout pour commencer,<br><em>dans une boîte.</em></h2>
     <p class="cf-p">Le matériel d'un cours, pour le prix de deux à trois séances en studio.</p>
-    <ul class="cf-l"><li>L'anneau</li><li>Le petit ballon</li><li>Les chaussettes</li><li>La sangle</li><li>Les 3 bandes</li><li>5 fiches de postures</li></ul>
+    <ul class="cf-l"><li data-k="an">L'anneau</li><li data-k="ba">Le petit ballon</li><li data-k="ch">Les chaussettes</li><li data-k="sa">La sangle</li><li data-k="bd">Les 3 bandes</li><li>5 fiches de postures</li></ul>
     <div class="cf-b"><span class="cf-px">79 €</span><button type="button" class="cf-ad" data-a8="coffret" data-n="Le coffret de Pilates" data-p="79" data-i="../shopify/assets/vaure-piece-coffret-cafe.webp">Ajouter au panier</button><a class="cf-d" href="produit-coffret.html">Découvrir</a></div>
     <p class="cf-n">La photo montre un modèle très proche.</p>
   </div>
-  <figure class="cf-f"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"></figure>
+  <figure class="cf-f"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"><button type="button" class="cf-h" data-k="an" style="left:71%;top:23.5%" aria-label="L'anneau"><span>L'anneau</span></button><button type="button" class="cf-h" data-k="ba" style="left:40%;top:55%" aria-label="Le petit ballon"><span>Le petit ballon</span></button><button type="button" class="cf-h" data-k="ch" style="left:21%;top:74%" aria-label="Les chaussettes"><span>Les chaussettes</span></button><button type="button" class="cf-h" data-k="bd" style="left:55%;top:76%" aria-label="Les bandes"><span>Les 3 bandes</span></button><button type="button" class="cf-h" data-k="sa" style="left:85%;top:70%" aria-label="La sangle"><span>La sangle</span></button></figure>
 </section>
 '''
 if 'class="cf"' not in _t15 and '<section class="a8-pr"' in _t15:
