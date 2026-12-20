@@ -2024,3 +2024,11 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Accueil : nouvelle section `.cf` avant « Nos pièces » (ag.15, cf.css + cf.js) : fond #DAE5E8 identique à la photo, titre « Tout pour commencer, dans une boîte. », 6 pièces du contenu, 79 €, « Ajouter au panier » (data-a8="coffret") et « Découvrir ». Note « La photo montre un modèle très proche. »
 - Partout : image du coffret sans multiply ni filtre (sinon le fond devient plus foncé) ; fiche coffret : scène au même bleu, image plus grande (cfp.css, ciblé par :has, identique sur toutes les pages pour conv.py).
 - « Fais-le rendre mieux » : 5 points sur la photo du coffret (anneau, ballon, chaussettes, bandes, sangle) reliés à la liste : survol ou toucher = étiquette + ligne surlignée ; à l'arrivée, les points s'allument un par un une fois (sauf mouvement réduit). Fondu de bord retiré (fond déjà identique).
+- Phrases « La photo montre un modèle très proche » retirées (accueil, fiche coffret, description Shopify du coffret), à la demande de Jairo.
+- Accueil, nouvelle ouverture « ov4 » (st.css + st.js, ag.16) : 4 écrans fixés qui se fondent au défilement, comme une présentation de produit.
+  1. Photo contre-jour : « Une séance en studio coûte 25 à 35 €. » (source : étude de marché, page Sources).
+  2. Photo dos étiré : « Et il faut y aller, à l'heure. »
+  3. Coffret sur fond ciel : « Alors le studio vient chez vous. »
+  4. Photo tapis déroulé : « Vous déroulez le tapis. Quand vous voulez. » + bouton « Découvrir » (collection).
+- Retirés de l'accueil : ancienne ouverture photo, « Vous déroulez votre tapis » (ag-sc), texte « Un tapis pour s'allonger… » (a7-ph), bandeau « Avec chaque commande », phrase « Le salon est calme… » (ws).
+- Classes préfixées ov4 : « st » et « w » existaient déjà (sous-total du panier, autre style).

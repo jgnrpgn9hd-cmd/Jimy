@@ -449,7 +449,7 @@ INFOS = {
        ("Pont avec la bande","Sur le dos, une bande autour des cuisses. Montez le bassin en écartant un peu les genoux, redescendez. 10 fois.")]),
  'coffret': dict(
    desc=["Un coffret couleur café avec l'anneau, le petit ballon, une paire de chaussettes, une sangle, 3 bandes de résistance et 5 fiches qui montrent des postures.",
-         "Les fiches vous aident à savoir quoi faire dès la première séance. Le tout tient dans sa boîte.","La photo montre un modèle très proche. Le contenu exact est celui écrit ici."],
+         "Les fiches vous aident à savoir quoi faire dès la première séance. Le tout tient dans sa boîte."],
    pour=["Essayer le Pilates à la maison sans tout acheter","Un cadeau prêt à offrir","Suivre des postures simples avec les fiches"],
    ex=[("Serrer l'anneau entre les genoux","Sur le dos, pieds au sol, l'anneau entre les genoux. Serrez en expirant, relâchez. 10 fois."),
        ("Le ballon sous le bassin","Sur le dos, le ballon sous le bas du dos. Levez une jambe puis l'autre, lentement. 8 fois de chaque côté."),
@@ -2089,7 +2089,6 @@ _CF='''<section class="cf" aria-labelledby="cf-t">
     <p class="cf-p">Le matériel d'un cours, pour le prix de deux à trois séances en studio.</p>
     <ul class="cf-l"><li data-k="an">L'anneau</li><li data-k="ba">Le petit ballon</li><li data-k="ch">Les chaussettes</li><li data-k="sa">La sangle</li><li data-k="bd">Les 3 bandes</li><li>5 fiches de postures</li></ul>
     <div class="cf-b"><span class="cf-px">79 €</span><button type="button" class="cf-ad" data-a8="coffret" data-n="Le coffret de Pilates" data-p="79" data-i="../shopify/assets/vaure-piece-coffret-cafe.webp">Ajouter au panier</button><a class="cf-d" href="produit-coffret.html">Découvrir</a></div>
-    <p class="cf-n">La photo montre un modèle très proche.</p>
   </div>
   <figure class="cf-f"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"><button type="button" class="cf-h" data-k="an" style="left:71%;top:23.5%" aria-label="L'anneau"><span>L'anneau</span></button><button type="button" class="cf-h" data-k="ba" style="left:40%;top:55%" aria-label="Le petit ballon"><span>Le petit ballon</span></button><button type="button" class="cf-h" data-k="ch" style="left:21%;top:74%" aria-label="Les chaussettes"><span>Les chaussettes</span></button><button type="button" class="cf-h" data-k="bd" style="left:55%;top:76%" aria-label="Les bandes"><span>Les 3 bandes</span></button><button type="button" class="cf-h" data-k="sa" style="left:85%;top:70%" aria-label="La sangle"><span>La sangle</span></button></figure>
 </section>
@@ -2107,3 +2106,34 @@ for _f15 in _d15.glob('*.html'):
         _x=_x.replace('</head>',_CSS15+'</head>',1)
     if _x!=_o: _f15.write_text(_x)
 print('coffret img ok')
+
+# --- ag.16 : ouverture en 4 écrans (remplace l'ouverture photo + « Vous déroulez votre tapis ») ---
+_h16=_d15/'index.html'; _t16=_h16.read_text()
+_ST='''<section class="ov4" aria-label="Pourquoi VAURE">
+ <div class="ov4-k" data-t="d">
+  <div class="ov4-s ov4-1 a"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-contrejour-genou.webp" alt="" fetchpriority="high"></div>
+   <h1>Une séance en studio coûte <em>25&nbsp;à&nbsp;35&nbsp;€.</em></h1>
+   <p class="ov4-p">Chaque semaine, ça finit par compter.</p></div>
+  <div class="ov4-s ov4-2"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="" loading="lazy"></div>
+   <h2>Et il faut y aller, <em>à&nbsp;l'heure.</em></h2>
+   <p class="ov4-p">Avec les autres autour de vous.</p></div>
+  <div class="ov4-s ov4-3">
+   <h2>Alors le studio vient <em>chez vous.</em></h2>
+   <p class="ov4-p">Le matériel d'un cours, pour le prix de deux à trois séances.</p>
+   <figure class="ov4-im"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"></figure></div>
+  <div class="ov4-s ov4-4"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-tapis-deroule.webp" alt="Une femme déroule son tapis" loading="lazy"></div>
+   <div class="ov4-tx"><h2>Vous déroulez le tapis. <em>Quand vous voulez.</em></h2>
+   <p class="ov4-p">Le matin, ou le soir quand tout est calme.</p>
+   <a class="ov4-b" href="collection.html">Découvrir</a></div></div>
+  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="ov4-h" aria-hidden="true">Faites défiler</div>
+ </div>
+</section>
+'''
+if 'class="ov4-k"' not in _t16 and '<section class="hero' in _t16 and '<section class="bn2"' in _t16:
+    _i=_t16.index('<section class="hero'); _j=_t16.index('<section class="bn2"')
+    _t16=_t16[:_i]+_ST+_t16[_j:]
+    _t16=_t16.replace('</head>','<style id="ov4-css">'+(_d15/'st.css').read_text()+'</style></head>',1)
+    _t16=_t16.replace('</body>','<script>'+(_d15/'st.js').read_text()+'</script></body>',1)
+    _h16.write_text(_t16)
+print('ouverture ok')
