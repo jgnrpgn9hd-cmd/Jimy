@@ -1888,6 +1888,8 @@ html:not(#e):not(#f) body .pp-ql details[open] summary:after{transform:rotate(45
 html:not(#e):not(#f) body .pp-ql details p{margin:-6px 0 24px;color:rgba(243,245,244,.7);font-size:15px;line-height:1.65;max-width:36em}
 html:not(#e):not(#f) body .pp-ql details a{color:#BFDCDF;border-bottom:1px solid currentColor;text-decoration:none}
 @media (max-width:900px){html:not(#e):not(#f) body .pp-qw{grid-template-columns:1fr}html:not(#e):not(#f) body .pp-q{margin:8px;border-radius:20px!important}}
+/* ag.6 : vignettes de la galerie, sans débordement sur mobile */
+@media (max-width:900px){html:not(#e):not(#f) body .fp .th{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%!important;scrollbar-width:none}html:not(#e):not(#f) body .fp .th button{flex:0 0 auto!important}html:not(#e):not(#f) body .fp .th::-webkit-scrollbar{display:none}}
 </style>
 </head>
 <body class="pp">
@@ -1918,14 +1920,14 @@ html:not(#e):not(#f) body .pp-ql details a{color:#BFDCDF;border-bottom:1px solid
 <main class="w">
   <div class="fil"><a href="index.html">Accueil</a> / <a href="collection.html">La collection</a> / Le kit de Pilates marron</div>
   <div class="fp">
-    <div class="ga"><div class="mn" style="grid-column:1/-1"><img class="on" src="../shopify/assets/vaure-piece-kitmarron-marron.webp" alt="Le kit de Pilates marron marron"></div></div>
+    <div class="ga"><div class="th"><button class="on" data-i="0" aria-label="Marron"><img src="../shopify/assets/vaure-piece-kitmarron-marron.webp" alt=""></button><button class="" data-i="1" aria-label="Le kit de Pilates marron en situation"><img src="../shopify/assets/vaure-vente-kitmarron.webp" alt=""></button></div><div class="mn"><img class="on" src="../shopify/assets/vaure-piece-kitmarron-marron.webp" alt="Le kit de Pilates marron marron"><img class="" src="../shopify/assets/vaure-vente-kitmarron.webp" alt="Le kit de Pilates marron présenté sur fond bleu"></div></div>
     <div class="in">
       
       <h1>Le kit de Pilates marron</h1>
       <div class="px" id="pxv">229 €</div>
       <p class="lead">Tout pour commencer, dans un seul coloris marron : le tapis, l'anneau, le petit ballon, la brique, les 3 bandes en tissu, les poids de cheville et les haltères.</p>
       <dl class="spx"><div><dt>Contenu</dt><dd>Tapis, anneau, petit ballon et sa paille de gonflage, brique, 3 bandes en tissu, poids de cheville, haltères en silicone</dd></div></dl>
-      
+      <div class="lab">Coloris : <b id="cn">Marron</b></div><div class="sw"><button class="on" data-i="0" data-n="Marron" style="background:#6E3A26" aria-label="Marron"></button></div>
       <div class="ach" id="ach" data-h="kitmarron" data-n="Le kit de Pilates marron" data-p="229"><div class="qt"><button type="button" data-q="-1">−</button><span id="q">1</span><button type="button" data-q="1">+</button></div><button class="btn" type="button" id="add">Ajouter au panier, 229&nbsp;€</button></div>
       <ul class="pp-ras"><li>Livraison suivie, en un seul colis</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé</li></ul>
       <div class="acc">
@@ -1980,7 +1982,7 @@ var f=document.getElementById('avf');f.addEventListener('submit',function(e){e.p
   <div class="top rv"><div><h2>Vous aimerez aussi</h2></div></div>
   <div class="cgrid"><a class="pv rv" data-type="acc" href="produit-coffret.html"><div class="im"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates" loading="lazy"></div><div class="nf"><b>Le coffret de Pilates</b><span>79&nbsp;€</span></div><div class="dt"></div></a><a class="pv rv" data-type="acc" href="produit-anneau.html"><div class="im"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau" loading="lazy"></div><div class="nf"><b>L'anneau</b><span>Dès 99&nbsp;€</span></div><div class="dt" aria-label="3 coloris"><i class="on" style="--c:#B5D3CF" data-i="0" data-s="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" title="Gris-vert"></i><i class="" style="--c:#E4DDCB" data-i="1" data-s="../shopify/assets/vaure-piece-anneau-5lb-beige.webp" title="Beige"></i><i class="" style="--c:#1d1d1f" data-i="2" data-s="../shopify/assets/vaure-piece-anneau-5lb-noir.webp" title="Noir"></i></div></a><a class="pv rv" data-type="acc" href="produit-poids.html"><div class="im"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="Les poids" loading="lazy"></div><div class="nf"><b>Les poids</b><span>Dès 49&nbsp;€</span></div><div class="dt" aria-label="3 coloris"><i class="on" style="--c:#E4DDCB" data-i="0" data-s="../shopify/assets/vaure-piece-poids-1kg-beige.webp" title="Beige"></i><i class="" style="--c:#B5D3CF" data-i="1" data-s="../shopify/assets/vaure-piece-poids-1kg-grisvert.webp" title="Gris-vert"></i><i class="" style="--c:#1d1d1f" data-i="2" data-s="../shopify/assets/vaure-piece-poids-1kg-noir.webp" title="Noir"></i></div></a><a class="pv rv" data-type="acc" href="produit-bracelets.html"><div class="im"><img src="../shopify/assets/vaure-piece-bracelets-blanc.webp" alt="Les bracelets lestés" loading="lazy"></div><div class="nf"><b>Les bracelets lestés</b><span>59&nbsp;€</span></div><div class="dt" aria-label="2 coloris"><i class="on" style="--c:#EEEAE2" data-i="0" data-s="../shopify/assets/vaure-piece-bracelets-blanc.webp" title="Blanc"></i><i class="" style="--c:#A89482" data-i="1" data-s="../shopify/assets/vaure-piece-bracelets-thelait.webp" title="Thé au lait"></i></div></a></div>
 </div></section>
-<div class="bar" id="bar"><img id="bi" src="../shopify/assets/vaure-piece-kitmarron-marron.webp" alt=""><div><b>Le kit de Pilates marron</b><span id=bpr>229 €</span></div><a class="btn" href="#" id="add2">Ajouter, 229 €</a></div>
+<div class="bar" id="bar"><img id="bi" src="../shopify/assets/vaure-piece-kitmarron-marron.webp" alt=""><div><b>Le kit de Pilates marron</b><span id=bpr>229 €</span>, <span id=bc>Marron</span></div><a class="btn" href="#" id="add2">Ajouter, 229 €</a></div>
 <script>
 (function(){
 var imgs=document.querySelectorAll('.mn img'),th=document.querySelectorAll('.th button'),sw=document.querySelectorAll('.sw button');

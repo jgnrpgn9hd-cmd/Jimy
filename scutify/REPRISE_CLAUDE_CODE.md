@@ -1968,3 +1968,8 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Formulaire d'avis retiré sur Shopify (il n'envoyait rien) : remplacé par « Donner mon avis » vers contact@studio-vaure.com.
 - Fichiers envoyés au thème VAURE (non publié) par themeFilesUpsert. La capture d'écran Shopify montrait encore l'ancienne fiche : l'outil de capture lit une copie de travail pas à jour, et la mise à jour de cette copie (rebase) a été refusée par l'utilisateur. Vérification à faire avec l'aperçu du thème dans l'admin.
 - Les prix des fiches sont écrits dans la maquette : ils doivent rester égaux aux prix Shopify.
+
+## Images de vente sur les fiches
+- 4 images faites par l'utilisateur avec ChatGPT (fond bleu pâle) : le texte « TITRE / LIGNE » effacé et remplacé par le vrai titre et la vraie ligne (Instrument Serif + Jost), fichiers `vaure-vente-{tapisepais,kitmarron,barre,anneau}.webp`. Image poids + cercle écartée (elle affichait « 5LB » au lieu de 1,0 kg).
+- Ajoutées en dernière vignette de la galerie (maquette + Shopify). Vignettes de galerie défilantes sur mobile (ag.6).
+- Choix de l'utilisateur : ces images passent par l'IA (exception à la règle « aucune image IA », demandée explicitement).

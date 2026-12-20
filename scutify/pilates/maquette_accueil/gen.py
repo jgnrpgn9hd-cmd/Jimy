@@ -641,8 +641,10 @@ def fiche(p):
         imgs=[(n,p['img'].format(t=_t0,c=k),c) for n,c,k in p['coloris']]
     else:
         imgs=[('',p['ph'],'')]
+    if p['h'] in ('tapisepais','kitmarron','barre','anneau'):
+        imgs=imgs+[('',f"vaure-vente-{p['h']}.webp",'')]
     th = ''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" aria-label="{n or p["nom"]+' en situation'}"><img src="{A}{f}" alt=""></button>' for i,(n,f,c) in enumerate(imgs)) if len(imgs)>1 else ''
-    mn = ''.join(f'<img class="{"on" if i==0 else ""}" src="{A}{f}" alt="{p["nom"]} {n.lower() if n else 'sur fond blanc'}">' for i,(n,f,c) in enumerate(imgs))
+    mn = ''.join(f'<img class="{"on" if i==0 else ""}" src="{A}{f}" alt="{p["nom"]} {n.lower() if n else ('présenté sur fond bleu' if 'vente' in f else 'sur fond blanc')}">' for i,(n,f,c) in enumerate(imgs))
     sw = ''
     if len(imgs)>1:
         sw = '<div class="lab">Coloris : <b id="cn">'+imgs[0][0]+'</b></div><div class="sw">'+''.join(f'<button class="{"on" if i==0 else ""}" data-i="{i}" data-n="{n}" style="background:{c}" aria-label="{n}"></button>' for i,(n,f,c) in enumerate(imgs) if c)+'</div>'
