@@ -1,0 +1,100 @@
+{%- comment -%}
+  La collection VAURE, vendue à l'unité (décision du 13/12 : plus de kit, chaque pièce séparément).
+  Chaque carte lit le vrai produit Shopify par son handle (all_products) :
+  - produit trouvé : prix réel + lien vers sa fiche ;
+  - produit absent : étiquette « Bientôt » ; prix affiché seulement s'il a été décidé (planche 119 € le 13/12), sinon rien.
+  Handles prévus : le-cercle, les-3-bandes, la-brique, le-petit-ballon, la-planche-7-en-1.
+  Paramètres : titre (texte du h2, sinon « La collection. »), intro, exclure (handle à ne pas montrer, sur sa propre fiche), id.
+  Photos : celles du fournisseur (sourcing 02/03 et 07.12), textes chinois retirés, choisies en noir et gris.
+{%- endcomment -%}
+{%- liquid
+  assign t_titre = titre | default: 'La collection.'
+  assign t_intro = intro | default: "Prenez seulement ce qui vous manque."
+  assign t_id = id | default: 'vp-pieces'
+-%}
+<style>
+  .vpc{color:#174E5C}
+  .vpc .pp-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,36px)}
+  html:root:root:root body #MainContent .vpc .vpc-t,html:root:root:root body .vpc .vpc-t{font:600 clamp(32px,4.4vw,58px)/1.02 'Instrument Sans',sans-serif!important;letter-spacing:-.035em!important;margin:0!important;color:#174E5C!important;text-transform:none!important}
+  .vpc .vpc-t em{font-style:normal;color:#5E9EA3}
+  .vpc .pp-h p{margin:0;max-width:44ch;font-size:16px;line-height:1.6;color:#3D6F76}
+  .vpc .pp-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(10px,1.2vw,18px)}
+  .vpc .pp-l>li{min-width:0}
+  .vpc .pp-c{display:flex;flex-direction:column;height:100%;background:#F2F8F8;border-radius:20px;padding:clamp(14px,1.6vw,22px);color:inherit;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+  .vpc .pp-c .im{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;gap:8%;margin-bottom:16px}
+  .vpc .pp-c .im img{max-width:74%!important;max-height:80%;width:auto;height:auto;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .vpc .pp-c .im.bd img{max-width:20%!important;max-height:90%}
+  .vpc .pp-c .im.ph{border-radius:14px;overflow:hidden;background:#FAFAFA}
+  .vpc .pp-c .im.ph img{max-width:100%!important;max-height:100%;width:100%;height:100%;object-fit:cover}
+  html:root:root:root body #MainContent .vpc .pp-c h3,html:root:root:root body .vpc .pp-c h3{font:600 18px/1.2 'Instrument Sans',sans-serif!important;letter-spacing:-.01em!important;color:#174E5C!important;margin:0!important;text-transform:none!important}
+  .vpc .pp-c p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#3D6F76}
+  .vpc .pp-c small{display:block;margin-top:0;padding-top:12px;font-size:12.5px;line-height:1.4;color:#3D6F76}
+  .vpc .pp-c .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px}
+  html:root:root:root body .vpc .pp-c .pr{font:600 20px/1 'Instrument Sans',sans-serif!important;letter-spacing:-.02em;color:#174E5C!important}
+  .vpc .pp-c .tg{font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:#fff;color:#174E5C}
+  .vpc .pp-c .go{font:500 13px/1 'Instrument Sans',sans-serif;color:#174E5C;border-bottom:1px solid currentColor;padding-bottom:3px}
+  .vpc .pp-c.nv{background:#174E5C}
+  html:root:root:root body #MainContent .vpc .pp-c.nv h3,html:root:root:root body #MainContent .vpc .pp-c.nv .pr,html:root:root:root body .vpc .pp-c.nv h3,html:root:root:root body .vpc .pp-c.nv .pr,.vpc .pp-c.nv p,.vpc .pp-c.nv small,.vpc .pp-c.nv .go{color:#fff!important}
+  .vpc .pp-c .cl{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:#3D6F76}
+  .vpc .pp-c .cl i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.6)}
+  .vpc .pp-c.nv .cl{color:#fff}
+  .vpc .pp-c .nw{align-self:flex-start;margin-bottom:12px;font:500 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:#5E9EA3;color:#fff}
+  @media (max-width:640px){.vpc .pp-l{grid-template-columns:1fr 1fr}.vpc .pp-l>li.big{grid-column:1/-1}.vpc .pp-l>li.big .im{aspect-ratio:16/10}}
+  /* apparition simple au défilement, rien d'autre */
+  .vpc.js .pp-l>li{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--i,0) * 60ms)}
+  .vpc.js.on .pp-l>li{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.vpc.js .pp-l>li{opacity:1!important;transform:none!important;transition:none!important}}
+</style>
+<div class="vpc" id="{{ t_id }}">
+  <div class="pp-h">
+    <h2 class="vpc-t">{{ t_titre }}</h2>
+    <p>{{ t_intro }}</p>
+  </div>
+  <ul class="pp-l">
+    {%- assign hs = 'le-cercle,les-3-bandes,la-brique,le-petit-ballon,la-planche-7-en-1' | split: ',' -%}
+    {%- for h in hs -%}
+      {%- if h == exclure -%}{%- continue -%}{%- endif -%}
+      {%- assign pr = all_products[h] -%}
+      {%- comment -%} Prix décidé par l'utilisateur, affiché tant que le produit Shopify n'existe pas encore {%- endcomment -%}
+      {%- assign prevu = 0 -%}
+      {%- if h == 'la-planche-7-en-1' -%}{%- assign prevu = 11900 -%}{%- endif -%}
+      {%- capture visuel -%}
+        {%- case h -%}
+          {%- when 'le-cercle' -%}{%- assign ph = 'vaure-photo-piece-cercle.webp' -%}{%- assign alt = 'Le cercle de Pilates noir' -%}
+          {%- when 'les-3-bandes' -%}{%- assign ph = 'vaure-photo-piece-bandes.webp' -%}{%- assign alt = 'Les 3 bandes en tissu : noire, grise, gris clair' -%}
+          {%- when 'la-brique' -%}{%- assign ph = 'vaure-photo-piece-brique.webp' -%}{%- assign alt = 'La brique grise' -%}
+          {%- when 'le-petit-ballon' -%}{%- assign ph = 'vaure-photo-piece-ballon.webp' -%}{%- assign alt = 'Le petit ballon gris' -%}
+          {%- when 'la-planche-7-en-1' -%}{%- assign ph = 'vaure-photo-piece-planche-rose.webp' -%}{%- assign alt = "La planche d'entraînement 7 en 1, rose, avec ses poignées" -%}
+        {%- endcase -%}<div class="im ph"><img src="{{ ph | asset_url }}" alt="{{ alt | escape }}" loading="lazy" width="800" height="800"></div>
+      {%- endcapture -%}
+      {%- capture texte -%}
+        {%- case h -%}
+          {%- when 'le-cercle' -%}<h3>Le cercle</h3><p>Vous le serrez, il résiste&nbsp;: bras, poitrine et intérieur des cuisses.</p><small>38&nbsp;cm · deux poignées</small>
+          {%- when 'les-3-bandes' -%}<h3>Les 3 bandes</h3><p>Trois tensions en tissu, pour les fessiers et les cuisses.</p><small>Lot de 3 · légère, moyenne, forte</small>
+          {%- when 'la-brique' -%}<h3>La brique</h3><p>Elle rapproche le sol de vous pour bien vous placer.</p><small>22,8 × 15,2 × 7,2&nbsp;cm · 180&nbsp;g</small>
+          {%- when 'le-petit-ballon' -%}<h3>Le petit ballon</h3><p>Sous le bassin ou entre les genoux, il fait travailler l'équilibre.</p><small>25&nbsp;cm · avec son tube de gonflage</small>
+          {%- when 'la-planche-7-en-1' -%}<h3>La planche d'entraînement 7 en 1</h3><p>Les poignées se placent dans les encoches pour varier la position des mains. Livrée avec une corde de résistance.</p><small>52 × 41 × 11,5&nbsp;cm</small><span class="cl" aria-label="Trois coloris : rose, violet, noir"><i style="background:#E7B9C3"></i><i style="background:#8E7CC3"></i><i style="background:#1d1d1f"></i>3 coloris</span>
+        {%- endcase -%}
+      {%- endcapture -%}
+      <li style="--i:{{ forloop.index0 }}"{% if h == 'la-planche-7-en-1' %} class="big"{% endif %}>
+        {%- if pr.id -%}
+          <a class="pp-c{% if h == 'la-planche-7-en-1' %} nv{% endif %}" href="{{ pr.url }}">{% if h == 'la-planche-7-en-1' %}<span class="nw">Nouveau</span>{% endif %}{{ visuel }}{{ texte }}<span class="ft"><span class="pr">{{ pr.price | money_without_trailing_zeros }}</span><span class="go">Voir</span></span></a>
+        {%- else -%}
+          <div class="pp-c{% if h == 'la-planche-7-en-1' %} nv{% endif %}">{% if h == 'la-planche-7-en-1' %}<span class="nw">Nouveau</span>{% endif %}{{ visuel }}{{ texte }}<span class="ft">{% if prevu > 0 %}<span class="pr">{{ prevu | money_without_trailing_zeros }}</span>{% endif %}<span class="tg">Bientôt</span></span></div>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+<script>
+  (function () {
+    var r = document.getElementById('{{ t_id }}'); if (!r || r.dataset.ok) return; r.dataset.ok = 1;
+    var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calme || !('IntersectionObserver' in window)) return;
+    r.classList.add('js');
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { r.classList.add('on'); io.disconnect(); } }, { threshold: 0.15 });
+    io.observe(r);
+    setTimeout(function () { r.classList.add('on'); }, 4000); /* filet de sécurité */
+  })();
+</script>

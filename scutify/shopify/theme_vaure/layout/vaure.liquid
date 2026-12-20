@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page_title }}{% unless page_title contains shop.name %} – {{ shop.name }}{% endunless %}</title>
+{%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 1000%22 role=%22img%22 aria-label=%22VAURE%22%3E%3Crect width=%221000%22 height=%221000%22 rx=%22220.0%22 fill=%22%231E1712%22/%3E%3Cg fill=%22%23FFFFFF%22%3E%3Crect x=%22389.6%22 y=%22270.0%22 width=%22257.6%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22467.9%22 width=%22180.3%22 height=%2264.2%22/%3E%3Crect x=%22389.6%22 y=%22665.8%22 width=%22257.6%22 height=%2264.2%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("mo")</script>
+{%- if template.name == 'index' -%}{{ 'vaure.css' | asset_url | stylesheet_tag }}{%- elsif template.name == 'product' -%}{{ 'vaure-pp.css' | asset_url | stylesheet_tag }}{%- else -%}{{ 'vaure-col.css' | asset_url | stylesheet_tag }}{%- endif %}
+{{ content_for_header }}
+</head>
+<body class="{% if template.name == 'index' %}home{% elsif template.name == 'product' %}pp{% endif %}">
+{{ content_for_layout }}
+<script id="vaureshop">window.VV={ {%- for p in collections.all.products -%}{%- for v in p.variants -%}"{{ p.handle }}|{{ v.options | join: '|' | downcase | remove: ' ' | remove: '-' }}":{{ v.id }},{%- endfor -%}{%- endfor -%}"_":0};
+(function(){var AL={barre:'barre-ondulee'};
+function nz(t){return (t||'').toLowerCase().replace(/[\s-]/g,'')}
+function id(k){var i=k.indexOf('-'),h=k.slice(0,i),c=k.slice(i+1);h=AL[h]||h;
+var vs=c?c.split(',').map(nz).filter(Boolean).sort():[],seul=null,n=0;
+for(var key in window.VV){var p=key.split('|');if(p[0]!==h)continue;n++;seul=window.VV[key];
+var o=p.slice(1).filter(function(x){return x&&x!=='defaulttitle'}).sort();if(o.join('|')===vs.join('|'))return window.VV[key]}
+return n===1?seul:null}
+function go(e){var a=e.target.closest('[data-vco]');if(!a)return;e.preventDefault();
+var P=[];try{P=JSON.parse(localStorage.getItem('vaure_panier'))||[]}catch(x){}
+var it=[],man=[];P.forEach(function(x){var v=id(x.k);if(v)it.push({id:v,quantity:x.q});else man.push(x.n)});
+if(man.length){alert('Cet article n\u2019est plus disponible : '+man.join(', ')+'. Retirez-le du panier pour continuer.');return}
+if(!it.length){location.href='/collections/all';return}
+fetch('/cart/clear.js',{method:'POST'}).then(function(){return fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:it})})})
+.then(function(r){if(!r.ok)throw 0;location.href='/checkout'}).catch(function(){alert('Un souci est survenu. Merci de réessayer dans un instant.')})}
+document.addEventListener('click',go)})();</script>
+</body>
+</html>

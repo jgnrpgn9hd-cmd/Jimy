@@ -1,0 +1,456 @@
+{%- comment -%}
+  Fiche produit VAURE, une pièce à l'unité (refaite le 13/12 : plus de kit, chaque pièce se vend seule).
+  Galerie (photos Shopify du produit ; sinon la pièce détourée + une photo d'ambiance) → achat → en détail
+  → les autres pièces → ce que ça change → vision → questions. Barre d'achat collante quand le bouton sort de l'écran.
+  Les textes propres à chaque pièce sont choisis par le handle du produit (le-cercle, les-3-bandes, la-brique,
+  le-petit-ballon, la-planche-7-en-1). Un autre produit garde un texte neutre et sa description Shopify.
+  Seulement des faits vrais : pas de faux avis, pas de prix barré, pas de compte à rebours, pas de promesse médicale.
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign p_allongee = 'vaure-photo-allongee-blanc.webp' | asset_url
+  assign i_choco = 'vaure-kit-bande-chocolat.webp' | asset_url
+  assign i_taupe = 'vaure-kit-bande-taupe.webp' | asset_url
+  assign i_creme = 'vaure-kit-bande-creme.webp' | asset_url
+  assign ey = 'Accessoire de Pilates au sol'
+  assign lead = ''
+  assign cut = ''
+  assign bandes = false
+  assign plein = true
+  assign couleurs = ''
+  case product.handle
+    when 'le-cercle'
+      assign cut = 'vaure-photo-piece-cercle.webp' | asset_url
+      assign lead = "Vous le serrez, il résiste. Entre les mains, il fait travailler les bras et la poitrine ; entre les cuisses, l'intérieur des jambes. Un classique des cours de Pilates au sol."
+    when 'les-3-bandes'
+      assign cut = 'vaure-photo-piece-bandes.webp' | asset_url
+      assign lead = "Trois bandes en tissu, trois tensions : la plus douce pour commencer, la plus forte pour avancer. Autour des cuisses ou des chevilles, elles font travailler les fessiers et les cuisses, sans rouler sur la peau."
+    when 'la-brique'
+      assign cut = 'vaure-photo-piece-brique.webp' | asset_url
+      assign lead = "Elle rapproche le sol de vous. Sous la tête, sous le bassin ou dans les mains, elle vous aide à bien vous placer et à tenir une posture sans forcer. Idéale quand vous débutez."
+    when 'le-petit-ballon'
+      assign cut = 'vaure-photo-piece-ballon.webp' | asset_url
+      assign lead = "Glissé sous le bassin, entre les genoux ou derrière le dos, il apporte un peu d'instabilité : les muscles profonds travaillent pour vous garder en place."
+    when 'la-planche-7-en-1'
+      assign cut = 'vaure-photo-piece-planche-rose.webp' | asset_url
+      assign couleurs = 'Rose,Violet,Noir' | split: ','
+      assign ey = "Planche d'entraînement"
+      assign lead = "Une planche avec des poignées que l'on place dans les encoches, pour varier la position des mains et les exercices. Elle est livrée avec une corde de résistance."
+  endcase
+-%}
+<style>
+  .vpp{--c:#174E5C;--c2:#3D6F76;--ac:#5E9EA3;--ln:#DCEBEC;--bg2:#F3F8F8;color:var(--c);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#fff;overflow:clip}
+  .vpp *{box-sizing:border-box}
+  .vpp .in{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,44px)}
+  html:root:root:root body #MainContent .vpp :is(h1,h2,h3){font-family:'Instrument Sans',sans-serif!important;text-transform:none!important;color:var(--c)!important;margin:0!important;text-wrap:balance}
+  html:root:root:root body #MainContent .vpp h1{font-size:clamp(36px,4vw,58px)!important;font-weight:600!important;line-height:1!important;letter-spacing:-.04em!important}
+  html:root:root:root body #MainContent .vpp h2{font-size:clamp(32px,4.4vw,64px)!important;font-weight:600!important;line-height:1!important;letter-spacing:-.04em!important}
+  html:root:root:root body #MainContent .vpp h2 em,html:root:root:root body #MainContent .vpp h1 em{font-style:normal;color:var(--ac)}
+  html:root:root:root body #MainContent .vpp h3{font-size:20px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:-.01em!important}
+  .vpp .ey{display:block;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c2);margin:0 0 16px}
+
+  /* haut de fiche */
+  .vpp-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4.5vw,80px);align-items:start;padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(64px,8vw,120px)}
+  .vpp .in.vpp-top{padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(64px,8vw,120px)}
+  .vpp-gal{position:sticky;top:100px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px}
+  .vpp-th{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+  .vpp-th button{width:76px;height:92px;border:1px solid var(--ln);border-radius:12px;background:#fff;padding:6px;cursor:pointer;overflow:hidden;transition:border-color .3s,transform .3s}
+  .vpp-th button:hover{transform:translateY(-2px)}
+  .vpp-th button[aria-current="true"]{border-color:var(--c)}
+  .vpp-th img{width:100%;height:100%;object-fit:contain;display:block}
+  .vpp-th .ph img{object-fit:cover;border-radius:7px}
+  .vpp-main{position:relative;aspect-ratio:1122/1402;border-radius:22px;overflow:hidden;background:var(--bg2)}
+  .vpp-main figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s ease}
+  .vpp-main figure.on{opacity:1}
+  .vpp-main figure>img{width:100%;height:100%;object-fit:cover;display:block;max-width:none!important}
+  .vpp-main figure.cut{display:flex;align-items:center;justify-content:center;padding:14%}
+  .vpp-main figure.cut>img{width:auto;height:auto;max-width:100%!important;max-height:100%;object-fit:contain}
+  .vpp-main figure.cut.bd{gap:7%}
+  .vpp-main figure.cut.bd img{max-height:80%;max-width:26%!important}
+  .vpp-main figcaption{position:absolute;left:18px;bottom:16px;font:500 12.5px/1 'Instrument Sans',sans-serif;color:var(--c);background:rgba(255,255,255,.88);padding:8px 12px;border-radius:999px}
+  .vpp-main figure.pc img{object-fit:contain!important}
+  .vpp-main .nv{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--c);font-size:18px;cursor:pointer;display:none}
+  .vpp-main .nv.p{left:12px}.vpp-main .nv.n{right:12px}
+
+  .vpp-info{padding-top:clamp(0px,1vw,16px)}
+  .vpp-lead{font-size:17.5px;line-height:1.6;color:var(--c2);margin:20px 0 0;max-width:46ch}
+  .vpp-price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:28px 0 0;padding-top:24px;border-top:1px solid var(--ln)}
+  .vpp-price b{font:500 clamp(36px,3.4vw,46px)/1 'Instrument Sans',sans-serif;letter-spacing:-.035em;color:var(--c)}
+  .vpp-price span{font-size:14.5px;color:var(--c2)}
+  .vpp-box{margin:26px 0 0}
+  .vpp-box small{display:block;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c2);margin-bottom:12px}
+  .vpp-box ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .vpp-box li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--ln);border-radius:12px;font-size:14px;line-height:1.25;color:var(--c)}
+  .vpp-box li i{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+  .vpp-box li i img{max-width:100%!important;max-height:100%;width:auto;height:auto;object-fit:contain}
+  .vpp-box li b{font-weight:500;color:var(--ac);margin-right:3px}
+  .vpp-buy{display:flex;gap:10px;margin-top:24px}
+  .vpp-qty{display:flex;align-items:center;border:1px solid var(--ln);border-radius:999px;height:58px;flex:none}
+  .vpp-qty button{width:44px;height:100%;background:none;border:0;font-size:19px;color:var(--c);cursor:pointer}
+  .vpp-qty input{width:30px;border:0;text-align:center;font:500 16px 'Instrument Sans',sans-serif;color:var(--c);background:none;-moz-appearance:textfield;padding:0}
+  .vpp-qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+  html:root:root body .vpp .vpp-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;background:var(--c)!important;color:#fff!important;border:0!important;border-radius:999px!important;font:500 16px 'Instrument Sans',sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;cursor:pointer;transition:background .3s,transform .3s}
+  html:root:root body .vpp .vpp-btn:hover{background:#0F3B46!important;transform:translateY(-1px)}
+  .vpp-mat{margin:14px 0 0;font-size:14px;color:var(--c2)}
+  .vpp-mat b{font-weight:500;color:var(--c)}
+  .vpp-ok{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 0;padding:0;list-style:none}
+  .vpp-ok li{background:var(--bg2);border-radius:12px;padding:14px 12px;font-size:13.5px;line-height:1.35;color:var(--c)}
+  .vpp-ok li b{display:block;font-weight:500;margin-bottom:2px}
+  .vpp-acc{margin-top:28px;border-top:1px solid var(--ln)}
+  .vpp-acc details{border-bottom:1px solid var(--ln)}
+  .vpp-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font:500 16px/1.3 'Instrument Sans',sans-serif;color:var(--c)}
+  .vpp-acc summary::-webkit-details-marker{display:none}
+  .vpp-acc summary::after,.vpp-faq summary::after{content:"";width:11px;height:11px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .35s;flex:none}
+  .vpp-acc details[open] summary::after,.vpp-faq details[open] summary::after{transform:rotate(225deg)}
+  .vpp-acc .bd{padding:0 0 20px;font-size:15px;line-height:1.65;color:var(--c2)}
+  .vpp-acc .bd p{margin:0 0 10px}
+  .vpp-acc dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}
+  .vpp-acc dt{font-weight:500;color:var(--c);font-size:14.5px}
+  .vpp-acc dd{margin:0;font-size:14.5px}
+  .vpp-acc a,.vpp-faq a{color:var(--c);text-underline-offset:3px}
+
+  /* sections */
+  .vpp-sec{padding:clamp(72px,9vw,140px) 0}
+  .vpp-sec.tt{padding-top:0}
+  .vpp-hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end;margin-bottom:clamp(32px,4vw,60px)}
+  .vpp-hd p{margin:0;font-size:17px;line-height:1.6;color:var(--c2);max-width:440px}
+
+  /* pièces */
+  .vpp-pcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+  .vpp-pcs li{background:var(--bg2);border-radius:22px;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column}
+  .vpp-pcs .im{height:clamp(160px,17vw,240px);display:flex;align-items:center;justify-content:center;gap:8%;margin-bottom:22px}
+  .vpp-pcs .im img{max-height:100%;max-width:78%!important;width:auto;height:auto;object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .vpp-pcs .im.bd img{max-width:24%!important;max-height:92%}
+  .vpp-pcs li:hover .im img{transform:translateY(-8px) rotate(-2deg)}
+  .vpp-pcs .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .vpp-pcs .hd span{font:500 12.5px/1 'Instrument Sans',sans-serif;color:var(--ac);white-space:nowrap}
+  .vpp-pcs p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--c2)}
+  .vpp-pcs small{display:block;margin-top:auto;padding-top:16px;font-size:13px;color:var(--c2);opacity:.85}
+
+  /* ce que ça change */
+  .vpp-why{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
+  .vpp-why li{display:grid;grid-template-columns:minmax(120px,.5fr) minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(22px,2.6vw,36px) 0;border-bottom:1px solid var(--ln)}
+  .vpp-why i{font:500 12px/1 'Instrument Sans',sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+  .vpp-why b{font:500 clamp(22px,2.4vw,34px)/1.15 'Instrument Sans',sans-serif!important;letter-spacing:-.025em;color:var(--c)}
+  .vpp-why span{font-size:15px;line-height:1.55;color:var(--c2)}
+
+  /* studio ou maison */
+  .vpp-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.4vw,20px)}
+  .vpp-cmp>div{border-radius:22px;padding:clamp(22px,3vw,44px)}
+  .vpp-cmp .a{background:var(--bg2)}
+  .vpp-cmp .b{background:var(--c);color:#fff}
+  .vpp-cmp h3{margin-bottom:20px!important}
+  html:root:root:root body #MainContent .vpp .vpp-cmp .b h3{color:#fff!important}
+  .vpp-cmp ul{list-style:none;margin:0;padding:0}
+  .vpp-cmp li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid rgba(23,78,92,.14);font-size:15.5px}
+  .vpp-cmp .b li{border-top-color:rgba(255,255,255,.2);color:#fff}
+  .vpp-cmp li span{opacity:.75}
+  .vpp-cmp li b{font-weight:500;text-align:right}
+  .vpp-cmp .b .big{font:500 clamp(40px,4.4vw,64px)/1 'Instrument Sans',sans-serif;letter-spacing:-.04em;margin:0 0 6px;color:#fff}
+
+  /* photo d'ambiance */
+  .vpp-amb{position:relative;border-radius:26px;overflow:hidden;height:clamp(420px,60vw,720px)}
+  .vpp-amb img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;object-position:50% 80%;max-width:none!important;will-change:transform}
+  .vpp-amb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,40,46,0) 45%,rgba(15,40,46,.55))}
+  .vpp-amb p{position:absolute;left:clamp(20px,3vw,48px);right:clamp(20px,3vw,48px);bottom:clamp(22px,3vw,44px);z-index:1;margin:0;font:500 clamp(26px,3.4vw,50px)/1.05 'Instrument Sans',sans-serif!important;letter-spacing:-.035em;color:#fff;max-width:16ch}
+
+  /* questions */
+  .vpp-qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,90px);align-items:start}
+  .vpp-faq{border-top:1px solid var(--ln)}
+  .vpp-faq details{border-bottom:1px solid var(--ln)}
+  .vpp-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:500 18px/1.35 'Instrument Sans',sans-serif;color:var(--c)}
+  .vpp-faq summary::-webkit-details-marker{display:none}
+  .vpp-faq p{font-size:16px;line-height:1.7;color:var(--c2);margin:0 0 22px;max-width:62ch}
+  .vpp-safe{margin-top:28px;padding:20px 22px;background:var(--bg2);border-radius:16px;font-size:14.5px;line-height:1.65;color:var(--c2)}
+  .vpp-safe b{color:var(--c);font-weight:500}
+
+  /* barre d'achat collante */
+  .vpp-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--ln);transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .vpp-bar.on{transform:none}
+  .vpp-bar .in{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+  .vpp-bar img{width:46px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+  .vpp-bar .t{flex:1;min-width:0;font:500 15px/1.25 'Instrument Sans',sans-serif;color:var(--c)}
+  .vpp-bar .t small{display:block;font-size:13px;color:var(--c2);font-weight:400}
+  html:root:root body .vpp .vpp-bar .vpp-btn{flex:none;min-height:48px;padding:0 24px;font-size:15px!important}
+
+  /* apparition */
+  .vpp.js .fv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
+  .vpp.js .fv.on{opacity:1;transform:none}
+
+  @media (max-width:989px){
+    .vpp-top{grid-template-columns:1fr}
+    .vpp-gal{position:relative;top:0;grid-template-columns:1fr}
+    .vpp-th{order:2;flex-direction:row;overflow-x:auto;scrollbar-width:none}
+    .vpp-th::-webkit-scrollbar{display:none}
+    .vpp-th button{width:64px;height:76px;flex:none}
+    .vpp-main{aspect-ratio:4/4.6}
+    .vpp-main .nv{display:block}
+    .vpp-hd,.vpp-qa{grid-template-columns:1fr}
+    .vpp-pcs{grid-template-columns:1fr 1fr}
+    .vpp-why li{grid-template-columns:1fr;gap:10px}
+  }
+  @media (max-width:640px){
+    .vpp-pcs,.vpp-cmp{grid-template-columns:1fr}
+    .vpp-box ul{grid-template-columns:1fr 1fr}
+    .vpp-ok{grid-template-columns:1fr}
+    .vpp-ok li{display:flex;gap:6px;flex-wrap:wrap}
+    .vpp-bar .t small{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.vpp.js .fv{opacity:1;transform:none;transition:none}.vpp-main figure{transition:none}.vpp-amb img{transform:none!important}}
+  .vpp-col{margin:22px 0 0}
+  .vpp-col p{margin:0 0 10px;font-size:14.5px;color:var(--c2)}
+  .vpp-col p b{font-weight:500;color:var(--c)}
+  .vpp-col div{display:flex;gap:12px}
+  .vpp-col button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(23,78,92,.25);padding:0;cursor:pointer;box-shadow:inset 0 0 0 3px #fff;transition:outline-color .2s}
+  .vpp-col button[aria-checked=true]{outline:2px solid var(--c);outline-offset:2px}
+  .vpp-col .s-rose{background:#E7B9C3}.vpp-col .s-violet{background:#8E7CC3}.vpp-col .s-noir{background:#1d1d1f}
+  .vpp-main figure.on img{animation:vppIn .7s ease both}
+  @keyframes vppIn{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.vpp-main figure.on img{animation:none!important}}
+</style>
+
+<div class="vpp" id="vpp">
+  <div class="in vpp-top">
+    {%- comment -%} Galerie {%- endcomment -%}
+    <div class="vpp-gal" data-gal>
+      {%- if product.media.size > 0 -%}
+        <ul class="vpp-th">
+          {%- for m in product.media limit: 8 -%}
+            <li><button type="button" class="ph" data-g="{{ forloop.index0 }}" aria-label="Photo {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ m | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button></li>
+          {%- endfor -%}
+        </ul>
+        <div class="vpp-main">
+          {%- for m in product.media limit: 8 -%}
+            <figure class="{% if forloop.first %}on{% endif %}">{{ m | image_url: width: 1500 | image_tag: loading: 'eager', alt: m.alt | default: product.title, sizes: '(min-width: 990px) 55vw, 100vw' }}</figure>
+          {%- endfor -%}
+          <button type="button" class="nv p" aria-label="Photo précédente">←</button><button type="button" class="nv n" aria-label="Photo suivante">→</button>
+        </div>
+      {%- else -%}
+        <ul class="vpp-th">
+          {%- if couleurs != blank -%}
+            {%- for c in couleurs -%}{%- assign cf = c | downcase | prepend: 'vaure-photo-piece-planche-' | append: '.webp' -%}
+              <li><button type="button" class="ph" data-g="{{ forloop.index0 }}" data-coul="{{ forloop.index0 }}" aria-label="{{ product.title | escape }}, {{ c | downcase }}"{% if forloop.first %} aria-current="true"{% endif %}><img src="{{ cf | asset_url }}" alt=""></button></li>
+            {%- endfor -%}
+          {%- else -%}
+          <li><button type="button" class="{% if plein %}ph{% endif %}" data-g="0" aria-label="{{ product.title | escape }}" aria-current="true">{% if bandes %}<img src="{{ i_taupe }}" alt="">{% elsif cut != blank %}<img src="{{ cut }}" alt="">{% endif %}</button></li>
+          {%- endif -%}
+          <li><button type="button" class="ph" data-g="{% if couleurs != blank %}{{ couleurs.size }}{% else %}1{% endif %}" aria-label="En séance"><img src="{{ p_allongee }}" alt="" loading="lazy"></button></li>
+        </ul>
+        <div class="vpp-main">
+          {%- if couleurs != blank -%}
+            {%- for c in couleurs -%}{%- assign cf = c | downcase | prepend: 'vaure-photo-piece-planche-' | append: '.webp' -%}
+              <figure class="{% if forloop.first %}on{% endif %}" style="background:#FAFAFA"><img src="{{ cf | asset_url }}" alt="{{ product.title | escape }}, coloris {{ c | downcase }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}><figcaption>Coloris {{ c | downcase }}</figcaption></figure>
+            {%- endfor -%}
+          {%- elsif bandes -%}
+            <figure class="on cut bd"><img src="{{ i_choco }}" alt="Bande en tissu, tension forte"><img src="{{ i_taupe }}" alt="Bande en tissu, tension moyenne"><img src="{{ i_creme }}" alt="Bande en tissu, tension légère"><figcaption>{{ product.title }}</figcaption></figure>
+          {%- elsif cut != blank -%}
+            <figure class="on{% unless product.handle == 'la-planche-7-en-1' %} pc{% endunless %}" style="background:#FAFAFA"><img src="{{ cut }}" alt="{{ product.title | escape }}" fetchpriority="high"><figcaption>{{ product.title }}</figcaption></figure>
+          {%- else -%}
+            <figure class="on"><img src="{{ p_allongee }}" alt="" fetchpriority="high"></figure>
+          {%- endif -%}
+          <figure><img src="{{ p_allongee }}" alt="Une femme allongée au sol en tenue de sport blanche, genoux pliés" loading="lazy" style="object-position:50% 85%"><figcaption>Quinze minutes, chez vous</figcaption></figure>
+          <button type="button" class="nv p" aria-label="Photo précédente">←</button><button type="button" class="nv n" aria-label="Photo suivante">→</button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Infos et achat {%- endcomment -%}
+    <div class="vpp-info">
+      <span class="ey">{{ ey }}</span>
+      <h1>{{ product.title }}</h1>
+      {%- if lead != blank -%}<p class="vpp-lead">{{ lead }}</p>{%- elsif product.description != blank -%}<div class="vpp-lead">{{ product.description | strip_html | truncatewords: 45 }}</div>{%- endif -%}
+
+      <div class="vpp-price"><b>{{ v.price | money }}</b><span>Payé une seule fois. Pas d'abonnement.</span></div>
+      {%- if couleurs != blank and product.has_only_default_variant -%}
+        <div class="vpp-col" data-col>
+          <p>Coloris&nbsp;: <b data-col-nom>{{ couleurs.first }}</b></p>
+          <div role="radiogroup" aria-label="Coloris">
+            {%- for c in couleurs -%}
+              <button type="button" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" data-c="{{ forloop.index0 }}" data-nom="{{ c }}" class="s-{{ c | downcase }}" aria-label="{{ c }}"></button>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+
+      {%- if v.available -%}
+        {%- form 'product', product, class: 'vpp-form' -%}
+          <input type="hidden" name="id" value="{{ v.id }}">
+          {%- if couleurs != blank and product.has_only_default_variant -%}<input type="hidden" name="properties[Coloris]" value="{{ couleurs.first }}" data-col-in>{%- endif -%}
+          <div class="vpp-buy" data-buy>
+            <div class="vpp-qty"><button type="button" aria-label="Moins" data-q="-1">−</button><input type="number" name="quantity" value="1" min="1" aria-label="Quantité"><button type="button" aria-label="Plus" data-q="1">+</button></div>
+            <button class="vpp-btn" type="submit" name="add">Ajouter au panier · {{ v.price | money }}</button>
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <div class="vpp-buy" data-buy><a class="vpp-btn" href="/pages/nous-contacter">Momentanément indisponible · nous écrire</a></div>
+      {%- endif -%}
+
+      <ul class="vpp-ok">
+        <li><b>Paiement sécurisé</b>Données protégées</li>
+        <li><b>Livraison suivie</b>Date affichée avant de payer</li>
+        <li><b>30 jours</b>pour changer d'avis</li>
+      </ul>
+
+      <div class="vpp-acc">
+        <details open><summary>En détail</summary><div class="bd">
+          <dl>
+            {%- case product.handle -%}
+              {%- when 'le-cercle' -%}<dt>Diamètre</dt><dd>38 cm</dd><dt>Prise</dt><dd>Deux poignées</dd>
+              {%- when 'les-3-bandes' -%}<dt>Contenu</dt><dd>3 bandes en tissu</dd><dt>Tensions</dt><dd>Légère, moyenne, forte</dd>
+              {%- when 'la-brique' -%}<dt>Dimensions</dt><dd>22,8 × 15,2 × 7,2 cm</dd><dt>Poids</dt><dd>180 g</dd>
+              {%- when 'le-petit-ballon' -%}<dt>Diamètre</dt><dd>25 cm</dd><dt>Fourni avec</dt><dd>Son tube de gonflage</dd>
+              {%- when 'la-planche-7-en-1' -%}<dt>Dimensions</dt><dd>52 × 41 × 11,5 cm</dd><dt>Couleurs</dt><dd>Noir, rose ou violet</dd><dt>Fourni avec</dt><dd>Une corde de résistance</dd>
+            {%- endcase -%}
+            <dt>Paiement</dt><dd>Une seule fois, pas d'abonnement</dd>
+          </dl>
+        </div></details>
+        {%- if product.description != blank -%}<details><summary>Description</summary><div class="bd">{{ product.description }}</div></details>{%- endif -%}
+        <details><summary>Livraison et retours</summary><div class="bd"><p>La date de livraison estimée pour votre adresse s'affiche avant le paiement. Le colis est suivi.</p><p>Vous avez 30 jours après réception pour changer d'avis. Tout est expliqué sur les pages <a href="/pages/livraison">Livraison</a> et <a href="/pages/retours">Retours</a>.</p></div></details>
+        <details><summary>Matières et entretien</summary><div class="bd"><p>Les conseils pour garder votre matériel beau longtemps sont sur la page <a href="/pages/matieres-et-entretien">Matières et entretien</a>.</p></div></details>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Les autres pièces {%- endcomment -%}
+  <section class="vpp-sec tt">
+    <div class="in">{% render 'vaure-pieces', titre: 'Complétez <em>votre pratique.</em>', intro: "Les autres accessoires de la collection.", exclure: product.handle, id: 'vpp-autres' %}</div>
+  </section>
+
+  {%- comment -%} Ce que ça change {%- endcomment -%}
+  <section class="vpp-sec tt">
+    <div class="in">
+      <div class="vpp-hd"><h2 class="fv">Ce qui change <em>chez vous.</em></h2></div>
+      <ol class="vpp-why">
+        <li class="fv"><i>Soulagée</i><b>Le matériel du studio, payé une seule fois.</b><span>Pas d'abonnement. En studio, une séance coûte souvent 25 à 35 €.</span></li>
+        <li class="fv"><i>Libre</i><b>22 h, en pyjama ? C'est l'heure parfaite.</b><span>Pas de créneau à réserver, pas de trajet. Votre matériel vous attend dans le placard.</span></li>
+        <li class="fv"><i>Fière</i><b>Enfin du matériel qu'on a envie de laisser dans le salon.</b><span>Des pièces choisies pour être belles, pas seulement utiles.</span></li>
+        <li class="fv"><i>En confiance</i><b>Personne ne vous regarde. Vous essayez, vous recommencez.</b><span>Vous avancez à votre rythme, une séance après l'autre.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  {%- comment -%} Vision : phrase, chiffres, calculateur (remplace l'ancien comparatif studio) {%- endcomment -%}
+  <div class="vpp-sec tt">{% render 'vaure-vision' %}</div>
+
+  {%- comment -%} Questions {%- endcomment -%}
+  <section class="vpp-sec tt">
+    <div class="in vpp-qa">
+      <div><h2 class="fv">Avant de <em>commander.</em></h2></div>
+      <div class="fv" style="--d:.08s">
+        <div class="vpp-faq">
+          <details><summary>Je débute, c'est fait pour moi&nbsp;?</summary><p>Oui. Les accessoires sont justement là pour vous aider à bien vous placer et à commencer sans forcer.</p></details>
+          <details><summary>Faut-il un tapis&nbsp;?</summary><p>Non. Le tapis que vous avez déjà suffit, ou une surface stable et un peu moelleuse.</p></details>
+          <details><summary>J'ai un petit appartement, ça rentre&nbsp;?</summary><p>La place d'un tapis suffit pour faire une séance, et tout se range dans un placard.</p></details>
+          <details><summary>Quand vais-je recevoir ma commande&nbsp;?</summary><p>La date estimée pour votre adresse s'affiche avant le paiement. Tous les détails sont sur la page <a href="/pages/livraison">Livraison</a>.</p></details>
+          <details><summary>Et s'il ne me convient pas&nbsp;?</summary><p>Vous avez 30 jours après réception pour changer d'avis. Voir <a href="/pages/retours">Retours et remboursements</a>.</p></details>
+          <details><summary>Une autre question&nbsp;?</summary><p>Écrivez-nous depuis la page <a href="/pages/nous-contacter">Nous contacter</a>, Léo vous répond.</p></details>
+        </div>
+        <div class="vpp-safe"><b>Votre sécurité d'abord.</b> Commencez toujours par quelques minutes d'échauffement. En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Barre d'achat collante {%- endcomment -%}
+  {%- if v.available -%}
+    <div class="vpp-bar" data-bar aria-hidden="true">
+      <div class="in">
+        {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}{%- elsif cut != blank -%}<img src="{{ cut }}" alt="" loading="lazy">{%- endif -%}
+        <div class="t">{{ product.title }}<small>Paiement sécurisé · 30 jours pour changer d'avis</small></div>
+        {%- form 'product', product -%}
+          <input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="quantity" value="1">{%- if couleurs != blank and product.has_only_default_variant -%}<input type="hidden" name="properties[Coloris]" value="{{ couleurs.first }}" data-col-in>{%- endif -%}
+          <button class="vpp-btn" type="submit" name="add" tabindex="-1">Ajouter · {{ v.price | money }}</button>
+        {%- endform -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+  (function () {
+    var r = document.getElementById('vpp'); if (!r) return;
+    r.classList.add('js');
+    var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // quantité
+    r.querySelectorAll('.vpp-qty').forEach(function (q) {
+      var i = q.querySelector('input');
+      q.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { i.value = Math.max(1, (+i.value || 1) + (+b.dataset.q)); }); });
+    });
+
+    // galerie
+    var g = r.querySelector('[data-gal]');
+    if (g) {
+      var th = g.querySelectorAll('.vpp-th button'), fg = g.querySelectorAll('.vpp-main figure'), cur = 0;
+      function voir(k) {
+        cur = (k + fg.length) % fg.length;
+        fg.forEach(function (f, j) { f.classList.toggle('on', j === cur); });
+        th.forEach(function (b, j) { b.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
+      }
+      th.forEach(function (b, j) { b.addEventListener('click', function () { voir(j); if (b.dataset.coul) choisir(+b.dataset.coul, true); }); });
+      // coloris : la pastille change la photo et part avec la commande
+      var col = r.querySelector('[data-col]');
+      function choisir(k, deja) {
+        if (!col) return;
+        var bs = col.querySelectorAll('button');
+        bs.forEach(function (x, j) { x.setAttribute('aria-checked', j === k ? 'true' : 'false'); });
+        var nom = bs[k].dataset.nom;
+        col.querySelector('[data-col-nom]').textContent = nom;
+        document.querySelectorAll('[data-col-in]').forEach(function (i) { i.value = nom; });
+        if (!deja) voir(k);
+      }
+      if (col) col.querySelectorAll('button').forEach(function (x, j) { x.addEventListener('click', function () { choisir(j); }); });
+      var p = g.querySelector('.nv.p'), n = g.querySelector('.nv.n');
+      if (p) p.addEventListener('click', function () { voir(cur - 1); });
+      if (n) n.addEventListener('click', function () { voir(cur + 1); });
+      var m = g.querySelector('.vpp-main'), x0 = null;
+      if (m) {
+        m.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        m.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) voir(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+      }
+    }
+
+    // apparition
+    var fv = r.querySelectorAll('.fv');
+    if ('IntersectionObserver' in window && !calme) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+      fv.forEach(function (e) { io.observe(e); });
+    } else { fv.forEach(function (e) { e.classList.add('on'); }); }
+
+    // barre d'achat : visible quand le bouton principal est sorti de l'écran par le haut
+    var bar = r.querySelector('[data-bar]'), buy = r.querySelector('[data-buy]');
+    // la barre est déplacée dans <body> : un parent avec transform la bloquerait sinon dans la section
+    if (bar) { var w = document.createElement('div'); w.className = 'vpp'; w.appendChild(bar); document.body.appendChild(w); }
+    if (bar && buy && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        var e = es[0], on = !e.isIntersecting && e.boundingClientRect.top < 0;
+        bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+        var b = bar.querySelector('button'); if (b) b.tabIndex = on ? 0 : -1;
+      }).observe(buy);
+    }
+
+    // léger mouvement de la photo d'ambiance
+    var px = r.querySelector('[data-px]');
+    if (px && !calme) {
+      var tk = false;
+      window.addEventListener('scroll', function () {
+        if (tk) return; tk = true;
+        requestAnimationFrame(function () {
+          var b = px.parentNode.getBoundingClientRect(), h = window.innerHeight;
+          if (b.bottom > 0 && b.top < h) { var k = (h - b.top) / (h + b.height); px.style.transform = 'translateY(' + (-k * 12) + '%)'; }
+          tk = false;
+        });
+      }, { passive: true });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "VAURE – fiche produit",
+  "settings": [
+    { "type": "checkbox", "id": "photos", "label": "Utiliser les photos du produit Shopify (sinon : photos du thème)", "default": false }
+  ],
+  "presets": [{ "name": "VAURE – fiche produit" }]
+}
+{% endschema %}

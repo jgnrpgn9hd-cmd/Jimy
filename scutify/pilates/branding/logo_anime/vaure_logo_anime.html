@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset=utf-8>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1080px;background:var(--bg);overflow:hidden}
+body{--bg:#f6f3ee;--ink:#2b1710;--acc:#b98a5e;display:grid;place-items:center;font-family:Inter}
+body.dark{--bg:#14100d;--ink:#f6f3ee;--acc:#c4a284}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:46px;animation:breath 5s ease-in-out infinite}
+svg{width:520px;height:auto;overflow:visible}
+.ridge{fill:none;stroke:var(--ink);stroke-width:15;stroke-linejoin:miter;stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520;animation:draw 5s cubic-bezier(.65,0,.35,1) infinite}
+.sun{fill:var(--acc);transform-origin:100px 52px;animation:rise 5s cubic-bezier(.2,.8,.2,1) infinite}
+.word{font:400 112px/1 Fraunces;color:var(--ink);letter-spacing:.6em;margin-right:-.6em;opacity:0;animation:word 5s cubic-bezier(.2,.8,.2,1) infinite}
+.tag{font:500 20px/1 Inter;color:var(--ink);opacity:0;letter-spacing:.5em;margin-right:-.5em;margin-top:-22px;animation:tag 5s ease infinite}
+@keyframes draw{0%{stroke-dashoffset:520;opacity:1}30%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes rise{0%,22%{transform:translateY(46px) scale(0);opacity:0}42%,88%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes word{0%,34%{opacity:0;letter-spacing:.6em;margin-right:-.6em}56%,88%{opacity:1;letter-spacing:.22em;margin-right:-.22em}100%{opacity:0}}
+@keyframes tag{0%,52%{opacity:0}66%,88%{opacity:.7}100%{opacity:0}}
+@keyframes breath{0%,60%{transform:scale(1)}74%{transform:scale(1.02)}88%,100%{transform:scale(1)}}
+</style></head><body>
+<div class="wrap">
+<svg viewBox="0 0 200 130"><circle class="sun" cx="100" cy="52" r="11"/><path class="ridge" d="M14 118 L62 34 L100 100 L142 22 L188 118"/></svg>
+<div class="word">VAURE</div><div class="tag">PILATES · À LA MAISON</div>
+</div>
+<script>if(location.hash=='#dark')document.body.classList.add('dark')</script>
+</body></html>

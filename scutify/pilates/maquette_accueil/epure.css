@@ -1,0 +1,168 @@
+/* ===== Couche « épurée » : beaucoup d'air, petites étiquettes machine, grandes photos ===== */
+:root{--fond:#FFFFFF;--ligne:rgba(23,78,92,.16);--pale:#DCEDEE;--mono:'DM Mono',ui-monospace,Menlo,monospace}
+body{background:var(--fond)}
+::selection{background:var(--pale);color:var(--choco)}
+
+/* titres : plus petits, serrés, sans couleur ajoutée */
+h2{font-size:clamp(34px,3.5vw,54px);line-height:1;letter-spacing:-.015em}
+h1 em,h2 em{color:inherit}
+p{text-wrap:pretty}
+
+/* étiquettes, liens, navigation : police machine */
+.hd nav,.ic,.lien,.bd,.ft .fth,.ft .bas,.pc .d,.pc .pr,.hl,.gl,.nl small,.ch small,.mn,.nbp,.pa .rass,.pa small,.pa .tt{font-family:var(--mono)}
+.hd nav,.ic{font-size:11.5px;letter-spacing:.08em}
+.lien{font-size:11.5px;letter-spacing:.08em;border-bottom-color:var(--ligne);transition:border-color .3s}
+.lien:hover{border-bottom-color:currentColor}
+
+/* boutons : petites pilules */
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;padding:14px 24px;border-radius:999px;gap:10px}
+.btn.cl,.hero .hl{background:var(--pale);color:var(--choco)}
+.hero .hl{display:inline-flex;align-items:center;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:14px 24px;border-radius:999px;margin-left:8px;border:0;transition:background .3s}
+.home .hero .tx .hl{color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
+.home .hero .tx .hl:hover{background:rgba(255,255,255,.26)}
+
+/* ouverture : titre plus fin, deux pilules */
+.hero h1{font-size:clamp(52px,5.6vw,96px);line-height:.98;letter-spacing:-.02em}
+.hero p{font-size:16px;line-height:1.55;max-width:24em;margin:20px 0 28px}
+
+/* bandeau : discret, entre deux filets */
+.bd{background:transparent;border-bottom:1px solid var(--ligne);color:var(--doux);font-size:11px;letter-spacing:.1em}
+
+/* sections : plus d'air */
+.ess{padding:150px 0}
+.ess .w{grid-template-columns:1.2fr 1fr;gap:110px}
+.ess .ph{aspect-ratio:4/5}
+.ess p{font-size:16.5px;color:var(--doux)}
+.ess p:first-of-type{color:var(--txt)}
+
+/* collection : cartes au filet fin, grandes photos */
+.col{background:var(--fond);border-top:1px solid var(--ligne);padding:130px 0 150px}
+.col .top{flex-direction:column;align-items:center;text-align:center;margin-bottom:64px}
+.col .top p{color:var(--doux);font-size:15.5px;max-width:30em}
+.col .top .gl{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;display:inline-block;margin-top:10px;border-bottom:1px solid var(--ligne);padding-bottom:3px}
+.grid{gap:16px}
+.pc{display:block;border:1px solid var(--ligne);border-radius:18px;padding:8px 8px 20px;background:#fff;transition:border-color .4s,transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.pc:hover{border-color:var(--choco);box-shadow:0 24px 50px -30px rgba(23,78,92,.35)}
+.pc .im{aspect-ratio:4/5;border-radius:12px;background:#FAFAFA}
+.pc .im img{object-fit:contain}
+.pc h3{font-size:26px;margin:18px 12px 0;letter-spacing:-.01em}
+.pc .d{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:6px 12px 0;color:var(--doux)}
+.pc .pr{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:14px 12px 0;padding-top:12px;border-top:1px solid var(--ligne);display:flex;justify-content:space-between}
+.pc .pr:after{content:"Voir la fiche";color:var(--choco)}
+
+/* photo pleine largeur */
+.sg h2{font-size:clamp(34px,3.4vw,52px)}
+
+/* avantages : filets fins */
+.xp{background:var(--fond);border-top:1px solid var(--ligne)}
+.xp ol{border-top-color:var(--ligne)}
+.xp li{border-bottom-color:var(--ligne);grid-template-columns:1fr}
+.xp li b{font-size:24px}
+.xp li span{font-size:14.5px}
+
+/* chiffre : panneau arrondi */
+.ch{border:0;padding:30px 0 120px;background:var(--fond)}
+.ch .w>*{position:relative}
+.ch .w{background:#EEF5F5;border-radius:26px;padding:56px 60px;max-width:1080px;justify-content:space-between}
+.ch .n{font-size:clamp(72px,8vw,124px)}
+.ch p{font-size:clamp(22px,2vw,30px)}
+.ch small{font-size:10.5px;letter-spacing:.04em}
+
+/* questions */
+.fq{background:var(--fond);border-top:1px solid var(--ligne)}
+.fq details{border-color:var(--ligne)!important}
+.fq summary{font-family:var(--serif);font-size:24px;letter-spacing:-.01em}
+
+/* lettre */
+.nl{background:var(--pale);border-radius:28px;margin:0 12px 12px;padding:110px 0}
+.nl form{background:#fff;border:0;border-radius:999px;padding:6px 6px 6px 22px}
+.nl button{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;background:var(--choco);color:#fff;border-radius:999px;padding:12px 22px}
+.nl input{padding:10px 4px;min-width:0}
+
+/* pied de page */
+.ft{border-radius:28px 28px 0 0}
+.ft .fth{font-size:11px;letter-spacing:.1em}
+.ft .bas{font-size:11px;letter-spacing:.04em}
+
+/* menu téléphone : panneau lagon pâle, grands liens */
+.mm .pn{background:var(--pale)!important;color:var(--choco)}
+.mm nav a{font-family:var(--serif);font-size:38px;line-height:1.15;letter-spacing:-.01em;text-transform:none}
+.mm .pt a{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.mm .card{background:rgba(255,255,255,.55)!important;border-radius:18px;overflow:hidden}
+
+/* pages intérieures */
+.fil,.lab,.acc summary{font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.hd.so{background:var(--fond);border-bottom-color:var(--ligne)}
+.hd.so.sc,.hd.fx{background:rgba(255,255,255,.8)}
+.pg,.fiche,.cl{background:var(--fond)}
+
+@media (max-width:900px){
+  .hero .hl{margin:10px 0 0}
+  .ess{padding:90px 0}.ess .w{grid-template-columns:1fr;gap:40px}
+  .col{padding:84px 0 90px}
+  .col .top{margin-bottom:36px}
+  /* les produits défilent en grand, comme un carrousel */
+  .col .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+  .col .grid::-webkit-scrollbar{display:none}
+  .col .grid .pc{flex:0 0 78%;scroll-snap-align:center}
+  .col .grid .pc:last-child .im{aspect-ratio:4/5}
+  .pc h3{font-size:24px}
+  .ch{padding:10px 0 80px}
+  .ch .w{padding:40px 26px;margin:0 12px;border-radius:22px}
+  .nl{margin:0 8px 8px;padding:80px 0;border-radius:22px}
+  .fq summary{font-size:21px}
+  .mm nav a{font-size:34px}
+}
+.e404 .tx3 .n{color:#3F8287}
+
+/* ===== pages intérieures, même fond partout ===== */
+:root{--creme:#FFFFFF;--beige:#E3EDEE}
+section{border-color:var(--ligne)}
+/* guide pour choisir : cartes au filet fin, photos en grand */
+.gui{border-top:1px solid var(--ligne)}
+.gui .c{border:1px solid var(--ligne);border-radius:18px;padding:26px 24px 24px;transition:border-color .4s,box-shadow .6s}
+.gui .c:hover{border-color:var(--choco);box-shadow:0 24px 50px -30px rgba(23,78,92,.35)}
+.gui .c h3{font-size:28px}
+.gui .c .im{gap:8px;margin:24px 0 20px}
+.gui .c .im img{flex:1 1 0;min-width:0;width:0;height:auto;aspect-ratio:1;object-fit:contain;border-radius:12px}
+.gui .c .im img:only-child{aspect-ratio:2/1}
+.gui .tab{border:1px solid var(--ligne);border-radius:18px;overflow:hidden}
+.gui .tab .th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+/* fiche produit : grande photo dans un cadre fin */
+.fp{grid-template-columns:1.45fr 1fr;gap:64px}
+.ga .mn{border:1px solid var(--ligne);border-radius:22px;background:#FAFAFA}
+.ga .mn img{object-fit:contain}
+.cp .grid{grid-template-columns:repeat(3,1fr);max-width:980px;margin:0 auto}
+@media (max-width:900px){
+  .fp{grid-template-columns:1fr;gap:28px}
+  .ga .mn{border-radius:0;border-width:0 0 1px}
+  .gui .c .im img:only-child{aspect-ratio:16/9}
+}
+
+/* fiche produit : l'accessoire posé sur un tapis, à l'échelle */
+.mt{margin:0 0 110px;display:grid;grid-template-columns:1fr;gap:18px}
+.mt-t{position:relative;aspect-ratio:3/1;border-radius:18px;background:#DCEBEC;box-shadow:0 3px 0 #C2D9DA;overflow:hidden}
+.mt-t img{position:absolute;left:9%;top:50%;width:var(--w);height:auto;transform:translateY(-50%);filter:drop-shadow(0 8px 10px rgba(23,78,92,.22))}
+.mt p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;align-items:baseline}
+.mt p b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--choco);text-transform:none;letter-spacing:0}
+.mt p small{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--doux)}
+@media (max-width:900px){
+  .mt{margin:0 -20px 70px;padding-left:20px}
+  .mt-t{aspect-ratio:1.5/1;border-radius:16px 0 0 16px}
+  .mt-t img{width:var(--wm);left:10%}
+  .mt p{padding-right:20px}.mt p b{font-size:21px}
+}
+@media (max-width:900px){
+  .hd .ic a[href="compte.html"]{display:none}
+  .col .top .gl{display:table;margin:12px auto 0}
+}
+@media (max-width:600px){.cgrid .pc .pr:after{display:none}}
+/* formulaires : champs encadrés, étiquettes machine */
+.fm label{font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.fm input,.fm textarea,.fm select{font-family:var(--sans);font-size:16px;letter-spacing:0;border:1px solid var(--ligne);border-radius:14px;background:#fff;padding:14px 16px;transition:border-color .3s,box-shadow .3s}
+.fm input:focus,.fm textarea:focus,.fm select:focus{border-color:var(--choco);box-shadow:0 0 0 3px rgba(23,78,92,.08)}
+.fm .btn{font-family:var(--mono)}
+/* titre d'ouverture sur deux lignes */
+.home .hero h1{white-space:normal}
+.home .hero h1 em{display:block}
+@media (min-width:901px){.home .hero h1{font-size:clamp(56px,6.2vw,108px);max-width:none}}

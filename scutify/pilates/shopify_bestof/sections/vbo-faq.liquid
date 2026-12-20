@@ -1,0 +1,37 @@
+<section class="fq">
+  <div class="w">
+    <div class="rv"><h2>{{ section.settings.titre }}</h2><p class="i">{{ section.settings.texte }}</p><a class="btn ln" href="/pages/contact" style="color:var(--bleu)">Nous écrire</a></div>
+    <div class="rv">
+      <details open><summary>Comment sont vendus les accessoires ?</summary><p>À l'unité, sans lot ni abonnement. Vous choisissez seulement ce qui vous manque.</p></details>
+      <details><summary>Je débute, c'est pour moi ?</summary><p>Oui. Le cercle et la brique aident à trouver les bons placements, et chaque fiche donne trois exercices pour commencer.</p></details>
+      <details><summary>J'ai un petit appartement, j'ai la place ?</summary><p>La place d'un tapis suffit. Les accessoires se rangent dans un placard ou sous un lit.</p></details>
+      <details><summary>Et si un accessoire ne me convient pas ?</summary><p>Vous avez 30 jours après réception pour changer d'avis. Renvoyez l'article complet, non utilisé, dans son emballage d'origine.</p></details>
+      <details><summary>Comment suivre ma commande ?</summary><p>Vous recevez un lien de suivi par e-mail dès l'expédition. Vous le retrouvez aussi dans votre compte.</p></details>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE FAQ",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Vous hésitez <em>encore ?</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Les réponses aux questions que l'on se pose avant de commencer. Une autre question ? Une vraie personne vous répond."
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE FAQ"
+    }
+  ]
+}
+{% endschema %}
