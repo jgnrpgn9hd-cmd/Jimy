@@ -1855,3 +1855,7 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
   - offres : carte blanche, carte bleue, carte blanche ; coffrets en cartes blanches ;
   - en-tête en verre clair au défilement ; avis, questions et pied restent bleu nuit.
   - Les pages intérieures restent sombres (s9).
+- 20.12 : notes de la réunion du 10.12 (accompagnement Shopify) prises en compte :
+  - noms pour le référencement : « Le kit de Pilates marron », « Le coffret de Pilates » ;
+  - argument vrai ajouté : le coffret (79 €) coûte le prix de deux à trois séances en studio (25 à 35 €) ;
+  - NON appliqué : faux avis (interdits en France, Code de la consommation) et photos Pinterest retouchées par IA (droits d'auteur + règle « pas d'images IA »).

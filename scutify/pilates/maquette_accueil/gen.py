@@ -345,12 +345,12 @@ PRODUITS = [
        ey='Accessoire de Pilates', lead="Un rouleau en mousse de 30 cm, à glisser sous le dos, les mollets ou les mains. Trois coloris.",
        img='vaure-piece-rouleau-{c}.webp', coloris=[('Bleu','#83A0BC','bleu'),('Noir','#232322','noir'),('Taupe','#AF9682','marron')],
        car=[('Dimensions','30 × 10 cm'),('Matière','Mousse EVA'),('Coloris','Bleu, noir, taupe')]),
-  dict(h='kitmarron', nom='Le kit marron', ph='vaure-piece-kitmarron-marron.webp', d='Sept accessoires, tout en marron', prix='229 €', type='acc', genre='il', lot=True,
+  dict(h='kitmarron', nom='Le kit de Pilates marron', ph='vaure-piece-kitmarron-marron.webp', d='Sept accessoires, tout en marron', prix='229 €', type='acc', genre='il', lot=True,
        ey='Kit de Pilates', lead="Tout pour commencer, dans un seul coloris marron : le tapis, l'anneau, le petit ballon, la brique, les 3 bandes en tissu, les poids de cheville et les haltères.",
        img='vaure-piece-kitmarron-{c}.webp', coloris=[('Marron','#6E3A26','marron')],
        car=[('Contenu',"Tapis, anneau, petit ballon et sa paille de gonflage, brique, 3 bandes en tissu, poids de cheville, haltères en silicone"),('Coloris','Marron')]),
-  dict(h='coffret', nom='Le petit coffret', ph='vaure-piece-coffret-cafe.webp', d="L'anneau, le ballon et 4 autres pièces", prix='79 €', type='acc', genre='il', lot=True,
-       ey='Coffret de Pilates', lead="Un coffret couleur café : l'anneau, le petit ballon, les chaussettes, la sangle, les 3 bandes et 5 fiches de postures.",
+  dict(h='coffret', nom='Le coffret de Pilates', ph='vaure-piece-coffret-cafe.webp', d="L'anneau, le ballon et 4 autres pièces", prix='79 €', type='acc', genre='il', lot=True,
+       ey='Coffret de Pilates', lead="Le prix de deux à trois séances en studio. Un coffret couleur café : l'anneau, le petit ballon, les chaussettes, la sangle, les 3 bandes et 5 fiches de postures.",
        img='vaure-piece-coffret-{c}.webp', coloris=[('Café','#7A5A48','cafe')],
        car=[('Contenu',"Anneau, petit ballon, chaussettes, sangle, 3 bandes, boîte, 5 fiches de postures"),('Coloris','Café')]),
 ]
@@ -1575,7 +1575,7 @@ def _lot9(h,txt):
     return (f'<article class="a9-lot lx-r"><a class="a9-lim" href="{purl(p)}" tabindex="-1"><img src="{A}{p["ph"]}" alt="{p["nom"]}" loading="lazy"></a>'
             f'<div class="a9-ltx"><h3><a href="{purl(p)}">{p["nom"]}</a></h3><p>{txt}</p>'
             f'<div class="a9-lb"><b>{p["prix"].replace(" ","&nbsp;")}</b><button type="button" class="a8-ad" data-a8="{h}" data-n="{p["nom"]}" data-p="{pv}" data-i="{A}{p["ph"]}">Ajouter</button></div></div></article>')
-_LOTS9=_lot9('coffret',"L'anneau, le petit ballon, les 3 bandes, une sangle, des chaussettes et 5 fiches de postures, dans une boîte.")+_lot9('kitmarron',"Sept accessoires en marron : le tapis, l'anneau, le ballon, la brique, les bandes, les poids de cheville et les haltères.")
+_LOTS9=_lot9('coffret',"Le matériel d'un cours, pour le prix de deux à trois séances en studio. L'anneau, le ballon, les 3 bandes, une sangle, des chaussettes et 5 fiches de postures.")+_lot9('kitmarron',"Sept accessoires en marron : le tapis, l'anneau, le ballon, la brique, les bandes, les poids de cheville et les haltères.")
 LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
   <div class="a7-ciel" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="a7-hw">
