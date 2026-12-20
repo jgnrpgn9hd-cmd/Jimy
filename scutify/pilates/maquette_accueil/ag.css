@@ -137,3 +137,51 @@ html:not(#e) body .ag-t .ag-stk{display:inline-flex!important}
 html:not(#e) body .ag-hp>p.ag-p{max-width:32em!important;text-align:center}
 html:not(#e) body .ag-hp>p.ag-cmp{max-width:none!important;width:auto!important;text-align:center!important;padding:0 24px!important}
 html:not(#e) body .ag-qi img{width:78%!important;transform:none!important}
+
+/* ============================================================
+   ag.2 : tout le site dans le même langage que la référence
+   cartes arrondies 24 px, boutons pilule, titres en deux tons
+   ============================================================ */
+/* boutons pilule partout */
+html:not(#e) body :is(.a7-btn,.btn,.pp-btn,.a9-bnl,.a8-ad,.a7-lk.btn,.pvide a){border-radius:999px!important}
+html:not(#e) body.pp :is(.tl>button,.qt){border-radius:999px!important}
+html:not(#e) body :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:12px!important}
+html:not(#e) body :is(.a4-sw,.sw>button,.dt>i){border-radius:50%!important}
+/* titres en deux tons : la 2e ligne pâle */
+html:not(#e) body :is(h1,h2):not(.a9-t) em{font-style:normal!important;color:rgba(15,46,54,.32)!important}
+html:not(#e) body :is(.a7-bd,.a8-xp,.a7-nuit,.pp-cb,.pp-fin,.cit,.ft) :is(h1,h2) em{color:rgba(243,245,244,.42)!important}
+/* sections sombres : panneaux arrondis posés sur le papier */
+html:not(#e) body.home :is(.a7-bd,.a8-xp,.a7-nuit){margin:0 12px!important;border-radius:26px!important;overflow:hidden}
+html:not(#e) body.home .a8-xp{margin-bottom:12px!important}
+html:not(#e) body footer.ft{margin:12px!important;border-radius:26px!important;overflow:hidden}
+html:not(#e) body.home .a7-bd .a8-bdf,html:not(#e) body.home .a7-bd .a8-bdf img,html:not(#e) body.home .a8-xf,html:not(#e) body.home .a8-xf img{border-radius:18px!important;overflow:hidden}
+/* nos pièces */
+html:not(#e) body.home .a8-pim{border-radius:20px!important;overflow:hidden}
+/* ce que le Pilates vous apporte */
+html:not(#e) body.home .a9-bnf{border-radius:26px!important;overflow:hidden}
+html:not(#e) body.home .a9-bit{border-radius:12px!important;overflow:hidden}
+/* pour commencer : trois cartes */
+html:not(#e) body.home .a7-og{gap:14px!important;border:0!important}
+html:not(#e) body.home .a7-og>:is(article,.a7-ol){background:var(--e-blanc)!important;border:1px solid var(--e-filet)!important;border-radius:24px!important;overflow:hidden}
+html:not(#e) body.home .a7-og>article.mid{background:var(--e-encre)!important;border-color:var(--e-encre)!important}
+html:not(#e) body.home .a7-og .a7-ol li:last-child{border-bottom:0}
+html:not(#e) body.home .a4-t1{border-radius:16px!important;background:var(--e-pierre)!important}
+html:not(#e) body.home .a9-lots{gap:14px!important;border:0!important;margin-top:14px}
+html:not(#e) body.home .a9-lot{background:var(--e-blanc)!important;border:1px solid var(--e-filet)!important;border-radius:24px!important;overflow:hidden;padding:10px!important}
+html:not(#e) body.home .a9-lot+.a9-lot{border-left:1px solid var(--e-filet)!important;border-top:1px solid var(--e-filet)!important}
+html:not(#e) body.home .a9-lim{border-radius:17px!important;overflow:hidden}
+/* grille : texte de la grande carte posé sur un cartouche lisible */
+html:not(#e) body .ag-bk>div{left:14px;right:14px;bottom:14px;padding:22px 22px 22px 26px;background:rgba(11,34,41,.78);border-radius:18px!important}
+/* pages intérieures */
+html:not(#e) body:not(.home) :is(.pv .im,.pc .im){border-radius:20px!important;overflow:hidden}
+html:not(#e) body:not(.home) .kit-im{border-radius:24px!important;overflow:hidden}
+html:not(#e) body .s5-cl{clip-path:inset(14% 0 0 0 round 24px)}
+html:not(#e) body .s5-cl.in{clip-path:inset(0 0 0 0 round 24px)}
+html:not(#e) body.pp .ga .mn,html:not(#e) body.pp .ga .mn img{border-radius:22px!important;overflow:hidden}
+html:not(#e) body.pp .ga .th button,html:not(#e) body.pp .ga .th img{border-radius:12px!important;overflow:hidden}
+html:not(#e) body.pp :is(.pp-cb,.pp-fin>.pp-w,.pp-ex>.pp-w){border-radius:26px!important;overflow:hidden}
+html:not(#e) body:not(.home) main .ph,html:not(#e) body:not(.home) main .ph img{border-radius:22px!important;overflow:hidden}
+html:not(#e) body:not(.home) .gui .tr .nm img{border-radius:10px!important}
+html:not(#e) body :is(.pa>.pn,.mm>.pn) .card,html:not(#e) body .pn>a.card img{border-radius:14px!important;overflow:hidden}
+html:not(#e) body .cmd-r,html:not(#e) body .pa .it img{border-radius:16px!important;overflow:hidden}
+html:not(#e) body.home .a4-t1{background:transparent!important}

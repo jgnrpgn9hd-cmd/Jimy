@@ -1903,3 +1903,12 @@ Capture Instagram d'un site d'agence ; l'utilisateur a entouré en rouge les él
 - **Cartes photo** (remplace a9-mo) : bouton pilule sur l'image, grand mot serif coupé par le bord (Studio, Tapis, Centre, Maison), fiche « Le lieu / Le geste / Avec » avec les vrais prix.
 - **Haut de page** : un haut centré façon référence a été essayé. L'utilisateur a préféré l'ancien (« au début, c'était mieux avant »), donc le haut a9 est restauré tel quel (ciel bleu, photo à contre-jour, carte de prix). ed.css l'exclut de ses remises à zéro (`:not(:where(.hero.a9-h *))`, `.a9-t` exclu de la serif, `.a9-b1` des boutons). `_AGH` reste dans gen.py mais n'est plus utilisé.
 - Tests : allp, lnk, cmd, var, np2 OK.
+
+## ag.2 : un seul langage visuel sur tout le site (20.12.2026)
+Demande « Ok m'améliore » : l'accueil mélangeait les cartes arrondies de la référence et des blocs carrés plus anciens.
+- Boutons en pilule partout ; champs de formulaire arrondis 12 px ; nuanciers ronds.
+- Cartes arrondies 24 px : Pour commencer (3 cartes), coffrets, vitrine « Ce que le Pilates vous apporte », tuiles Nos pièces et collection, galerie fiche produit, blocs sombres des fiches.
+- Sections sombres de l'accueil (prix d'une séance, à la maison, avis + questions) et pied de page : panneaux arrondis 26 px, posés à 12 px des bords.
+- Titres en deux tons partout : la 2e ligne (em) est pâle et droite, plus d'italique bleu. Sur fond sombre, blanc pâle.
+- Grande carte photo de la grille : texte posé sur un cartouche sombre lisible.
+- Le haut de page a9 reste inchangé. Tests allp, cmd OK.
