@@ -1914,6 +1914,38 @@ html:not(#e):not(#f) .a9-t em{font-family:"Instrument Serif",serif!important;fon
 html:not(#e):not(#f) .a9-hp img{animation:a10z 2.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes a10z{from{transform:scale(1.12);filter:blur(6px)}to{transform:scale(1);filter:none}}
 @media(prefers-reduced-motion:reduce){html:not(#e):not(#f) .a9-hp img{animation:none}}
+/* ag.11 fiche produit immersive */
+html:not(#e):not(#f) .fp{display:grid!important;grid-template-columns:1.2fr .8fr!important;gap:0!important;width:100vw;margin-left:calc(50% - 50vw)!important;margin-top:-70px!important;align-items:start!important}
+html:not(#e):not(#f) .fp .ga{position:sticky!important;top:0;height:100vh;margin:0!important;border-radius:0!important;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 52%,#fff 0,#EEF3F3 45%,#DCE6E8 100%)!important;display:grid!important;place-items:center}
+html:not(#e):not(#f) .fp .ga .mn{background:none!important;border-radius:0!important;width:100%;height:100%;display:grid;place-items:center;aspect-ratio:auto!important;position:static!important}
+html:not(#e):not(#f) .fp .ga .mn img{position:absolute!important;inset:0!important;margin:auto!important;background:none!important;border-radius:0!important;max-height:64vh!important;max-width:78%!important;width:auto!important;height:auto!important;object-fit:contain!important;mix-blend-mode:multiply;transform:translateY(calc(var(--s,0)*-6vh)) scale(calc(1 + var(--s,0)*.08)) rotate(calc(var(--s,0)*-4deg));transition:opacity .5s;animation:a11in 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes a11in{from{opacity:0;transform:translateY(5vh) scale(.94)}}
+html:not(#e):not(#f) .fp .pp-big{position:absolute;left:0;right:0;top:50%;transform:translateY(calc(-50% + var(--s,0)*12vh));text-align:center;font-family:"Instrument Serif",serif;font-size:clamp(120px,17vw,300px);line-height:.8;color:rgba(23,78,92,.07);white-space:nowrap;pointer-events:none;letter-spacing:-.03em;z-index:0}
+html:not(#e):not(#f) .fp .ga .th{position:absolute!important;bottom:64px;left:50%;transform:translateX(-50%);z-index:2;margin:0!important}
+html:not(#e):not(#f) .fp>.in{padding:150px 6vw 120px 4.5vw!important;max-width:620px}
+html:not(#e):not(#f) .fp>.in h1{font-size:clamp(56px,5.6vw,92px)!important;line-height:.95!important;letter-spacing:-.02em!important;margin-bottom:18px!important}
+html:not(#e):not(#f) .fp>.in .px{font-size:22px!important;margin-bottom:26px!important}
+html:not(#e):not(#f) .fil{position:relative;z-index:3}
+html:not(#e):not(#f) .pp-am{height:200vh;overflow:visible!important;overflow:clip visible!important;padding:0!important;margin:0!important;background:none!important;border-radius:0!important;position:relative}
+html:not(#e):not(#f) .pp-am .pp-aw{position:sticky!important;top:0;height:100vh;display:block!important;max-width:none!important;padding:0!important;margin:0!important;background:none!important;overflow:hidden;clip-path:inset(calc((1 - var(--k,1))*12vh) calc((1 - var(--k,1))*12vw) round calc((1 - var(--k,1))*28px))}
+html:not(#e):not(#f) .pp-am figure{position:absolute!important;inset:0;margin:0!important;border-radius:0!important;height:auto!important;width:auto!important}
+html:not(#e):not(#f) .pp-am figure img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;transform:scale(calc(1.18 - var(--k,1)*.18 + var(--t,0)*.06))!important}
+html:not(#e):not(#f) .pp-am figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,46,54,.72) 0,rgba(15,46,54,.25) 45%,rgba(15,46,54,0) 70%)}
+html:not(#e):not(#f) .pp-am .pp-at{position:absolute!important;left:7vw;bottom:12vh;z-index:2;max-width:520px;color:#fff!important;opacity:calc(var(--t,0)*4 - .2);transform:translateY(calc((1 - min(var(--t,0)*4,1))*30px))}
+html:not(#e):not(#f) .pp-am .pp-at h2{color:#fff!important;font-size:clamp(48px,5vw,84px)!important;line-height:.95!important}
+html:not(#e):not(#f) .pp-am .pp-at h2 em{color:#BFDCDF!important}
+html:not(#e):not(#f) .pp-am .pp-at li{color:rgba(255,255,255,.88)!important;border-color:rgba(255,255,255,.22)!important;font-size:17px!important}
+@media(max-width:900px){
+html:not(#e):not(#f) .fp{grid-template-columns:1fr!important;margin-top:0!important}
+html:not(#e):not(#f) .fp .ga{position:relative!important;height:72vh}
+html:not(#e):not(#f) .fp>.in{padding:36px 22px 40px!important}
+html:not(#e):not(#f) .pp-am{height:160vh}
+html:not(#e):not(#f) .pp-am .pp-at{left:22px;right:22px;bottom:9vh}
+html:not(#e):not(#f) .pp-am figure::after{background:linear-gradient(0deg,rgba(15,46,54,.8) 0,rgba(15,46,54,.2) 55%,rgba(15,46,54,0) 80%)}}
+@media(prefers-reduced-motion:reduce){html:not(#e):not(#f) .pp-am{height:auto}html:not(#e):not(#f) .pp-am .pp-aw{position:relative!important;clip-path:none}html:not(#e):not(#f) .pp-am .pp-at{opacity:1;transform:none}}
+html:not(#e):not(#f) .fp>.in{position:static!important;height:auto!important;display:block!important}
+html:not(#e):not(#f) .fp>.in .acc{display:block!important;height:auto!important}
+html:not(#e):not(#f) .fp>.in .acc details{min-height:0!important;margin:0!important}
 </style>
 </head>
 <body class="pp">
@@ -1971,7 +2003,7 @@ document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){q
 document.getElementById('add').onclick=function(){var c=document.getElementById('cn').textContent,im=document.querySelector('.mn img.on');window.vaureAjout({k:'kit-'+amb,n:'Le kit pour commencer',c:c,p:580,i:im.getAttribute('src')},q)};
 var u=new URLSearchParams(location.search).get('c');if(u&&sw[+u])sw[+u].click()})()</script>
 
-<!--pp--><section class="pp-fin"><div class="pp-w"><h2>Une seule pièce suffit pour commencer.</h2><p>Chaque accessoire se vend aussi seul.</p><a class="pp-btn" href="collection.html">Voir la collection</a></div></section><!--/pp-->
+<!--pp--><!--/pp-->
 <footer class="ft"><div class="w">
   <div class="g">
     <div><div class="logo"><svg class="lg" viewBox="-2 0 417.2 100" role="img" aria-label="VAURE"><g fill="currentColor"><path d="M0.07 0.00 L9.53 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M64.47 0.00 L73.93 0.00 L41.73 100.00 L32.27 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L97.93 100.00 L88.47 100.00 Z"/><path d="M120.67 0.00 L130.13 0.00 L162.33 100.00 L152.87 100.00 Z"/><path d="M116.79 59.50 L134.01 59.50 L134.01 68.50 L116.79 68.50 Z"/><path d="M189.60 0.00 L198.60 0.00 L198.60 70.00 L189.60 70.00 Z"/><path d="M240.60 0.00 L249.60 0.00 L249.60 70.00 L240.60 70.00 Z"/><path d="M194.10 70.00 A25.50 25.50 0 0 0 245.10 70.00" fill="none" stroke-width="9" stroke="currentColor"/><path d="M281.60 0.00 L290.60 0.00 L290.60 100.00 L281.60 100.00 Z"/><path d="M286.10 4.50 H310.35 A24.75 24.75 0 0 1 310.35 54.00 H286.10" fill="none" stroke-width="9" stroke="currentColor"/><path d="M304.30 54.00 L314.58 54.00 L340.06 100.00 L329.77 100.00 Z"/><g fill="var(--logoE,#3FA3A9)"><path d="M357.20 0.00 L413.20 0.00 L413.20 9.00 L357.20 9.00 Z"/><path d="M357.20 45.50 L396.40 45.50 L396.40 54.50 L357.20 54.50 Z"/><path d="M357.20 91.00 L413.20 91.00 L413.20 100.00 L357.20 100.00 Z"/></g></g></svg></div><p>Accessoires de Pilates pour pratiquer chez vous, vendus à l'unité.</p></div>
@@ -2105,5 +2137,11 @@ if(px.length){var k=0;function f(){k=0;px.forEach(function(e){var r=e.parentNode
  addEventListener('scroll',function(){if(!k){k=1;requestAnimationFrame(f)}},{passive:true});f()}
 })();
 </script>
-</body>
+<script id="ppim">(function(){var g=document.querySelector('.fp .ga'),h=document.querySelector('.fp h1');if(!g||g.dataset.im)return;g.dataset.im=1;
+var b=document.createElement('span');b.className='pp-big';b.setAttribute('aria-hidden','true');b.textContent=h?h.textContent.trim().replace(/^(L['’]|Les \d+ |Le |La |Les )/i,'').split(/\s+/)[0]:'';g.insertBefore(b,g.firstChild);
+var a=document.querySelector('.pp-am'),R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function f(){var y=scrollY,H=innerHeight;g.style.setProperty('--s',Math.min(y/H,1).toFixed(3));
+if(a){var r=a.getBoundingClientRect(),k=1-Math.max(0,Math.min(1,(r.top+H*.1)/(H*.9)));a.style.setProperty('--k',k.toFixed(3));
+var t=Math.max(0,Math.min(1,-r.top/(r.height-H)));a.style.setProperty('--t',t.toFixed(3))}}
+if(!R){addEventListener('scroll',f,{passive:true});addEventListener('resize',f)}f()})();</script></body>
 </html>

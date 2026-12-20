@@ -2024,3 +2024,18 @@ if 'class="ws"' not in _s:
     _s=_s.replace('<section class="bn2"',_WS+'<section class="bn2"',1)
     open('index.html','w').write(_s)
 print('framer ok')
+
+# ---------- fiche produit immersive (ag.11)
+_IMJ='''<script id="ppim">(function(){var g=document.querySelector('.fp .ga'),h=document.querySelector('.fp h1');if(!g||g.dataset.im)return;g.dataset.im=1;
+var b=document.createElement('span');b.className='pp-big';b.setAttribute('aria-hidden','true');b.textContent=h?h.textContent.trim().replace(/^(L['’]|Les \\d+ |Le |La |Les )/i,'').split(/\\s+/)[0]:'';g.insertBefore(b,g.firstChild);
+var a=document.querySelector('.pp-am'),R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function f(){var y=scrollY,H=innerHeight;g.style.setProperty('--s',Math.min(y/H,1).toFixed(3));
+if(a){var r=a.getBoundingClientRect(),k=1-Math.max(0,Math.min(1,(r.top+H*.1)/(H*.9)));a.style.setProperty('--k',k.toFixed(3));
+var t=Math.max(0,Math.min(1,-r.top/(r.height-H)));a.style.setProperty('--t',t.toFixed(3))}}
+if(!R){addEventListener('scroll',f,{passive:true});addEventListener('resize',f)}f()})();</script>'''
+for _f in _g.glob('produit-*.html'):
+    _t=open(_f).read()
+    _t=_ote(_t,'pp-fin')
+    if 'id="ppim"' not in _t: _t=_t.replace('</body>',_IMJ+'</body>',1)
+    open(_f,'w').write(_t)
+print('pp im ok')
