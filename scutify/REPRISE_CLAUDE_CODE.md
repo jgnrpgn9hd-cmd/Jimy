@@ -1997,3 +1997,6 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 
 ## Accueil épuré (2)
 - Retirés : carte prix dans le hero, lien Découvrir, chiffres (61 %, 4 ans, 150 min), section Pour commencer, 3 points des avis. Animation de défilement gardée.
+
+## Bénéfices émotionnels (docs Scutify)
+- Section .bn2 sur l'accueil, avant Nos pièces : prix (2-3 séances), 22 h en pyjama + placard, accessoires assortis (kit marron), bases sans être regardée. Vouvoiement, émotion jamais nommée.

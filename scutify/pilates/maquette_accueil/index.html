@@ -644,6 +644,8 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -873,6 +875,10 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
 
 
 
@@ -4474,6 +4480,16 @@ html:not(#e):not(#f) body .pp-ql details a{color:#BFDCDF;border-bottom:1px solid
 @media (max-width:900px){html:not(#e):not(#f) body .fp .th{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%!important;scrollbar-width:none}html:not(#e):not(#f) body .fp .th button{flex:0 0 auto!important}html:not(#e):not(#f) body .fp .th::-webkit-scrollbar{display:none}}
 /* ag.7 : prix d'entrée dans le titre de la collection */
 html:not(#e):not(#f) body .ph1 h1 .ph-d{color:rgba(15,46,54,.32)!important;font-style:normal!important}
+/* ag.8 bénéfices, accueil */
+html:not(#e):not(#f) .bn2{max-width:1180px;margin:0 auto!important;padding:120px 32px 110px!important;display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:start}
+html:not(#e):not(#f) .bn2 h2{font-family:'Instrument Serif',serif!important;font-weight:400!important;font-size:clamp(40px,4.4vw,64px)!important;line-height:1!important;color:#0F2E36!important;margin:0!important;position:sticky;top:120px}
+html:not(#e):not(#f) .bn2 h2 span{color:rgba(15,46,54,.32)!important}
+html:not(#e):not(#f) .bn2 ul{list-style:none!important;margin:0!important;padding:0!important}
+html:not(#e):not(#f) .bn2 li{border-top:1px solid rgba(15,46,54,.14)!important;padding:30px 0 32px!important;margin:0!important}
+html:not(#e):not(#f) .bn2 li:last-child{border-bottom:1px solid rgba(15,46,54,.14)!important}
+html:not(#e):not(#f) .bn2 li p{font-family:'Instrument Serif',serif!important;font-size:clamp(24px,2.3vw,32px)!important;line-height:1.18!important;color:#0F2E36!important;margin:0 0 10px!important}
+html:not(#e):not(#f) .bn2 li small{font-family:Jost,sans-serif!important;font-size:15px!important;color:rgba(15,46,54,.6)!important;font-weight:300!important}
+@media (max-width:800px){html:not(#e):not(#f) .bn2{grid-template-columns:1fr;gap:28px;padding:80px 20px 70px!important}html:not(#e):not(#f) .bn2 h2{position:static}}
 </style>
 </head>
 <body class="home">
@@ -4528,6 +4544,15 @@ html:not(#e):not(#f) body .ph1 h1 .ph-d{color:rgba(15,46,54,.32)!important;font-
 
 <section class="ag-s" aria-label="Avec chaque commande"><p>Avec chaque commande</p><div class="ag-sm"><ul><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Quelqu'un de l'équipe vous répond</li></ul><ul aria-hidden="true"><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Quelqu'un de l'équipe vous répond</li></ul></div></section>
 
+<section class="bn2" aria-labelledby="bn2-t">
+  <h2 id="bn2-t" class="lx-r">Ce qui change<br><span>à la maison.</span></h2>
+  <ul>
+    <li class="lx-r"><p>Le matériel d'un cours, pour le prix de deux ou trois séances en studio.</p><small>Vous payez une fois. Rien ne se renouvelle.</small></li>
+    <li class="lx-r"><p>Votre séance à 22&nbsp;h, en pyjama, si l'envie vous prend.</p><small>Ensuite, tout se range dans un placard.</small></li>
+    <li class="lx-r"><p>Des accessoires assortis, qui vont avec votre salon.</p><small>Le kit marron réunit sept pièces dans une seule couleur.</small></li>
+    <li class="lx-r"><p>Les bases du Pilates, chez vous, sans personne pour regarder.</p><small>La brique et le ballon aident à bien se placer.</small></li>
+  </ul>
+</section>
 <section class="a8-pr" aria-labelledby="a8-pr-t">
   <div class="a8-hd"><h2 id="a8-pr-t" class="lx-r">Nos pièces</h2><p class="lx-r">Chaque pièce fait travailler une partie du corps : le centre, les bras, les fessiers ou les jambes.</p>
     <div class="a8-nav"><button type="button" data-a8n="-1" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-a8n="1" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -4558,6 +4583,7 @@ html:not(#e):not(#f) body .ph1 h1 .ph-d{color:rgba(15,46,54,.32)!important;font-
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
   
   
   

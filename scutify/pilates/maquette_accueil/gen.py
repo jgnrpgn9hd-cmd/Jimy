@@ -1990,6 +1990,17 @@ _s=_otel(_s,'div','a7-gl a7-mes')
 _s=_otel(_s,'ul','a7-fig')
 _s=_otel(_s,'ul','a9-avl')
 _s=_s.replace('<a class="a9-b2" href="#a7-int">Découvrir</a>','')
+_BN2='''<section class="bn2" aria-labelledby="bn2-t">
+  <h2 id="bn2-t" class="lx-r">Ce qui change<br><span>à la maison.</span></h2>
+  <ul>
+    <li class="lx-r"><p>Le matériel d'un cours, pour le prix de deux ou trois séances en studio.</p><small>Vous payez une fois. Rien ne se renouvelle.</small></li>
+    <li class="lx-r"><p>Votre séance à 22&nbsp;h, en pyjama, si l'envie vous prend.</p><small>Ensuite, tout se range dans un placard.</small></li>
+    <li class="lx-r"><p>Des accessoires assortis, qui vont avec votre salon.</p><small>Le kit marron réunit sept pièces dans une seule couleur.</small></li>
+    <li class="lx-r"><p>Les bases du Pilates, chez vous, sans personne pour regarder.</p><small>La brique et le ballon aident à bien se placer.</small></li>
+  </ul>
+</section>
+'''
+_s=_s.replace('<section class="a8-pr"',_BN2+'<section class="a8-pr"',1)
 open('index.html','w').write(_s)
 print('mini ok')
 
