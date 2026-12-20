@@ -276,3 +276,5 @@ html:not(#e):not(#f) body .pp-ql details a{color:#BFDCDF;border-bottom:1px solid
 @media (max-width:900px){html:not(#e):not(#f) body .pp-qw{grid-template-columns:1fr}html:not(#e):not(#f) body .pp-q{margin:8px;border-radius:20px!important}}
 /* ag.6 : vignettes de la galerie, sans débordement sur mobile */
 @media (max-width:900px){html:not(#e):not(#f) body .fp .th{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%!important;scrollbar-width:none}html:not(#e):not(#f) body .fp .th button{flex:0 0 auto!important}html:not(#e):not(#f) body .fp .th::-webkit-scrollbar{display:none}}
+/* ag.7 : prix d'entrée dans le titre de la collection */
+html:not(#e):not(#f) body .ph1 h1 .ph-d{color:rgba(15,46,54,.32)!important;font-style:normal!important}

@@ -1973,3 +1973,7 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - 4 images faites par l'utilisateur avec ChatGPT (fond bleu pâle) : le texte « TITRE / LIGNE » effacé et remplacé par le vrai titre et la vraie ligne (Instrument Serif + Jost), fichiers `vaure-vente-{tapisepais,kitmarron,barre,anneau}.webp`. Image poids + cercle écartée (elle affichait « 5LB » au lieu de 1,0 kg).
 - Ajoutées en dernière vignette de la galerie (maquette + Shopify). Vignettes de galerie défilantes sur mobile (ag.6).
 - Choix de l'utilisateur : ces images passent par l'IA (exception à la règle « aucune image IA », demandée explicitement).
+
+## Collection
+- Titre de la collection : « La collection. Dès 25 € la pièce. » (prix minimum calculé depuis PRODUITS, ligne pâle, ag.7), inspiré du prix dans le titre des références.
+- Shopify : templates/collection.json + sections/vaure-collection.liquid + assets/vaure-col.css (conv.py). Classe du body par gabarit (home, pp, aucune).

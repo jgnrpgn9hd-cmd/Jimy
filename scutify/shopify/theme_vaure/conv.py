@@ -62,10 +62,10 @@ ecrire('layout/vaure.liquid','''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("mo")</script>
-{%- if template.name == 'index' -%}{{ 'vaure.css' | asset_url | stylesheet_tag }}{%- else -%}{{ 'vaure-pp.css' | asset_url | stylesheet_tag }}{%- endif %}
+{%- if template.name == 'index' -%}{{ 'vaure.css' | asset_url | stylesheet_tag }}{%- elsif template.name == 'collection' -%}{{ 'vaure-col.css' | asset_url | stylesheet_tag }}{%- else -%}{{ 'vaure-pp.css' | asset_url | stylesheet_tag }}{%- endif %}
 {{ content_for_header }}
 </head>
-<body class="{% if template.name == 'index' %}home{% else %}pp{% endif %}">
+<body class="{% if template.name == 'index' %}home{% elsif template.name == 'product' %}pp{% endif %}">
 {{ content_for_layout }}
 '''+CAISSE+'''
 </body>
@@ -98,3 +98,10 @@ ecrire('sections/vaure-product.liquid','{%- case product.handle -%}\n'+'\n'.join
 ecrire('templates/product.json',json.dumps({"layout":"vaure","sections":{"main":{"type":"vaure-product","settings":{}}},"order":["main"]},indent=2))
 for p in sorted(glob.glob(OUT+'/*/*')):
     if not p.endswith('.py'): print(os.path.relpath(p,OUT),os.path.getsize(p))
+
+# collection
+c,b=coupe(M+'/collection.html')
+ecrire('assets/vaure-col.css',c)
+ecrire('sections/vaure-collection.liquid',b+SCH('Collection VAURE'))
+ecrire('templates/collection.json',json.dumps({"layout":"vaure","sections":{"main":{"type":"vaure-collection","settings":{}}},"order":["main"]},indent=2))
+print('collection ok',len(c),len(b))

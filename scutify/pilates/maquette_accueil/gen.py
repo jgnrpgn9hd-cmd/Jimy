@@ -614,9 +614,10 @@ KITBLOC=f'''<section class="kit rv"><a class="kit-im" href="produit-kit.html"><i
 <div class="kit-tx"><h2>Le kit pour commencer</h2><p>Une pièce de chaque accessoire, pour tout avoir chez vous dès la première séance.</p><p class="kit-px">{KIT_PRIX}&nbsp;€</p><small>Neuf pièces, en beige ou en gris-vert.</small><a class="lx-lien" href="produit-kit.html">Voir le kit</a></div></section>'''
 DOTJS="<script>document.querySelectorAll('.pv .dt i').forEach(function(d){var a=d.closest('.pv'),im=a.querySelector('.im img');d.addEventListener('mouseenter',function(){im.src=d.dataset.s;a.querySelectorAll('.dt i').forEach(function(x){x.classList.toggle('on',x===d)})});d.addEventListener('click',function(e){e.preventDefault();var h=a.getAttribute('href');location.href=h+(h.indexOf('?')<0?'?':'&')+'c='+d.dataset.i})})</script>"
 cards = ''.join(VCARTES)
+_PMIN=min(int(''.join(ch for ch in (p.get('prix_carte') or p['prix']).split('€')[0] if ch.isdigit())) for p in PRODUITS if p.get('prix') and p['h']!='planche')
 page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus à l\'unité.',f'''
 <main>
-<section class="ph1"><div class="w rv"><h1>La <em>collection.</em></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
+<section class="ph1"><div class="w rv"><h1>La collection.<br><span class="ph-d">Dès {_PMIN} € la pièce.</span></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
 <div class="w">
   {KITBLOC}
   <div class="flt"><span class="nbp">{len(VCARTES)} accessoires, {len(LCARTES)} coffrets</span><a class="lien" href="#guide">Comparer</a></div>
