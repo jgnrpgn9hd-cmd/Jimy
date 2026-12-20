@@ -1877,7 +1877,7 @@ for _f in _gl3.glob('*.html'):
     if _f in ('index.html','verre.html','tapis.html','phrase.html'): continue
     _s=open(_f).read()
     _s=_re.sub(r'<style id="s5">.*?</style>\n?','',_s,flags=_re.S); _s=_re.sub(r'<script id="s5js">.*?</script>\n?','',_s,flags=_re.S)
-    _s=_s.replace('</head>','<style id="s5">'+open('s5.css').read()+open('s9.css').read()+'</style>\n</head>',1)
+    _s=_s.replace('</head>','<style id="s5">'+open('s5.css').read()+open('s10.css').read()+'</style>\n</head>',1)
     _s=_s.replace('</body>','<script id="s5js">'+open('s5.js').read()+'</script>\n</body>',1)
     open(_f,'w').write(_s)
 print('s5 ok')
