@@ -1859,3 +1859,4 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
   - noms pour le référencement : « Le kit de Pilates marron », « Le coffret de Pilates » ;
   - argument vrai ajouté : le coffret (79 €) coûte le prix de deux à trois séances en studio (25 à 35 €) ;
   - NON appliqué : faux avis (interdits en France, Code de la consommation) et photos Pinterest retouchées par IA (droits d'auteur + règle « pas d'images IA »).
+- 20.12 (suite) : accueil, nouvelle section .a9-bn « Ce que le Pilates vous apporte » (après « Du studio à votre salon », avant « Nos pièces ») : 4 bénéfices formulés sans promesse ni allégation médicale (corps plus tonique, mieux se tenir, un moment pour vous, à votre façon), icônes SVG simples, carte centrale bleue. Styles a9.8 dans a9l.css.

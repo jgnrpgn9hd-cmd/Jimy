@@ -1719,7 +1719,17 @@ _A9MO=('<section class="a9-mo" aria-labelledby="a9-mo-t"><div class="a9-moh"><h2
        '<p class="lx-r">Les mêmes gestes qu\'en cours. Seul le lieu change.</p></div><div class="a9-mor" tabindex="0" aria-label="Photos, à faire défiler">'
        +''.join(f'<figure class="a9-mc lx-r" style="--d:{k*.07:.2f}s"><img src="{A}{f}" alt="{a}" loading="lazy"><figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for k,(f,a,t,d) in enumerate(_MO9))
        +'</div></section>\n')
-_A8PROD=_A9MO+_A8PROD
+_BN9=[('tonique','Un corps plus tonique',"Le Pilates fait travailler les muscles profonds : le ventre, le dos, les fessiers. Doucement, sans sauter ni courir."),
+      ('posture','Mieux se tenir',"Chaque exercice apprend à placer le dos, les épaules et le bassin. On le sent ensuite en marchant, assise ou debout."),
+      ('moment','Un moment pour vous',"Vingt minutes, le téléphone posé. Vous respirez, vous bougez lentement, et la journée s'arrête un peu."),
+      ('confiance','À votre façon',"Vous choisissez l'heure, le niveau et la musique. Personne ne vous regarde, personne ne vous compare.")]
+_IC9={'tonique': '<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 17.5c.2 1.3.7 1.8 2 2-1.3.2-1.8.7-2 2-.2-1.3-.7-1.8-2-2 1.3-.2 1.8-.7 2-2z"/>', 'posture': '<rect x="9" y="2.5" width="6" height="3.6" rx="1.8"/><rect x="8.6" y="7.6" width="6.8" height="3.6" rx="1.8"/><rect x="8.6" y="12.8" width="6.8" height="3.6" rx="1.8"/><rect x="9" y="18" width="6" height="3.6" rx="1.8"/>', 'moment': '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', 'confiance': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'}
+_A9BN=('<section class="a9-bn" aria-labelledby="a9-bn-t"><div class="a9-bnh"><h2 id="a9-bn-t" class="lx-r">Ce que le Pilates<br><em>vous apporte</em></h2>'
+       '<p class="lx-r">Pas de promesse en trente jours. Des séances régulières, chez vous, et un corps que vous apprenez à connaître.</p>'
+       '<a class="a9-bnl lx-r" href="collection.html">Voir le matériel</a></div><div class="a9-bng">'
+       +''.join(f'<article class="a9-bi lx-r" style="--d:{k*.07:.2f}s"><span class="a9-bic" aria-hidden="true"><svg viewBox="0 0 24 24">{_IC9[i]}</svg></span><h3>{t}</h3><p>{d}</p></article>' for k,(i,t,d) in enumerate(_BN9))
+       +'</div></section>\n')
+_A8PROD=_A9MO+_A9BN+_A8PROD
 LUXE=LUXE[:_x]+_A8PROD+LUXE[_y:]
 # a9.2 : section « Le geste, lentement » retirée de l'accueil, ses photos vont sur les fiches (_AMB)
 # a9.1 : premier écran refait (photo à contre-jour, grand titre, accent bleu très clair) ; la photo de dos passe dans « à la maison »

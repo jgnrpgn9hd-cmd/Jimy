@@ -70,3 +70,23 @@
 .home .a9-p{color:#fff!important;opacity:.92}
 .home .a9-b2{color:#fff!important;border-color:rgba(255,255,255,.7)!important}
 .home .hero.a9-h{border:0!important;box-shadow:none!important}
+/* a9.8 : bénéfices */
+.a9-bn{max-width:1240px;margin:0 auto;padding:clamp(60px,7vw,110px) clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:start}
+.a9-bnh{position:sticky;top:120px}
+.a9-bnh h2{font:300 clamp(30px,3vw,46px)/1.12 'Jost',sans-serif;letter-spacing:-.02em;color:var(--l-ink);margin:0 0 18px}
+.a9-bnh h2 em{font-style:normal;color:#2B6577}
+.a9-bnh p{font:300 15.5px/1.65 'Jost',sans-serif;color:var(--l-doux);max-width:34ch;margin:0 0 26px}
+.a9-bnl{display:inline-block;font:400 14px 'Jost',sans-serif;color:var(--l-ink);text-decoration:none;padding:12px 22px;border-radius:999px;border:1px solid rgba(15,46,54,.25);transition:background .3s,color .3s}
+.a9-bnl:hover{background:var(--l-ink);color:#fff}
+.a9-bng{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,18px)}
+.a9-bi{background:#fff;border:1px solid var(--l-ligne);border-radius:22px;padding:clamp(22px,2.4vw,32px);box-shadow:0 30px 60px -40px rgba(15,46,54,.35);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.a9-bi:hover{transform:translateY(-4px);box-shadow:0 40px 70px -40px rgba(15,46,54,.45)}
+.a9-bic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#DDEBEE,#BFDCDF);margin-bottom:22px}
+.a9-bic svg{width:22px;height:22px;fill:none;stroke:#0F2E36;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.a9-bi h3{font:400 18px/1.25 'Jost',sans-serif;color:var(--l-ink);margin:0 0 10px}
+.a9-bi p{font:300 14px/1.6 'Jost',sans-serif;color:var(--l-doux);margin:0}
+.a9-bi:nth-child(2){background:linear-gradient(165deg,#2B6577 0%,#174E5C 60%,#0F2E36 100%);border-color:transparent}
+.a9-bi:nth-child(2) h3{color:#fff}.a9-bi:nth-child(2) p{color:rgba(255,255,255,.75)}
+.a9-bi:nth-child(2) .a9-bic{background:rgba(255,255,255,.14)}.a9-bi:nth-child(2) .a9-bic svg{stroke:#fff}
+@media(max-width:900px){.a9-bn{grid-template-columns:1fr}.a9-bnh{position:static}}
+@media(max-width:560px){.a9-bng{grid-template-columns:1fr}}
