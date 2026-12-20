@@ -69,10 +69,12 @@ fetch('/cart/clear.js',{method:'POST'}).then(function(){return fetch('/cart/add.
 .then(function(r){if(!r.ok)throw 0;location.href='/checkout'}).catch(function(){alert('La commande n\\u2019est pas encore ouverte. Merci de réessayer bientôt.')})}
 document.addEventListener('click',go)})();</script>
 '''%json.dumps(V,ensure_ascii=False)
-tpl="{% layout 'vaure' %}\n"+mark+js+shopjs
+tpl=mark+js+shopjs+'\n{% schema %}\n{"name":"Accueil VAURE","tag":"div","class":"vaure-home"}\n{% endschema %}\n'
+os.makedirs(OUT+'/sections',exist_ok=True)
 # évite que Liquid interprète des {{ ou {% du contenu
 assert '{{' not in mark+js and '{%' not in mark+js, 'liquid-like'
-open(OUT+'/templates/index.liquid','w').write(tpl)
-for f in ['assets/vaure.css','layout/vaure.liquid','templates/index.liquid']:
+open(OUT+'/sections/vaure-home.liquid','w').write(tpl)
+open(OUT+'/templates/index.json','w').write(json.dumps({"layout":"vaure","sections":{"main":{"type":"vaure-home","settings":{}}},"order":["main"]},indent=2))
+for f in ['assets/vaure.css','layout/vaure.liquid','sections/vaure-home.liquid','templates/index.json']:
     print(f,os.path.getsize(OUT+'/'+f))
 print(sorted(set(re.findall(r'href="([^"]*)"',mark)))[:60])

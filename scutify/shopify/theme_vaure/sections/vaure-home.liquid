@@ -1,4 +1,3 @@
-{% layout 'vaure' %}
 
 <header class="hd"><div class="w">
   <nav><a href="/collections/all">Collection</a><a href="/pages/histoire">Notre histoire</a><a href="/pages/journal">Journal</a></nav>
@@ -648,3 +647,7 @@ if(!it.length){location.href='/collections/all';return}
 fetch('/cart/clear.js',{method:'POST'}).then(function(){return fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:it})})})
 .then(function(r){if(!r.ok)throw 0;location.href='/checkout'}).catch(function(){alert('La commande n\u2019est pas encore ouverte. Merci de réessayer bientôt.')})}
 document.addEventListener('click',go)})();</script>
+
+{% schema %}
+{"name":"Accueil VAURE","tag":"div","class":"vaure-home"}
+{% endschema %}
