@@ -1940,3 +1940,12 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Adresse publique de la boutique : contact@studio-vaure.com (domaine studio-vaure.com). C'est l'adresse de la marque, pas l'e-mail personnel de l'utilisateur.
 - Ajoutée : pied de page (toutes les pages, dont l'accueil via l'étape ag), page contact, retours, mentions légales (« Nous contacter »).
 - Le formulaire de contact ne fait plus semblant d'envoyer : il ouvre la messagerie de la cliente avec un mailto prérempli (sujet, n° de commande, message, prénom, e-mail). Bouton « Préparer mon message ». Le message de confirmation dit la vérité.
+
+## Shopify : accueil monté dans un thème « VAURE » (non publié)
+- Copie du thème Horizon créée : « VAURE », gid://shopify/OnlineStoreTheme/214250488145 (UNPUBLISHED). Le thème en ligne (Horizon) n'est pas touché.
+- Fichiers générés par `scutify/shopify/theme_vaure/conv.py` à partir de `maquette_accueil/index.html` :
+  `assets/vaure.css` (toutes les feuilles de style), `layout/vaure.liquid` (tête + content_for_header), `sections/vaure-home.liquid` (balisage + scripts), `templates/index.json` (layout vaure).
+- Envoi dans le thème via themeFilesUpsert (source = URL brute GitHub du commit). Images : CDN Shopify (fichiers déjà en ligne).
+- Liens : produit-X.html -> /products/X (barre -> barre-ondulee), collection -> /collections/all, pages légales -> /policies/..., contact/faq/histoire/journal -> /pages/...
+- Bouton « Commander » du tiroir : vide le panier Shopify, y ajoute les articles (table des variantes dans le script vaureshop), puis /checkout.
+- Reste : produits en brouillon (404 tant que non actifs), 4 produits absents de Shopify (tapisepais, rouleau, kitmarron, coffret), pages /pages/... à créer, pages produit/collection/panier encore au style Horizon, publication à faire seulement après accord.
