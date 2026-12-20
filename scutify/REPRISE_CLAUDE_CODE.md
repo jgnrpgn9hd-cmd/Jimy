@@ -1988,3 +1988,6 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 
 ## Photos de la cliente sur 4 fiches
 - tapis-deroule (tapis), cercle-mains (cercle), tapis-soleil (kit marron), jambe-ombre (bandes). Photo dos en sueur non utilisée (rendu qui ressemble à une image IA).
+
+## Accueil minimaliste
+- Retirées : prix d'une séance (a7-bd), du studio au salon (a9-mo), matériel du studio (a7-int), bienfaits (a9-bn), Pilates à la maison (a8-xp). Restent : accroche, accessoires, garanties, nos pièces, pour commencer, avis.

@@ -1962,3 +1962,19 @@ for _f in _gle.glob('*.html'):
     _s=_ree.sub(r'<style id="ed">.*?</style>\n?','',_s,flags=_ree.S)
     _s=_s.replace('</head>','<style id="ed">'+open('ed.css').read()+open('ag.css').read()+'</style>\n</head>',1)
     open(_f,'w').write(_s)
+
+# ---------- minimaliste : l'accueil garde l'essentiel (accroche, pièces, prix, avis)
+def _ote(s,cls):
+    import re as _r
+    m=_r.search(r'<section class="'+_r.escape(cls)+r'[ "]',s)
+    if not m: return s
+    i=m.start(); d=0
+    for t in _r.finditer(r'<section\b|</section>',s[i:]):
+        d+=1 if t.group(0)=='<section' else -1
+        if d==0: return s[:i]+s[i+t.end():]
+    return s
+_s=open('index.html').read()
+for _c in ('a7-bd','a9-mo','a7-int','a9-bn','a8-xp'):
+    _s=_ote(_s,_c)
+open('index.html','w').write(_s)
+print('mini ok')
