@@ -2004,3 +2004,4 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 ## Idées Framer (20 déc.)
 - Modèles bien-être Framer regardés (Stillroom, Harmonise, Flowra, Nidra, Halcyra). Repris la mécanique seulement : une phrase en grand qui se colore mot à mot au défilement (section .ws, avant .bn2, ag.9 dans ag.css). Aucun texte, photo ou couleur copiés.
 - Le grand logo de pied existait déjà : pas de doublon.
+- Hero : titre plus grand, « salon. » en Instrument Serif italique, photo qui se pose à l'ouverture (zoom + flou qui s'efface, coupé si mouvement réduit). ag.10.
