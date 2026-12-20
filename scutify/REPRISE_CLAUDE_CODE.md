@@ -2000,3 +2000,7 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 
 ## Bénéfices émotionnels (docs Scutify)
 - Section .bn2 sur l'accueil, avant Nos pièces : prix (2-3 séances), 22 h en pyjama + placard, accessoires assortis (kit marron), bases sans être regardée. Vouvoiement, émotion jamais nommée.
+
+## Idées Framer (20 déc.)
+- Modèles bien-être Framer regardés (Stillroom, Harmonise, Flowra, Nidra, Halcyra). Repris la mécanique seulement : une phrase en grand qui se colore mot à mot au défilement (section .ws, avant .bn2, ag.9 dans ag.css). Aucun texte, photo ou couleur copiés.
+- Le grand logo de pied existait déjà : pas de doublon.

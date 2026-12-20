@@ -2006,3 +2006,21 @@ print('mini ok')
 
 # ---------- ton : phrases réécrites (ton.py)
 import ton as _ton; _ton.passe(); print('ton ok')
+
+# ---------- idées Framer : phrase qui s'écrit au défilement + grand logo en pied
+import glob as _g, re as _re
+_WS='''<section class="ws" aria-label="Le moment">
+  <p class="ws-p">Le salon est calme. La brique est à portée de main, le ballon aussi, et pendant un moment, personne n'a besoin de vous.</p>
+</section>
+<script>(function(){var p=document.querySelector('.ws-p');if(!p||p.dataset.ok)return;p.dataset.ok=1;
+var w=p.textContent.trim().split(/\\s+/);p.innerHTML=w.map(function(x){return '<span>'+x+'</span> '}).join('');
+var s=p.querySelectorAll('span');if(matchMedia('(prefers-reduced-motion: reduce)').matches){p.classList.add('on');return}
+function f(){var r=p.getBoundingClientRect(),h=innerHeight,k=(h*.85-r.top)/(r.height+h*.35);k=Math.max(0,Math.min(1,k));
+var n=Math.round(k*s.length);for(var i=0;i<s.length;i++)s[i].classList.toggle('v',i<n)}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();</script>
+'''
+_s=open('index.html').read()
+if 'class="ws"' not in _s:
+    _s=_s.replace('<section class="bn2"',_WS+'<section class="bn2"',1)
+    open('index.html','w').write(_s)
+print('framer ok')

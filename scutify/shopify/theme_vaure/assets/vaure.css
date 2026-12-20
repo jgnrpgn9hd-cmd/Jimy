@@ -631,6 +631,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 :root{
 --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
 --txt:#1D3A42;--doux:#4F666B;
@@ -3071,3 +3075,8 @@ html:not(#e):not(#f) .bn2 li:last-child{border-bottom:1px solid rgba(15,46,54,.1
 html:not(#e):not(#f) .bn2 li p{font-family:'Instrument Serif',serif!important;font-size:clamp(24px,2.3vw,32px)!important;line-height:1.18!important;color:#0F2E36!important;margin:0 0 10px!important}
 html:not(#e):not(#f) .bn2 li small{font-family:Jost,sans-serif!important;font-size:15px!important;color:rgba(15,46,54,.6)!important;font-weight:300!important}
 @media (max-width:800px){html:not(#e):not(#f) .bn2{grid-template-columns:1fr;gap:28px;padding:80px 20px 70px!important}html:not(#e):not(#f) .bn2 h2{position:static}}
+html:not(#e):not(#f) .ws{max-width:1100px;margin:0 auto!important;padding:150px 32px 130px!important;text-align:center}
+html:not(#e):not(#f) .ws-p{font-family:"Instrument Serif",serif!important;font-size:clamp(32px,4.2vw,60px)!important;line-height:1.14!important;color:#0F2E36!important;letter-spacing:-.01em;margin:0!important}
+html:not(#e):not(#f) .ws-p span{color:rgba(15,46,54,.18);transition:color .5s ease}
+html:not(#e):not(#f) .ws-p span.v,html:not(#e):not(#f) .ws-p.on span{color:#0F2E36}
+@media(max-width:800px){html:not(#e):not(#f) .ws{padding:96px 22px 80px!important}}
