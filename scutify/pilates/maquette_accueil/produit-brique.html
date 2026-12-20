@@ -1799,6 +1799,27 @@ html:not(#e) body:not(.home) .gui .tr .nm img{border-radius:10px!important}
 html:not(#e) body :is(.pa>.pn,.mm>.pn) .card,html:not(#e) body .pn>a.card img{border-radius:14px!important;overflow:hidden}
 html:not(#e) body .cmd-r,html:not(#e) body .pa .it img{border-radius:16px!important;overflow:hidden}
 html:not(#e) body.home .a4-t1{background:transparent!important}
+
+/* ---------- photo du matériel, qui s'agrandit au défilement */
+html:not(#e) body .ag-sc{--p:0;position:relative;height:220vh;background:transparent!important;padding:0!important;margin:0!important}
+html:not(#e) body .ag-scs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+html:not(#e) body .ag-scf{position:absolute;inset:12px;margin:0;border-radius:26px!important;overflow:hidden;background:#1d1f21;clip-path:inset(calc((1 - var(--p)) * 16%) calc((1 - var(--p)) * 26%) round 26px);will-change:clip-path}
+html:not(#e) body .ag-scf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(calc(1.18 - var(--p) * .18));filter:none!important;mix-blend-mode:normal!important;will-change:transform}
+html:not(#e) body .ag-sct{position:absolute;left:clamp(30px,5vw,80px);right:clamp(30px,5vw,80px);bottom:clamp(40px,7vh,80px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;opacity:0;transform:translateY(24px);transition:opacity .9s var(--e-ease),transform 1s var(--e-ease)}
+html:not(#e) body .ag-sc.fin .ag-sct{opacity:1;transform:none}
+html:not(#e) body .ag-sct p{margin:0;font:400 clamp(30px,4vw,60px)/1.04 var(--e-serif);letter-spacing:-.012em;color:#F3F5F4;max-width:14em}
+html:not(#e) body .ag-sct p em{font-style:normal;color:rgba(243,245,244,.5)}
+html:not(#e) body .ag-sct .ag-b1{height:48px;padding:0 28px}
+@media (max-width:860px){
+ html:not(#e) body .ag-sc{height:180vh}
+ html:not(#e) body .ag-scf{clip-path:inset(calc((1 - var(--p)) * 18%) calc((1 - var(--p)) * 10%) round 22px)}
+ html:not(#e) body .ag-sct{left:26px;right:26px;bottom:44px}
+}
+@media (prefers-reduced-motion:reduce){html:not(#e) body .ag-sc{height:auto}html:not(#e) body .ag-scs{position:relative;height:90vh}}
+html:not(#e) body .ag-scf img{object-position:40% 78%!important}
+html:not(#e) body .ag-sct .ag-cl{background:#F3F5F4!important;color:var(--e-encre)!important;border-color:#F3F5F4!important}
+html:not(#e) body .ag-sct .ag-cl:hover{background:var(--e-ciel)!important;border-color:var(--e-ciel)!important}
+@media (max-width:860px){html:not(#e) body .ag-scf img{object-position:45% 60%!important}}
 </style>
 </head>
 <body class="pp">

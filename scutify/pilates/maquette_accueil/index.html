@@ -602,6 +602,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -831,6 +835,14 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
 
 
 
@@ -4255,6 +4267,27 @@ html:not(#e) body:not(.home) .gui .tr .nm img{border-radius:10px!important}
 html:not(#e) body :is(.pa>.pn,.mm>.pn) .card,html:not(#e) body .pn>a.card img{border-radius:14px!important;overflow:hidden}
 html:not(#e) body .cmd-r,html:not(#e) body .pa .it img{border-radius:16px!important;overflow:hidden}
 html:not(#e) body.home .a4-t1{background:transparent!important}
+
+/* ---------- photo du matériel, qui s'agrandit au défilement */
+html:not(#e) body .ag-sc{--p:0;position:relative;height:220vh;background:transparent!important;padding:0!important;margin:0!important}
+html:not(#e) body .ag-scs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+html:not(#e) body .ag-scf{position:absolute;inset:12px;margin:0;border-radius:26px!important;overflow:hidden;background:#1d1f21;clip-path:inset(calc((1 - var(--p)) * 16%) calc((1 - var(--p)) * 26%) round 26px);will-change:clip-path}
+html:not(#e) body .ag-scf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(calc(1.18 - var(--p) * .18));filter:none!important;mix-blend-mode:normal!important;will-change:transform}
+html:not(#e) body .ag-sct{position:absolute;left:clamp(30px,5vw,80px);right:clamp(30px,5vw,80px);bottom:clamp(40px,7vh,80px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;opacity:0;transform:translateY(24px);transition:opacity .9s var(--e-ease),transform 1s var(--e-ease)}
+html:not(#e) body .ag-sc.fin .ag-sct{opacity:1;transform:none}
+html:not(#e) body .ag-sct p{margin:0;font:400 clamp(30px,4vw,60px)/1.04 var(--e-serif);letter-spacing:-.012em;color:#F3F5F4;max-width:14em}
+html:not(#e) body .ag-sct p em{font-style:normal;color:rgba(243,245,244,.5)}
+html:not(#e) body .ag-sct .ag-b1{height:48px;padding:0 28px}
+@media (max-width:860px){
+ html:not(#e) body .ag-sc{height:180vh}
+ html:not(#e) body .ag-scf{clip-path:inset(calc((1 - var(--p)) * 18%) calc((1 - var(--p)) * 10%) round 22px)}
+ html:not(#e) body .ag-sct{left:26px;right:26px;bottom:44px}
+}
+@media (prefers-reduced-motion:reduce){html:not(#e) body .ag-sc{height:auto}html:not(#e) body .ag-scs{position:relative;height:90vh}}
+html:not(#e) body .ag-scf img{object-position:40% 78%!important}
+html:not(#e) body .ag-sct .ag-cl{background:#F3F5F4!important;color:var(--e-encre)!important;border-color:#F3F5F4!important}
+html:not(#e) body .ag-sct .ag-cl:hover{background:var(--e-ciel)!important;border-color:var(--e-ciel)!important}
+@media (max-width:860px){html:not(#e) body .ag-scf img{object-position:45% 60%!important}}
 </style>
 </head>
 <body class="home">
@@ -4296,16 +4329,10 @@ html:not(#e) body.home .a4-t1{background:transparent!important}
   <a class="a9-sc" href="#a7-int" aria-label="Faire défiler"><i></i></a>
 </section>
 
-<section class="a7-int ag-b" id="a7-int" aria-labelledby="a7-int-t">
-  <h2 id="a7-int-t" class="lx-r">Le matériel du studio,<br><span>pour pratiquer chez vous.</span></h2>
-  <div class="ag-bg">
-    <article class="ag-bk lx-r"><img src="../shopify/assets/vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"><div><p>Livraison suivie, <em>en un seul colis</em></p><a class="ag-b1 ag-cl" href="collection.html">Voir la collection</a></div></article>
-    <article class="ag-bn lx-r" style="--d:.08s"><p>Onze accessoires, vendus un par un. Le prix est écrit sur chaque fiche, livraison comprise au moment de payer.</p>
-      <div class="ag-th"><a href="produit-tapis.html" aria-label="Le tapis"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="" loading="lazy"></a><a href="produit-anneau.html" aria-label="L'anneau"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="" loading="lazy"></a><a href="produit-cercle.html" aria-label="Le cercle"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="" loading="lazy"></a><a href="produit-ballon.html" aria-label="Le petit ballon"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" loading="lazy"></a></div><b aria-hidden="true">11</b></article>
-    <article class="ag-bq lx-r" style="--d:.16s"><span class="ag-qi"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" loading="lazy"></span><div><p>« Quand le matériel est à portée de main, la séance est plus facile à lancer. »</p><small>Léo, fondateur de VAURE</small></div></article>
-  </div>
-</section>
-<section class="ag-s" aria-label="Avec chaque commande"><p>Avec chaque commande</p><div class="ag-sm"><ul><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne vous répond</li></ul><ul aria-hidden="true"><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne vous répond</li></ul></div></section>
+<section class="ag-sc" id="a7-int" aria-label="Le matériel, posé sur le tapis"><div class="ag-scs">
+  <figure class="ag-scf"><img src="../shopify/assets/vaure-photo-objets-marques.webp" alt="Le tapis VAURE noir, avec l'anneau, les poids et les bracelets posés dessus" loading="lazy"></figure>
+  <div class="ag-sct"><p>Le tapis, l'anneau, les poids, les bracelets.<br><em>Tout tient sur un tapis.</em></p><a class="ag-b1 ag-cl" href="collection.html">Découvrir</a></div>
+</div></section>
 
 <section class="a7-ph" aria-label="Les accessoires">
   <p class="lx-r">Un tapis pour s'allonger, un <a href="produit-cercle.html">cercle</a><span class="a9-pil" aria-hidden="true"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt=""></span> à serrer, des <a href="produit-bandes.html">bandes</a><span class="a9-pil" aria-hidden="true"><img src="../shopify/assets/vaure-photo-piece-bandes.webp" alt=""></span> qui résistent, <span>un <a href="produit-ballon.html">ballon</a><span class="a9-pil" aria-hidden="true"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt=""></span> à glisser sous le dos. Et sept autres pièces, vendues une par une.</span></p>
@@ -4323,7 +4350,17 @@ html:not(#e) body.home .a4-t1{background:transparent!important}
   <div class="a7-bt lx-r"><p>En studio, une séance coûte 25 à 35&nbsp;€. Le kit complet coûte 580&nbsp;€, une seule fois. C'est à peu près le prix de dix-neuf séances, avec une séance à 30&nbsp;€.</p><a class="a7-btn" href="produit-kit.html">Voir le kit</a></div>
 </section>
 
-<section class="a9-mo ag-p" aria-labelledby="a9-mo-t"><div class="a9-moh"><h2 id="a9-mo-t" class="lx-r">Du studio<br><span>à votre salon.</span></h2><p class="lx-r">Les mêmes gestes qu'en cours. Seul le lieu change.</p></div><div class="ag-pg"><article class="ag-pc lx-r" style="--d:0.00s"><figure><img src="../shopify/assets/vaure-photo-studio-coach.webp" alt="Deux femmes autour d'un reformer, dans un studio lumineux" loading="lazy"><span class="ag-w" aria-hidden="true">Studio</span><a class="ag-pl" href="collection.html">Voir la collection</a></figure><dl><div><dt>Le lieu</dt><dd>En studio</dd></div><div><dt>Le geste</dt><dd>Sur reformer, avec une coach</dd></div><div><dt>Avec</dt><dd>25 à 35&nbsp;€ la séance</dd></div></dl></article><article class="ag-pc lx-r" style="--d:0.06s"><figure><img src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme en blanc allongée sur le dos, les genoux pliés" loading="lazy"><span class="ag-w" aria-hidden="true">Tapis</span><a class="ag-pl" href="produit-tapis.html">Voir le tapis</a></figure><dl><div><dt>Le lieu</dt><dd>Sur le tapis</dd></div><div><dt>Le geste</dt><dd>Allongée, les genoux pliés</dd></div><div><dt>Avec</dt><dd>Le tapis, 89&nbsp;€</dd></div></dl></article><article class="ag-pc lx-r" style="--d:0.12s"><figure><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Taille d'une femme en brassière vert clair, en plein mouvement" loading="lazy"><span class="ag-w" aria-hidden="true">Centre</span><a class="ag-pl" href="produit-ballon.html">Voir le ballon</a></figure><dl><div><dt>Le lieu</dt><dd>Le centre du corps</dd></div><div><dt>Le geste</dt><dd>Le ventre et le dos, ensemble</dd></div><div><dt>Avec</dt><dd>Le petit ballon, 25&nbsp;€</dd></div></dl></article><article class="ag-pc lx-r" style="--d:0.18s"><figure><img src="../shopify/assets/vaure-photo-objets-marques.webp" alt="L'anneau, les poids et les bracelets noirs posés sur un tapis VAURE" loading="lazy"><span class="ag-w" aria-hidden="true">Maison</span><a class="ag-pl" href="produit-anneau.html">Voir l'anneau</a></figure><dl><div><dt>Le lieu</dt><dd>Chez vous</dd></div><div><dt>Le geste</dt><dd>L'anneau, les poids, les bracelets</dd></div><div><dt>Avec</dt><dd>L'anneau, Dès&nbsp;99&nbsp;€</dd></div></dl></article></div></section>
+<section class="a9-mo ag-p" aria-labelledby="a9-mo-t"><div class="a9-moh"><h2 id="a9-mo-t" class="lx-r">Du studio<br><span>à votre salon.</span></h2><p class="lx-r">Les mêmes gestes qu'en cours. Seul le lieu change.</p></div><div class="ag-pg"><article class="ag-pc lx-r" style="--d:0.00s"><figure><img src="../shopify/assets/vaure-photo-studio-coach.webp" alt="Deux femmes autour d'un reformer, dans un studio lumineux" loading="lazy"><span class="ag-w" aria-hidden="true">Studio</span><a class="ag-pl" href="collection.html">Voir la collection</a></figure><dl><div><dt>Le lieu</dt><dd>En studio</dd></div><div><dt>Le geste</dt><dd>Sur reformer, avec une coach</dd></div><div><dt>Avec</dt><dd>25 à 35&nbsp;€ la séance</dd></div></dl></article><article class="ag-pc lx-r" style="--d:0.06s"><figure><img src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme en blanc allongée sur le dos, les genoux pliés" loading="lazy"><span class="ag-w" aria-hidden="true">Tapis</span><a class="ag-pl" href="produit-tapis.html">Voir le tapis</a></figure><dl><div><dt>Le lieu</dt><dd>Sur le tapis</dd></div><div><dt>Le geste</dt><dd>Allongée, les genoux pliés</dd></div><div><dt>Avec</dt><dd>Le tapis, 89&nbsp;€</dd></div></dl></article><article class="ag-pc lx-r" style="--d:0.12s"><figure><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Taille d'une femme en brassière vert clair, en plein mouvement" loading="lazy"><span class="ag-w" aria-hidden="true">Centre</span><a class="ag-pl" href="produit-ballon.html">Voir le ballon</a></figure><dl><div><dt>Le lieu</dt><dd>Le centre du corps</dd></div><div><dt>Le geste</dt><dd>Le ventre et le dos, ensemble</dd></div><div><dt>Avec</dt><dd>Le petit ballon, 25&nbsp;€</dd></div></dl></article><article class="ag-pc lx-r" style="--d:0.18s"><figure><img src="../shopify/assets/vaure-photo-cambre-nuit.webp" alt="Femme en tenue noire, le dos cambré, dans une pièce sombre" loading="lazy"><span class="ag-w" aria-hidden="true">Soir</span><a class="ag-pl" href="produit-tapisepais.html">Voir le tapis épais</a></figure><dl><div><dt>Le lieu</dt><dd>Chez vous, le soir</dd></div><div><dt>Le geste</dt><dd>Le dos en arc, sans se presser</dd></div><div><dt>Avec</dt><dd>Le tapis épais, 69&nbsp;€</dd></div></dl></article></div></section>
+<section class="a7-int ag-b" id="ag-mat" aria-labelledby="a7-int-t">
+  <h2 id="a7-int-t" class="lx-r">Le matériel du studio,<br><span>pour pratiquer chez vous.</span></h2>
+  <div class="ag-bg">
+    <article class="ag-bk lx-r"><img src="../shopify/assets/vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"><div><p>Livraison suivie, <em>en un seul colis</em></p><a class="ag-b1 ag-cl" href="collection.html">Voir la collection</a></div></article>
+    <article class="ag-bn lx-r" style="--d:.08s"><p>Onze accessoires, vendus un par un. Le prix est écrit sur chaque fiche, livraison comprise au moment de payer.</p>
+      <div class="ag-th"><a href="produit-tapis.html" aria-label="Le tapis"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="" loading="lazy"></a><a href="produit-anneau.html" aria-label="L'anneau"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="" loading="lazy"></a><a href="produit-cercle.html" aria-label="Le cercle"><img src="../shopify/assets/vaure-photo-piece-cercle.webp" alt="" loading="lazy"></a><a href="produit-ballon.html" aria-label="Le petit ballon"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" loading="lazy"></a></div><b aria-hidden="true">11</b></article>
+    <article class="ag-bq lx-r" style="--d:.16s"><span class="ag-qi"><img src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" loading="lazy"></span><div><p>« Quand le matériel est à portée de main, la séance est plus facile à lancer. »</p><small>Léo, fondateur de VAURE</small></div></article>
+  </div>
+</section>
+<section class="ag-s" aria-label="Avec chaque commande"><p>Avec chaque commande</p><div class="ag-sm"><ul><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne vous répond</li></ul><ul aria-hidden="true"><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne vous répond</li></ul></div></section>
 <section class="a9-bn" aria-labelledby="a9-bn-t"><div class="a9-bnh"><h2 id="a9-bn-t" class="lx-r">Ce que le Pilates<br><em>vous apporte</em></h2><div class="a9-bnd lx-r"><p>Pas de promesse en trente jours. Des séances régulières, chez vous, et un corps que vous apprenez à connaître.</p><a class="a9-bnl" href="collection.html">Voir le matériel</a></div></div><div class="a9-bnc"><ol class="a9-bnr"><li class="a9-bi on" data-k="0"><h3>Un corps plus tonique</h3><p>Le Pilates fait travailler les muscles profonds : le ventre, le dos, les fessiers. Doucement, sans sauter ni courir.</p><a class="a9-bia" href="produit-poids.html"><span class="a9-bit"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="" loading="lazy"></span><span>Les poids<b>Dès&nbsp;49&nbsp;€</b></span></a></li><li class="a9-bi" data-k="1"><h3>Mieux se tenir</h3><p>Chaque exercice apprend à placer le dos, les épaules et le bassin. On le sent ensuite, assise ou debout.</p><a class="a9-bia" href="produit-brique.html"><span class="a9-bit"><img src="../shopify/assets/vaure-piece-brique-detouree.webp" alt="" loading="lazy"></span><span>La brique<b>29&nbsp;€</b></span></a></li><li class="a9-bi" data-k="2"><h3>Un moment pour vous</h3><p>Vingt minutes, le téléphone posé. Vous respirez, vous bougez lentement, la journée s'arrête un peu.</p><a class="a9-bia" href="produit-tapis.html"><span class="a9-bit"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="" loading="lazy"></span><span>Le tapis<b>89&nbsp;€</b></span></a></li><li class="a9-bi" data-k="3"><h3>À votre façon</h3><p>Vous choisissez l'heure, le niveau et la musique. Personne ne vous regarde, personne ne vous compare.</p><a class="a9-bia" href="produit-coffret.html"><span class="a9-bit"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="" loading="lazy"></span><span>Le coffret de Pilates<b>79&nbsp;€</b></span></a></li></ol><div class="a9-bnv" aria-hidden="true"><div class="a9-bnf"><figure class="a9-bvi on" data-k="0"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="" loading="lazy"><figcaption><span>Les poids</span><b>Dès&nbsp;49&nbsp;€</b></figcaption></figure><figure class="a9-bvi" data-k="1"><img src="../shopify/assets/vaure-piece-brique-detouree.webp" alt="" loading="lazy"><figcaption><span>La brique</span><b>29&nbsp;€</b></figcaption></figure><figure class="a9-bvi" data-k="2"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="" loading="lazy"><figcaption><span>Le tapis</span><b>89&nbsp;€</b></figcaption></figure><figure class="a9-bvi" data-k="3"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="" loading="lazy"><figcaption><span>Le coffret de Pilates</span><b>79&nbsp;€</b></figcaption></figure></div></div></div></section>
 <section class="a8-pr" aria-labelledby="a8-pr-t">
   <div class="a8-hd"><h2 id="a8-pr-t" class="lx-r">Nos pièces</h2><p class="lx-r">Onze accessoires vendus un par un, et deux kits. Le prix est écrit sur chaque carte.</p>
@@ -4385,6 +4422,8 @@ html:not(#e) body.home .a4-t1{background:transparent!important}
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
   
   
   
@@ -4877,6 +4916,12 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');
 var h=a.getAttribute('href');if(!h||h[0]==='#'||/^(https?:|mailto:|tel:)/.test(h)||a.hasAttribute('download'))return;
 var u=new URL(a.href,location.href);if(u.pathname===location.pathname&&u.hash)return;
 e.preventDefault();document.body.classList.add('vh-out');setTimeout(function(){location.href=a.href},260)})})();
+</script>
+<script id="agjs">(function(){var s=document.querySelector('.ag-sc');if(!s)return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){s.style.setProperty('--p',1);s.classList.add('fin');return}
+var t=0;function f(){t=0;var r=s.getBoundingClientRect(),h=s.offsetHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,-r.top/h)):1;
+s.style.setProperty('--p',p.toFixed(3));s.classList.toggle('fin',p>.86)}
+addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()})();
 </script>
 </body>
 </html>

@@ -1907,7 +1907,7 @@ _AGH=f"""<section class="hero lx-h a7-h a9-h ag-h" aria-label="Accueil"><div cla
   <img class="ag-obj" src="{A}vaure-piece-barre-15kg-grisvert.webp" alt="" aria-hidden="true">
   <p class="ag-cmp">Une séance en studio coûte 25 à 35&nbsp;€. Le matériel, vous le payez une fois.</p>
 </div></section>"""
-_AGB=f"""<section class="a7-int ag-b" id="a7-int" aria-labelledby="a7-int-t">
+_AGB=f"""<section class="a7-int ag-b" id="ag-mat" aria-labelledby="a7-int-t">
   <h2 id="a7-int-t" class="lx-r">Le matériel du studio,<br><span>pour pratiquer chez vous.</span></h2>
   <div class="ag-bg">
     <article class="ag-bk lx-r"><img src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"><div><p>Livraison suivie, <em>en un seul colis</em></p><a class="ag-b1 ag-cl" href="collection.html">Voir la collection</a></div></article>
@@ -1917,10 +1917,14 @@ _AGB=f"""<section class="a7-int ag-b" id="a7-int" aria-labelledby="a7-int-t">
   </div>
 </section>
 <section class="ag-s" aria-label="Avec chaque commande"><p>Avec chaque commande</p><div class="ag-sm"><ul><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne vous répond</li></ul><ul aria-hidden="true"><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne vous répond</li></ul></div></section>"""
+_AGSC=f"""<section class="ag-sc" id="a7-int" aria-label="Le matériel, posé sur le tapis"><div class="ag-scs">
+  <figure class="ag-scf"><img src="{A}vaure-photo-objets-marques.webp" alt="Le tapis VAURE noir, avec l'anneau, les poids et les bracelets posés dessus" loading="lazy"></figure>
+  <div class="ag-sct"><p>Le tapis, l'anneau, les poids, les bracelets.<br><em>Tout tient sur un tapis.</em></p><a class="ag-b1 ag-cl" href="collection.html">Découvrir</a></div>
+</div></section>"""
 _AGP=[('vaure-photo-studio-coach.webp',"Deux femmes autour d'un reformer, dans un studio lumineux",'Studio','En studio','Sur reformer, avec une coach','25 à 35&nbsp;€ la séance','collection.html','Voir la collection'),
       ('vaure-photo-allongee-blanc.webp',"Femme en blanc allongée sur le dos, les genoux pliés",'Tapis','Sur le tapis','Allongée, les genoux pliés','Le tapis, '+_ag_px('tapis'),purl(_P['tapis']),'Voir le tapis'),
       ('vaure-photo-gainage-vert.webp',"Taille d'une femme en brassière vert clair, en plein mouvement",'Centre','Le centre du corps','Le ventre et le dos, ensemble','Le petit ballon, '+_ag_px('ballon'),purl(_P['ballon']),'Voir le ballon'),
-      ('vaure-photo-objets-marques.webp',"L'anneau, les poids et les bracelets noirs posés sur un tapis VAURE",'Maison','Chez vous',"L'anneau, les poids, les bracelets","L'anneau, "+_ag_px('anneau'),purl(_P['anneau']),"Voir l'anneau")]
+      ('vaure-photo-cambre-nuit.webp',"Femme en tenue noire, le dos cambré, dans une pièce sombre",'Soir','Chez vous, le soir','Le dos en arc, sans se presser','Le tapis épais, '+_ag_px('tapisepais'),purl(_P['tapisepais']),'Voir le tapis épais')]
 _AGM=('<section class="a9-mo ag-p" aria-labelledby="a9-mo-t"><div class="a9-moh"><h2 id="a9-mo-t" class="lx-r">Du studio<br><span>à votre salon.</span></h2>'
       '<p class="lx-r">Les mêmes gestes qu\'en cours. Seul le lieu change.</p></div><div class="ag-pg">'
       +''.join(f'<article class="ag-pc lx-r" style="--d:{k*.06:.2f}s"><figure><img src="{A}{f}" alt="{a}" loading="lazy"><span class="ag-w" aria-hidden="true">{w}</span><a class="ag-pl" href="{u}">{bt}</a></figure>'
@@ -1928,8 +1932,9 @@ _AGM=('<section class="a9-mo ag-p" aria-labelledby="a9-mo-t"><div class="a9-moh"
       +'</div></section>')
 _si=open('index.html').read()
 # haut de page ag retiré à la demande (l'ancien a9 est conservé)
-_si=__import__('re').sub(r'<section class="a7-int".*?</section>',lambda m:_AGB,_si,count=1,flags=__import__('re').S)
-_si=__import__('re').sub(r'<section class="a9-mo".*?</section>',lambda m:_AGM,_si,count=1,flags=__import__('re').S)
+_si=__import__('re').sub(r'<section class="a7-int".*?</section>',lambda m:_AGSC,_si,count=1,flags=__import__('re').S)
+_si=__import__('re').sub(r'<section class="a9-mo".*?</section>',lambda m:_AGM+'\n'+_AGB,_si,count=1,flags=__import__('re').S)
+_si=_si.replace('</body>','<script id="agjs">'+open('ag.js').read()+'</script>\n</body>',1)
 _si=_si.replace('href="#a7-int"','href="#a7-int"')
 open('index.html','w').write(_si)
 
