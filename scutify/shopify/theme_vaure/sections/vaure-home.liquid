@@ -68,6 +68,18 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
     <li class="lx-r"><p>Les bases du Pilates, chez vous, sans personne pour regarder.</p><small>La brique et le ballon aident à bien se placer.</small></li>
   </ul>
 </section>
+<section class="co" data-c="grisvert" aria-labelledby="co-t">
+  <div class="co-h"><h2 id="co-t">Choisissez<br><span>votre couleur.</span></h2><p>L'anneau, les poids et la barre existent en trois coloris. Prenez-les dans la même couleur, ils iront ensemble.</p></div>
+  <ul class="co-l"><li><a href="/products/anneau"><span class="co-im"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-anneau-5lb-beige.webp" alt="L'anneau, coloris Beige" data-c="beige" loading="lazy"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-anneau-5lb-grisvert.webp" alt="L'anneau, coloris Gris-vert" data-c="grisvert" class=on loading="lazy"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-anneau-5lb-noir.webp" alt="L'anneau, coloris Noir" data-c="noir" loading="lazy"></span><b>L'anneau</b><small>dès 99&nbsp;€</small></a></li><li><a href="/products/poids"><span class="co-im"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-poids-1kg-beige.webp" alt="Les poids, coloris Beige" data-c="beige" loading="lazy"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-poids-1kg-grisvert.webp" alt="Les poids, coloris Gris-vert" data-c="grisvert" class=on loading="lazy"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-poids-1kg-noir.webp" alt="Les poids, coloris Noir" data-c="noir" loading="lazy"></span><b>Les poids</b><small>dès 49&nbsp;€</small></a></li><li><a href="/products/barre-ondulee"><span class="co-im"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-barre-15kg-beige.webp" alt="La barre ondulée, coloris Beige" data-c="beige" loading="lazy"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-barre-15kg-grisvert.webp" alt="La barre ondulée, coloris Gris-vert" data-c="grisvert" class=on loading="lazy"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-barre-15kg-noir.webp" alt="La barre ondulée, coloris Noir" data-c="noir" loading="lazy"></span><b>La barre ondulée</b><small>dès 159&nbsp;€</small></a></li></ul>
+  <div class="co-pick"><div role="radiogroup" aria-label="Coloris"><button type="button" role="radio" aria-checked="false" data-c="beige" class="co-beige" aria-label="Beige"></button><button type="button" role="radio" aria-checked="true" data-c="grisvert" class="co-grisvert" aria-label="Gris-vert"></button><button type="button" role="radio" aria-checked="false" data-c="noir" class="co-noir" aria-label="Noir"></button></div><p class="co-n" aria-live="polite">Gris-vert</p></div>
+</section>
+<script>(function(){var s=document.querySelector('.co');if(!s||s.dataset.ok)return;s.dataset.ok=1;var N={beige:'Beige',grisvert:'Gris-vert',noir:'Noir'},n=s.querySelector('.co-n');
+s.querySelectorAll('.co-pick button').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.c;if(s.dataset.c===c)return;s.dataset.c=c;
+s.querySelectorAll('.co-pick button').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')});
+s.querySelectorAll('.co-im img').forEach(function(i){i.classList.toggle('on',i.dataset.c===c)});
+n.classList.remove('in');void n.offsetWidth;n.textContent=N[c];n.classList.add('in')})});
+s.querySelector('.co-pick [role=radiogroup]').addEventListener('keydown',function(e){var b=[].slice.call(this.children),i=b.findIndex(function(x){return x.getAttribute('aria-checked')==='true'});
+if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var j=(i+(e.key==='ArrowRight'?1:b.length-1))%b.length;b[j].click();b[j].focus()}})})();</script>
 <section class="a8-pr" aria-labelledby="a8-pr-t">
   <div class="a8-hd"><h2 id="a8-pr-t" class="lx-r">Nos pièces</h2><p class="lx-r">Chaque pièce fait travailler une partie du corps : le centre, les bras, les fessiers ou les jambes.</p>
     <div class="a8-nav"><button type="button" data-a8n="-1" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-a8n="1" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -98,6 +110,9 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
     <div><p class="fth">Service client</p><ul><li><a href="/pages/contact">Contact</a></li><li><a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a></li><li><a href="/policies/shipping-policy">Livraison</a></li><li><a href="/policies/refund-policy">Retours</a></li><li><a href="/pages/faq">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
+  
   
   
   
