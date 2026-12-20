@@ -1919,7 +1919,7 @@ _AGB=f"""<section class="a7-int ag-b" id="ag-mat" aria-labelledby="a7-int-t">
 <section class="ag-s" aria-label="Avec chaque commande"><p>Avec chaque commande</p><div class="ag-sm"><ul><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne vous répond</li></ul><ul aria-hidden="true"><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne vous répond</li></ul></div></section>"""
 _AGSC=f"""<section class="ag-sc" id="a7-int" aria-label="Le matériel, posé sur le tapis"><div class="ag-scs">
   <figure class="ag-scf"><img src="{A}vaure-photo-objets-marques.webp" alt="Le tapis VAURE noir, avec l'anneau, les poids et les bracelets posés dessus" loading="lazy"></figure>
-  <div class="ag-sct"><p>Le tapis, l'anneau, les poids, les bracelets.<br><em>Tout tient sur un tapis.</em></p><a class="ag-b1 ag-cl" href="collection.html">Découvrir</a></div>
+  <div class="ag-sct"><p>Déroulez le tapis.<br><em>La séance commence.</em></p><a class="ag-b1 ag-cl" href="collection.html">Découvrir</a></div>
 </div></section>"""
 _AGP=[('vaure-photo-studio-coach.webp',"Deux femmes autour d'un reformer, dans un studio lumineux",'Studio','En studio','Sur reformer, avec une coach','25 à 35&nbsp;€ la séance','collection.html','Voir la collection'),
       ('vaure-photo-allongee-blanc.webp',"Femme en blanc allongée sur le dos, les genoux pliés",'Tapis','Sur le tapis','Allongée, les genoux pliés','Le tapis, '+_ag_px('tapis'),purl(_P['tapis']),'Voir le tapis'),

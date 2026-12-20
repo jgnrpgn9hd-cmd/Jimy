@@ -1917,7 +1917,7 @@ Demande « Ok m'améliore » : l'accueil mélangeait les cartes arrondies de la 
 Demande : ne pas montrer les produits tout de suite. Mettre la photo du matériel, qui réagit au défilement, puis « Découvrir ».
 - Juste après le haut de page : section `.ag-sc` (id a7-int, cible du lien « Découvrir » du haut de page). Elle contient la photo réelle objets-marques (tapis VAURE noir, anneau, poids, bracelets).
   - Au défilement, la photo s'agrandit d'un cadre réduit jusqu'au plein écran (clip-path + léger dézoom, variable --p mise à jour par `ag.js`).
-  - Quand elle est entière : « Le tapis, l'anneau, les poids, les bracelets. Tout tient sur un tapis. » et un bouton « Découvrir » vers la collection.
+  - Quand elle est entière : « Déroulez le tapis. La séance commence. » et un bouton « Découvrir » vers la collection. (Première version qui listait les objets refusée : « trop catalogue ».)
   - Si le téléphone demande moins d'animations, la photo est fixe et entière.
 - La grille de produits (« Le matériel du studio », id ag-mat) et le bandeau passent après « Du studio à votre salon ».
 - La carte « Maison » devient « Soir » avec la photo cambre-nuit (chacune des photos n'apparaît qu'une fois) et renvoie au tapis épais.
