@@ -2032,3 +2032,5 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
   4. Photo tapis déroulé : « Vous déroulez le tapis. Quand vous voulez. » + bouton « Découvrir » (collection).
 - Retirés de l'accueil : ancienne ouverture photo, « Vous déroulez votre tapis » (ag-sc), texte « Un tapis pour s'allonger… » (a7-ph), bandeau « Avec chaque commande », phrase « Le salon est calme… » (ws).
 - Classes préfixées ov4 : « st » et « w » existaient déjà (sous-total du panier, autre style).
+- « Impressionne-moi encore » + « textes plus chocs » : bloc texte « Ce qui change à la maison » (bn2) remplacé par une grille de 4 tuiles (ag.17, bt.css + bt.js) : photo gainage vert « 22 h. En pyjama. », comparaison 30 € la séance / 79 € le coffret (chiffres qui défilent), 3 anneaux beige / gris-vert / noir qui s'écartent au survol « Tout va ensemble. », photo objets VAURE « Et après ? Ça disparaît. ». Léger effet 3D au survol.
+- Textes de l'ouverture raccourcis : « 25 à 35 €. La séance. » / « À l'heure du cours. Devant tout le monde. » / « Et si le studio venait chez vous ? » (79 €, une fois) / « Votre cours commence quand vous voulez. » + Découvrir.

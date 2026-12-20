@@ -2112,18 +2112,18 @@ _h16=_d15/'index.html'; _t16=_h16.read_text()
 _ST='''<section class="ov4" aria-label="Pourquoi VAURE">
  <div class="ov4-k" data-t="d">
   <div class="ov4-s ov4-1 a"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-contrejour-genou.webp" alt="" fetchpriority="high"></div>
-   <h1>Une séance en studio coûte <em>25&nbsp;à&nbsp;35&nbsp;€.</em></h1>
-   <p class="ov4-p">Chaque semaine, ça finit par compter.</p></div>
+   <h1>25&nbsp;à&nbsp;35&nbsp;€. <em>La séance.</em></h1>
+   <p class="ov4-p">C'est le prix d'un cours de Pilates en studio. Chaque semaine.</p></div>
   <div class="ov4-s ov4-2"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="" loading="lazy"></div>
-   <h2>Et il faut y aller, <em>à&nbsp;l'heure.</em></h2>
-   <p class="ov4-p">Avec les autres autour de vous.</p></div>
+   <h2>À l'heure du cours. <em>Devant tout&nbsp;le&nbsp;monde.</em></h2>
+   <p class="ov4-p">Même les soirs où vous n'en avez pas envie.</p></div>
   <div class="ov4-s ov4-3">
-   <h2>Alors le studio vient <em>chez vous.</em></h2>
-   <p class="ov4-p">Le matériel d'un cours, pour le prix de deux à trois séances.</p>
+   <h2>Et si le studio venait <em>chez vous&nbsp;?</em></h2>
+   <p class="ov4-p">Le matériel d'un cours : 79&nbsp;€. Une fois. Et il est à vous.</p>
    <figure class="ov4-im"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"></figure></div>
   <div class="ov4-s ov4-4"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-tapis-deroule.webp" alt="Une femme déroule son tapis" loading="lazy"></div>
-   <div class="ov4-tx"><h2>Vous déroulez le tapis. <em>Quand vous voulez.</em></h2>
-   <p class="ov4-p">Le matin, ou le soir quand tout est calme.</p>
+   <div class="ov4-tx"><h2>Votre cours commence <em>quand vous voulez.</em></h2>
+   <p class="ov4-p">Vous déroulez le tapis. Personne ne vous regarde.</p>
    <a class="ov4-b" href="collection.html">Découvrir</a></div></div>
   <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
   <div class="ov4-h" aria-hidden="true">Faites défiler</div>
@@ -2137,3 +2137,23 @@ if 'class="ov4-k"' not in _t16 and '<section class="hero' in _t16 and '<section 
     _t16=_t16.replace('</body>','<script>'+(_d15/'st.js').read_text()+'</script></body>',1)
     _h16.write_text(_t16)
 print('ouverture ok')
+
+# --- ag.17 : grille « Ce qui change à la maison » (remplace bn2) ---
+_h17=_d15/'index.html'; _t17=_h17.read_text()
+_BT='''<section class="bt" aria-labelledby="bt-t">
+  <h2 id="bt-t">Ce qui change <em>à la maison.</em></h2>
+  <div class="bt-g">
+    <div class="bt-t bt-a"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="" loading="lazy"><div class="bt-x"><b>22 h. En pyjama.</b><small>Le cours, c'est quand vous voulez.</small></div></div>
+    <div class="bt-t bt-b"><div class="bt-n"><div><span>Une séance en studio</span><strong data-to="30">30 €</strong></div><div><span>Le coffret, à garder</span><strong data-to="79">79 €</strong></div></div><p>Moins cher que trois séances. Payé une fois, jamais d'abonnement.</p></div>
+    <div class="bt-t bt-c"><div class="bt-r" aria-hidden="true"><img src="../shopify/assets/vaure-piece-anneau-5lb-beige.webp" alt="" loading="lazy"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="" loading="lazy"><img src="../shopify/assets/vaure-piece-anneau-5lb-noir.webp" alt="" loading="lazy"></div><div class="bt-x"><b>Tout va ensemble.</b><small>Beige, gris-vert ou noir.</small></div></div>
+    <div class="bt-t bt-d"><img src="../shopify/assets/vaure-photo-objets-marques.webp" alt="Le tapis VAURE noir, avec l'anneau, les poids et les bracelets" loading="lazy"><div class="bt-x"><b>Et après&nbsp;? Ça disparaît.</b><small>Dans un placard, sous le lit.</small></div></div>
+  </div>
+</section>
+'''
+if 'class="bt-g"' not in _t17 and '<section class="bn2"' in _t17:
+    _i=_t17.index('<section class="bn2"'); _j=_t17.index('</section>',_i)+len('</section>')
+    _t17=_t17[:_i]+_BT+_t17[_j:]
+    _t17=_t17.replace('</head>','<style id="bt-css">'+(_d15/'bt.css').read_text()+'</style></head>',1)
+    _t17=_t17.replace('</body>','<script>'+(_d15/'bt.js').read_text()+'</script></body>',1)
+    _h17.write_text(_t17)
+print('grille ok')
