@@ -1991,3 +1991,6 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 
 ## Accueil minimaliste
 - Retirées : prix d'une séance (a7-bd), du studio au salon (a9-mo), matériel du studio (a7-int), bienfaits (a9-bn), Pilates à la maison (a8-xp). Restent : accroche, accessoires, garanties, nos pièces, pour commencer, avis.
+
+## Ton du site (ton.py)
+- On garde le vouvoiement (demande de la cliente). Accroche « Le Pilates, dans votre salon. », textes tournés vers le geste et le corps (centre, bras, fessiers, jambes). Passe finale ton.py appelée à la fin de gen.py.

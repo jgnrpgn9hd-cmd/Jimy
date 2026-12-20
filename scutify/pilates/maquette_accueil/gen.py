@@ -1978,3 +1978,6 @@ for _c in ('a7-bd','a9-mo','a7-int','a9-bn','a8-xp'):
     _s=_ote(_s,_c)
 open('index.html','w').write(_s)
 print('mini ok')
+
+# ---------- ton : phrases réécrites (ton.py)
+import ton as _ton; _ton.passe(); print('ton ok')
