@@ -1640,7 +1640,12 @@ LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
 
 <section class="a7-nuit" aria-labelledby="a7-av-t">
   <h2 id="a7-av-t" class="lx-r">Vos avis</h2>
-  <div class="a7-av a7-gl lx-r"><p>La boutique ouvre. Les avis arriveront avec les premières commandes, et ils seront tous affichés ici, sans tri ni retouche.</p><small>Seules les clientes qui ont commandé peuvent publier un avis.</small></div>
+  <div class="a9-av"><p class="a9-avp lx-r">La boutique ouvre. Les premiers avis arriveront avec les premières commandes.</p>
+    <ul class="a9-avl">
+      <li class="lx-r"><b>Tous publiés</b><span>Les bons comme les moins bons. Aucun avis n'est caché.</span></li>
+      <li class="lx-r" style="--d:.08s"><b>Seulement des clientes</b><span>Pour écrire un avis, il faut avoir commandé la pièce.</span></li>
+      <li class="lx-r" style="--d:.16s"><b>Sans retouche</b><span>Le texte reste tel que vous l'avez écrit, avec la date.</span></li>
+    </ul></div>
   <div class="a7-fq">
     <div class="lx-r"><h2>Vos<br>questions</h2><a class="a7-btn" href="faq.html">Toutes les réponses</a></div>
     <div class="a7-fl lx-r">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q,r in _FQ)}</div>
