@@ -1889,3 +1889,17 @@ Demande : un rendu d'agence haut de gamme, sans aspect « modèle IA » (pas de 
   - Avis et FAQ : filets, plus d'icônes de coche.
 - Pages intérieures : grands titres serif, comparatif en filets, champs de formulaire carrés, pied de page pleine largeur.
 - Tests : allp, lnk, cmd, var, av2, np2 OK.
+
+## ag : éléments repris d'une référence envoyée par l'utilisateur (20.12.2026)
+Capture Instagram d'un site d'agence ; l'utilisateur a entouré en rouge les éléments à reprendre. On reprend la mécanique, jamais les textes, couleurs ou logos.
+- `maquette_accueil/ag.css` est injecté juste après ed.css (même bloc `<style id="ed">`). L'étape « ag » de gen.py réécrit des sections de index.html.
+- **Barre de navigation flottante** (toutes les pages) : bloc blanc arrondi, logo à gauche, liens au centre, panier en pilule sombre à droite.
+- **Grille de cartes** (remplace a7-int) :
+  - titre en deux tons, avec la 2e ligne pâle ;
+  - grande carte photo (tapis roulé sous le bras) avec « Livraison suivie, en un seul colis » et un bouton ;
+  - carte « Onze accessoires » avec 4 vignettes et un grand « 11 » pâle ;
+  - carte citation de Léo, une phrase reprise de la page histoire.
+- **Bandeau défilant** « Avec chaque commande » : uniquement des faits vrais (livraison suivie, retours 30 jours, garantie légale 2 ans, paiement Shopify, une vraie personne). Aucun logo client inventé.
+- **Cartes photo** (remplace a9-mo) : bouton pilule sur l'image, grand mot serif coupé par le bord (Studio, Tapis, Centre, Maison), fiche « Le lieu / Le geste / Avec » avec les vrais prix.
+- **Haut de page** : un haut centré façon référence a été essayé. L'utilisateur a préféré l'ancien (« au début, c'était mieux avant »), donc le haut a9 est restauré tel quel (ciel bleu, photo à contre-jour, carte de prix). ed.css l'exclut de ses remises à zéro (`:not(:where(.hero.a9-h *))`, `.a9-t` exclu de la serif, `.a9-b1` des boutons). `_AGH` reste dans gen.py mais n'est plus utilisé.
+- Tests : allp, lnk, cmd, var, np2 OK.

@@ -1896,11 +1896,48 @@ _s=open('sources.html').read()
 if 'name="robots"' not in _s: _s=_s.replace('</title>','</title><meta name="robots" content="noindex, nofollow">',1)
 open('sources.html','w').write(_s)
 
+# ---------- ag : éléments repris de la référence (barre flottante, titre centré + objet, grille, bandeau, cartes photo)
+def _ag_px(h):
+    p=_P[h];return p.get('prix_carte',p['prix']).replace('À partir de','Dès').replace(' ','&nbsp;')
+_AGH=f"""<section class="hero lx-h a7-h a9-h ag-h" aria-label="Accueil"><div class="ag-hp">
+  <p class="ag-bd"><i></i>Pilates au sol, à la maison</p>
+  <h1 class="ag-t">Le studio de Pilates,<br><span class="ag-nw"><em>chez vous</em><span class="ag-stk" aria-hidden="true"><img src="{A}vaure-piece-anneau-5lb-grisvert.webp" alt=""></span></span></h1>
+  <p class="ag-p">Le matériel des cours de Pilates au sol, vendu pièce par pièce. Vous pratiquez à la maison, à l'heure qui vous va.</p>
+  <div class="ag-ac"><a class="ag-b1" href="collection.html">Voir la collection</a><a class="ag-b2" href="produit-kit.html">Le kit complet, {_ag_px('kit') if 'kit' in _P else '580&nbsp;€'}</a></div>
+  <img class="ag-obj" src="{A}vaure-piece-barre-15kg-grisvert.webp" alt="" aria-hidden="true">
+  <p class="ag-cmp">Une séance en studio coûte 25 à 35&nbsp;€. Le matériel, vous le payez une fois.</p>
+</div></section>"""
+_AGB=f"""<section class="a7-int ag-b" id="a7-int" aria-labelledby="a7-int-t">
+  <h2 id="a7-int-t" class="lx-r">Le matériel du studio,<br><span>pour pratiquer chez vous.</span></h2>
+  <div class="ag-bg">
+    <article class="ag-bk lx-r"><img src="{A}vaure-photo-tapis-roule-sac.webp" alt="Femme souriante, un tapis roulé sous le bras" loading="lazy"><div><p>Livraison suivie, <em>en un seul colis</em></p><a class="ag-b1 ag-cl" href="collection.html">Voir la collection</a></div></article>
+    <article class="ag-bn lx-r" style="--d:.08s"><p>Onze accessoires, vendus un par un. Le prix est écrit sur chaque fiche, livraison comprise au moment de payer.</p>
+      <div class="ag-th">{''.join(f'<a href="{purl(_P[h])}" aria-label="{_P[h]["nom"]}"><img src="{A}{_P[h]["ph"]}" alt="" loading="lazy"></a>' for h in ('tapis','anneau','cercle','ballon') if h in _P)}</div><b aria-hidden="true">11</b></article>
+    <article class="ag-bq lx-r" style="--d:.16s"><span class="ag-qi"><img src="{A}{_P['ballon']['ph']}" alt="" loading="lazy"></span><div><p>« Quand le matériel est à portée de main, la séance est plus facile à lancer. »</p><small>Léo, fondateur de VAURE</small></div></article>
+  </div>
+</section>
+<section class="ag-s" aria-label="Avec chaque commande"><p>Avec chaque commande</p><div class="ag-sm"><ul><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne vous répond</li></ul><ul aria-hidden="true"><li>Livraison suivie</li><li>Retours sous 30 jours</li><li>Garantie légale de 2 ans</li><li>Paiement sécurisé par Shopify</li><li>Une vraie personne vous répond</li></ul></div></section>"""
+_AGP=[('vaure-photo-studio-coach.webp',"Deux femmes autour d'un reformer, dans un studio lumineux",'Studio','En studio','Sur reformer, avec une coach','25 à 35&nbsp;€ la séance','collection.html','Voir la collection'),
+      ('vaure-photo-allongee-blanc.webp',"Femme en blanc allongée sur le dos, les genoux pliés",'Tapis','Sur le tapis','Allongée, les genoux pliés','Le tapis, '+_ag_px('tapis'),purl(_P['tapis']),'Voir le tapis'),
+      ('vaure-photo-gainage-vert.webp',"Taille d'une femme en brassière vert clair, en plein mouvement",'Centre','Le centre du corps','Le ventre et le dos, ensemble','Le petit ballon, '+_ag_px('ballon'),purl(_P['ballon']),'Voir le ballon'),
+      ('vaure-photo-objets-marques.webp',"L'anneau, les poids et les bracelets noirs posés sur un tapis VAURE",'Maison','Chez vous',"L'anneau, les poids, les bracelets","L'anneau, "+_ag_px('anneau'),purl(_P['anneau']),"Voir l'anneau")]
+_AGM=('<section class="a9-mo ag-p" aria-labelledby="a9-mo-t"><div class="a9-moh"><h2 id="a9-mo-t" class="lx-r">Du studio<br><span>à votre salon.</span></h2>'
+      '<p class="lx-r">Les mêmes gestes qu\'en cours. Seul le lieu change.</p></div><div class="ag-pg">'
+      +''.join(f'<article class="ag-pc lx-r" style="--d:{k*.06:.2f}s"><figure><img src="{A}{f}" alt="{a}" loading="lazy"><span class="ag-w" aria-hidden="true">{w}</span><a class="ag-pl" href="{u}">{bt}</a></figure>'
+               f'<dl><div><dt>Le lieu</dt><dd>{l}</dd></div><div><dt>Le geste</dt><dd>{g}</dd></div><div><dt>Avec</dt><dd>{av}</dd></div></dl></article>' for k,(f,a,w,l,g,av,u,bt) in enumerate(_AGP))
+      +'</div></section>')
+_si=open('index.html').read()
+# haut de page ag retiré à la demande (l'ancien a9 est conservé)
+_si=__import__('re').sub(r'<section class="a7-int".*?</section>',lambda m:_AGB,_si,count=1,flags=__import__('re').S)
+_si=__import__('re').sub(r'<section class="a9-mo".*?</section>',lambda m:_AGM,_si,count=1,flags=__import__('re').S)
+_si=_si.replace('href="#a7-int"','href="#a7-int"')
+open('index.html','w').write(_si)
+
 # ---------- ed : direction artistique « édition », chargée en dernier partout (ed.css)
 import glob as _gle, re as _ree
 for _f in _gle.glob('*.html'):
     if _f in ('verre.html','tapis.html','phrase.html'): continue
     _s=open(_f).read()
     _s=_ree.sub(r'<style id="ed">.*?</style>\n?','',_s,flags=_ree.S)
-    _s=_s.replace('</head>','<style id="ed">'+open('ed.css').read()+'</style>\n</head>',1)
+    _s=_s.replace('</head>','<style id="ed">'+open('ed.css').read()+open('ag.css').read()+'</style>\n</head>',1)
     open(_f,'w').write(_s)
