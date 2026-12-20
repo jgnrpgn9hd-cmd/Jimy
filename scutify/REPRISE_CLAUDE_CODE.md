@@ -1863,3 +1863,9 @@ Demande : « les sources tu les mets dans une page cachée ». La ligne des sour
 - 20.12 (suite) : pages intérieures passées en clair pour suivre l'accueil : s10.css remplace s9.css (gen.py, bloc s5). Fond #F2F6F7, texte #0F2E36, accents #2B6577, boutons bleu nuit, en-tête verre clair, pied bleu nuit. Bandes « idéal pour », « Le prix d'une séance » et fin de fiche gardées en bleu avec texte blanc. s9.css reste dans le dossier (plus chargé).
 - 20.12 (suite) : « Ce que le Pilates vous apporte » refait : 4 grandes lignes qui s'allument au défilement (la ligne au centre de l'écran, JS en fin de a8.js), vitrine collante à droite qui montre la pièce liée avec nom et prix (poids, brique, tapis, coffret). Sur téléphone : vitrine masquée, petite vignette + prix sous chaque ligne. Nouveau détourage vaure-piece-brique-detouree.webp (rembg).
 - 20.12 (suite) : « Vos avis » : l'encadré vide est remplacé par une phrase + 3 engagements en cartes de verre (tous publiés, seulement des clientes, sans retouche), styles a9.9. Encadré « séance en studio / chez vous » du haut rendu lisible (fond bleu nuit translucide, texte blanc).
+
+## s10.2 Collection épurée (20.12.2026)
+- collection.html : une tuile par produit (13 au lieu de 21 tuiles par variante). Tailles et coloris se choisissent sur la fiche ; les liens `?t=` restent valides.
+- Grille « Les accessoires » (11) puis rangée « Les coffrets » (kit marron + coffret, 2 grandes tuiles, classe `s10-lt` / `s10-l2`). Compteur « 11 accessoires, 2 coffrets ».
+- Comparatif : noms et prix en Jost ; « Idéal pour » ne répète plus « À quoi il sert » (tapis épais).
+- Tests : allp, lnk, cmd, var, np2 OK.

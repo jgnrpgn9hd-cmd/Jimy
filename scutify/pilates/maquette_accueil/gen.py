@@ -586,7 +586,7 @@ def card(p, tag=True, cls='pc rv'):
 SERT = {'cercle': 'Une légère résistance quand on le serre : cuisses, bras, centre du corps.', 'bandes': 'Ajouter de la résistance, en trois niveaux : fessiers et cuisses surtout.', 'brique': "Servir d'appui pour mieux se placer, avec trois hauteurs possibles.", 'ballon': "Un peu d'instabilité pour faire travailler le centre du corps.", 'planche': 'Varier la position des mains pour travailler bras, épaules, poitrine ou dos.', 'anneau': "Ajouter de l'effort aux bras, aux épaules et au centre du corps.", 'poids': 'Un peu de charge dans les mains pendant les exercices de bras.', 'bracelets': 'Un peu de charge aux poignets ou aux chevilles, mains libres.', 'barre': 'De la charge à deux mains, debout ou au sol.', 'tapis': 'Un endroit à vous pour tous les exercices au sol.', 'tapisepais': 'Plus de confort sous les genoux et le dos.', 'rouleau': 'Soutenir le dos ou les jambes, ou ajouter un peu d\'équilibre.', 'kitmarron': 'Tout avoir pour commencer, dans un seul coloris.', 'coffret': 'Essayer le Pilates avec l\'essentiel, dans sa boîte.'}
 def gligne(p):
     prix = p.get('prix_carte', p['prix']) or 'Prix à venir'
-    return f'<a class="tr rv" role="row" href="{purl(p)}"><span role="cell" class="nm"><img src="{A}{p["ph"]}" alt="" loading="lazy"><b>{p["nom"]}</b></span><span role="cell" data-l="À quoi il sert">{SERT[p["h"]]}</span><span role="cell" data-l="Idéal pour">{INFOS[p["h"]]["pour"][0]}</span><span role="cell" data-l="En bref">{p["d"]}</span><span role="cell" class="px">{prix}</span></a>'
+    return f'<a class="tr rv" role="row" href="{purl(p)}"><span role="cell" class="nm"><img src="{A}{p["ph"]}" alt="" loading="lazy"><b>{p["nom"]}</b></span><span role="cell" data-l="À quoi il sert">{SERT[p["h"]]}</span><span role="cell" data-l="Idéal pour">{(INFOS[p["h"]]["pour"][1] if INFOS[p["h"]]["pour"][0]==SERT[p["h"]] or INFOS[p["h"]]["pour"][0].lower() in SERT[p["h"]].lower() else INFOS[p["h"]]["pour"][0])}</span><span role="cell" data-l="En bref">{p["d"]}</span><span role="cell" class="px">{prix}</span></a>'
 GUIDE = '''
 <section class="gui" id="guide"><div class="w">
   <div class="gtp rv"><h2>Comparer les accessoires</h2><p>À quoi sert chacun, et pour qui il est fait.</p></div>
@@ -610,8 +610,8 @@ def vcard(p,t=None):
             f'<div class="nf"><b>{nom}</b><span>{"" if t or not p.get("tailles") else "Dès "}{prix}&nbsp;€</span></div><div class="dt"'+(f' aria-label="{len(cols)} coloris">{dots}' if dots else '>')+'</div></a>')
 VCARTES=[]
 for _p in PRODUITS:
-    if _p.get('tailles'): VCARTES+= [vcard(_p,_t) for _t in _p['tailles']]
-    else: VCARTES.append(vcard(_p))
+    if not _p.get('lot'): VCARTES.append(vcard(_p))  # une tuile par produit (les tailles se choisissent sur la fiche)
+LCARTES=[vcard(_p) for _p in PRODUITS if _p.get('lot')]
 _KP={p['h']:p for p in PRODUITS}
 def _kitl(h):
     p=_KP[h]; t=p['tailles'][0] if p.get('tailles') else None
@@ -627,9 +627,11 @@ page('collection.html','La collection','Les accessoires de Pilates VAURE, vendus
 <section class="ph1"><div class="w rv"><h1>La <em>collection.</em></h1><p>Chaque accessoire se vend seul. Prenez seulement ce qui vous manque.</p></div></section>
 <div class="w">
   {KITBLOC}
-  <div class="flt"><span class="nbp">{len(VCARTES)} produits</span><a class="lien" href="#guide">Comparer</a></div>
+  <div class="flt"><span class="nbp">{len(VCARTES)} accessoires, {len(LCARTES)} coffrets</span><a class="lien" href="#guide">Comparer</a></div>
   <h2 class="vh">Les accessoires</h2>
-  <div class="cgrid">{cards}</div>{DOTJS}
+  <div class="cgrid">{cards}</div>
+  <div class="s10-lt"><h2>Les coffrets</h2><p>Plusieurs pièces réunies, pour commencer d'un coup.</p></div>
+  <div class="cgrid s10-l2">{''.join(LCARTES)}</div>{DOTJS}
 </div>
 {GUIDE}
 </main>
