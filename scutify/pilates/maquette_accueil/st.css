@@ -72,3 +72,8 @@ html:not(#e):not(#f) body .ov4-b{border-radius:999px!important}
 html:not(#e):not(#f) body .ov4-1 h1{max-width:15ch}
 @media(max-width:900px){html:not(#e):not(#f) body .ov4-4 :is(h1,h2){font-size:clamp(40px,11vw,60px)!important}html:not(#e):not(#f) body .ov4-d{right:8px}}
 @media(max-width:900px){html:not(#e):not(#f) body .ov4-d{display:none}}
+html:not(#e):not(#f) body .ov4-in{position:absolute;inset:0;z-index:8;background:#0F2E36;color:#F3F5F4;display:flex;align-items:center;justify-content:center;padding:0 6vw;transition:opacity 1.1s ease,visibility 0s 1.1s}
+html:not(#e):not(#f) body .ov4-in h2{font-size:clamp(54px,9vw,160px)!important;max-width:none!important}
+html:not(#e):not(#f) body .ov4-in.on .ov4-w{opacity:1;transform:none;filter:none}
+html:not(#e):not(#f) body .ov4-in.out{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:reduce){html:not(#e):not(#f) body .ov4-in{display:none}}

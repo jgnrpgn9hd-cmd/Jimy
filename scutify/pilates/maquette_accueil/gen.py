@@ -2111,6 +2111,7 @@ print('coffret img ok')
 _h16=_d15/'index.html'; _t16=_h16.read_text()
 _ST='''<section class="ov4" aria-label="Pourquoi VAURE">
  <div class="ov4-k" data-t="d">
+  <div class="ov4-in" aria-hidden="true"><h2>Le Pilates, <em>dans votre salon.</em></h2></div>
   <div class="ov4-s ov4-1 a"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-contrejour-genou.webp" alt="" fetchpriority="high"></div>
    <h1>25&nbsp;à&nbsp;35&nbsp;€. <em>La séance.</em></h1>
    <p class="ov4-p">C'est le prix d'un cours de Pilates en studio. Chaque semaine.</p></div>
@@ -2157,3 +2158,69 @@ if 'class="bt-g"' not in _t17 and '<section class="bn2"' in _t17:
     _t17=_t17.replace('</body>','<script>'+(_d15/'bt.js').read_text()+'</script></body>',1)
     _h17.write_text(_t17)
 print('grille ok')
+
+# --- retrait « Nos pièces, dans votre couleur » de l'accueil ---
+_h18=_d15/'index.html'; _t18=_h18.read_text()
+if '<section class="a8-pr"' in _t18:
+    _i=_t18.index('<section class="a8-pr"'); _j=_t18.index('</section>',_i)+len('</section>')
+    _t18=_t18[:_i]+_t18[_j:]
+    _h18.write_text(_t18)
+print('nos pièces retiré')
+
+# --- ag.18 : collection cinématique ---
+import re as _re18
+_h18c=_d15/'collection.html'; _t=_h18c.read_text()
+if 'class="cx-o"' not in _t and '<section class="ph1"' in _t:
+    _m=_t[_t.index('<main'):_t.index('</main>')]
+    _cards={}
+    for _mm in _re18.finditer(r'<a class="pv[^"]*"[^>]*href="produit-([a-z]+)\.html".*?</a>',_m,flags=_re18.S):
+        _cards.setdefault(_mm.group(1),_mm.group(0).replace('class="pv rv"','class="pv"'))
+    _kit='''<a class="pv" href="produit-kit.html"><div class="im"><img src="../shopify/assets/vaure-kit-beige.webp" alt="Le kit pour commencer" loading="lazy"></div><div class="nf"><b>Le kit pour commencer</b><span>580&nbsp;€</span></div><div class="dt"></div></a>'''
+    _CH=[('cx-charges','Les <em>charges.</em>',['anneau','poids','bracelets','barre']),
+         ('cx-sol','Le <em>sol.</em>',['tapisepais','rouleau']),
+         ('cx-essentiels','Les <em>essentiels.</em>',['cercle','bandes','brique','ballon']),
+         ('cx-coffrets','Les <em>coffrets.</em>',['coffret','kitmarron','kit'])]
+    def _c(h): return _kit if h=='kit' else _cards[h]
+    _body='''<section class="cx-o" aria-label="La collection"><div class="cx-ok"><div class="cx-of">
+<img class="cx-f cx-f1" src="../shopify/assets/vaure-piece-anneau-5lb-noir.webp" alt="" aria-hidden="true">
+<img class="cx-f cx-f2" src="../shopify/assets/vaure-piece-barre-15kg-grisvert.webp" alt="" aria-hidden="true">
+<img class="cx-f cx-f3" src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" aria-hidden="true">
+<img class="cx-f cx-f4" src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="" aria-hidden="true">
+<h1>La <em>collection.</em></h1><p>Onze accessoires, trois coffrets. Dès 25&nbsp;€.</p></div></div></section>
+<nav class="cx-nav" aria-label="Chapitres"><div>'''+''.join(f'<a href="#{i}">{_re18.sub("<[^>]+>","",t)[:-1]}</a>' for i,t,_ in _CH)+'</div></nav>\n'
+    for i,t,hs in _CH:
+        n=len(hs); _body+=f'<section class="cx-ch" id="{i}"><div class="cx-ht"><h2>{t}</h2><span>{n} pièce{"s" if n>1 else ""}</span></div><div class="cx-g">'+''.join(_c(h) for h in hs)+'</div></section>\n'
+    _body+='<div class="cx-gap"></div>'
+    _a=_t.index('<section class="ph1"'); _b=_t.index('<section class="gui"')
+    _dots=_re18.search(r"<script>document\.querySelectorAll\('\.pv \.dt i'\).*?</script>",_t[_a:_b],flags=_re18.S)
+    _t=_t[:_a]+_body+(_dots.group(0) if _dots else '')+'\n'+_t[_b:]
+    _t=_t.replace('</head>','<style id="cx-css">'+(_d15/'cx.css').read_text()+'</style></head>',1)
+    _t=_t.replace('</body>','<script>'+(_d15/'cx.js').read_text()+'</script></body>',1)
+    _h18c.write_text(_t)
+print('collection ok')
+
+# --- ag.19 : composez votre coffret (collection + accueil) ---
+for _pg,_anchor in [('collection.html','<div class="cx-gap"></div>'),('index.html','<section class="a7-nuit"')]:
+    _f=_d15/_pg; _t=_f.read_text()
+    if 'class="cpz"' in _t or _anchor not in _t: continue
+    _html=(_d15/'cp.html').read_text()
+    if _pg=='index.html': _html=_html.replace('id="cx-compose" ','')
+    _t=_t.replace(_anchor,_html+_anchor,1)
+    if _pg=='collection.html':
+        _t=_t.replace('<a href="#cx-coffrets">Les coffrets</a>','<a href="#cx-coffrets">Les coffrets</a><a href="#cx-compose">Votre coffret</a>',1)
+    _t=_t.replace('</head>','<style id="cp-css">'+(_d15/'cp.css').read_text()+'</style></head>',1)
+    _t=_t.replace('</body>','<script>'+(_d15/'cp.js').read_text().replace('__A__','../shopify/assets/')+'</script></body>',1)
+    _f.write_text(_t)
+print('coffret à composer ok')
+
+# --- styles collection partagés avec les pages (même vaure-col.css) ---
+for _pg in ['histoire','journal','article','faq','contact','404','cgv','commande','compte','confidentialite','livraison','mentions','panier','recherche','retours','sources']:
+    _f=_d15/(_pg+'.html')
+    if not _f.exists(): continue
+    _t=_f.read_text()
+    if 'id="cx-css"' not in _t:
+        _t=_t.replace('</head>','<style id="cx-css">'+(_d15/'cx.css').read_text()+'</style></head>',1)
+    if 'id="cp-css"' not in _t:
+        _t=_t.replace('</head>','<style id="cp-css">'+(_d15/'cp.css').read_text()+'</style></head>',1)
+    _f.write_text(_t)
+print('styles partagés ok')
