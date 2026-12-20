@@ -1982,3 +1982,6 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Thème « VAURE » (non publié) : sections vaure-page-* + templates page.<h>.json (layout vaure).
 - Pages créées et publiées : /pages/histoire, /pages/journal, /pages/article, /pages/faq ; /pages/contact existait (suffixe contact).
 - Tant que « VAURE » n'est pas publié, ces pages s'affichent vides sur le thème actuel.
+
+## Photos manquantes Shopify
+- 15 photos vaure-photo-* ajoutées dans Fichiers Shopify (elles manquaient, d'où les images vides sur le thème VAURE).
