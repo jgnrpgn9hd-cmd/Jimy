@@ -1976,6 +1976,20 @@ def _ote(s,cls):
 _s=open('index.html').read()
 for _c in ('a7-bd','a9-mo','a7-int','a9-bn','a8-xp'):
     _s=_ote(_s,_c)
+def _otel(s,tag,cls):
+    import re as _r
+    m=_r.search('<'+tag+r' class="'+_r.escape(cls)+r'[ "]',s)
+    if not m: return s
+    i=m.start(); d=0
+    for t in _r.finditer('<'+tag+r'\b|</'+tag+'>',s[i:]):
+        d+=1 if not t.group(0).startswith('</') else -1
+        if d==0: return s[:i]+s[i+t.end():]
+    return s
+_s=_ote(_s,'a7-of')
+_s=_otel(_s,'div','a7-gl a7-mes')
+_s=_otel(_s,'ul','a7-fig')
+_s=_otel(_s,'ul','a9-avl')
+_s=_s.replace('<a class="a9-b2" href="#a7-int">Découvrir</a>','')
 open('index.html','w').write(_s)
 print('mini ok')
 

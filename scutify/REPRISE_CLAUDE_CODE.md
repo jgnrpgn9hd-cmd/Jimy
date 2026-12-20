@@ -1994,3 +1994,6 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 
 ## Ton du site (ton.py)
 - On garde le vouvoiement (demande de la cliente). Accroche « Le Pilates, dans votre salon. », textes tournés vers le geste et le corps (centre, bras, fessiers, jambes). Passe finale ton.py appelée à la fin de gen.py.
+
+## Accueil épuré (2)
+- Retirés : carte prix dans le hero, lien Découvrir, chiffres (61 %, 4 ans, 150 min), section Pour commencer, 3 points des avis. Animation de défilement gardée.
