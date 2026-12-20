@@ -1977,3 +1977,8 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 ## Collection
 - Titre de la collection : « La collection. Dès 25 € la pièce. » (prix minimum calculé depuis PRODUITS, ligne pâle, ag.7), inspiré du prix dans le titre des références.
 - Shopify : templates/collection.json + sections/vaure-collection.liquid + assets/vaure-col.css (conv.py). Classe du body par gabarit (home, pp, aucune).
+
+## Pages Shopify (Histoire, Journal, Article, FAQ, Contact)
+- Thème « VAURE » (non publié) : sections vaure-page-* + templates page.<h>.json (layout vaure).
+- Pages créées et publiées : /pages/histoire, /pages/journal, /pages/article, /pages/faq ; /pages/contact existait (suffixe contact).
+- Tant que « VAURE » n'est pas publié, ces pages s'affichent vides sur le thème actuel.
