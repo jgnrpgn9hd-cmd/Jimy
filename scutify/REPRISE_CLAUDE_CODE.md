@@ -1961,3 +1961,10 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Créés ACTIFS et publiés : tapisepais (Épaisseur 6/8 mm × 4 coloris, 69 €), rouleau (Bleu/Noir/Taupe, 39 €), kitmarron (229 €, livré en 6 à 12 jours), coffret (79 €, « la photo montre un modèle très proche »). Textes repris de gen.py.
 - Panier de l'accueil (thème VAURE) relié aux variantes kitmarron, coffret, rouleau.
 - Les fiches produit Shopify sont encore au style Horizon (« Ma boutique », textes anglais) : à porter au style VAURE.
+
+## Shopify : fiches produit VAURE
+- conv.py réécrit : il produit aussi assets/vaure-pp.css, snippets/vp-<produit>.liquid (14 fiches tirées de la maquette), sections/vaure-product.liquid (choix par handle, barre -> barre-ondulee) et templates/product.json (layout vaure).
+- Le passage en caisse est dans le layout : table des variantes construite par Liquid (collections.all), comparée aux choix du tiroir (coloris, taille). Plus de table d'identifiants écrite à la main.
+- Formulaire d'avis retiré sur Shopify (il n'envoyait rien) : remplacé par « Donner mon avis » vers contact@studio-vaure.com.
+- Fichiers envoyés au thème VAURE (non publié) par themeFilesUpsert. La capture d'écran Shopify montrait encore l'ancienne fiche : l'outil de capture lit une copie de travail pas à jour, et la mise à jour de cette copie (rebase) a été refusée par l'utilisateur. Vérification à faire avec l'aperçu du thème dans l'admin.
+- Les prix des fiches sont écrits dans la maquette : ils doivent rester égaux aux prix Shopify.
