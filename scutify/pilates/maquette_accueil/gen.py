@@ -1925,10 +1925,15 @@ _AGP=[('vaure-photo-studio-coach.webp',"Deux femmes autour d'un reformer, dans u
       ('vaure-photo-allongee-blanc.webp',"Femme en blanc allongée sur le dos, les genoux pliés",'Tapis','Sur le tapis','Allongée, les genoux pliés','Le tapis, '+_ag_px('tapis'),purl(_P['tapis']),'Voir le tapis'),
       ('vaure-photo-gainage-vert.webp',"Taille d'une femme en brassière vert clair, en plein mouvement",'Centre','Le centre du corps','Le ventre et le dos, ensemble','Le petit ballon, '+_ag_px('ballon'),purl(_P['ballon']),'Voir le ballon'),
       ('vaure-photo-cambre-nuit.webp',"Femme en tenue noire, le dos cambré, dans une pièce sombre",'Soir','Chez vous, le soir','Le dos en arc, sans se presser','Le tapis épais, '+_ag_px('tapisepais'),purl(_P['tapisepais']),'Voir le tapis épais')]
+_AGC=[('vaure-photo-studio-coach.webp',"Deux femmes autour d'un reformer, dans un studio lumineux",'Studio',
+        [('Le prix','25 à 35&nbsp;€, à chaque séance'),("L'horaire",'Celui du cours, à réserver'),('Le trajet','Aller, puis retour')],None),
+       ('vaure-photo-allongee-blanc.webp',"Femme en blanc allongée sur le dos, les genoux pliés",'Salon',
+        [('Le prix','Dès '+str(min(_pxn(p) for p in PRODUITS if not p.get('lot')))+'&nbsp;€ la pièce, payée une fois'),("L'horaire",'Celui qui vous va'),('Le trajet','Aucun')],('collection.html','Voir la collection'))]
 _AGM=('<section class="a9-mo ag-p" aria-labelledby="a9-mo-t"><div class="a9-moh"><h2 id="a9-mo-t" class="lx-r">Du studio<br><span>à votre salon.</span></h2>'
-      '<p class="lx-r">Les mêmes gestes qu\'en cours. Seul le lieu change.</p></div><div class="ag-pg">'
-      +''.join(f'<article class="ag-pc lx-r" style="--d:{k*.06:.2f}s"><figure><img src="{A}{f}" alt="{a}" loading="lazy"><span class="ag-w" aria-hidden="true">{w}</span><a class="ag-pl" href="{u}">{bt}</a></figure>'
-               f'<dl><div><dt>Le lieu</dt><dd>{l}</dd></div><div><dt>Le geste</dt><dd>{g}</dd></div><div><dt>Avec</dt><dd>{av}</dd></div></dl></article>' for k,(f,a,w,l,g,av,u,bt) in enumerate(_AGP))
+      '<p class="lx-r">Les mêmes exercices qu\'en cours. Ce qui change, c\'est le prix, l\'heure et le trajet.</p></div><div class="ag-pg ag-cmpg">'
+      +''.join(f'<article class="ag-pc lx-r{" ag-moi" if bt else ""}" style="--d:{k*.08:.2f}s"><figure><img src="{A}{f}" alt="{a}" loading="lazy"><span class="ag-w" aria-hidden="true">{w}</span>'
+               +(f'<a class="ag-pl" href="{bt[0]}">{bt[1]}</a>' if bt else '')+'</figure><dl>'
+               +''.join(f'<div><dt>{t}</dt><dd>{v}</dd></div>' for t,v in rows)+'</dl></article>' for k,(f,a,w,rows,bt) in enumerate(_AGC))
       +'</div></section>')
 _si=open('index.html').read()
 # haut de page ag retiré à la demande (l'ancien a9 est conservé)

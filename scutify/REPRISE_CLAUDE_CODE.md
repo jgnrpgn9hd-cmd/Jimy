@@ -1921,3 +1921,17 @@ Demande : ne pas montrer les produits tout de suite. Mettre la photo du matérie
   - Si le téléphone demande moins d'animations, la photo est fixe et entière.
 - La grille de produits (« Le matériel du studio », id ag-mat) et le bandeau passent après « Du studio à votre salon ».
 - La carte « Maison » devient « Soir » avec la photo cambre-nuit (chacune des photos n'apparaît qu'une fois) et renvoie au tapis épais.
+
+## ag.4 : « Du studio à votre salon » refait, fiche produit, fondu entre pages (20.12.2026)
+Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le geste / Avec » « ne veulent rien dire ».
+- La section devient une vraie comparaison en deux cartes, `_AGC` dans gen.py :
+  - Studio (photo studio-coach) : 25 à 35 € à chaque séance ; horaire du cours, à réserver ; trajet aller-retour.
+  - Salon (photo allongee-blanc, carte encre) : dès 25 € la pièce, payée une fois (prix minimum calculé depuis PRODUITS) ; l'horaire qui vous va ; aucun trajet ; bouton « Voir la collection ».
+  - Sous-titre : « Les mêmes exercices qu'en cours. Ce qui change, c'est le prix, l'heure et le trajet. »
+  - Les photos gainage-vert et cambre-nuit ne sont plus sur l'accueil. cambre-nuit reste sur la fiche tapis.
+- Fiche produit :
+  - bloc « en détail » masqué (doublon des caractéristiques près du bouton) ;
+  - « idéal pour » en panneau encre uni arrondi, avec la 2e ligne du titre enfin lisible ;
+  - fin de page « Tout le matériel, en une fois » en panneau clair, pour ne plus enchaîner trois blocs sombres ;
+  - sur mobile, la galerie ne colle plus aux bords.
+- Fondu léger entre les pages (`@view-transition`, navigateurs récents ; ignoré ailleurs ou si l'appareil réduit les animations).

@@ -1698,6 +1698,53 @@ html:not(#e) body .ag-scf img{object-position:40% 78%!important}
 html:not(#e) body .ag-sct .ag-cl{background:#F3F5F4!important;color:var(--e-encre)!important;border-color:#F3F5F4!important}
 html:not(#e) body .ag-sct .ag-cl:hover{background:var(--e-ciel)!important;border-color:var(--e-ciel)!important}
 @media (max-width:860px){html:not(#e) body .ag-scf img{object-position:45% 60%!important}}
+/* comparaison studio / salon */
+html:not(#e) body .ag-cmpg>.ag-pc{margin-top:0!important}
+html:not(#e) body .ag-cmpg .ag-pc dl{grid-template-columns:1fr;gap:0;padding:8px 14px 10px}
+html:not(#e) body .ag-cmpg .ag-pc dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid var(--e-filet)}
+html:not(#e) body .ag-cmpg .ag-pc dl>div:last-child{border-bottom:0}
+html:not(#e) body .ag-cmpg .ag-pc dt{margin:0}
+html:not(#e) body .ag-cmpg .ag-pc dd{text-align:right;font:400 clamp(17px,1.5vw,21px)/1.25 var(--e-serif);color:var(--e-encre3)}
+html:not(#e) body .ag-cmpg .ag-moi{background:var(--e-encre);border-color:var(--e-encre)}
+html:not(#e) body .ag-cmpg .ag-moi dt{color:rgba(243,245,244,.5)}
+html:not(#e) body .ag-cmpg .ag-moi dd{color:#F3F5F4}
+html:not(#e) body .ag-cmpg .ag-moi dl>div{border-color:rgba(243,245,244,.16)}
+html:not(#e) body .ag-cmpg .ag-moi .ag-pl{background:#F3F5F4;color:var(--e-encre)!important}
+@media (max-width:860px){html:not(#e) body .ag-cmpg .ag-pc dd{font-size:16px}}
+
+/* ============================================================
+   ag.4 : fiche produit et finitions générales
+   ============================================================ */
+/* fondu léger entre les pages (navigateurs récents ; ailleurs, rien ne change) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:ag-out .28s ease both}
+::view-transition-new(root){animation:ag-in .42s cubic-bezier(.22,.61,.2,1) both}
+@keyframes ag-out{to{opacity:0}}
+@keyframes ag-in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* fiche : le bloc « en détail » répétait les caractéristiques déjà affichées près du bouton */
+html:not(#e) body.pp .pp-spec{display:none!important}
+/* « idéal pour » : panneau encre uni, photo arrondie, 2e ligne du titre lisible */
+html:not(#e) body.pp .pp-am{background:var(--e-encre)!important;background-image:none!important;margin:clamp(40px,6vw,90px) 12px 0!important;border-radius:26px!important;overflow:hidden}
+html:not(#e) body.pp .pp-am h2{color:#F3F5F4!important}
+html:not(#e) body.pp .pp-am h2 em{color:rgba(243,245,244,.42)!important}
+html:not(#e) body.pp .pp-am li{color:rgba(243,245,244,.82)!important;border-color:rgba(243,245,244,.16)!important}
+html:not(#e) body.pp .pp-am figure,html:not(#e) body.pp .pp-am figure img{border-radius:20px!important;overflow:hidden}
+/* fin de page : panneau clair, pour ne pas enchaîner trois blocs sombres */
+html:not(#e) body.pp .pp-fin>.pp-w{background:var(--e-pierre)!important;background-image:none!important;color:var(--e-encre)!important}
+html:not(#e) body.pp .pp-fin h2{color:var(--e-encre)!important}
+html:not(#e) body.pp .pp-fin h2 em{color:rgba(15,46,54,.32)!important}
+html:not(#e) body.pp .pp-fin p{color:var(--e-encre2)!important}
+html:not(#e) body.pp .pp-fin .pp-btn{background:var(--e-encre)!important;color:#F3F5F4!important;border-color:var(--e-encre)!important}
+html:not(#e) body.pp .pp-fin .pp-btn:hover{background:var(--e-mer)!important;border-color:var(--e-mer)!important}
+/* exercices : carte blanche arrondie */
+html:not(#e) body.pp .pp-ex>.pp-w{border-radius:26px!important}
+html:not(#e) body.pp .pp-ex h3{font:400 clamp(20px,1.7vw,24px)/1.2 var(--e-serif)!important}
+/* mobile : la photo ne colle plus aux bords */
+@media (max-width:860px){html:not(#e) body.pp .ga{padding:0 12px!important}html:not(#e) body.pp .ga .mn{border-radius:20px!important}}
+/* menu mobile : vignette fondue dans sa carte */
+html:not(#e) body .pn>a.card img{mix-blend-mode:multiply!important;filter:brightness(1.045)!important;background:transparent!important}
 </style>
 </head>
 <body>
