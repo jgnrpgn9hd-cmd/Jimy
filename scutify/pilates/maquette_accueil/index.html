@@ -552,6 +552,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -781,6 +785,14 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
+
+
+
+
 
 
 
@@ -3447,26 +3459,41 @@ body.home{background:#fff}
 .home .a9-p{color:#fff!important;opacity:.92}
 .home .a9-b2{color:#fff!important;border-color:rgba(255,255,255,.7)!important}
 .home .hero.a9-h{border:0!important;box-shadow:none!important}
-/* a9.8 : bénéfices */
-.a9-bn{max-width:1240px;margin:0 auto;padding:clamp(60px,7vw,110px) clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:start}
-.a9-bnh{position:sticky;top:120px}
-.a9-bnh h2{font:300 clamp(30px,3vw,46px)/1.12 'Jost',sans-serif;letter-spacing:-.02em;color:var(--l-ink);margin:0 0 18px}
+/* a9.8 : bénéfices, lignes qui s'allument au défilement + vitrine de la pièce */
+.a9-bn{max-width:1280px;margin:0 auto;padding:clamp(70px,8vw,130px) clamp(20px,4vw,48px)}
+.a9-bnh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.a9-bnh h2{font:300 clamp(34px,3.6vw,56px)/1.06 'Jost',sans-serif;letter-spacing:-.03em;color:var(--l-ink);margin:0}
 .a9-bnh h2 em{font-style:normal;color:#2B6577}
-.a9-bnh p{font:300 15.5px/1.65 'Jost',sans-serif;color:var(--l-doux);max-width:34ch;margin:0 0 26px}
-.a9-bnl{display:inline-block;font:400 14px 'Jost',sans-serif;color:var(--l-ink);text-decoration:none;padding:12px 22px;border-radius:999px;border:1px solid rgba(15,46,54,.25);transition:background .3s,color .3s}
-.a9-bnl:hover{background:var(--l-ink);color:#fff}
-.a9-bng{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,18px)}
-.a9-bi{background:#fff;border:1px solid var(--l-ligne);border-radius:22px;padding:clamp(22px,2.4vw,32px);box-shadow:0 30px 60px -40px rgba(15,46,54,.35);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
-.a9-bi:hover{transform:translateY(-4px);box-shadow:0 40px 70px -40px rgba(15,46,54,.45)}
-.a9-bic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#DDEBEE,#BFDCDF);margin-bottom:22px}
-.a9-bic svg{width:22px;height:22px;fill:none;stroke:#0F2E36;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.a9-bi h3{font:400 18px/1.25 'Jost',sans-serif;color:var(--l-ink);margin:0 0 10px}
-.a9-bi p{font:300 14px/1.6 'Jost',sans-serif;color:var(--l-doux);margin:0}
-.a9-bi:nth-child(2){background:linear-gradient(165deg,#2B6577 0%,#174E5C 60%,#0F2E36 100%);border-color:transparent}
-.a9-bi:nth-child(2) h3{color:#fff}.a9-bi:nth-child(2) p{color:rgba(255,255,255,.75)}
-.a9-bi:nth-child(2) .a9-bic{background:rgba(255,255,255,.14)}.a9-bi:nth-child(2) .a9-bic svg{stroke:#fff}
-@media(max-width:900px){.a9-bn{grid-template-columns:1fr}.a9-bnh{position:static}}
-@media(max-width:560px){.a9-bng{grid-template-columns:1fr}}
+.a9-bnd{justify-self:end;max-width:400px}
+.a9-bnd p{font:300 15.5px/1.65 'Jost',sans-serif;color:var(--l-doux);margin:0 0 22px}
+.a9-bnl{display:inline-block;font:400 14px 'Jost',sans-serif;color:#fff;background:var(--l-ink);text-decoration:none;padding:13px 24px;border-radius:999px;transition:background .3s}
+.a9-bnl:hover{background:#2B6577}
+.a9-bnc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,80px);align-items:start}
+.a9-bnr{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--l-ligne)}
+.a9-bi{position:relative;padding:clamp(26px,3vw,40px) 0 clamp(26px,3vw,40px) 34px;border-top:1px solid var(--l-ligne);transition:opacity .6s}
+.a9-bi:before{content:"";position:absolute;left:0;top:clamp(38px,3.6vw,52px);width:10px;height:10px;border-radius:50%;background:#BFDCDF;transform:scale(.6);transition:transform .5s,background .5s}
+.a9-bi h3{font:300 clamp(28px,3vw,44px)/1.08 'Jost',sans-serif;letter-spacing:-.025em;color:var(--l-ink);margin:0 0 12px;transition:color .5s}
+.a9-bi p{font:300 15px/1.65 'Jost',sans-serif;color:var(--l-doux);margin:0;max-width:46ch}
+.a9-bia{display:none}
+.a9-bi:not(.on){opacity:.38}
+.a9-bi.on:before{transform:scale(1);background:#2B6577}
+.a9-bnv{position:sticky;top:110px}
+.a9-bnf{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#fff 0,#E8F0F1 62%,#D3E3E6 100%);box-shadow:0 40px 80px -40px rgba(15,46,54,.4)}
+.a9-bvi{position:absolute;inset:0;margin:0;display:grid;place-items:center;opacity:0;transform:scale(.94) translateY(14px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.a9-bvi.on{opacity:1;transform:none}
+.a9-bvi img{width:72%;height:62%;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 30px 30px rgba(15,46,54,.16))}
+.a9-bvi figcaption{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);font:400 14px 'Jost',sans-serif;color:var(--l-ink)}
+.a9-bvi figcaption b{font-weight:400;color:#2B6577}
+@media(max-width:900px){
+ .a9-bnh{grid-template-columns:1fr}.a9-bnd{justify-self:start}
+ .a9-bnc{grid-template-columns:1fr}.a9-bnv{display:none}
+ .a9-bi{padding-left:26px}.a9-bi:not(.on){opacity:1}
+ .a9-bia{display:inline-flex;align-items:center;gap:12px;margin-top:18px;text-decoration:none;color:var(--l-ink);font:400 13.5px/1.3 'Jost',sans-serif}
+ .a9-bia b{display:block;font-weight:400;color:#2B6577}
+ .a9-bit{width:58px;height:58px;border-radius:14px;background:radial-gradient(#fff,#E3ECEE);display:grid;place-items:center;overflow:hidden}
+ .a9-bit img{width:82%;height:82%;object-fit:contain;mix-blend-mode:multiply}
+}
+@media (prefers-reduced-motion:reduce){.a9-bvi,.a9-bi{transition:none}}
 </style>
 <style id="fin">/* fin : pages intérieures alignées sur l'accueil (coins droits, pas de cadre, pas de dégradé) */
 :root{--lx-ink:#163F49;--lx-doux:#5C7177;--lx-tuile:#F1F3F2;--lx-trait:rgba(22,63,73,.14)}
@@ -3738,7 +3765,7 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
 </section>
 
 <section class="a9-mo" aria-labelledby="a9-mo-t"><div class="a9-moh"><h2 id="a9-mo-t" class="lx-r">Du studio<br><em>à votre salon</em></h2><p class="lx-r">Les mêmes gestes qu'en cours. Seul le lieu change.</p></div><div class="a9-mor" tabindex="0" aria-label="Photos, à faire défiler"><figure class="a9-mc lx-r" style="--d:0.00s"><img src="../shopify/assets/vaure-photo-studio-coach.webp" alt="Deux femmes autour d'un reformer, dans un studio lumineux" loading="lazy"><figcaption><b>En studio</b><span>Un cours sur reformer, avec une coach. Entre 25 et 35&nbsp;€ la séance.</span></figcaption></figure><figure class="a9-mc lx-r" style="--d:0.07s"><img src="../shopify/assets/vaure-photo-allongee-blanc.webp" alt="Femme en blanc allongée sur le dos, les genoux pliés" loading="lazy"><figcaption><b>Sur le tapis</b><span>Allongée, on prend le temps de respirer avant chaque geste.</span></figcaption></figure><figure class="a9-mc lx-r" style="--d:0.14s"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="Taille d'une femme en brassière vert clair, en plein mouvement" loading="lazy"><figcaption><b>Le centre du corps</b><span>Le ventre et le dos travaillent ensemble, sans à-coups.</span></figcaption></figure><figure class="a9-mc lx-r" style="--d:0.21s"><img src="../shopify/assets/vaure-photo-objets-marques.webp" alt="L'anneau, les poids et les bracelets noirs posés sur un tapis VAURE" loading="lazy"><figcaption><b>Chez vous</b><span>L'anneau, les poids et les bracelets, posés sur le tapis. Rien d'autre.</span></figcaption></figure></div></section>
-<section class="a9-bn" aria-labelledby="a9-bn-t"><div class="a9-bnh"><h2 id="a9-bn-t" class="lx-r">Ce que le Pilates<br><em>vous apporte</em></h2><p class="lx-r">Pas de promesse en trente jours. Des séances régulières, chez vous, et un corps que vous apprenez à connaître.</p><a class="a9-bnl lx-r" href="collection.html">Voir le matériel</a></div><div class="a9-bng"><article class="a9-bi lx-r" style="--d:0.00s"><span class="a9-bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 17.5c.2 1.3.7 1.8 2 2-1.3.2-1.8.7-2 2-.2-1.3-.7-1.8-2-2 1.3-.2 1.8-.7 2-2z"/></svg></span><h3>Un corps plus tonique</h3><p>Le Pilates fait travailler les muscles profonds : le ventre, le dos, les fessiers. Doucement, sans sauter ni courir.</p></article><article class="a9-bi lx-r" style="--d:0.07s"><span class="a9-bic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="3.6" rx="1.8"/><rect x="8.6" y="7.6" width="6.8" height="3.6" rx="1.8"/><rect x="8.6" y="12.8" width="6.8" height="3.6" rx="1.8"/><rect x="9" y="18" width="6" height="3.6" rx="1.8"/></svg></span><h3>Mieux se tenir</h3><p>Chaque exercice apprend à placer le dos, les épaules et le bassin. On le sent ensuite en marchant, assise ou debout.</p></article><article class="a9-bi lx-r" style="--d:0.14s"><span class="a9-bic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><h3>Un moment pour vous</h3><p>Vingt minutes, le téléphone posé. Vous respirez, vous bougez lentement, et la journée s'arrête un peu.</p></article><article class="a9-bi lx-r" style="--d:0.21s"><span class="a9-bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><h3>À votre façon</h3><p>Vous choisissez l'heure, le niveau et la musique. Personne ne vous regarde, personne ne vous compare.</p></article></div></section>
+<section class="a9-bn" aria-labelledby="a9-bn-t"><div class="a9-bnh"><h2 id="a9-bn-t" class="lx-r">Ce que le Pilates<br><em>vous apporte</em></h2><div class="a9-bnd lx-r"><p>Pas de promesse en trente jours. Des séances régulières, chez vous, et un corps que vous apprenez à connaître.</p><a class="a9-bnl" href="collection.html">Voir le matériel</a></div></div><div class="a9-bnc"><ol class="a9-bnr"><li class="a9-bi on" data-k="0"><h3>Un corps plus tonique</h3><p>Le Pilates fait travailler les muscles profonds : le ventre, le dos, les fessiers. Doucement, sans sauter ni courir.</p><a class="a9-bia" href="produit-poids.html"><span class="a9-bit"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="" loading="lazy"></span><span>Les poids<b>Dès&nbsp;49&nbsp;€</b></span></a></li><li class="a9-bi" data-k="1"><h3>Mieux se tenir</h3><p>Chaque exercice apprend à placer le dos, les épaules et le bassin. On le sent ensuite, assise ou debout.</p><a class="a9-bia" href="produit-brique.html"><span class="a9-bit"><img src="../shopify/assets/vaure-piece-brique-detouree.webp" alt="" loading="lazy"></span><span>La brique<b>29&nbsp;€</b></span></a></li><li class="a9-bi" data-k="2"><h3>Un moment pour vous</h3><p>Vingt minutes, le téléphone posé. Vous respirez, vous bougez lentement, la journée s'arrête un peu.</p><a class="a9-bia" href="produit-tapis.html"><span class="a9-bit"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="" loading="lazy"></span><span>Le tapis<b>89&nbsp;€</b></span></a></li><li class="a9-bi" data-k="3"><h3>À votre façon</h3><p>Vous choisissez l'heure, le niveau et la musique. Personne ne vous regarde, personne ne vous compare.</p><a class="a9-bia" href="produit-coffret.html"><span class="a9-bit"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="" loading="lazy"></span><span>Le coffret de Pilates<b>79&nbsp;€</b></span></a></li></ol><div class="a9-bnv" aria-hidden="true"><div class="a9-bnf"><figure class="a9-bvi on" data-k="0"><img src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="" loading="lazy"><figcaption><span>Les poids</span><b>Dès&nbsp;49&nbsp;€</b></figcaption></figure><figure class="a9-bvi" data-k="1"><img src="../shopify/assets/vaure-piece-brique-detouree.webp" alt="" loading="lazy"><figcaption><span>La brique</span><b>29&nbsp;€</b></figcaption></figure><figure class="a9-bvi" data-k="2"><img src="../shopify/assets/vaure-piece-tapis-beige.webp" alt="" loading="lazy"><figcaption><span>Le tapis</span><b>89&nbsp;€</b></figcaption></figure><figure class="a9-bvi" data-k="3"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="" loading="lazy"><figcaption><span>Le coffret de Pilates</span><b>79&nbsp;€</b></figcaption></figure></div></div></div></section>
 <section class="a8-pr" aria-labelledby="a8-pr-t">
   <div class="a8-hd"><h2 id="a8-pr-t" class="lx-r">Nos pièces</h2><p class="lx-r">Onze accessoires vendus un par un, et deux kits. Le prix est écrit sur chaque carte.</p>
     <div class="a8-nav"><button type="button" data-a8n="-1" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-a8n="1" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -3794,6 +3821,8 @@ main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.c
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
+  
   
   
   
@@ -4249,6 +4278,11 @@ h.addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.cli
 /* reflet humide : un voile de lumière qui passe lentement sur les fonds bleus (remplace les gouttes) */
 (function(){var D=document;['.a7-cm','.a7-cb','.a8-xp','.a7-nuit'].forEach(function(q){var f=D.querySelector(q);if(!f||f.querySelector(':scope>.a9-hu'))return;
  var e=D.createElement('span');e.className='a9-hu';e.setAttribute('aria-hidden','true');f.insertBefore(e,f.firstChild)})})();
+/* a9.8 : bénéfices, la ligne au centre de l'écran s'allume et la vitrine montre sa pièce */
+(function(){var rs=document.querySelectorAll('.a9-bi'),vs=document.querySelectorAll('.a9-bvi');if(!rs.length||!('IntersectionObserver' in window))return;
+function set(k){rs.forEach(function(r){r.classList.toggle('on',r.dataset.k==k)});vs.forEach(function(v){v.classList.toggle('on',v.dataset.k==k)})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.dataset.k)})},{rootMargin:'-45% 0px -45% 0px'});
+rs.forEach(function(r){io.observe(r);r.addEventListener('mouseenter',function(){set(r.dataset.k)})})})();
 </script>
 <script id="transjs">(function(){var R=matchMedia('(prefers-reduced-motion:reduce)').matches;if(R)return;
 addEventListener('pageshow',function(){document.body.classList.remove('vh-out')});

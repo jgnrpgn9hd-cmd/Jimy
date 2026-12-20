@@ -1719,16 +1719,19 @@ _A9MO=('<section class="a9-mo" aria-labelledby="a9-mo-t"><div class="a9-moh"><h2
        '<p class="lx-r">Les mêmes gestes qu\'en cours. Seul le lieu change.</p></div><div class="a9-mor" tabindex="0" aria-label="Photos, à faire défiler">'
        +''.join(f'<figure class="a9-mc lx-r" style="--d:{k*.07:.2f}s"><img src="{A}{f}" alt="{a}" loading="lazy"><figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for k,(f,a,t,d) in enumerate(_MO9))
        +'</div></section>\n')
-_BN9=[('tonique','Un corps plus tonique',"Le Pilates fait travailler les muscles profonds : le ventre, le dos, les fessiers. Doucement, sans sauter ni courir."),
-      ('posture','Mieux se tenir',"Chaque exercice apprend à placer le dos, les épaules et le bassin. On le sent ensuite en marchant, assise ou debout."),
-      ('moment','Un moment pour vous',"Vingt minutes, le téléphone posé. Vous respirez, vous bougez lentement, et la journée s'arrête un peu."),
-      ('confiance','À votre façon',"Vous choisissez l'heure, le niveau et la musique. Personne ne vous regarde, personne ne vous compare.")]
-_IC9={'tonique': '<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 17.5c.2 1.3.7 1.8 2 2-1.3.2-1.8.7-2 2-.2-1.3-.7-1.8-2-2 1.3-.2 1.8-.7 2-2z"/>', 'posture': '<rect x="9" y="2.5" width="6" height="3.6" rx="1.8"/><rect x="8.6" y="7.6" width="6.8" height="3.6" rx="1.8"/><rect x="8.6" y="12.8" width="6.8" height="3.6" rx="1.8"/><rect x="9" y="18" width="6" height="3.6" rx="1.8"/>', 'moment': '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', 'confiance': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'}
+_BN9=[('Un corps plus tonique',"Le Pilates fait travailler les muscles profonds : le ventre, le dos, les fessiers. Doucement, sans sauter ni courir.",'poids','vaure-piece-poids-1kg-beige.webp'),
+      ('Mieux se tenir',"Chaque exercice apprend à placer le dos, les épaules et le bassin. On le sent ensuite, assise ou debout.",'brique','vaure-piece-brique-detouree.webp'),
+      ('Un moment pour vous',"Vingt minutes, le téléphone posé. Vous respirez, vous bougez lentement, la journée s'arrête un peu.",'tapis','vaure-piece-tapis-beige.webp'),
+      ('À votre façon',"Vous choisissez l'heure, le niveau et la musique. Personne ne vous regarde, personne ne vous compare.",'coffret','vaure-piece-coffret-cafe.webp')]
+def _bnp(h):
+    p=_P[h];return p['nom'],p.get('prix_carte',p['prix']).replace('À partir de','Dès').replace(' ','&nbsp;'),purl(p)
 _A9BN=('<section class="a9-bn" aria-labelledby="a9-bn-t"><div class="a9-bnh"><h2 id="a9-bn-t" class="lx-r">Ce que le Pilates<br><em>vous apporte</em></h2>'
-       '<p class="lx-r">Pas de promesse en trente jours. Des séances régulières, chez vous, et un corps que vous apprenez à connaître.</p>'
-       '<a class="a9-bnl lx-r" href="collection.html">Voir le matériel</a></div><div class="a9-bng">'
-       +''.join(f'<article class="a9-bi lx-r" style="--d:{k*.07:.2f}s"><span class="a9-bic" aria-hidden="true"><svg viewBox="0 0 24 24">{_IC9[i]}</svg></span><h3>{t}</h3><p>{d}</p></article>' for k,(i,t,d) in enumerate(_BN9))
-       +'</div></section>\n')
+       '<div class="a9-bnd lx-r"><p>Pas de promesse en trente jours. Des séances régulières, chez vous, et un corps que vous apprenez à connaître.</p><a class="a9-bnl" href="collection.html">Voir le matériel</a></div></div>'
+       '<div class="a9-bnc"><ol class="a9-bnr">'
+       +''.join((lambda n,pr,u: f'<li class="a9-bi{" on" if k==0 else ""}" data-k="{k}"><h3>{t}</h3><p>{d}</p><a class="a9-bia" href="{u}"><span class="a9-bit"><img src="{A}{im}" alt="" loading="lazy"></span><span>{n}<b>{pr}</b></span></a></li>')(*_bnp(h)) for k,(t,d,h,im) in enumerate(_BN9))
+       +'</ol><div class="a9-bnv" aria-hidden="true"><div class="a9-bnf">'
+       +''.join((lambda n,pr,u: f'<figure class="a9-bvi{" on" if k==0 else ""}" data-k="{k}"><img src="{A}{im}" alt="" loading="lazy"><figcaption><span>{n}</span><b>{pr}</b></figcaption></figure>')(*_bnp(h)) for k,(t,d,h,im) in enumerate(_BN9))
+       +'</div></div></div></section>\n')
 _A8PROD=_A9MO+_A9BN+_A8PROD
 LUXE=LUXE[:_x]+_A8PROD+LUXE[_y:]
 # a9.2 : section « Le geste, lentement » retirée de l'accueil, ses photos vont sur les fiches (_AMB)

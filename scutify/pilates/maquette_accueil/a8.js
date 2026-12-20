@@ -32,3 +32,8 @@ h.addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.cli
 /* reflet humide : un voile de lumière qui passe lentement sur les fonds bleus (remplace les gouttes) */
 (function(){var D=document;['.a7-cm','.a7-cb','.a8-xp','.a7-nuit'].forEach(function(q){var f=D.querySelector(q);if(!f||f.querySelector(':scope>.a9-hu'))return;
  var e=D.createElement('span');e.className='a9-hu';e.setAttribute('aria-hidden','true');f.insertBefore(e,f.firstChild)})})();
+/* a9.8 : bénéfices, la ligne au centre de l'écran s'allume et la vitrine montre sa pièce */
+(function(){var rs=document.querySelectorAll('.a9-bi'),vs=document.querySelectorAll('.a9-bvi');if(!rs.length||!('IntersectionObserver' in window))return;
+function set(k){rs.forEach(function(r){r.classList.toggle('on',r.dataset.k==k)});vs.forEach(function(v){v.classList.toggle('on',v.dataset.k==k)})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.dataset.k)})},{rootMargin:'-45% 0px -45% 0px'});
+rs.forEach(function(r){io.observe(r);r.addEventListener('mouseenter',function(){set(r.dataset.k)})})})();
