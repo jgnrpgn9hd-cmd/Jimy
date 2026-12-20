@@ -56,7 +56,9 @@ open(OUT+'/layout/vaure.liquid','w').write(lay)
 # variantes Shopify pour le passage en caisse
 V={'ballon-':'56335050965329','cercle-':'56335052243281','bandes-':'56335052276049','brique-':'56335052308817',
 'tapis-Beige':'56335059812689','tapis-Blanc':'56335059845457','tapis-Bleu menthe':'56335059878225',
-'kit-Beige':'56335162868049','kit-Gris-vert':'56335162900817','bracelets-Blanc':'56335059747153','bracelets-Thé au lait':'56335059779921'}
+'kit-Beige':'56335162868049','kit-Gris-vert':'56335162900817','bracelets-Blanc':'56335059747153','bracelets-Thé au lait':'56335059779921',
+'kitmarron-':'68336661922129','coffret-':'68336661954897',
+'rouleau-Bleu':'68336661791057','rouleau-Noir':'68336661823825','rouleau-Taupe':'68336661856593'}
 import json
 shopjs='''<script id="vaureshop">(function(){
 var V=%s;

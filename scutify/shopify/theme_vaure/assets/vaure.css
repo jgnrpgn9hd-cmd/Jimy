@@ -603,6 +603,14 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 :root{
 --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
 --txt:#1D3A42;--doux:#4F666B;
@@ -3014,3 +3022,21 @@ html:not(#e) body.pp .pp-ex h3{font:400 clamp(20px,1.7vw,24px)/1.2 var(--e-serif
 html:not(#e) body .pn>a.card img{mix-blend-mode:multiply!important;filter:brightness(1.045)!important;background:transparent!important}
 html:not(#e) body .ctm{margin:0 0 22px;font:300 15px/1.6 var(--e-sans);color:var(--e-encre2)}
 html:not(#e) body .ctm a,html:not(#e) body .ctok a{color:var(--e-encre);text-decoration:underline;text-underline-offset:.2em}
+html:not(#e):not(#f) body .pp-ras{list-style:none;margin:18px 0 30px!important;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+html:not(#e):not(#f) body .pp-ras li{font-size:13px;color:var(--e-encre);padding:7px 14px;border:1px solid rgba(15,46,54,.14);border-radius:999px!important;background:rgba(255,255,255,.55)}
+html:not(#e):not(#f) body .pp-q{margin:12px!important;border-radius:26px!important;background:#0F2E36;color:#F3F5F4;padding:clamp(56px,8vw,110px) 0}
+html:not(#e):not(#f) body .pp-qw{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,96px);align-items:start}
+html:not(#e):not(#f) body .pp-qt h2{text-transform:none!important;font-family:var(--e-serif);font-weight:400;font-size:clamp(36px,4.4vw,60px);line-height:1.02;letter-spacing:-.01em;color:#F3F5F4;margin:0}
+html:not(#e):not(#f) body .pp-qt h2 .pp-qd{font-style:normal!important;color:rgba(243,245,244,.42)!important}
+html:not(#e):not(#f) body .pp-qt p{margin:22px 0 26px;color:rgba(243,245,244,.66);font-size:15px;max-width:26em}
+html:not(#e):not(#f) body .pp-qb{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:999px!important;background:#F3F5F4!important;color:#0F2E36!important;font-size:14px;letter-spacing:.02em;text-decoration:none;transition:background .3s}
+html:not(#e):not(#f) body .pp-qb:hover{background:#BFDCDF}
+html:not(#e):not(#f) body .pp-ql details{border-top:1px solid rgba(243,245,244,.16)}
+html:not(#e):not(#f) body .pp-ql details:last-child{border-bottom:1px solid rgba(243,245,244,.16)}
+html:not(#e):not(#f) body .pp-ql summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:clamp(17px,1.5vw,20px);color:#F3F5F4}
+html:not(#e):not(#f) body .pp-ql summary::-webkit-details-marker{display:none}
+html:not(#e):not(#f) body .pp-ql summary:after{content:"+";flex:none;width:34px;height:34px;border-radius:50%!important;border:1px solid rgba(243,245,244,.28);display:grid;place-items:center;font-size:18px;font-weight:300;transition:transform .35s var(--e-ease),background .3s}
+html:not(#e):not(#f) body .pp-ql details[open] summary:after{transform:rotate(45deg);background:rgba(243,245,244,.1)}
+html:not(#e):not(#f) body .pp-ql details p{margin:-6px 0 24px;color:rgba(243,245,244,.7);font-size:15px;line-height:1.65;max-width:36em}
+html:not(#e):not(#f) body .pp-ql details a{color:#BFDCDF;border-bottom:1px solid currentColor;text-decoration:none}
+@media (max-width:900px){html:not(#e):not(#f) body .pp-qw{grid-template-columns:1fr}html:not(#e):not(#f) body .pp-q{margin:8px;border-radius:20px!important}}
