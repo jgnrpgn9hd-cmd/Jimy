@@ -469,14 +469,6 @@ EDPH = {
   'ballon': ('vaure-photo-tapis-fauteuil.webp', 'Tapis roulé posé contre un fauteuil'),
   'brique': ('vaure-photo-assise-mur.webp', 'Femme assise au sol, main posée sur la jambe'),
 }
-# AVIS D'EXEMPLE : maquette uniquement. NE JAMAIS les envoyer sur Shopify (demande de l'utilisateur : à supprimer à la sortie).
-AVIS_EXEMPLE=[
- ('Camille','Paris',5,'Simple et bien fait',"Je l'utilise trois soirs par semaine dans le salon. Il se range en deux secondes, c'est exactement ce que je cherchais."),
- ('Sarah','Lyon',5,'Parfait pour débuter',"Je n'avais jamais fait de Pilates. Les bases sont faciles à prendre, et le matériel donne envie de s'y mettre."),
- ('Inès','Nantes',4,'Très contente',"Belle qualité, jolie couleur. J'aurais aimé quelques idées d'exercices en plus dans le colis."),
- ('Léa','Bordeaux',5,'Livraison rapide',"Reçu vite et bien emballé. J'avais posé une question par e-mail avant d'acheter : réponse le jour même."),
- ('Manon','Lille',5,'Je recommande',"Je complète mes cours en studio avec. Ça me permet de pratiquer entre deux séances sans me déplacer."),
-]
 def purl(p): return 'produit.html' if p['h']=='planche' else f"produit-{p['h']}.html"
 
 def head(title, desc, extra_css=''):
@@ -671,6 +663,17 @@ def fiche(p):
         mtapis=f'<section class="mt rv" aria-label="Taille sur un tapis"><div class="mt-t" style="--w:{_cm/183*100:.2f}%;--wm:{_cm/91.5*100:.2f}%"><img src="{A}vaure-tapis-{p["h"]}.webp" alt="{p["nom"]} posé sur un tapis, à sa taille réelle"></div><p><b>{p["nom"]}, sur un tapis de 183 × 61 cm.</b><small>{_txt}. Dessiné à l\'échelle.</small></p></section>'
     else:
         mtapis=''
+    _desc=list(INFOS[p["h"]]["desc"])
+    if len(_desc)>1 and _desc[0][:28]==p["lead"][:28]: _desc=_desc[1:]
+    faqp=f'''<section class="pp-q"><div class="pp-qw">
+<div class="pp-qt"><h2>Avant de commander,<br><span class="pp-qd">ce qu'on nous demande.</span></h2><p>Une autre question ? Nous répondons à chaque message.</p><a class="pp-qb" href="contact.html">Nous écrire</a></div>
+<div class="pp-ql">
+<details open><summary>Quand vais-je la recevoir ?</summary><p>La commande est préparée en 1 à 3 jours ouvrés, puis confiée au transporteur. La date estimée pour votre adresse s'affiche avant le paiement, et le numéro de suivi arrive par e-mail.</p></details>
+<details><summary>Et si elle ne me convient pas ?</summary><p>Vous avez 30 jours après réception pour la renvoyer. <a href="retours.html">Voir les retours</a></p></details>
+<details><summary>Je débute, c'est pour moi ?</summary><p>Oui. Les accessoires servent aux mouvements de base du Pilates au sol. En cas de grossesse, de douleur ou de problème de dos, demandez d'abord l'avis d'un professionnel de santé.</p></details>
+<details><summary>Comment l'entretenir ?</summary><p>{entretien}</p></details>
+<details><summary>J'ai un petit appartement, j'ai la place ?</summary><p>La place d'un tapis suffit, et tout se range dans un placard.</p></details>
+</div></div></section>'''
     body=f'''
 <main class="w">
   <div class="fil"><a href="index.html">Accueil</a> / <a href="collection.html">La collection</a> / {p["nom"]}</div>
@@ -684,9 +687,9 @@ def fiche(p):
       {(lambda L: '<dl class="spx">'+"".join("<div><dt>"+k+"</dt><dd>"+v+"</dd></div>" for k,v in L)+'</dl>' if L else '')([(k,v) for k,v in p["car"] if not (k=='Coloris' and p.get('coloris')) and not (p.get('tailles') and k in ('Niveaux','Poids'))])}
       {sw}
       {ach}
-      <p class="ras1">Livraison suivie. Retour sous 30 jours.</p>
+      <ul class="pp-ras"><li>Livraison suivie, en un seul colis</li><li>30 jours pour changer d'avis</li><li>Paiement sécurisé</li></ul>
       <div class="acc">
-        <details open><summary>Description</summary><div class="ct">{"".join("<p>"+t+"</p>" for t in INFOS[p["h"]]["desc"])}</div></details>
+        <details open><summary>Description</summary><div class="ct">{"".join("<p>"+t+"</p>" for t in _desc)}</div></details>
         <details><summary>Caractéristiques</summary><div class="ct"><dl>{dl}</dl></div></details>
         <details><summary>Trois exercices pour commencer</summary><div class="ct"><ol class="ex1">{"".join("<li><b>"+a+"</b> "+b+"</li>" for a,b in INFOS[p["h"]]["ex"])}</ol><p>{conseil}</p></div></details>
         <details><summary>Entretien</summary><div class="ct">{entretien}</div></details>
@@ -697,7 +700,7 @@ def fiche(p):
 </main>
 <section class="av" id="avis"><div class="w">
   <div class="rv"><h2>Vos avis <em>sur {p['nom'][0].lower()+p['nom'][1:]}.</em></h2>
-    <p class="av0">Pas encore d'avis. La boutique ouvre bientôt.</p>
+    <p class="av0">Aucun avis sur cette pièce pour l'instant. Vous l'avez reçue ? Donnez le vôtre.</p>
     <div class="vrf"><p class="vt">Des avis vérifiés</p><ul>
       <li>Seules les clientes qui ont commandé peuvent publier un avis. Tous sont publiés, sans modification.</li></ul></div>
     </div>
@@ -719,6 +722,7 @@ def fiche(p):
 <script>(function(){{var nt=0,bs=document.querySelectorAll('.av .not button');bs.forEach(function(b){{b.onclick=function(){{nt=+b.dataset.n;bs.forEach(function(x){{x.classList.toggle('on',+x.dataset.n<=nt)}})}}}});
 var d=document.getElementById('ecrire');document.querySelectorAll('.ajav').forEach(function(a){{a.onclick=function(e){{e.preventDefault();d.open=true;d.scrollIntoView({{behavior:'smooth',block:'start'}})}}}});
 var f=document.getElementById('avf');f.addEventListener('submit',function(e){{e.preventDefault();var er=f.querySelector('.err');if(!nt||!f.checkValidity()){{er.hidden=false;return}}er.hidden=true;f.hidden=true;var ok=d.querySelector('.ok3');ok.hidden=false;ok.focus()}})}})();</script>
+{faqp}
 <section class="cp col"><div class="w">
   <div class="top rv"><div><h2>Vous aimerez aussi</h2></div></div>
   <div class="cgrid">{autres}</div>
@@ -1642,7 +1646,7 @@ LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
 
 <section class="a7-nuit" aria-labelledby="a7-av-t">
   <h2 id="a7-av-t" class="lx-r">Vos avis</h2>
-  <div class="a9-av"><p class="a9-avp lx-r">La boutique ouvre. Les premiers avis arriveront avec les premières commandes.</p>
+  <div class="a9-av"><p class="a9-avp lx-r">Les avis s'affichent ici, au fil des commandes. Chacun vient d'une cliente qui a reçu sa pièce.</p>
     <ul class="a9-avl">
       <li class="lx-r"><b>Tous publiés</b><span>Les bons comme les moins bons. Aucun avis n'est caché.</span></li>
       <li class="lx-r" style="--d:.08s"><b>Seulement des clientes</b><span>Pour écrire un avis, il faut avoir commandé la pièce.</span></li>

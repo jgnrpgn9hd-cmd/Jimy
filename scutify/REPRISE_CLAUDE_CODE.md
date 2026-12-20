@@ -1949,3 +1949,9 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Liens : produit-X.html -> /products/X (barre -> barre-ondulee), collection -> /collections/all, pages légales -> /policies/..., contact/faq/histoire/journal -> /pages/...
 - Bouton « Commander » du tiroir : vide le panier Shopify, y ajoute les articles (table des variantes dans le script vaureshop), puis /checkout.
 - Reste : produits en brouillon (404 tant que non actifs), 4 produits absents de Shopify (tapisepais, rouleau, kitmarron, coffret), pages /pages/... à créer, pages produit/collection/panier encore au style Horizon, publication à faire seulement après accord.
+
+## ag.5 : fiches produit tournées vers l'achat, boutique « ouverte »
+- Sous « Ajouter au panier » : 3 pastilles (livraison suivie en un seul colis, 30 jours pour changer d'avis, paiement sécurisé).
+- Description : le 1er paragraphe n'est plus répété quand il reprend le chapeau.
+- Nouveau bloc nuit « Avant de commander, ce qu'on nous demande. » (délais 1 à 3 jours ouvrés, retours 30 jours, débutante, entretien, place), repris des pages Livraison/FAQ.
+- Plus aucune mention « la boutique ouvre bientôt » (fiches + accueil). Liste d'avis d'exemple supprimée du générateur (jamais affichée).
