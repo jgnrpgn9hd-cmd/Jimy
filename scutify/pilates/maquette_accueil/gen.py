@@ -349,7 +349,7 @@ PRODUITS = [
        ey='Kit de Pilates', lead="Tout pour commencer, dans un seul coloris marron : le tapis, l'anneau, le petit ballon, la brique, les 3 bandes en tissu, les poids de cheville et les haltères.",
        img='vaure-piece-kitmarron-{c}.webp', coloris=[('Marron','#6E3A26','marron')],
        car=[('Contenu',"Tapis, anneau, petit ballon et sa paille de gonflage, brique, 3 bandes en tissu, poids de cheville, haltères en silicone"),('Coloris','Marron')]),
-  dict(h='coffret', nom='Le coffret de Pilates', ph='vaure-piece-coffret-cafe.webp', d="L'anneau, le ballon et 4 autres pièces", prix='52 €', type='acc', genre='il', lot=True,
+  dict(h='coffret', nom='Le coffret de Pilates', ph='vaure-piece-coffret-cafe.webp', d="L'anneau, le ballon et 4 autres pièces", prix='49 €', type='acc', genre='il', lot=True,
        ey='Coffret de Pilates', lead="Le prix de deux séances en studio. Un coffret couleur café : l'anneau, le petit ballon, les chaussettes, la sangle, les 3 bandes et 5 fiches de postures.",
        img='vaure-piece-coffret-{c}.webp', coloris=[('Café','#7A5A48','cafe')],
        car=[('Contenu',"Anneau, petit ballon, chaussettes, sangle, 3 bandes, boîte, 5 fiches de postures"),('Coloris','Café')]),
@@ -2090,7 +2090,7 @@ _CF='''<section class="cf" aria-labelledby="cf-t">
     <h2 id="cf-t">Tout pour commencer,<br><em>dans une boîte.</em></h2>
     <p class="cf-p">Le matériel d'un cours, pour le prix de deux séances en studio.</p>
     <ul class="cf-l"><li data-k="an">L'anneau</li><li data-k="ba">Le petit ballon</li><li data-k="ch">Les chaussettes</li><li data-k="sa">La sangle</li><li data-k="bd">Les 3 bandes</li><li>5 fiches de postures</li></ul>
-    <div class="cf-b"><span class="cf-px">52 €</span><button type="button" class="cf-ad" data-a8="coffret" data-n="Le coffret de Pilates" data-p="52" data-i="../shopify/assets/vaure-piece-coffret-cafe.webp">Ajouter au panier</button><a class="cf-d" href="produit-coffret.html">Découvrir</a></div>
+    <div class="cf-b"><span class="cf-px">49 €</span><button type="button" class="cf-ad" data-a8="coffret" data-n="Le coffret de Pilates" data-p="49" data-i="../shopify/assets/vaure-piece-coffret-cafe.webp">Ajouter au panier</button><a class="cf-d" href="produit-coffret.html">Découvrir</a></div>
   </div>
   <figure class="cf-f"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"><button type="button" class="cf-h" data-k="an" style="left:71%;top:23.5%" aria-label="L'anneau"><span>L'anneau</span></button><button type="button" class="cf-h" data-k="ba" style="left:40%;top:55%" aria-label="Le petit ballon"><span>Le petit ballon</span></button><button type="button" class="cf-h" data-k="ch" style="left:21%;top:74%" aria-label="Les chaussettes"><span>Les chaussettes</span></button><button type="button" class="cf-h" data-k="bd" style="left:55%;top:76%" aria-label="Les bandes"><span>Les 3 bandes</span></button><button type="button" class="cf-h" data-k="sa" style="left:85%;top:70%" aria-label="La sangle"><span>La sangle</span></button></figure>
 </section>
@@ -2128,14 +2128,14 @@ _ST='''<section class="ov4" aria-label="Pourquoi VAURE">
    <a class="ov4-src" href="sources.html">Source : Anses, 2022</a></div>
   <div data-t="l" class="ov4-s ov4-3">
    <h2>Et si le studio venait <em>chez vous&nbsp;?</em></h2>
-   <p class="ov4-p">Le matériel d'un cours : 52&nbsp;€. Une fois. Et il est à vous.</p>
+   <p class="ov4-p">Le matériel d'un cours : 49&nbsp;€. Une fois. Et il est à vous.</p>
    <a class="ov4-b d" href="produit-coffret.html">Découvrir le coffret</a>
    <figure class="ov4-im"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"></figure></div>
   <div data-t="d" class="ov4-s ov4-pc">
    <p class="ov4-ki">Sur dix séances, jusqu'à</p>
-   <div class="ov4-pct" aria-label="85 %"><span data-n="85">85</span><small>%</small></div>
+   <div class="ov4-pct" aria-label="86 %"><span data-n="86">86</span><small>%</small></div>
    <h2>de moins <em>qu'en studio.</em></h2>
-   <p class="ov4-p">Dix cours en studio : 250 à 350&nbsp;€. Le coffret : 52&nbsp;€, une fois. Amorti au plus tard à la 3<sup>e</sup>&nbsp;séance.</p></div>
+   <p class="ov4-p">Dix cours en studio : 250 à 350&nbsp;€. Le coffret : 49&nbsp;€, une fois. Amorti au plus tard à la 2<sup>e</sup>&nbsp;séance.</p></div>
   <div data-t="l" class="ov4-s ov4-4"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-tapis-deroule.webp" alt="Une femme déroule son tapis" loading="lazy"></div>
    <div class="ov4-tx"><h2>Votre cours commence <em>quand vous voulez.</em></h2>
    <p class="ov4-p">Vous déroulez le tapis. Personne ne vous regarde.</p>
@@ -2176,7 +2176,7 @@ _BT='''<section class="bt" aria-labelledby="bt-t">
   <h2 id="bt-t">Ce qui change <em>à la maison.</em></h2>
   <div class="bt-g">
     <div class="bt-t bt-a"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="" loading="lazy"><div class="bt-x"><b>22 h. En pyjama.</b><small>Le cours, c'est quand vous voulez.</small></div></div>
-    <div class="bt-t bt-b"><div class="bt-n"><div><span>Une séance en studio</span><strong data-to="30">30 €</strong></div><div><span>Le coffret, à garder</span><strong data-to="52">52 €</strong></div></div><p>Moins cher que deux séances. Payé une fois, jamais d'abonnement.</p></div>
+    <div class="bt-t bt-b"><div class="bt-n"><div><span>Une séance en studio</span><strong data-to="30">30 €</strong></div><div><span>Le coffret, à garder</span><strong data-to="49">49 €</strong></div></div><p>Moins cher que deux séances. Payé une fois, jamais d'abonnement.</p></div>
     <div class="bt-t bt-c"><div class="bt-r" aria-hidden="true"><img src="../shopify/assets/vaure-piece-anneau-5lb-beige.webp" alt="" loading="lazy"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="" loading="lazy"><img src="../shopify/assets/vaure-piece-anneau-5lb-noir.webp" alt="" loading="lazy"></div><div class="bt-x"><b>Tout va ensemble.</b><small>Beige, gris-vert ou noir.</small></div></div>
     <div class="bt-t bt-d"><img src="../shopify/assets/vaure-photo-objets-marques.webp" alt="Le tapis VAURE noir, avec l'anneau, les poids et les bracelets" loading="lazy"><div class="bt-x"><b>Et après&nbsp;? Ça disparaît.</b><small>Dans un placard, sous le lit.</small></div></div>
   </div>
@@ -2330,7 +2330,7 @@ if 'class="pgo' not in _t:
     _nav='<nav class="fqn" aria-label="Thèmes"><button type="button" class="on" data-g="*">Tout</button>'+''.join(f'<button type="button" data-g="{k}">{g}</button>' for k,g in enumerate(_gs))+'</nav>'
     _t=_t.replace('<div class="w"><div class="fq">','<div class="w">'+_nav+'<div class="fq">',1)
     _t=_t.replace("Le tapis coûte 89 €, la barre ondulée","Le tapis épais coûte 57 €, le rouleau 42 €, la barre ondulée")
-    _t=_t.replace('Vous payez une fois, sans abonnement.</div>','Le coffret coûte 52 €, le kit marron 130 €. Vous payez une fois, sans abonnement.</div>',1)
+    _t=_t.replace('Vous payez une fois, sans abonnement.</div>','Le coffret coûte 49 €, le kit marron 130 €. Vous payez une fois, sans abonnement.</div>',1)
     _P22['faq']=_t
 # contact
 _t=(_d15/'contact.html').read_text()
@@ -2380,7 +2380,7 @@ for _pg,(_c,_ki,_h,_ex) in _O23.items():
 # panier et 404
 _f=_d15/'panier.html'; _t=_f.read_text()
 _t=_t.replace('<section class="ph1" style="text-align:left;padding-bottom:40px"><h1>Votre panier</h1></section>','<section class="ph1 pn1"><h1>Votre <em>panier.</em></h1></section>',1)
-_t=_t.replace('<div class="pvide" data-vide><p>Votre panier est vide pour le moment.</p>','<div class="pvide" data-vide><p class="pv1">Rien pour l\'instant.</p><p>Commencez par une pièce, ou par le coffret à 52&nbsp;€.</p>',1)
+_t=_t.replace('<div class="pvide" data-vide><p>Votre panier est vide pour le moment.</p>','<div class="pvide" data-vide><p class="pv1">Rien pour l\'instant.</p><p>Commencez par une pièce, ou par le coffret à 49&nbsp;€.</p>',1)
 _f.write_text(_t)
 _f=_d15/'404.html'; _t=_f.read_text()
 _t=_t.replace('<span class="n">404</span><h1>Cette page n\'existe pas</h1>','<span class="n" aria-hidden="true">404</span><h1>Cette page <em>n\'existe pas.</em></h1>',1)
@@ -2422,7 +2422,7 @@ if 'class="dr-w"' not in _t:
     _D=[('charges.html','#E3EAEB','4 pièces, dès 48&nbsp;€','Les <em>charges.</em>',"L'anneau, les poids, les bracelets, la barre. De l'effort en plus, sans machine.",'Découvrir les charges','',_im('vaure-piece-anneau-5lb-grisvert','vaure-piece-poids-1kg-beige','vaure-piece-barre-15kg-noir','vaure-piece-bracelets-thelait')),
         ('sol.html','#DFE7EA','2 pièces, dès 42&nbsp;€','Le <em>sol.</em>','Le tapis épais et le rouleau. Du confort sous le dos et les genoux.','Découvrir le sol','u2',_im('vaure-piece-tapisepais-brume','vaure-piece-rouleau-noir')),
         ('essentiels.html','#EBEEEA','4 pièces, dès 33&nbsp;€','Les <em>essentiels.</em>','Le cercle, les bandes, la brique, le ballon. De quoi débuter.','Découvrir les essentiels','',_im('vaure-photo-piece-cercle','vaure-photo-piece-bandes','vaure-photo-piece-ballon','vaure-photo-piece-brique')),
-        ('coffrets.html','#DAE5E8','3 coffrets, dès 52&nbsp;€','Les <em>coffrets.</em>',"Tout ce qu'il faut, dans une seule boîte.",'Découvrir les coffrets','u1',_im('vaure-piece-coffret-cafe')),
+        ('coffrets.html','#DAE5E8','3 coffrets, dès 49&nbsp;€','Les <em>coffrets.</em>',"Tout ce qu'il faut, dans une seule boîte.",'Découvrir les coffrets','u1',_im('vaure-piece-coffret-cafe')),
         ('composer.html','#E9EFEF','Sur mesure','Créer <em>mon coffret.</em>','Choisissez la couleur, puis les pièces. Le total se fait tout seul.','Créer mon coffret','',_im('vaure-piece-anneau-5lb-beige','vaure-piece-anneau-5lb-grisvert','vaure-piece-anneau-5lb-noir','vaure-piece-poids-1kg-grisvert')),
         ('comparer.html','','Pour choisir','Comparer <em>les accessoires.</em>','À quoi sert chacun, en une phrase. Et son prix.','Comparer','n','')]
     _noms="L'anneau Les poids Les bracelets La barre Le tapis Le rouleau Le cercle Les bandes La brique Le ballon Le coffret Le kit".split(' ')
@@ -2434,7 +2434,7 @@ if 'class="dr-w"' not in _t:
     _ORD=[('charges','Les <em>charges.</em>',"L'anneau, les poids, les bracelets lestés, la barre ondulée. De 48 à 187&nbsp;€.",'n4'),
           ('sol','Le <em>sol.</em>','Le tapis épais et le rouleau.','n2'),
           ('essentiels','Les <em>essentiels.</em>','Le cercle, les 3 bandes, la brique, le petit ballon. De 33 à 43&nbsp;€.','n4'),
-          ('coffrets','Les <em>coffrets.</em>',"Le coffret à 52&nbsp;€, le kit marron à 130&nbsp;€, le kit complet à 357&nbsp;€.",'n3'),
+          ('coffrets','Les <em>coffrets.</em>',"Le coffret à 49&nbsp;€, le kit marron à 130&nbsp;€, le kit complet à 357&nbsp;€.",'n3'),
           ('composer','Votre coffret, <em>à votre façon.</em>','Choisissez la couleur, puis les pièces. Le total se fait tout seul.',''),
           ('comparer','Comparer <em>les accessoires.</em>','À quoi sert chacun, en une phrase. Et son prix.','')]
     _NX={'charges':('sol','Le <em>sol.</em>'),'sol':('essentiels','Les <em>essentiels.</em>'),'essentiels':('coffrets','Les <em>coffrets.</em>'),
