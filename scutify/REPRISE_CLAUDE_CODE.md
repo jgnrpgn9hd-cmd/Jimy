@@ -2083,3 +2083,8 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 
 ## Vérification complète du site
 - Toutes les pages ouvertes sur ordinateur et téléphone : erreurs, images manquantes, liens, débordement horizontal.
+
+## Mise en ligne Shopify (21/12/2026, accord de Jairo)
+- Copie du thème VAURE créée : « VAURE nouveau site » (214315467089), tous les fichiers de theme_vaure envoyés et vérifiés, puis PUBLIÉE (thème en ligne). L'ancien VAURE (214250488145) reste dans la boutique, non publié.
+- Photos envoyées dans Fichiers : détourés poids 1 kg (3 couleurs), tapis-ballon ; remplacées : rouleau bleu/taupe, poids beige/gris-vert, poids 2,5 kg noir.
+- 6 pages créées : charges, sol, essentiels, coffrets, composer, comparer (gabarits page.<nom>).
