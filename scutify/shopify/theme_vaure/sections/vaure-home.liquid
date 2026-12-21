@@ -37,6 +37,11 @@
    <p class="ov4-p">Le matériel d'un cours : 79&nbsp;€. Une fois. Et il est à vous.</p>
    <a class="ov4-b d" href="/products/coffret">Découvrir le coffret</a>
    <figure class="ov4-im"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"></figure></div>
+  <div data-t="d" class="ov4-s ov4-pc">
+   <p class="ov4-ki">Sur dix séances, jusqu'à</p>
+   <div class="ov4-pct" aria-label="77 %"><span data-n="77">77</span><small>%</small></div>
+   <h2>de moins <em>qu'en studio.</em></h2>
+   <p class="ov4-p">Dix cours en studio : 250 à 350&nbsp;€. Le coffret : 79&nbsp;€, une fois. Amorti au plus tard à la 4<sup>e</sup>&nbsp;séance.</p></div>
   <div data-t="l" class="ov4-s ov4-4"><div class="ov4-bg"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-photo-tapis-deroule.webp" alt="Une femme déroule son tapis" loading="lazy"></div>
    <div class="ov4-tx"><h2>Votre cours commence <em>quand vous voulez.</em></h2>
    <p class="ov4-p">Vous déroulez le tapis. Personne ne vous regarde.</p>
@@ -58,7 +63,7 @@
    <h2>Une question&nbsp;? <em>On vous répond.</em></h2>
    <p class="ov4-p">Livraison, retours sous 30 jours, place à prévoir, premiers pas.</p>
    <a class="ov4-b" href="/pages/faq">Découvrir la FAQ</a></div>
-  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ov4-h" aria-hidden="true">Faites défiler</div>
  </div>
 </section>
@@ -95,6 +100,7 @@ s.querySelector('.co-pick').addEventListener('keydown',function(e){if(e.key!=='A
     <div><p class="fth">Service client</p><ul><li><a href="/pages/contact">Contact</a></li><li><a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a></li><li><a href="/policies/shipping-policy">Livraison</a></li><li><a href="/policies/refund-policy">Retours</a></li><li><a href="/pages/faq">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
   
   
   
@@ -690,6 +696,10 @@ if(hint)hint.style.opacity=p>.15?0:1}
 addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
 var I=st.querySelector('.ov4-in');function fin(){if(!I||I.classList.contains('out'))return;I.classList.add('out');S[0].classList.add('on')}
 if(I){requestAnimationFrame(function(){I.classList.add('on')});setTimeout(fin,2600);addEventListener('scroll',function(){if(scrollY>20)fin()},{passive:true});I.addEventListener('click',fin)}else requestAnimationFrame(function(){S[0].classList.add('on')})})();
+(function(){var s=document.querySelector('.ov4-pc'),e=s&&s.querySelector('.ov4-pct span');if(!e)return;var N=+e.getAttribute('data-n'),run=0,raf;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.textContent='0';
+function go(){var t0=performance.now();cancelAnimationFrame(raf);(function f(n){var k=Math.min(1,(n-t0)/1600),v=1-Math.pow(1-k,4);e.textContent=Math.round(N*v);if(k<1)raf=requestAnimationFrame(f)})(t0)}
+new MutationObserver(function(){var on=s.classList.contains('on');if(on&&!run){run=1;go()}else if(!on&&run){run=0;cancelAnimationFrame(raf);e.textContent='0'}}).observe(s,{attributes:true,attributeFilter:['class']})})();
 </script><script>(function(){var s=document.querySelector('.bt');if(!s)return;var T=[].slice.call(s.querySelectorAll('.bt-t'));
 T.forEach(function(t,i){t.style.transitionDelay=(i*110)+'ms'});
 function count(el){var to=+el.getAttribute('data-to'),t0=null,d=1400;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+' €';if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}

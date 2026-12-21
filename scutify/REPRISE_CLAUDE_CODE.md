@@ -2047,3 +2047,4 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Accueil = 8 écrans plein cadre (section .ov4) + fin. Retirés de l'accueil : bento, coffret à points, « Composez votre coffret », nuit.
 - Chaque écran a son bouton « Découvrir » : coffret, collection, composer (collection#cx-compose), histoire, journal, FAQ.
 - Thème regénéré (conv.py). Pas encore poussé sur Shopify : thème live, modifs en attente non faites par Claude dans le bac à sable.
+- Nouvel écran 4 de l'accueil : « jusqu'à 77 % de moins qu'en studio » sur dix séances (calcul : 10 × 25–35 € = 250–350 € contre 79 € ; 1 − 79/350 = 77 %, 1 − 79/250 = 68 %). Coffret amorti au plus tard à la 4e séance (4 × 25 = 100 > 79). Compteur animé de 0 à 77.

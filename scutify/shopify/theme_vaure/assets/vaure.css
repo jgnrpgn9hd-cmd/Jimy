@@ -719,6 +719,8 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 :root{
 --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
 --txt:#1D3A42;--doux:#4F666B;
@@ -3368,6 +3370,16 @@ html:not(#e):not(#f) body :is(.ov4-6,.ov4-7,.ov4-8) .ov4-p{color:rgba(243,245,24
 html:not(#e):not(#f) body .ov4-6 .ov4-bg img{object-position:50% 35%}
 html:not(#e):not(#f) body .ov4-8{background:radial-gradient(90% 70% at 50% 45%,#174E5C 0%,#0F2E36 70%)}
 @media(max-width:900px){html:not(#e):not(#f) body .ov4-5{padding-top:110px}html:not(#e):not(#f) body .ov4-an{width:100%;height:34vh}}
+html:not(#e):not(#f) body .ov4-pc{color:#F3F5F4;background:radial-gradient(80% 70% at 50% 55%,#174E5C 0%,#0F2E36 72%)}
+html:not(#e):not(#f) body .ov4-pc .ov4-p{color:rgba(243,245,244,.78)!important;max-width:34em}
+html:not(#e):not(#f) body .ov4-ki{font:400 12px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#BFDCDF;margin:0 0 1.2vh!important;opacity:0;transition:opacity .8s .1s}
+html:not(#e):not(#f) body .ov4-pc.on .ov4-ki{opacity:1}
+html:not(#e):not(#f) body .ov4-pct{font-family:'Instrument Serif',serif;font-size:clamp(150px,30vh,330px);line-height:.82;letter-spacing:-.03em;color:#F3F5F4;display:flex;align-items:flex-start;justify-content:center;font-variant-numeric:tabular-nums;transform:scale(calc(.92 + var(--q,0)*.08))}
+html:not(#e):not(#f) body .ov4-pct small{font-size:.42em;line-height:1;margin:.12em 0 0 .06em;color:#BFDCDF;font-style:italic}
+html:not(#e):not(#f) body .ov4-pct span{background:linear-gradient(180deg,#F3F5F4 30%,#BFDCDF);-webkit-background-clip:text;background-clip:text;color:transparent}
+html:not(#e):not(#f) body .ov4-pc h2{margin-top:1vh!important}
+html:not(#e):not(#f) body .ov4-pc sup{font-size:.6em}
+@media (max-width:700px){html:not(#e):not(#f) body .ov4-pct{font-size:clamp(120px,40vw,190px)}}
 html:not(#e):not(#f) body .bt{padding:120px 48px 110px!important;margin:0!important;background:#F3F5F4}
 html:not(#e):not(#f) body .bt h2{font:400 clamp(44px,5vw,84px)/.96 'Instrument Serif',serif!important;color:#0F2E36!important;margin:0 0 56px!important;text-align:left!important;letter-spacing:-.01em}
 html:not(#e):not(#f) body .bt h2 em{font-style:italic;color:#174E5C!important;opacity:.7}

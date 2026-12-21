@@ -2123,6 +2123,11 @@ _ST='''<section class="ov4" aria-label="Pourquoi VAURE">
    <p class="ov4-p">Le matériel d'un cours : 79&nbsp;€. Une fois. Et il est à vous.</p>
    <a class="ov4-b d" href="produit-coffret.html">Découvrir le coffret</a>
    <figure class="ov4-im"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"></figure></div>
+  <div data-t="d" class="ov4-s ov4-pc">
+   <p class="ov4-ki">Sur dix séances, jusqu'à</p>
+   <div class="ov4-pct" aria-label="77 %"><span data-n="77">77</span><small>%</small></div>
+   <h2>de moins <em>qu'en studio.</em></h2>
+   <p class="ov4-p">Dix cours en studio : 250 à 350&nbsp;€. Le coffret : 79&nbsp;€, une fois. Amorti au plus tard à la 4<sup>e</sup>&nbsp;séance.</p></div>
   <div data-t="l" class="ov4-s ov4-4"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-tapis-deroule.webp" alt="Une femme déroule son tapis" loading="lazy"></div>
    <div class="ov4-tx"><h2>Votre cours commence <em>quand vous voulez.</em></h2>
    <p class="ov4-p">Vous déroulez le tapis. Personne ne vous regarde.</p>
@@ -2144,7 +2149,7 @@ _ST='''<section class="ov4" aria-label="Pourquoi VAURE">
    <h2>Une question&nbsp;? <em>On vous répond.</em></h2>
    <p class="ov4-p">Livraison, retours sous 30 jours, place à prévoir, premiers pas.</p>
    <a class="ov4-b" href="faq.html">Découvrir la FAQ</a></div>
-  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ov4-h" aria-hidden="true">Faites défiler</div>
  </div>
 </section>

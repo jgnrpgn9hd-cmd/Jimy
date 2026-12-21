@@ -15,3 +15,7 @@ if(hint)hint.style.opacity=p>.15?0:1}
 addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
 var I=st.querySelector('.ov4-in');function fin(){if(!I||I.classList.contains('out'))return;I.classList.add('out');S[0].classList.add('on')}
 if(I){requestAnimationFrame(function(){I.classList.add('on')});setTimeout(fin,2600);addEventListener('scroll',function(){if(scrollY>20)fin()},{passive:true});I.addEventListener('click',fin)}else requestAnimationFrame(function(){S[0].classList.add('on')})})();
+(function(){var s=document.querySelector('.ov4-pc'),e=s&&s.querySelector('.ov4-pct span');if(!e)return;var N=+e.getAttribute('data-n'),run=0,raf;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.textContent='0';
+function go(){var t0=performance.now();cancelAnimationFrame(raf);(function f(n){var k=Math.min(1,(n-t0)/1600),v=1-Math.pow(1-k,4);e.textContent=Math.round(N*v);if(k<1)raf=requestAnimationFrame(f)})(t0)}
+new MutationObserver(function(){var on=s.classList.contains('on');if(on&&!run){run=1;go()}else if(!on&&run){run=0;cancelAnimationFrame(raf);e.textContent='0'}}).observe(s,{attributes:true,attributeFilter:['class']})})();
