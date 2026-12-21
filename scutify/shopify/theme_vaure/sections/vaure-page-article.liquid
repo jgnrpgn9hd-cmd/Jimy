@@ -24,15 +24,15 @@
 </div></div>
 
 <main>
-<section class="ph1"><div class="w rv"><h1 style="font-size:clamp(40px,5vw,68px);max-width:14em;margin:0 auto">Débuter le Pilates à la maison</h1><p>Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.</p></div></section>
-<div class="w art"><div class="cv rv"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-photo-bande-tapis-vert.webp" alt="Bande élastique, casque et boisson posés sur un tapis au soleil"></div>
+<section class="pgo pgo-a"><div class="pgo-k"><div class="pgo-ph"><img src="https://cdn.shopify.com/s/files/1/1111/4142/1393/files/vaure-photo-bande-tapis-vert.webp" alt="Bande élastique, casque et boisson posés sur un tapis au soleil" fetchpriority="high"></div><div class="pgo-in"><p class="pgo-ki">Le journal, 4 min de lecture</p><h1>Débuter le Pilates <em>à la maison.</em></h1><p class="pgo-p">Pas besoin d'être souple ni sportive. Voici comment commencer, pas à pas, avec la place d'un tapis.</p></div><span class="pgo-cue" aria-hidden="true"></span></div></section>
+<div class="w art">
 <article class="tx2">
 <p>Le Pilates a une réputation : il faudrait être souple, déjà sportive, ou aller en studio. Ce n'est pas vrai. C'est justement une méthode faite pour commencer doucement.</p>
-<h2>1. Choisissez un endroit et une heure</h2><p>La place d'un tapis suffit : un coin du salon, de la chambre. Le plus important, c'est l'heure. Le matin avant le café, à midi, ou le soir avant le dîner : choisissez le moment que vous pouvez tenir tous les jours.</p>
-<h2>2. Commencez court</h2><p>15 minutes suffisent pour commencer. Une séance courte que vous faites vraiment vaut mieux qu'une heure que vous repoussez.</p>
-<h2>3. Apprenez d'abord les bases</h2><p>Respiration, position du bassin, centre du corps : ces trois gestes reviennent dans presque tous les exercices. Prenez le temps de les apprendre, le reste viendra plus facilement.</p>
-<h2>4. Allez lentement</h2><p>En Pilates, on ne cherche pas la vitesse. Un mouvement lent et contrôlé fait davantage travailler qu'un mouvement rapide. Si c'est trop dur, prenez la version plus facile : c'est fait pour ça.</p>
-<h2>5. Cochez vos jours</h2><p>Notez chaque séance faite. Voir les jours cochés s'aligner donne envie de continuer. Vous en ratez une ? Vous reprenez le lendemain, sans culpabiliser.</p>
+<h2>Choisissez un endroit et une heure</h2><p>La place d'un tapis suffit : un coin du salon, de la chambre. Le plus important, c'est l'heure. Le matin avant le café, à midi, ou le soir avant le dîner : choisissez le moment que vous pouvez tenir tous les jours.</p>
+<h2>Commencez court</h2><p>15 minutes suffisent pour commencer. Une séance courte que vous faites vraiment vaut mieux qu'une heure que vous repoussez.</p>
+<h2>Apprenez d'abord les bases</h2><p>Respiration, position du bassin, centre du corps : ces trois gestes reviennent dans presque tous les exercices. Prenez le temps de les apprendre, le reste viendra plus facilement.</p>
+<h2>Allez lentement</h2><p>En Pilates, on ne cherche pas la vitesse. Un mouvement lent et contrôlé fait davantage travailler qu'un mouvement rapide. Si c'est trop dur, prenez la version plus facile : c'est fait pour ça.</p>
+<h2>Cochez vos jours</h2><p>Notez chaque séance faite. Voir les jours cochés s'aligner donne envie de continuer. Vous en ratez une ? Vous reprenez le lendemain, sans culpabiliser.</p>
 <p><em>En cas de grossesse, de douleur ou de problème de dos, demandez l'avis d'un professionnel de santé avant de commencer.</em></p>
 <div class="enc"><div><b>La collection VAURE</b><p style="margin:4px 0 0;color:var(--doux);font-size:15px">Tous les accessoires, vendus à l'unité.</p></div><a class="btn" href="/collections/all">Voir</a></div>
 </article></div>
@@ -159,6 +159,26 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');
  var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash)||u.href===location.href)return;
  e.preventDefault();document.documentElement.classList.add('vt-out');setTimeout(function(){location.href=u.href},300)});
 addEventListener('pageshow',function(){document.documentElement.classList.remove('vt-out')})})();
+</script><script>(function(){
+var o=document.querySelector('.pgo');
+if(o){var h=o.querySelector('h1'),i=0;(function w(el){[].slice.call(el.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/([ \t\n]+)/).forEach(function(p){if(!p)return;if(/^[ \t\n]+$/.test(p))f.appendChild(document.createTextNode(p));else{var s=document.createElement('span');s.className='pgo-w';s.style.transitionDelay=(i++*80)+'ms';s.textContent=p;f.appendChild(s)}});el.replaceChild(f,c)}else if(c.nodeType===1)w(c)})})(h);
+requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('on')})});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var u=function(){var r=o.getBoundingClientRect(),d=o.offsetHeight-innerHeight;var k=d>0?Math.min(1,Math.max(0,-r.top/d)):0;o.style.setProperty('--k',k.toFixed(3))};addEventListener('scroll',u,{passive:true});u()}}
+var hs=document.querySelector('.hs');
+if(hs){var I=[].slice.call(hs.querySelectorAll('.hs-ph img')),C=[].slice.call(hs.querySelectorAll('.hs-c'));var set=function(n){C.forEach(function(c,j){c.classList.toggle('on',j===n)});I.forEach(function(m,j){m.classList.toggle('on',j===n)})};set(0);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(C.indexOf(e.target))})},{rootMargin:'-45% 0px -45% 0px'});C.forEach(function(c){io.observe(c)})}
+var fn=document.querySelector('.fqn');
+if(fn){var G=[].slice.call(document.querySelectorAll('.fq h2')).map(function(h){return [h,h.nextElementSibling]});
+fn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(fn.children,function(x){x.classList.toggle('on',x===b)});var v=b.getAttribute('data-g');
+G.forEach(function(g,j){var s=v==='*'||+v===j;g[0].classList.toggle('is-h',!s);g[1].classList.toggle('is-h',!s)});var t=fn.getBoundingClientRect().top+scrollY-80;if(scrollY>t)scrollTo({top:t,behavior:'smooth'})})}
+var cm=document.querySelector('.cmp');
+if(cm){var T=cm.querySelector('.cmp-t'),P=cm.querySelector('.cmp-p'),N=cm.querySelector('.cmp-x'),B=cm.querySelector('.cmp-b i'),F=cm.querySelector('.cmp-f');
+var up=function(){var m=T.scrollWidth-T.clientWidth;var r=T.clientWidth/T.scrollWidth;B.style.width=(r*100)+'%';B.style.transform='translateX('+(m>0?T.scrollLeft/m*(1/r-1)*100:0)+'%)';P.disabled=T.scrollLeft<4;N.disabled=T.scrollLeft>m-4};
+T.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);
+var st=function(d){var c=T.querySelector('.cmp-c:not([hidden])');T.scrollBy({left:d*((c?c.offsetWidth:260)+16)*2,behavior:'smooth'})};P.onclick=function(){st(-1)};N.onclick=function(){st(1)};
+F.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(F.children,function(x){x.classList.toggle('on',x===b)});var v=b.getAttribute('data-c');[].forEach.call(T.children,function(c){c.hidden=!(v==='*'||c.getAttribute('data-c')===v)});T.scrollLeft=0;up()});up()}
+})();
+(function(){var m=document.querySelector('main.e404');if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;m.addEventListener('mousemove',function(e){m.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));m.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))})})();
 </script>
 {% schema %}
 {"name":"Page VAURE article","tag":"div","class":"vaure-sec"}

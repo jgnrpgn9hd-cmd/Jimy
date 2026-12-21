@@ -2056,3 +2056,9 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - FAQ : filtres par thème, accordéons en serif. Prix corrigés : tapis épais 69 €, rouleau 39 €, coffret 79 €, kit marron 229 € (l'ancien « tapis 89 € » était le tapis 5 mm retiré).
 - Contact : formulaire à lignes fines.
 - Collection, « Comparer les accessoires » : tableau remplacé par un glisseur de cartes (photo, une phrase, prix), avec filtres et flèches.
+
+## Toutes les autres pages (bloc ag.23 de gen.py, pg.css)
+- Ouverture plein écran aussi sur : article (photo plein cadre qui recule au défilement), livraison (point qui suit une ligne pointillée), retours (grand « 30 » en filigrane), compte (nuit), CGV, mentions, données, sources, recherche (clair).
+- Textes service et légaux : titre à gauche, texte à droite, filets fins. Encart « Une autre question ? » en bleu nuit.
+- Article : chapô en serif, numéros retirés des intertitres.
+- Panier vide : « Rien pour l'instant. » + rappel du coffret à 79 €. 404 plein écran avec grand « 404 » qui suit la souris.

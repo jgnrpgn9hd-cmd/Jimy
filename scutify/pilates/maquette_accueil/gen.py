@@ -2343,6 +2343,41 @@ if 'class="cmp"' not in _t and 'class="tab rv"' in _t:
     _t=_t.replace('<p>À quoi sert chacun, et pour qui il est fait.</p>','<p>À quoi sert chacun, en une phrase.</p>',1)
     _P22['collection']=_t
 for _pg,_t in _P22.items(): (_d15/(_pg+'.html')).write_text(_t)
+# --- ag.23 : ouvertures pour toutes les autres pages ---
+_O23={'article':('pgo-a','Le journal, 4 min de lecture','Débuter le Pilates <em>à la maison.</em>',None),
+ 'livraison':('pgo-s pgo-v','Service client','Livraison <em>suivie.</em>','<span class="pgo-l" aria-hidden="true"><i></i></span>'),
+ 'retours':('pgo-s pgo-v','Service client','30 jours pour <em>changer d\'avis.</em>','<span class="pgo-n" aria-hidden="true">30</span>'),
+ 'cgv':('pgo-s pgo-x','Informations','Conditions <em>de vente.</em>',''),
+ 'mentions':('pgo-s pgo-x','Informations','Mentions <em>légales.</em>',''),
+ 'confidentialite':('pgo-s pgo-x','Informations','Vos <em>données.</em>',''),
+ 'sources':('pgo-s pgo-x','Informations','Nos <em>sources.</em>',''),
+ 'recherche':('pgo-s pgo-x','Recherche','Que cherchez-<em>vous&nbsp;?</em>',''),
+ 'compte':('pgo-s pgo-v','Votre compte','Vos commandes, <em>en un coup d\'œil.</em>','')}
+for _pg,(_c,_ki,_h,_ex) in _O23.items():
+    _f=_d15/(_pg+'.html')
+    if not _f.exists(): continue
+    _t=_f.read_text()
+    if 'class="pgo' in _t or '<section class="ph1"' not in _t: continue
+    _i=_t.index('<section class="ph1"'); _j=_t.index('</section>',_i)+10
+    _pm=_re18.search(r'<p>(.*?)</p>',_t[_i:_j]); _p=_pm.group(1) if _pm else ''
+    if _pg=='article':
+        _cv=_re18.search(r'<div class="cv rv"><img src="([^"]+)" alt="([^"]*)"></div>',_t)
+        _ex='<div class="pgo-ph"><img src="%s" alt="%s" fetchpriority="high"></div>'%(_cv.group(1),_cv.group(2))
+        _t=_t.replace(_cv.group(0),'',1)
+        _t=_re18.sub(r'<h2>\d+\.\s*',r'<h2>',_t)
+    _new=(f'<section class="pgo {_c}"><div class="pgo-k">{_ex}<div class="pgo-in"><p class="pgo-ki">{_ki}</p><h1>{_h}</h1>'
+          +(f'<p class="pgo-p">{_p}</p>' if _p else '')+'</div><span class="pgo-cue" aria-hidden="true"></span></div></section>')
+    _t=_t[:_i]+_new+_t[_j:]
+    _f.write_text(_t)
+# panier et 404
+_f=_d15/'panier.html'; _t=_f.read_text()
+_t=_t.replace('<section class="ph1" style="text-align:left;padding-bottom:40px"><h1>Votre panier</h1></section>','<section class="ph1 pn1"><h1>Votre <em>panier.</em></h1></section>',1)
+_t=_t.replace('<div class="pvide" data-vide><p>Votre panier est vide pour le moment.</p>','<div class="pvide" data-vide><p class="pv1">Rien pour l\'instant.</p><p>Commencez par une pièce, ou par le coffret à 79&nbsp;€.</p>',1)
+_f.write_text(_t)
+_f=_d15/'404.html'; _t=_f.read_text()
+_t=_t.replace('<span class="n">404</span><h1>Cette page n\'existe pas</h1>','<span class="n" aria-hidden="true">404</span><h1>Cette page <em>n\'existe pas.</em></h1>',1)
+_f.write_text(_t)
+print('autres pages ok')
 # même CSS et JS partout où vaure-col.css est partagé
 for _pg in ['collection','histoire','journal','article','faq','contact','404','cgv','commande','compte','confidentialite','livraison','mentions','panier','recherche','retours','sources']:
     _f=_d15/(_pg+'.html')
@@ -2350,7 +2385,7 @@ for _pg in ['collection','histoire','journal','article','faq','contact','404','c
     _t=_f.read_text()
     if 'id="pg-css"' in _t: continue
     _t=_t.replace('</head>','<style id="pg-css">'+(_d15/'pg.css').read_text()+'</style></head>',1)
-    if _pg in ('collection','histoire','journal','faq','contact'):
+    if True:
         _t=_t.replace('</body>','<script>'+(_d15/'pg.js').read_text()+'</script></body>',1)
     _f.write_text(_t)
 print('pages cinéma ok')
