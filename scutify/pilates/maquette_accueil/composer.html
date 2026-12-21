@@ -2228,6 +2228,14 @@ html:not(#e):not(#f) body .nx-r a:hover{background:#0F2E36;color:#F3F5F4!importa
 html:not(#e):not(#f) body :is(.dr-b,.nx-b){border-radius:99px!important}
 @media (max-width:860px){html:not(#e):not(#f) body .dr{position:relative;top:auto;transform:none;filter:none}}
 html:not(#e):not(#f) body .cpz.solo #cpz-t,html:not(#e):not(#f) body .cpz.solo #cpz-t+p{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html:not(#e):not(#f) body .cx-g .pv .im img[src*="bracelets-poignets"],html:not(#e):not(#f) body .cmp-c .ci img[src*="bracelets-poignets"]{width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important;mix-blend-mode:normal!important;scale:1}
+html:not(#e):not(#f) body .cx-g .pv .im img[src*="vaure-piece-brique-detouree"]{scale:0.82;translate:-0.0% -0.1%}
+html:not(#e):not(#f) body .cx-g .pv .im img[src*="vaure-tapis-ballon"]{scale:0.81;translate:-0.3% -0.3%}
+html:not(#e):not(#f) body .cx-g .pv .im img[src*="vaure-detoure-poids-1kg-beige"]{scale:0.80;translate:-0.0% -0.0%}
+html:not(#e):not(#f) body .cx-g .pv .im img[src*="vaure-detoure-poids-1kg-grisvert"]{scale:0.80;translate:-0.0% -0.0%}
+html:not(#e):not(#f) body .cx-g .pv .im img[src*="vaure-detoure-poids-1kg-noir"]{scale:0.80;translate:-0.0% -0.0%}
+html:not(#e):not(#f) body .cx-g .pv .im img[src*="bracelets-poignets"]{position:absolute!important;inset:0!important;max-width:none!important;max-height:none!important}
+html:not(#e):not(#f) body .cx-g .pv .im img[src*="bracelets-poignets"],html:not(#e):not(#f) body .cmp-c .ci img[src*="bracelets-poignets"]{padding:0!important}
 </style></head>
 <body>
 <header class="hd so"><div class="w">
@@ -2415,8 +2423,8 @@ var P=[{h:'anneau',n:"L'anneau",d:'5 lb',p:99,col:1,k:function(c){return 'anneau
 {h:'rouleau',n:'Le rouleau',d:'Noir',p:39,k:function(){return 'rouleau-Noir'},i:function(){return 'vaure-piece-rouleau-noir.webp'}},
 {h:'cercle',n:'Le cercle',d:'38 cm',p:39,k:function(){return 'cercle-'},i:function(){return 'vaure-photo-piece-cercle.webp'}},
 {h:'bandes',n:'Les 3 bandes',d:'Trois résistances',p:32,k:function(){return 'bandes-'},i:function(){return 'vaure-photo-piece-bandes.webp'}},
-{h:'brique',n:'La brique',d:'22,8 × 15,2 cm',p:29,k:function(){return 'brique-'},i:function(){return 'vaure-photo-piece-brique.webp'}},
-{h:'ballon',n:'Le petit ballon',d:'25 cm',p:25,k:function(){return 'ballon-'},i:function(){return 'vaure-photo-piece-ballon.webp'}}];
+{h:'brique',n:'La brique',d:'22,8 × 15,2 cm',p:29,k:function(){return 'brique-'},i:function(){return 'vaure-piece-brique-detouree.webp'}},
+{h:'ballon',n:'Le petit ballon',d:'25 cm',p:25,k:function(){return 'ballon-'},i:function(){return 'vaure-tapis-ballon.webp'}}];
 var CN={beige:'Beige',grisvert:'Gris-vert',noir:'Noir'},col='beige',sel={};
 var ls=R.querySelector('.cpz-ls'),tray=R.querySelector('.cpz-tray'),tot=R.querySelector('.cpz-t'),nb=R.querySelector('.cpz-n'),go=R.querySelector('.cpz-go');
 P.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='cpz-p';b.setAttribute('aria-pressed','false');b.dataset.h=x.h;

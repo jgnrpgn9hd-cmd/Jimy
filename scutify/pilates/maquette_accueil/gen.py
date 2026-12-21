@@ -2451,3 +2451,16 @@ for _f in _d15.glob('*.html'):
     for _k in ['charges','sol','essentiels','coffrets']: _x=_x.replace(f'collection.html#cx-{_k}',f'{_k}.html')
     if _x!=_o: _f.write_text(_x)
 print('collection en pages ok')
+
+# --- ag.25 : la plus belle photo de chaque produit ---
+_SW={'vaure-photo-piece-brique.webp':'vaure-piece-brique-detouree.webp','vaure-photo-piece-ballon.webp':'vaure-tapis-ballon.webp'}
+for _c in ['beige','grisvert','noir']: _SW[f'vaure-piece-poids-1kg-{_c}.webp']=f'vaure-detoure-poids-1kg-{_c}.webp'
+for _f in _d15.glob('*.html'):
+    _x=_f.read_text(); _o=_x
+    for _a,_b in _SW.items(): _x=_x.replace(_a,_b)
+    # bracelets : la photo portée aux poignets dans les cartes, le comparatif et la page d'entrée
+    _x=_x.replace('<div class="im"><img src="../shopify/assets/vaure-piece-bracelets-blanc.webp" alt="Les bracelets lestés"','<div class="im"><img src="../shopify/assets/vaure-photo-bracelets-poignets.webp" alt="Les bracelets lestés"')
+    _x=_x.replace('<a class="cmp-c" data-c="c" href="produit-bracelets.html"><div class="ci"><img src="../shopify/assets/vaure-piece-bracelets-blanc.webp"','<a class="cmp-c" data-c="c" href="produit-bracelets.html"><div class="ci"><img src="../shopify/assets/vaure-photo-bracelets-poignets.webp"')
+    _x=_x.replace('<img src="../shopify/assets/vaure-piece-bracelets-thelait.webp" alt="" loading="lazy"></div></a>','<img src="../shopify/assets/vaure-piece-anneau-5lb-noir.webp" alt="" loading="lazy"></div></a>')
+    if _x!=_o: _f.write_text(_x)
+print('belles photos ok')

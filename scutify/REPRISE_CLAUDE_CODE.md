@@ -2072,3 +2072,7 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Nouvelles pages : charges, sol, essentiels, coffrets, composer, comparer. Chacune : ouverture, son contenu, puis « Et ensuite » vers la suivante (charges → sol → essentiels → coffrets → composer → comparer → collection).
 - Liens mis à jour partout (collection.html#guide → comparer.html, #cx-compose → composer.html).
 - conv.py : ces 6 pages deviennent des pages Shopify /pages/<nom> (gabarits page.<nom>.json) ; il faudra créer ces 6 pages dans l'admin Shopify avec le bon gabarit.
+
+## Les plus belles photos de chaque produit (bloc ag.25 de gen.py)
+- Brique : vaure-piece-brique-detouree (sans frange). Ballon : vaure-tapis-ballon (bas non coupé). Poids : vaure-detoure-poids-1kg-* (plus nets). Bracelets : photo portée aux poignets dans les cartes et le comparatif.
+- Rouleau : le noir (le mieux détouré) recoloré en bleu et en taupe ; remplace vaure-piece-rouleau-bleu/marron.webp (anciens fichiers gardés hors dépôt). Sur Shopify, ces deux fichiers seront à remplacer.
