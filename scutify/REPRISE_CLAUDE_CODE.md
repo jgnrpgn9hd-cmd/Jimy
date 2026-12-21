@@ -2096,3 +2096,4 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Prix changés dans gen.py, cp.js, accueil.base.htm, FAQ, ouvertures de pages ; phrase « prix de X séances » recalculée (kit : douze séances).
 - Thème « VAURE prix » (214316941649) publié avec les nouveaux prix.
 - Rouleau : coût 21,26 € (devis n° 9) → 42 €. Tapis épais : coût 36,23 € (devis n° 8) → 57 € (6 et 8 mm). Coûts enregistrés dans Shopify. Coffret (79 €) et kit marron (229 €) : aucun devis dans le projet, prix inchangés.
+- Thème « VAURE nouveau site » (214315467089) republié avec tous les prix.
