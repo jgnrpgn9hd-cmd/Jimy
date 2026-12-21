@@ -71,6 +71,97 @@ pub('p8_tapis', 'vaure-photo-tapis-roule-brun.webp', "Il vous faut<br><em>183 ×
 pub('p9_sol_1', 'vaure-photo-tapis-deroule.webp', "8 mm<br><em>sous vos genoux.</em>", "Le tapis épais, en 6 ou 8 mm. Et le rouleau pour le dos.", serie='Le sol', n=1, taille=200, pos='50% 40%')
 prod('p9_sol_2', 'vaure-opaque-tapisepais-brume.webp', '8 mm.', "Le tapis <em>épais</em>", "183 × 61 cm, en 6 ou 8 mm. Quatre coloris.", 'Dès 57 €', fond='#0F2E36', ow=860, oh=780, ox=140, oy=330, rot=-8, taille_mot=470, mot_y=180, serie='Le sol', sombre=True)
 pub('p9_sol_3', 'vaure-photo-rouleau-dos.webp', "Le <em>rouleau</em>", "30 × 10 cm, en mousse. Sous le dos, les mollets ou les mains.", serie='Le sol', n=3, pill='42 €', taille=170, pos='50% 60%')
+
+# 10. La brique (carrousel)
+pub('p10_brique_1', 'vaure-photo-dos-etire.webp', "Pas souple&nbsp;?<br><em>Tant mieux.</em>", "Commencez avec une brique sous les mains ou le bassin.", serie='La brique', n=1, taille=170, pos='50% 30%')
+prod('p10_brique_2', 'vaure-opaque-brique.webp', 'Appui.', "La <em>brique</em>", "22,8 × 15,2 × 7,2 cm, 180 g. Trois hauteurs selon le côté posé.", '35 €', fond='#174E5C', ow=700, oh=530, ox=190, oy=470, rot=-10, taille_mot=400, mot_y=190, serie='La brique', sombre=True)
+# 11. Les bandes (carrousel)
+pub('p11_bandes_1', 'vaure-photo-squat-bande.webp', "Commencez<br><em>par la légère.</em>", "Trois bandes en tissu, trois résistances. Vous changez de bande, pas d'exercice.", serie='Les bandes', n=1, taille=160, pos='50% 40%')
+prod('p11_bandes_2', 'vaure-opaque-bandes.webp', 'Trois.', "Les 3 <em>bandes</em>", "Légère, moyenne, forte. Autour des cuisses, des chevilles ou des poignets.", '38 €', fond='#E3EAEB', ow=900, oh=500, ox=90, oy=420, rot=-6, taille_mot=470, mot_y=190, serie='Les bandes')
+# 12. Le coffret à offrir
+pub('p12_offrir_1', 'vaure-photo-tapis-fauteuil.webp', "Le cadeau<br><em>qui sert dès le premier soir.</em>", "Le coffret VAURE, prêt à offrir. 49 €.", serie='À offrir', n=1, taille=130)
+pub('p12_offrir_2', 'vaure-piece-coffret-cafe.webp', "Dans <em>la boîte.</em>", "L'anneau, le petit ballon, les 3 bandes, une sangle, des chaussettes et 5 fiches de postures.", serie='À offrir', n=2, pos='50% 100%;object-fit:contain;background:#DAE3E7;padding-top:380px', haut=220, pill='49 €', voile='clair', taille=150)
+
+# ================= REELS (1080 × 1920, muets) =================
+V = (1080, 1920)
+VCSS = """
+.sc{position:absolute;inset:0;overflow:hidden}
+.sc .ph{animation:push 6s linear both}
+.T{position:absolute;left:80px;right:80px;color:#F3F5F4;font-family:'Instrument Serif',serif;line-height:.94;letter-spacing:-.015em}
+.T em{font-style:italic}
+.S{position:absolute;left:84px;right:84px;color:#DCE6E7;font-size:46px;font-weight:300;line-height:1.3}
+.mot{position:absolute;left:0;right:0;text-align:center;font-family:'Instrument Serif',serif;font-style:italic;line-height:.8;letter-spacing:-.03em;white-space:nowrap}
+@keyframes vole{from{opacity:0;transform:translateY(260px) scale(.86) rotate(var(--r0))}to{opacity:1;transform:rotate(var(--r))}}
+"""
+def vpage(nom, corps, dur):
+    css = g.CSS.replace('WPX', '1080px').replace('HPX', '1920px') + EXTRA + VCSS
+    js = "window.T=function(t){document.querySelectorAll('[data-n]').forEach(function(e){var a=Math.min(1,Math.max(0,(t-e.dataset.t)/1.3));a=1-Math.pow(1-a,3);e.textContent=Math.round(e.dataset.n*a)})};T(0)"
+    open(os.path.join(D, 'html', nom + '.html'), 'w').write(f"<!doctype html><html lang='fr'><head><meta charset='utf-8'><style>{css}</style></head><body><div class='c'>{corps}</div><script>{js}</script></body></html>")
+    L.append((nom, 1080, 1920, dur))
+def logo_v(col='#F3F5F4', e='#BFDCDF', top=260):
+    return f"<div style='color:{col}'>" + LOGO.replace('ECOL', e).replace('top:80px', f'top:{top}px') + "</div>"
+def scene(t0, photo, inner, pos='50% 50%', fond=''):
+    ph = f"<img class='ph' src='{A}{photo}' style='object-position:{pos};animation-delay:{t0}s' alt=''><div class='fonce'></div>" if photo else ''
+    return f"<div class='sc a' style='animation:fade .35s {t0}s both;{fond}'>{ph}{inner}</div>"
+def titre(t0, html, top, size, col='#F3F5F4'):
+    return f"<div class='T a' style='top:{top}px;font-size:{size}px;color:{col};animation:rev 1.1s {t0}s both'>{html}</div>"
+def sous(t0, txt, top, col='#DCE6E7'):
+    return f"<p class='S a' style='top:{top}px;color:{col};animation:up .8s {t0}s both'>{txt}</p>"
+def depth(t0, f, mot, ow, oh, ox, oy, rot, fond, ink, taille, mot_y):
+    return (f"<div class='sc a' style='background:{fond};animation:fade .3s {t0}s both'>"
+            f"<div class='mot a' style='top:{mot_y}px;font-size:{taille}px;color:{ink};animation:rev 1s {t0+.1}s both'>{mot}</div>"
+            f"<img class='a' src='{A}{f}' style='position:absolute;left:{ox}px;top:{oy}px;width:{ow}px;height:{oh}px;object-fit:contain;--r0:{rot-10}deg;--r:{rot}deg;filter:drop-shadow(0 50px 40px rgba(15,46,54,.4));animation:vole 1s {t0+.5}s both' alt=''>")
+fin = lambda t0: scene(t0, None, logo_v(top=820).replace('width:230px', 'width:520px').replace('left:80px', 'left:280px') + sous(t0+.4, 'studio-vaure.com', 960).replace("class='S a' style='", "class='S a' style='text-align:center;"), fond='background:#0F2E36')
+
+# Reel 1 : Vous payez encore à chaque cours ?
+r = scene(0, 'vaure-photo-studio-coach.webp', logo_v() + titre(.3, "Vous payez<br>encore <em>à chaque<br>cours&nbsp;?</em>", 820, 190), pos='50% 30%')
+r += scene(3.6, 'vaure-photo-studio-reformers.webp', logo_v() + f"<div class='T' style='top:700px;font-size:380px'><span data-n='35' data-t='3.8'>0</span>&nbsp;€.</div>" + titre(5.0, "<em>Pour un seul cours.</em>", 1130, 130) + sous(5.6, 'En studio, une séance coûte 25 à 35 €.', 1300))
+r += f"<div class='sc a clair' style='animation:fade .35s 8s both'><img class='ph' src='{A}vaure-piece-coffret-cafe.webp' style='object-fit:contain;object-position:50% 100%;background:#DAE3E7;padding-top:620px' alt=''>{logo_v('#0F2E36','#174E5C')}{titre(8.3, 'Le coffret.<br><em>49 €, une fois.</em>', 400, 150, '#0F2E36')}{sous(9.2, 'Il reste chez vous.', 720, '#174E5C')}</div>"
+r += fin(11.6)
+vpage('reel1_cours', r, 13.5)
+
+# Reel 2 : Le Pilates, en plus lourd.
+r = scene(0, 'vaure-photo-dos-etire.webp', logo_v() + titre(.3, "Le Pilates,<br>en <em>plus lourd.</em>", 900, 200), pos='50% 30%')
+for i, (f, mot, ow, oh, ox, oy, rot, fond, ink, tm, my, nom, px) in enumerate([
+    ('vaure-opaque-anneau-5lb-grisvert.webp', 'Serrez.', 560, 560, 260, 800, -12, '#174E5C', '#F3F5F4', 420, 430, "L'anneau", 'Dès 73 €'),
+    ('vaure-detoure-poids-1kg-beige.webp', '1 kg.', 780, 480, 150, 860, -14, '#E3EAEB', '#0F2E36', 520, 380, 'Les poids', 'Dès 48 €'),
+    ('vaure-opaque-barre-15kg-grisvert.webp', 'Ondulée.', 1240, 300, -80, 960, -14, '#0F2E36', '#F3F5F4', 330, 600, 'La barre', 'Dès 124 €')]):
+    t0 = 3.2 + i * 2.6
+    r += depth(t0, f, mot, ow, oh, ox, oy, rot, fond, ink, tm, my) + f"<div style='color:{ink}'>{LOGO.replace('ECOL', '#BFDCDF' if ink != '#0F2E36' else '#174E5C').replace('top:80px','top:260px')}</div>" + titre(t0+1, nom, 1380, 130, ink) + sous(t0+1.3, px, 1540, ink) + "</div>"
+r += fin(11.2)
+vpage('reel2_lourd', r, 13)
+
+# Reel 3 : Trois gestes. Ce soir.
+r = scene(0, 'vaure-photo-cercle-mains.webp', logo_v() + titre(.3, "Trois gestes.<br><em>Ce soir.</em>", 980, 200))
+for i, (t1, t2, d, nb) in enumerate(g.EX):
+    photo, pos = [('vaure-photo-repos-sol.webp', '50% 50%'), ('vaure-photo-pont-salon.webp', '30% 60%'), ('vaure-photo-contrejour-genou.webp', '40% 40%')][i]
+    t0 = 3.2 + i * 3.4
+    r += scene(t0, photo, logo_v() + f"<p class='S a' style='top:820px;color:#BFDCDF;animation:up .6s {t0+.2}s both'>{['Un','Deux','Trois'][i]}</p>" + titre(t0+.4, f"{t1}<br><em>{t2}</em>", 900, 150) + sous(t0+1, f"{d} {nb}.", 1230), pos=pos)
+r += fin(13.4)
+vpage('reel3_gestes', r, 15.5)
+
+# ================= STORIES (1080 × 1920) =================
+def story(nom, photo, titre_h, sous_t='', pos='50% 50%', top=760, taille=170, fond_css='', clair=False, extra='', stop=None):
+    css = g.CSS.replace('WPX', '1080px').replace('HPX', '1920px') + EXTRA + VCSS
+    col = '#0F2E36' if clair else '#F3F5F4'
+    ph = f"<img class='ph' src='{A}{photo}' style='object-position:{pos};{fond_css}' alt=''>" + ("" if clair else "<div class='fonce2'></div><div class='fonce'></div>") if photo else ''
+    corps = f"<div class='c' style='background:#0F2E36'>{ph}<div style='color:{col}'>{LOGO.replace('ECOL', '#174E5C' if clair else '#BFDCDF').replace('top:80px','top:260px')}</div>{extra}<div class='T' style='top:{top}px;font-size:{taille}px;color:{col}'>{titre_h}</div>" + (f"<p class='S' style='top:{stop or (top + taille*2 + 40)}px;color:{'#174E5C' if clair else '#DCE6E7'}'>{sous_t}</p>" if sous_t else '') + "</div>"
+    open(os.path.join(D, 'html', nom + '.html'), 'w').write(f"<!doctype html><html lang='fr'><head><meta charset='utf-8'><style>{css}</style></head><body>{corps}</body></html>")
+    L.append((nom, 1080, 1920, 0))
+story('s1_coffret', 'vaure-piece-coffret-cafe.webp', "Le coffret.<br><em>49 €, une fois.</em>", "Lien juste en dessous.", fond_css='object-fit:contain;object-position:50% 100%;background:#DAE3E7;padding-top:760px', top=400, taille=150, clair=True)
+story('s2_quiz', 'vaure-photo-studio-reformers.webp', "Un cours de Pilates<br>en studio coûte<br><em>combien&nbsp;?</em>", top=560, taille=140)
+story('s3_reponse', 'vaure-photo-studio-coach.webp', "25 à <em>35 €.</em>", "À chaque cours. Le coffret VAURE : 49 €, une seule fois.", pos='50% 30%', top=900, taille=220)
+story('s4_sondage', 'vaure-photo-salon-soir.webp', "Votre séance :<br><em>le matin ou le soir&nbsp;?</em>", top=520, taille=140)
+story('s5_tapis', None, "", extra=f"<div style='position:absolute;inset:0;background:#0F2E36'></div><div class='mot' style='top:540px;font-size:430px;color:#F3F5F4'>8 mm.</div><img src='{A}vaure-opaque-tapisepais-brume.webp' style='position:absolute;left:120px;top:700px;width:860px;height:780px;object-fit:contain;transform:rotate(-8deg);filter:drop-shadow(0 50px 40px rgba(0,0,0,.4))' alt=''><div class='T' style='top:1520px;font-size:120px'>Le tapis <em>épais</em></div><p class='S' style='top:1650px'>6 ou 8 mm. Dès 57 €.</p>")
+story('s6_offrir', 'vaure-photo-tapis-fauteuil.webp', "Le cadeau<br><em>qui sert dès le<br>premier soir.</em>", "Le coffret VAURE, 49 €.", top=780, taille=130, stop=1220)
+
+# ================= STORIES À LA UNE =================
+for mot in ['Coffret', 'Charges', 'Sol', 'Gestes', 'Questions']:
+    open(os.path.join(D, 'html', 'une_' + mot.lower() + '.html'), 'w').write(
+        "<!doctype html><html><head><meta charset='utf-8'><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');html,body{margin:0;width:1080px;height:1920px;background:#0F2E36}"
+        f"div{{position:absolute;left:0;right:0;top:820px;text-align:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:{230 if len(mot) < 8 else 200}px;line-height:1;color:#F3F5F4}}</style></head><body><div>{mot}</div></body></html>")
+    L.append(('une_' + mot.lower(), 1080, 1920, 0))
+
 # photo de profil : le logo sur la nuit
 open(os.path.join(D,'html','profil.html'),'w').write("<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;width:1080px;height:1080px;background:#0F2E36;color:#F3F5F4}</style></head><body>"+LOGO.replace('ECOL','#BFDCDF').replace('position:absolute;left:80px;top:80px;width:230px','position:absolute;left:190px;top:448px;width:700px')+"</body></html>")
 L.append(('profil',1080,1080,0))

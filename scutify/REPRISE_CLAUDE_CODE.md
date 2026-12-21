@@ -2110,3 +2110,12 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - 9 publications (21 images), 3 reels muets, 6 stories + 1 animée, 5 couvertures « à la une », photo de profil. Chiffres : 25–35 € la séance (étude de marché), 2 600 à 3 640 €/an (2 × 52 × 25 ou 35), coffret 49 €, cercle 43 €.
 - Nouveau détourage : shopify/assets/vaure-detoure-coffret-cafe.webp (rembg). Licence à confirmer : photos salon-soir et cercle-mains.
 - Instagram, nouvelle DA (choix de Jairo) : photos du soir plein cadre + grand titre Instrument Serif (`instagram/gen_pubs.py`, rendu `rendu_pubs.js`, fichiers p1…p9). Logo VAURE complet en haut à gauche (les trois traits seuls ne se comprenaient pas), studio-vaure.com en bas. Fiches produit « waouh » : pièce géante devant un mot géant (Serrez., 1 kg., Ondulée., 8 mm.) ; détourages opaques ajoutés (shopify/assets/vaure-opaque-*.webp). Accroches de couverture réécrites (Vous payez encore à chaque cours ?, 35 €. Pour un seul cours., 3 640 € par an., Il vous faut 183 × 61 cm., etc.). Guide mis à jour (version 2). Reels et stories encore dans l'ancienne DA.
+
+## Instagram : pack « à poster » (charte + 12 publications + 3 reels + 6 stories)
+- Direction artistique : photo plein cadre du soir + grand titre Instrument Serif ; pièces seules en très grand devant un mot géant (anneau, poids, barre, tapis, brique, bandes).
+- `gen_pubs.py` (rendu par `node rendu_pubs.js`) : p1 à p12, reel1_cours, reel2_lourd (produits replacés pour ne plus cacher « Serrez. » et « 1 kg. »), reel3_gestes, stories s1 à s6, couvertures à la une, profil.
+- Couvertures des reels = image d'accroche (t = 2,6 s).
+- `a_poster.py` : écrit LEGENDES.md (charte + légendes), legendes.json (guide), le dossier `a_poster/` (un dossier par publication dans l'ordre, légende.txt, stories + stickers, à la une, profil + bio) et `VAURE_instagram_a_poster.zip`.
+- guide.html (artefact, version 3) : 12 publications, reels, stories, légendes.
+- Nouveaux détourés opaques (rembg) : brique, bandes, cercle, ballon.
+- À vérifier avant de poster : licence des photos d'ambiance. Vidéos muettes (son à ajouter dans Instagram). Rien n'a été publié sur Instagram.

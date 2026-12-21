@@ -1,0 +1,6 @@
+1_coffret.jpg : Sticker lien : studio-vaure.com (page du coffret).
+2_quiz.jpg : Sticker quiz : « 10 à 15 € », « 25 à 35 € » (bonne réponse), « 50 € et plus ».
+3_reponse.jpg : À poster juste après le quiz. Sticker lien : studio-vaure.com.
+4_sondage.jpg : Sticker sondage : « Le matin » / « Le soir ».
+5_tapis.jpg : Sticker lien : la page du tapis épais.
+6_offrir.jpg : Sticker lien : la page du coffret.
