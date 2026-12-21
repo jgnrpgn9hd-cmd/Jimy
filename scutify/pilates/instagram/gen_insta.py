@@ -15,11 +15,18 @@ html,body{width:WPX;height:HPX;overflow:hidden;background:var(--nuit)}
 .jour{background:var(--ciel);color:var(--nuit)}
 .s{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.015em;line-height:.96}
 .s em{font-style:italic}
-.l{font-size:30px;font-weight:400;opacity:.72}
-.p{font-size:34px;font-weight:300;line-height:1.38}
+.l{font-size:36px;font-weight:400;opacity:.82}
+.p{font-size:42px;font-weight:300;line-height:1.32}
 .nuit .p{color:#C6D6D9}
 .ab{position:absolute}
-.lampe{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#E9F1F2 0%,#DCE9EB 50%,rgba(191,220,223,.78) 68%,rgba(191,220,223,.22) 86%,rgba(191,220,223,0) 100%)}
+.lampe{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#EEF3F2 0%,#E4EDEE 38%,#D3E3E5 56%,rgba(196,219,222,.86) 66%,rgba(178,206,210,.52) 76%,rgba(150,185,191,.22) 87%,rgba(120,160,168,.07) 95%,rgba(120,160,168,0) 100%)}
+.ombre{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(11,36,43,.34),rgba(11,36,43,.12) 60%,rgba(11,36,43,0))}
+.c::after{content:'';position:absolute;inset:-50%;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.16;mix-blend-mode:overlay;animation:grain 1s steps(6) infinite}
+.c::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(130% 100% at 50% 50%,transparent 62%,rgba(6,22,27,.38))}
+.jour::before{background:none}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,6%)}80%{transform:translate(5%,1%)}100%{transform:translate(0,0)}}
+@keyframes rev{from{clip-path:inset(0 0 100% 0);transform:translateY(60px)}to{clip-path:inset(-10% 0 -20% 0);transform:none}}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.06)}}
 .rai{position:absolute;background:radial-gradient(46% 100% at 50% 100%,rgba(191,220,223,.16),rgba(191,220,223,.05) 60%,rgba(191,220,223,0) 100%)}
 .ob{position:absolute;object-fit:contain;filter:drop-shadow(0 26px 30px rgba(11,36,43,.30))}
 .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -27,10 +34,10 @@ html,body{width:WPX;height:HPX;overflow:hidden;background:var(--nuit)}
 .traits{position:absolute;display:flex;flex-direction:column;gap:9px}
 .traits i{display:block;width:56px;height:5px;border-radius:3px;background:currentColor;opacity:.22}
 .traits i.on{opacity:1}
-.pied{position:absolute;left:84px;right:84px;display:flex;justify-content:space-between;align-items:baseline;font-size:26px;font-weight:400}
-.pied b{font-weight:300;letter-spacing:.42em;font-size:26px}
+.pied{position:absolute;left:84px;right:84px;display:flex;justify-content:space-between;align-items:baseline;font-size:30px;font-weight:400}
+.pied b{font-weight:300;letter-spacing:.42em;font-size:30px}
 .pied span{opacity:.7}
-.li{display:flex;justify-content:space-between;border-top:1px solid rgba(243,245,244,.22);padding:20px 0;font-size:34px;font-weight:300}
+.li{display:flex;justify-content:space-between;border-top:1px solid rgba(243,245,244,.22);padding:22px 0;font-size:42px;font-weight:300}
 .li:last-child{border-bottom:1px solid rgba(243,245,244,.22)}
 .a{animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
 @keyframes up{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
@@ -64,6 +71,7 @@ def lampe(cx, cy, r, f, ow, oh, rot=0, oy=0, rai=True, anim=''):
     st = f"left:{cx-ow/2}px;top:{cy-oh/2+oy}px;width:{ow}px;height:{oh}px;transform:rotate({rot}deg);"
     if anim:
         st += f"animation:pose .9s {float(anim)+.35}s both"
+    s += f"<div class='ombre {anim and 'a'}' style='left:{cx-ow*0.42}px;top:{cy+oh*0.42+oy-22}px;width:{ow*0.84}px;height:64px;{anim and f'animation:fade .8s {float(anim)+.7}s both'}'></div>"
     s += f"<img class='ob {anim and 'a'}' src='{A}{f}' style='{st}' alt=''>"
     return s
 
@@ -134,11 +142,14 @@ page('g6_charges_1', *P, f"""<div class='c nuit'>{traits(0)}
 <img class='ob' src='{A}{CH[1][3]}' style='left:560px;top:450px;width:400px;height:250px;transform:rotate(14deg)' alt=''>
 <h1 class='s ab' style='left:80px;top:150px;font-size:170px'>Les <em>charges.</em></h1>
 <p class='p ab' style='left:84px;top:1110px'>Quatre pièces, de 48 à 187 €.</p>{pied('Sous la lampe', 0)}</div>""")
+LAY = [  # (cx, cy, r, échelle, haut du titre) : une mise en page différente pour chaque pièce
+    (600, 560, 600, 1.25, 960), (470, 640, 560, 1.35, 1010), (560, 600, 580, 1.3, 980), (540, 560, 640, 1.18, 980)]
 for i, (n, px, sp, f, ow, oh, rot) in enumerate(CH):
+    cx, cy, r, k, ty = LAY[i]
     page(f'g6_charges_{i+2}', *P, f"""<div class='c nuit'>{traits(min(i+1,3))}
-{lampe(540, 520, 520, f, ow, oh, rot=rot)}
-<h1 class='s ab' style='left:80px;top:900px;font-size:120px'>{n}</h1>
-<div class='ab' style='left:84px;right:84px;top:1060px;display:flex;justify-content:space-between;font-size:32px'><span style='font-weight:300;opacity:.8'>{sp}</span><span>{px}</span></div>
+{lampe(cx, cy, r, f, ow*k, oh*k, rot=rot)}
+<h1 class='s ab' style='left:80px;top:{ty}px;font-size:124px'>{n}</h1>
+<div class='ab' style='left:84px;right:84px;top:{ty+150}px;display:flex;justify-content:space-between;font-size:40px'><span style='font-weight:300;opacity:.85'>{sp}</span><span>{px}</span></div>
 {pied('Sous la lampe', 0)}</div>""")
 
 # G7 Sous la lampe : le kit marron
@@ -161,23 +172,23 @@ page('g9_sol_1', *P, f"""<div class='c nuit'>{traits(1)}
 page('g9_sol_2', *P, f"""<div class='c nuit'>{traits(2)}
 {lampe(540, 500, 520, 'vaure-piece-tapisepais-brume.webp', 700, 700)}
 <h1 class='s ab' style='left:80px;top:900px;font-size:120px'>Le tapis <em>épais</em></h1>
-<div class='ab' style='left:84px;right:84px;top:1060px;display:flex;justify-content:space-between;font-size:32px'><span style='font-weight:300;opacity:.8'>183 × 61 cm, 6 ou 8 mm</span><span>Dès 57 €</span></div>{pied('Sous la lampe', 0)}</div>""")
+<div class='ab' style='left:84px;right:84px;top:1060px;display:flex;justify-content:space-between;font-size:40px'><span style='font-weight:300;opacity:.85'>183 × 61 cm, 6 ou 8 mm</span><span>Dès 57 €</span></div>{pied('Sous la lampe', 0)}</div>""")
 page('g9_sol_3', *P, f"""<div class='c nuit'>{traits(3)}
 {lampe(540, 500, 480, 'vaure-piece-rouleau-bleu.webp', 600, 600, rot=-12)}
 <h1 class='s ab' style='left:80px;top:900px;font-size:120px'>Le <em>rouleau</em></h1>
-<div class='ab' style='left:84px;right:84px;top:1060px;display:flex;justify-content:space-between;font-size:32px'><span style='font-weight:300;opacity:.8'>30 × 10 cm, mousse EVA</span><span>42 €</span></div>{pied('Sous la lampe', 0)}</div>""")
+<div class='ab' style='left:84px;right:84px;top:1060px;display:flex;justify-content:space-between;font-size:40px'><span style='font-weight:300;opacity:.85'>30 × 10 cm, mousse EVA</span><span>42 €</span></div>{pied('Sous la lampe', 0)}</div>""")
 
 # ================= REELS (1080 × 1920, zones sûres : 250 px en haut, 380 px en bas) =================
 page('reel1_calcul', *V, f"""
 <div class='c jour a' style='animation:off .5s 5s both'>{traits(3,84,280)}
  <p class='l ab a' style='left:84px;top:520px;animation:up .7s .2s both'>Une séance de Pilates en studio</p>
- <h1 class='s ab a' style='left:70px;top:610px;font-size:300px;animation:up .9s .4s both'><span id='n1'>0</span> à<br><em><span id='n2'>0</span> €.</em></h1>
+ <h1 class='s ab a' data-r style='left:70px;top:610px;font-size:300px;animation:rev 1.1s .4s both'><span id='n1'>0</span> à<br><em><span id='n2'>0</span> €.</em></h1>
  <p class='p ab a' style='left:84px;top:1260px;width:880px;animation:up .7s 2.6s both'>Dix séances : 250 à 350 €.</p></div>
 <div class='c nuit a' style='animation:fade .01s 5.5s both'>
  {lampe(540, 1060, 600, COF, 900, 618, anim='5.7')}
- <h1 class='s ab a' style='left:80px;top:330px;font-size:170px;animation:up .9s 7s both'>Le coffret,<br><em>49 €.</em></h1></div>
+ <h1 class='s ab a' data-r style='left:80px;top:330px;font-size:170px;animation:rev 1.1s 7s both'>Le coffret,<br><em>49 €.</em></h1></div>
 <div class='c jour a' style='animation:fade .4s 9.6s both'>{traits(3,84,280)}
- <h1 class='s ab a' style='left:76px;top:600px;font-size:220px;animation:up .9s 9.8s both'>Amorti<br>dès la <em>2<sup style='font-size:.45em'>e</sup></em><br>séance.</h1>
+ <h1 class='s ab a' data-r style='left:76px;top:600px;font-size:220px;animation:rev 1.1s 9.8s both'>Amorti<br>dès la <em>2<sup style='font-size:.45em'>e</sup></em><br>séance.</h1>
  <p class='p ab a' style='left:84px;top:1380px;animation:up .7s 10.6s both'>studio-vaure.com</p></div>""", 13,
  "window.T=function(t){var a=Math.min(1,Math.max(0,(t-.5)/1.6));a=1-Math.pow(1-a,3);document.getElementById('n1').textContent=Math.round(25*a);document.getElementById('n2').textContent=Math.round(35*a)};T(0)")
 
@@ -186,10 +197,10 @@ for i, (n, px, sp, f, ow, oh, rot) in enumerate(CH):
     t0 = 1.8 + i * 2.4
     seq += f"""<div class='c nuit a' style='animation:fade .01s {t0}s both'>{traits(3,84,280,[t0+.2,t0+.3,t0+.4])}
  {lampe(540, 900, 560, f, ow*1.1, oh*1.1, rot=rot, anim=str(t0+.1))}
- <h1 class='s ab a' style='left:80px;top:1340px;font-size:130px;animation:up .7s {t0+.8}s both'>{n}</h1>
+ <h1 class='s ab a' data-r style='left:80px;top:1340px;font-size:130px;animation:rev 1.1s {t0+.8}s both'>{n}</h1>
  <p class='p ab a' style='left:84px;top:1480px;animation:up .7s {t0+1}s both'>{sp}. {px}</p></div>"""
 page('reel2_lampe', *V, f"""<div class='c nuit'>
-<h1 class='s ab a' style='left:80px;top:700px;font-size:190px;animation:up .9s .2s both'>Le studio<br>est <em>fermé.</em></h1>
+<h1 class='s ab a' data-r style='left:80px;top:700px;font-size:190px;animation:rev 1.1s .2s both'>Le studio<br>est <em>fermé.</em></h1>
 <p class='p ab a' style='left:84px;top:1120px;animation:up .7s .8s both'>Allumez la lampe.</p></div>{seq}
 <div class='c nuit a' style='animation:fade .4s 11.5s both'><p class='ab' style='left:84px;top:860px;font-size:48px;font-weight:300;letter-spacing:.42em'>VAURE</p>
 <p class='p ab' style='left:84px;top:950px'>Les charges, de 48 à 187 €. studio-vaure.com</p></div>""", 13.5)
@@ -199,10 +210,10 @@ for i, (t1, t2, d, n) in enumerate(EX):
     t0 = 3.2 + i * 3.4
     ex += f"""<div class='c nuit a' style='animation:fade .3s {t0}s both'>{traits(i+1,84,280)}
  {lampe(700, 560, 360, 'vaure-photo-piece-cercle.webp', 540, 540, rot=-14+14*i, rai=False, anim=str(t0))}
- <h1 class='s ab a' style='left:80px;top:950px;font-size:140px;animation:up .8s {t0+.4}s both'>{t1}<br><em>{t2}</em></h1>
+ <h1 class='s ab a' data-r style='left:80px;top:950px;font-size:140px;animation:rev 1.1s {t0+.4}s both'>{t1}<br><em>{t2}</em></h1>
  <p class='p ab a' style='left:84px;top:1250px;width:880px;animation:up .8s {t0+.8}s both'>{d} {n}.</p></div>"""
 page('reel3_gestes', *V, f"""<div class='c'><img class='ph a' src='{A}vaure-photo-cercle-mains.webp' style='animation:zoom 3.6s 0s both' alt=''><div class='nuitph'></div>
-<h1 class='s ab a' style='left:80px;top:1040px;font-size:180px;color:#F3F5F4;animation:up 1s .3s both'>Trois gestes<br><em>avec le cercle.</em></h1></div>{ex}
+<h1 class='s ab a' data-r style='left:80px;top:1040px;font-size:180px;color:#F3F5F4;animation:rev 1.1s .3s both'>Trois gestes<br><em>avec le cercle.</em></h1></div>{ex}
 <div class='c nuit a' style='animation:fade .4s 13.6s both'><p class='ab' style='left:84px;top:860px;font-size:48px;font-weight:300;letter-spacing:.42em'>VAURE</p>
 <p class='p ab' style='left:84px;top:950px'>Le cercle, 43 €. studio-vaure.com</p></div>""", 15.5)
 
@@ -211,7 +222,7 @@ page('story1_coffret', *V, f"""<div class='c nuit'>{traits(3,84,280)}
 <h1 class='s ab' style='left:80px;top:380px;font-size:180px'>Le coffret,<br><em>49 €.</em></h1>
 {lampe(540, 1150, 600, COF, 900, 618)}</div>""")
 page('story1_coffret_anime', *V, f"""<div class='c nuit'>{traits(3,84,280,[.2,.3,.4])}
-<h1 class='s ab a' style='left:80px;top:380px;font-size:180px;animation:up .9s 1.4s both'>Le coffret,<br><em>49 €.</em></h1>
+<h1 class='s ab a' data-r style='left:80px;top:380px;font-size:180px;animation:rev 1.1s 1.4s both'>Le coffret,<br><em>49 €.</em></h1>
 {lampe(540, 1150, 600, COF, 900, 618, anim='.3')}</div>""", 6)
 page('story2_quiz', *V, f"""<div class='c jour'>{traits(3,84,280)}
 <p class='l ab' style='left:84px;top:400px'>Question</p>
