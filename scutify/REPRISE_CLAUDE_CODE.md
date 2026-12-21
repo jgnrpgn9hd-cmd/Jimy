@@ -2119,3 +2119,9 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - guide.html (artefact, version 3) : 12 publications, reels, stories, légendes.
 - Nouveaux détourés opaques (rembg) : brique, bandes, cercle, ballon.
 - À vérifier avant de poster : licence des photos d'ambiance. Vidéos muettes (son à ajouter dans Instagram). Rien n'a été publié sur Instagram.
+
+## Instagram : 100 contenus de plus (autres images)
+- `gen_100.py` → `node rendu_100.js` → `python3 reels_100.py` → `python3 a_poster_100.py`. Sortie : `rendu100/`, `LEGENDES_100.md`, dossier `a_poster_100/` et zip (non versionnés, regénérables).
+- 64 publications : 26 fiches gestes (2 par pièce, textes d'exercices du site), 6 coloris, 9 pièces devant un mot géant, 23 photos d'ambiance pas encore utilisées. 26 stories (quiz, sondages, réponses, une par pièce). 10 reels « Trois gestes avec… » montés par ffmpeg (14,4 s, muets).
+- Nouveaux détourés opaques (rembg) pour tous les coloris : anneau, poids, bracelets, barre, tapis, tapis épais, rouleau, kit marron, coffret.
+- Que des faits du site. Licence des photos d'ambiance toujours à confirmer. Rien publié sur Instagram.
