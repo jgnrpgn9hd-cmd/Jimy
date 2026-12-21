@@ -2102,3 +2102,4 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Coffret et kit marron passés en coût + 20 € (coûts déjà au projet, lignes du 18.12) : coffret 31,86 € → 52 €, kit marron 109,78 € → 130 €. Prix et coûts mis à jour dans Shopify. Textes recalculés : « deux séances en studio », « jusqu'à 85 % de moins » sur dix séances (1 − 52/350), amorti au plus tard à la 3e séance (3 × 25 = 75 > 52), « Moins cher que deux séances », rond « 12 séances » pour le kit complet (357/30).
 - Thème « VAURE coffrets » (214324150609) : copie du thème en ligne + 12 fichiers du commit a3f3b59, sommes md5 vérifiées, publié. Page coffrets vérifiée sur mobile (52 €, 130 €, 357 €).
 - Coffret baissé à 49 € (demande de Jairo ; marge 17,14 €). Textes : jusqu'à 86 % de moins (1 − 49/350), amorti au plus tard à la 2e séance (2 × 25 = 50 > 49).
+- Thème « VAURE coffret 49 » (214327722321) publié, sommes md5 vérifiées, page coffrets vérifiée sur mobile.
