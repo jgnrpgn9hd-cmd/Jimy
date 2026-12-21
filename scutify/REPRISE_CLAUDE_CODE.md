@@ -2062,3 +2062,7 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Textes service et légaux : titre à gauche, texte à droite, filets fins. Encart « Une autre question ? » en bleu nuit.
 - Article : chapô en serif, numéros retirés des intertitres.
 - Panier vide : « Rien pour l'instant. » + rappel du coffret à 79 €. 404 plein écran avec grand « 404 » qui suit la souris.
+
+## Collection : produits plus grands dans les cartes
+- Chaque photo mesurée (zone utile), agrandie et recentrée dans sa carte (cxs.css ajouté à pg.css). Coffret et kits affichés en entier (plus rognés).
+- Photos à refaire par Jairo : rouleau, brique, ballon, bracelets, poids (détourage abîmé ou flou).
