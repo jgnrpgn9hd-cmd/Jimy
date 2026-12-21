@@ -2066,3 +2066,9 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 ## Collection : produits plus grands dans les cartes
 - Chaque photo mesurée (zone utile), agrandie et recentrée dans sa carte (cxs.css ajouté à pg.css). Coffret et kits affichés en entier (plus rognés).
 - Photos à refaire par Jairo : rouleau, brique, ballon, bracelets, poids (détourage abîmé ou flou).
+
+## Collection = page d'entrée + 6 pages (bloc ag.24 de gen.py)
+- collection.html : ouverture + 6 grandes cartes qui s'empilent au défilement (charges, sol, essentiels, coffrets, créer mon coffret, comparer), chacune avec « Découvrir ».
+- Nouvelles pages : charges, sol, essentiels, coffrets, composer, comparer. Chacune : ouverture, son contenu, puis « Et ensuite » vers la suivante (charges → sol → essentiels → coffrets → composer → comparer → collection).
+- Liens mis à jour partout (collection.html#guide → comparer.html, #cx-compose → composer.html).
+- conv.py : ces 6 pages deviennent des pages Shopify /pages/<nom> (gabarits page.<nom>.json) ; il faudra créer ces 6 pages dans l'admin Shopify avec le bon gabarit.

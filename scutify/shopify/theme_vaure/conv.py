@@ -12,7 +12,8 @@ MAP={'index.html':'/','collection.html':'/collections/all','panier.html':'/cart'
 'confidentialite.html':'/policies/privacy-policy','livraison.html':'/policies/shipping-policy',
 'retours.html':'/policies/refund-policy','mentions.html':'/policies/legal-notice',
 'contact.html':'/pages/contact','faq.html':'/pages/faq','histoire.html':'/pages/histoire','journal.html':'/pages/journal',
-'article.html':'/pages/article','produit.html':'/collections/all'}
+'article.html':'/pages/article','produit.html':'/collections/all',
+'charges.html':'/pages/charges','sol.html':'/pages/sol','essentiels.html':'/pages/essentiels','coffrets.html':'/pages/coffrets','composer.html':'/pages/composer','comparer.html':'/pages/comparer'}
 def liens(s):
     s=s.replace('../shopify/assets/',CDN)
     s=re.sub(r'produit-([a-z]+)\.html',lambda m:'/products/'+PH.get(m.group(1),m.group(1)),s)
@@ -107,7 +108,7 @@ ecrire('templates/collection.json',json.dumps({"layout":"vaure","sections":{"mai
 print('collection ok',len(c),len(b))
 
 # pages (histoire, journal, article, faq, contact) : gabarit page.<nom>.json
-for h in ['histoire','journal','article','faq','contact']:
+for h in ['histoire','journal','article','faq','contact','charges','sol','essentiels','coffrets','composer','comparer']:
     c,b=coupe(M+f'/{h}.html')
     assert c==open(OUT+'/assets/vaure-col.css').read()
     ecrire(f'sections/vaure-page-{h}.liquid',b+SCH('Page VAURE '+h))

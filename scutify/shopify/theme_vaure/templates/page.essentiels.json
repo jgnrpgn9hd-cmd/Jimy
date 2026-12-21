@@ -1,0 +1,12 @@
+{
+  "layout": "vaure",
+  "sections": {
+    "main": {
+      "type": "vaure-page-essentiels",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

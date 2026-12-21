@@ -2389,3 +2389,65 @@ for _pg in ['collection','histoire','journal','article','faq','contact','404','c
         _t=_t.replace('</body>','<script>'+(_d15/'pg.js').read_text()+'</script></body>',1)
     _f.write_text(_t)
 print('pages cinéma ok')
+
+# --- ag.24 : la collection devient une page d'entrée ; chaque partie a sa page ---
+_cf=_d15/'collection.html'; _t=_cf.read_text()
+if 'class="dr-w"' not in _t:
+    _ma=_t.index('<main'); _ma=_t.index('>',_ma)+1; _mb=_t.index('</main>')
+    _m=_t[_ma:_mb]
+    _scr=''.join(_re18.findall(r'<script>.*?</script>',_m,flags=_re18.S))
+    def _sec(s,start,end_marker=None):
+        i=s.index(start)
+        if end_marker: return s[i:s.index(end_marker,i)]
+        # section équilibrée
+        d=0
+        for x in _re18.finditer(r'<(/?)section\b',s[i:]):
+            d+=-1 if x.group(1) else 1
+            if d==0: return s[i:i+x.start()+len('</section>')]
+    _cxo=_sec(_m,'<section class="cx-o"')
+    _ch={k:_sec(_m,f'<section class="cx-ch" id="cx-{k}"') for k in ['charges','sol','essentiels','coffrets']}
+    _cpz=_sec(_m,'<section class="cpz"')
+    _gui=_sec(_m,'<section class="gui"')
+    _cmp=_sec(_gui,'<div class="cmp rv">','\n</div></section>') if '<div class="cmp rv">' in _gui else ''
+    _A='../shopify/assets/'
+    def _im(*L): return ''.join(f'<img src="{_A}{x}.webp" alt="" loading="lazy">' for x in L)
+    _D=[('charges.html','#E3EAEB','4 pièces, dès 49&nbsp;€','Les <em>charges.</em>',"L'anneau, les poids, les bracelets, la barre. De l'effort en plus, sans machine.",'Découvrir les charges','',_im('vaure-piece-anneau-5lb-grisvert','vaure-piece-poids-1kg-beige','vaure-piece-barre-15kg-noir','vaure-piece-bracelets-thelait')),
+        ('sol.html','#DFE7EA','2 pièces, dès 39&nbsp;€','Le <em>sol.</em>','Le tapis épais et le rouleau. Du confort sous le dos et les genoux.','Découvrir le sol','u2',_im('vaure-piece-tapisepais-brume','vaure-piece-rouleau-noir')),
+        ('essentiels.html','#EBEEEA','4 pièces, dès 25&nbsp;€','Les <em>essentiels.</em>','Le cercle, les bandes, la brique, le ballon. De quoi débuter.','Découvrir les essentiels','',_im('vaure-photo-piece-cercle','vaure-photo-piece-bandes','vaure-photo-piece-ballon','vaure-photo-piece-brique')),
+        ('coffrets.html','#DAE5E8','3 coffrets, dès 79&nbsp;€','Les <em>coffrets.</em>',"Tout ce qu'il faut, dans une seule boîte.",'Découvrir les coffrets','u1',_im('vaure-piece-coffret-cafe')),
+        ('composer.html','#E9EFEF','Sur mesure','Créer <em>mon coffret.</em>','Choisissez la couleur, puis les pièces. Le total se fait tout seul.','Créer mon coffret','',_im('vaure-piece-anneau-5lb-beige','vaure-piece-anneau-5lb-grisvert','vaure-piece-anneau-5lb-noir','vaure-piece-poids-1kg-grisvert')),
+        ('comparer.html','','Pour choisir','Comparer <em>les accessoires.</em>','À quoi sert chacun, en une phrase. Et son prix.','Comparer','n','')]
+    _noms="L'anneau Les poids Les bracelets La barre Le tapis Le rouleau Le cercle Les bandes La brique Le ballon Le coffret Le kit".split(' ')
+    _ms='<div class="dr-v dr-m" aria-hidden="true">'+''.join('<span>'+(' · '.join(["L'anneau","Les poids","Les bracelets lestés","La barre ondulée","Le tapis épais","Le rouleau"])+' · ')*2+'</span>' if k%2==0 else '<span>'+(' · '.join(["Le cercle","Les 3 bandes","La brique","Le petit ballon","Le coffret","Les kits"])+' · ')*2+'</span>' for k in range(4))+'</div>'
+    _drs=''.join(f'<a class="dr{" dr-n" if c=="n" else ""}" href="{h}" style="--i:{i};--bg:{bg or "#0F2E36"}"><div class="dr-t"><span class="dr-k">{k}</span><h2>{ti}</h2><p>{p}</p><span class="dr-b">{b}</span></div>'+(_ms if c=='n' else f'<div class="dr-v {c}">{v}</div>')+'</a>' for i,(h,bg,k,ti,p,b,c,v) in enumerate(_D))
+    _hub=_cxo+'\n<section class="dr-w" aria-label="La collection, par partie">'+_drs+'</section>\n'+_scr
+    _cf.write_text(_t[:_ma]+'\n'+_hub+'\n'+_t[_mb:])
+    # sous-pages
+    _ORD=[('charges','Les <em>charges.</em>',"L'anneau, les poids, les bracelets lestés, la barre ondulée. De 49 à 229&nbsp;€.",'n4'),
+          ('sol','Le <em>sol.</em>','Le tapis épais et le rouleau.','n2'),
+          ('essentiels','Les <em>essentiels.</em>','Le cercle, les 3 bandes, la brique, le petit ballon. De 25 à 39&nbsp;€.','n4'),
+          ('coffrets','Les <em>coffrets.</em>',"Le coffret à 79&nbsp;€, le kit marron à 229&nbsp;€, le kit complet à 580&nbsp;€.",'n3'),
+          ('composer','Votre coffret, <em>à votre façon.</em>','Choisissez la couleur, puis les pièces. Le total se fait tout seul.',''),
+          ('comparer','Comparer <em>les accessoires.</em>','À quoi sert chacun, en une phrase. Et son prix.','')]
+    _NX={'charges':('sol','Le <em>sol.</em>'),'sol':('essentiels','Les <em>essentiels.</em>'),'essentiels':('coffrets','Les <em>coffrets.</em>'),
+         'coffrets':('composer','Créer <em>mon coffret.</em>'),'composer':('comparer','Comparer <em>les accessoires.</em>'),'comparer':('collection','Toute <em>la collection.</em>')}
+    _TT={'charges':'Les charges','sol':'Le sol','essentiels':'Les essentiels','coffrets':'Les coffrets','composer':'Créer mon coffret','comparer':'Comparer les accessoires'}
+    for _h,_ti,_p,_n in _ORD:
+        if _h in _ch: _body=_ch[_h].replace(f'<section class="cx-ch" id="cx-{_h}">',f'<section class="cx-ch cx-solo {_n}" id="cx-{_h}">',1)
+        elif _h=='composer': _body=_cpz.replace('<section class="cpz"','<section class="cpz solo"',1)
+        else: _body='<section class="cmp-s">'+_cmp.replace('<div class="cmp rv">','<div class="cmp solo">',1)+'</section>'
+        _nh,_nt=_NX[_h]
+        _nx=(f'<nav class="nx" aria-label="Et ensuite"><a class="nx-a" href="{_nh}.html"><div><span class="nx-k">Et ensuite</span><b>{_nt}</b></div><span class="nx-b">Découvrir</span></a>'
+             '<div class="nx-r">'+''.join(f'<a href="{x}.html">{_TT[x]}</a>' for x in _TT if x not in (_h,_nh))+'<a href="collection.html">Toute la collection</a></div></nav>')
+        _o=(f'<section class="pgo pgo-s pgo-x"><div class="pgo-k"><div class="pgo-in"><p class="pgo-ki"><a href="collection.html" style="color:inherit;text-decoration:none">La collection</a></p><h1>{_ti}</h1>'
+            f'<p class="pgo-p">{_p}</p></div><span class="pgo-cue" aria-hidden="true"></span></div></section>')
+        _pt=_t[:_ma]+'\n'+_o+'\n'+_body+'\n'+_nx+'\n'+_scr+'\n'+_t[_mb:]
+        _pt=_re18.sub(r'<title>[^<]*</title>',f'<title>{_TT[_h]} | VAURE</title>',_pt,count=1)
+        (_d15/(_h+'.html')).write_text(_pt)
+# liens partout
+for _f in _d15.glob('*.html'):
+    _x=_f.read_text(); _o=_x
+    _x=_x.replace('collection.html#guide','comparer.html').replace('collection.html#cx-compose','composer.html')
+    for _k in ['charges','sol','essentiels','coffrets']: _x=_x.replace(f'collection.html#cx-{_k}',f'{_k}.html')
+    if _x!=_o: _f.write_text(_x)
+print('collection en pages ok')
