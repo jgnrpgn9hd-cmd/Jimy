@@ -2099,3 +2099,4 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Thème « VAURE nouveau site » (214315467089) republié avec tous les prix.
 
 - Correction : la publication de « VAURE nouveau site » (214315467089) avait remis d'anciens fichiers (sandbox périmée, anciens prix). Thème « VAURE prix » (214316941649) : sandbox rebasée, fichiers identiques au dépôt (md5), publié en thème principal. Vérifié en mobile : sol (tapis dès 57 €, rouleau 42 €), charges (anneau dès 73 €, poids dès 48 €, bracelets 51 €, barre dès 124 €).
+- Coffret et kit marron passés en coût + 20 € (coûts déjà au projet, lignes du 18.12) : coffret 31,86 € → 52 €, kit marron 109,78 € → 130 €. Prix et coûts mis à jour dans Shopify. Textes recalculés : « deux séances en studio », « jusqu'à 85 % de moins » sur dix séances (1 − 52/350), amorti au plus tard à la 3e séance (3 × 25 = 75 > 52), « Moins cher que deux séances », rond « 12 séances » pour le kit complet (357/30).
