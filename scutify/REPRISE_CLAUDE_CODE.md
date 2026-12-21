@@ -2103,3 +2103,9 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Thème « VAURE coffrets » (214324150609) : copie du thème en ligne + 12 fichiers du commit a3f3b59, sommes md5 vérifiées, publié. Page coffrets vérifiée sur mobile (52 €, 130 €, 357 €).
 - Coffret baissé à 49 € (demande de Jairo ; marge 17,14 €). Textes : jusqu'à 86 % de moins (1 − 49/350), amorti au plus tard à la 2e séance (2 × 25 = 50 > 49).
 - Thème « VAURE coffret 49 » (214327722321) publié, sommes md5 vérifiées, page coffrets vérifiée sur mobile.
+
+## Identité Instagram « Après la fermeture » (21.12.2026)
+- Dossier `scutify/pilates/instagram/` : gen_insta.py (visuels HTML) + rendu.js (JPG/MP4 via Playwright et ffmpeg), LEGENDES.md (règles, profil, ordre de mise en ligne, légendes, stickers), guide.html (artefact « VAURE sur Instagram »).
+- Idée : le Pilates quand le studio est fermé. Fond nuit, chaque pièce dans le rond de lumière d'une lampe ; fond ciel réservé à la série « Le calcul » (colonne du milieu de la grille) ; trois traits du logo en compteur de carrousel. 4 séries : Sous la lampe, Le calcul, Trois gestes, Après la fermeture.
+- 9 publications (21 images), 3 reels muets, 6 stories + 1 animée, 5 couvertures « à la une », photo de profil. Chiffres : 25–35 € la séance (étude de marché), 2 600 à 3 640 €/an (2 × 52 × 25 ou 35), coffret 49 €, cercle 43 €.
+- Nouveau détourage : shopify/assets/vaure-detoure-coffret-cafe.webp (rembg). Licence à confirmer : photos salon-soir et cercle-mains.
