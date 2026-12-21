@@ -336,12 +336,12 @@ PRODUITS = [
        ey='Accessoire de Pilates', lead="Un tapis de 183 × 68 cm et 5 mm d'épaisseur, pour les exercices au sol. Trois coloris.",
        img='vaure-piece-tapis-{c}.webp', coloris=[('Beige','#EDE4D8','beige'),('Blanc','#ECECEC','blanc'),('Bleu menthe','#94C1CB','menthe')],
        car=[('Dimensions','183 × 68 cm'),('Épaisseur','5 mm'),('Coloris','Beige, blanc, bleu menthe')]),
-  dict(h='tapisepais', nom='Le tapis épais', ph='vaure-piece-tapisepais-brume.webp', d='183 × 61 cm, 6 ou 8 mm', prix='69 €', prix_carte='69 €', type='acc', genre='il',
+  dict(h='tapisepais', nom='Le tapis épais', ph='vaure-piece-tapisepais-brume.webp', d='183 × 61 cm, 6 ou 8 mm', prix='57 €', prix_carte='57 €', type='acc', genre='il',
        ey='Accessoire de Pilates', lead="Un tapis plus épais, 6 ou 8 mm : plus de confort sous les genoux et le dos. 183 × 61 cm, quatre coloris.",
        img='vaure-piece-tapisepais-{c}.webp', coloris=[('Bleu brume','#A1BBCB','brume'),('Bleu profond','#4E73A4','marine'),('Gris','#9C9C9C','gris'),('Noir','#474747','noir')],
-       tailles=[('6 mm',69,'6mm'),('8 mm',69,'8mm')], tlab='Épaisseur', aide="Le 8 mm est plus moelleux sous les genoux. Le 6 mm est plus stable debout.",
+       tailles=[('6 mm',57,'6mm'),('8 mm',57,'8mm')], tlab='Épaisseur', aide="Le 8 mm est plus moelleux sous les genoux. Le 6 mm est plus stable debout.",
        car=[('Dimensions','183 × 61 cm'),('Épaisseur','6 ou 8 mm'),('Matière','TPE'),('Coloris','Bleu brume, bleu profond, gris, noir')]),
-  dict(h='rouleau', nom='Le rouleau', ph='vaure-piece-rouleau-bleu.webp', d='30 × 10 cm, mousse EVA', prix='39 €', type='acc', genre='il',
+  dict(h='rouleau', nom='Le rouleau', ph='vaure-piece-rouleau-bleu.webp', d='30 × 10 cm, mousse EVA', prix='42 €', type='acc', genre='il',
        ey='Accessoire de Pilates', lead="Un rouleau en mousse de 30 cm, à glisser sous le dos, les mollets ou les mains. Trois coloris.",
        img='vaure-piece-rouleau-{c}.webp', coloris=[('Bleu','#83A0BC','bleu'),('Noir','#232322','noir'),('Taupe','#AF9682','marron')],
        car=[('Dimensions','30 × 10 cm'),('Matière','Mousse EVA'),('Coloris','Bleu, noir, taupe')]),
@@ -2329,7 +2329,7 @@ if 'class="pgo' not in _t:
     _gs=_re18.findall(r'<h2 class="rv">([^<]+)</h2><div class="acc',_t)
     _nav='<nav class="fqn" aria-label="Thèmes"><button type="button" class="on" data-g="*">Tout</button>'+''.join(f'<button type="button" data-g="{k}">{g}</button>' for k,g in enumerate(_gs))+'</nav>'
     _t=_t.replace('<div class="w"><div class="fq">','<div class="w">'+_nav+'<div class="fq">',1)
-    _t=_t.replace("Le tapis coûte 89 €, la barre ondulée","Le tapis épais coûte 69 €, le rouleau 39 €, la barre ondulée")
+    _t=_t.replace("Le tapis coûte 89 €, la barre ondulée","Le tapis épais coûte 57 €, le rouleau 42 €, la barre ondulée")
     _t=_t.replace('Vous payez une fois, sans abonnement.</div>','Le coffret coûte 79 €, le kit marron 229 €. Vous payez une fois, sans abonnement.</div>',1)
     _P22['faq']=_t
 # contact
@@ -2420,7 +2420,7 @@ if 'class="dr-w"' not in _t:
     _A='../shopify/assets/'
     def _im(*L): return ''.join(f'<img src="{_A}{x}.webp" alt="" loading="lazy">' for x in L)
     _D=[('charges.html','#E3EAEB','4 pièces, dès 48&nbsp;€','Les <em>charges.</em>',"L'anneau, les poids, les bracelets, la barre. De l'effort en plus, sans machine.",'Découvrir les charges','',_im('vaure-piece-anneau-5lb-grisvert','vaure-piece-poids-1kg-beige','vaure-piece-barre-15kg-noir','vaure-piece-bracelets-thelait')),
-        ('sol.html','#DFE7EA','2 pièces, dès 39&nbsp;€','Le <em>sol.</em>','Le tapis épais et le rouleau. Du confort sous le dos et les genoux.','Découvrir le sol','u2',_im('vaure-piece-tapisepais-brume','vaure-piece-rouleau-noir')),
+        ('sol.html','#DFE7EA','2 pièces, dès 42&nbsp;€','Le <em>sol.</em>','Le tapis épais et le rouleau. Du confort sous le dos et les genoux.','Découvrir le sol','u2',_im('vaure-piece-tapisepais-brume','vaure-piece-rouleau-noir')),
         ('essentiels.html','#EBEEEA','4 pièces, dès 33&nbsp;€','Les <em>essentiels.</em>','Le cercle, les bandes, la brique, le ballon. De quoi débuter.','Découvrir les essentiels','',_im('vaure-photo-piece-cercle','vaure-photo-piece-bandes','vaure-photo-piece-ballon','vaure-photo-piece-brique')),
         ('coffrets.html','#DAE5E8','3 coffrets, dès 79&nbsp;€','Les <em>coffrets.</em>',"Tout ce qu'il faut, dans une seule boîte.",'Découvrir les coffrets','u1',_im('vaure-piece-coffret-cafe')),
         ('composer.html','#E9EFEF','Sur mesure','Créer <em>mon coffret.</em>','Choisissez la couleur, puis les pièces. Le total se fait tout seul.','Créer mon coffret','',_im('vaure-piece-anneau-5lb-beige','vaure-piece-anneau-5lb-grisvert','vaure-piece-anneau-5lb-noir','vaure-piece-poids-1kg-grisvert')),
