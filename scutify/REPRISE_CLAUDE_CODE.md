@@ -2048,3 +2048,11 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Chaque écran a son bouton « Découvrir » : coffret, collection, composer (collection#cx-compose), histoire, journal, FAQ.
 - Thème regénéré (conv.py). Pas encore poussé sur Shopify : thème live, modifs en attente non faites par Claude dans le bac à sable.
 - Nouvel écran 4 de l'accueil : « jusqu'à 77 % de moins qu'en studio » sur dix séances (calcul : 10 × 25–35 € = 250–350 € contre 79 € ; 1 − 79/350 = 77 %, 1 − 79/250 = 68 %). Coffret amorti au plus tard à la 4e séance (4 × 25 = 100 > 79). Compteur animé de 0 à 77.
+
+## Pages histoire, journal, FAQ, contact + comparatif (pg.css / pg.js, bloc ag.22 de gen.py)
+- Chaque page s'ouvre sur un écran plein cadre, même DA que l'accueil mais différent : histoire (nuit, ligne qui descend), journal (ciel, grand texte qui glisse), FAQ (grand « ? » qui tourne), contact (pierre, adresse e-mail en grand).
+- Histoire : photo fixe qui change à chaque chapitre (4 chapitres). Retiré « Les avis viennent de clientes qui ont commandé » (aucun avis publié).
+- Journal : article à la une en grand format photo.
+- FAQ : filtres par thème, accordéons en serif. Prix corrigés : tapis épais 69 €, rouleau 39 €, coffret 79 €, kit marron 229 € (l'ancien « tapis 89 € » était le tapis 5 mm retiré).
+- Contact : formulaire à lignes fines.
+- Collection, « Comparer les accessoires » : tableau remplacé par un glisseur de cartes (photo, une phrase, prix), avec filtres et flèches.

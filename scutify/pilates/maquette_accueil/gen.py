@@ -2285,3 +2285,72 @@ for _cls in ['bt','cf','cpz','a7-nuit']:
         _t=_t[:_i]+_t[_j:]
 _h22.write_text(_t)
 print('accueil en slides ok')
+
+# --- ag.22 : pages histoire, journal, faq, contact en ouverture plein écran + comparatif en glisseur ---
+def _pgo(cls,ki,h1,p,extra=''):
+    return (f'<section class="pgo {cls}"><div class="pgo-k">{extra}<div class="pgo-in"><p class="pgo-ki">{ki}</p><h1>{h1}</h1>'
+            f'<p class="pgo-p">{p}</p>' + ('<a class="pgo-m" href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a>' if cls=='pgo-c' else '') + '</div><span class="pgo-cue" aria-hidden="true"></span></div></section>')
+def _ph1(t,new):
+    i=t.index('<section class="ph1"'); j=t.index('</section>',i)+len('</section>')
+    return t[:i]+new+t[j:]
+_P22={}
+# histoire
+_t=(_d15/'histoire.html').read_text()
+if 'class="pgo' not in _t:
+    _A='../shopify/assets/'
+    _ch=[('debardeur-studio','Femme en débardeur noir, genou levé, en plein effort','La régularité <em>avant tout.</em>',"<p>Le sport fait partie de ma vie. Je fais de la muscu depuis des années, et elle m'a appris une chose : ce qui change vraiment les choses, ce n'est pas une grosse séance de temps en temps.</p><p>C'est la régularité.</p>"),
+         ('dos-studio','Femme allongée dans un studio, en brassière blanche','La découverte <em>du Pilates.</em>',"<p>En cherchant un sport complet à faire chez soi, je suis tombé sur le Pilates. Des mouvements précis et contrôlés, accessibles à tout le monde, qui travaillent le centre du corps et la posture.</p>"),
+         ('cours-collectif-nb','Cours collectif en salle, en noir et blanc','Ce qui <em>bloquait.</em>',"<p>En studio, une séance coûte entre 25 et 35 €, à des horaires qui ne collent pas toujours avec une vie bien remplie.</p>"),
+         ('repos-sol','Femme allongée sur le côté, au repos sur le sol',"Pourquoi j'ai créé <em>VAURE.</em>","<p>Pour ça : des accessoires de Pilates choisis un par un, que vous achetez seulement si vous en avez besoin. Quand le matériel est à portée de main, la séance est plus facile à lancer.</p><ul class=\"pr2\"><li>Pas de promesse de silhouette : le Pilates travaille le tonus et la posture.</li><li>Aucun compte à rebours ne vous presse.</li><li>Quelqu'un de l'équipe répond à chacune de vos questions.</li></ul><p class=\"sg\">Léo, fondateur de VAURE</p>")]
+    _ph=''.join(f'<img src="{_A}vaure-photo-{f}.webp" alt="{a}"'+(' loading="lazy"' if k else '')+'>' for k,(f,a,h,b) in enumerate(_ch))
+    _cs=''.join(f'<div class="hs-c"><img class="hs-m" src="{_A}vaure-photo-{f}.webp" alt="" loading="lazy"><h2>{h}</h2>{b}</div>' for f,a,h,b in _ch)
+    _body=(f'<div class="hi"><div class="hs"><div class="hs-ph">{_ph}</div><div>{_cs}</div></div>'
+           '<div class="hs-end"><h2>Commencez par celui <em>qui vous manque.</em></h2><a class="btn" href="collection.html">Voir la collection</a></div></div>')
+    _t=_ph1(_t,_pgo('pgo-h','Notre histoire','Le Pilates, <em>sans le studio.</em>',"Pourquoi VAURE existe, raconté par Léo, qui l'a créé."))
+    i=_t.index('<div class="w hi">'); j=_t.index('</main>',i)
+    _t=_t[:i]+_body+'\n'+_t[j:]
+    _P22['histoire']=_t
+# journal
+_t=(_d15/'journal.html').read_text()
+if 'class="pgo' not in _t:
+    _P22['journal']=_ph1(_t,_pgo('pgo-j','Le journal','Lire, <em>puis pratiquer.</em>','Des conseils simples pour pratiquer chez vous : bien commencer, comprendre le matériel, tenir sur la durée.','<span class="pgo-g" aria-hidden="true">lire, pratiquer, recommencer</span>'))
+# faq
+_t=(_d15/'faq.html').read_text()
+if 'class="pgo' not in _t:
+    _t=_ph1(_t,_pgo('pgo-f','Questions fréquentes',"Tout ce qu'on nous <em>demande.</em>",'Les accessoires, la place, la commande : les réponses, en court.','<span class="pgo-q" aria-hidden="true">?</span>'))
+    _gs=_re18.findall(r'<h2 class="rv">([^<]+)</h2><div class="acc',_t)
+    _nav='<nav class="fqn" aria-label="Thèmes"><button type="button" class="on" data-g="*">Tout</button>'+''.join(f'<button type="button" data-g="{k}">{g}</button>' for k,g in enumerate(_gs))+'</nav>'
+    _t=_t.replace('<div class="w"><div class="fq">','<div class="w">'+_nav+'<div class="fq">',1)
+    _t=_t.replace("Le tapis coûte 89 €, la barre ondulée","Le tapis épais coûte 69 €, le rouleau 39 €, la barre ondulée")
+    _t=_t.replace('Vous payez une fois, sans abonnement.</div>','Le coffret coûte 79 €, le kit marron 229 €. Vous payez une fois, sans abonnement.</div>',1)
+    _P22['faq']=_t
+# contact
+_t=(_d15/'contact.html').read_text()
+if 'class="pgo' not in _t:
+    _P22['contact']=_ph1(_t,_pgo('pgo-c','Contact','Écrivez-nous. <em>Quelqu\'un vous répond.</em>',"Un accessoire, une commande, un retour. Pas de robot, pas de réponse toute faite."))
+# comparatif en glisseur (collection)
+_t=(_d15/'collection.html').read_text()
+if 'class="cmp"' not in _t and 'class="tab rv"' in _t:
+    _cat={'anneau':'c','poids':'c','bracelets':'c','barre':'c','tapisepais':'s','rouleau':'s','cercle':'e','bandes':'e','brique':'e','ballon':'e','kitmarron':'k','coffret':'k','kit':'k'}
+    _i=_t.index('<div class="tab rv"'); _j=_t.index('</div>\n</div></section>',_i)
+    _rows=_re18.findall(r'<a class="tr rv" role="row" href="produit-([^".]+)\.html"><span role="cell" class="nm"><img src="([^"]+)"[^>]*><b>([^<]+)</b></span><span role="cell" data-l="À quoi il sert">([^<]+)</span>.*?class="px">([^<]+)</span></a>',_t[_i:_j])
+    assert len(_rows)>=10, len(_rows)
+    _lab={'c':'Charge','s':'Sol','e':'Essentiel','k':'Coffret'}
+    _cards=''.join(f'<a class="cmp-c" data-c="{_cat.get(h,"e")}" href="produit-{h}.html"><div class="ci"><img src="{im}" alt="" loading="lazy"></div><b>{n}</b><p>{s}</p><div class="cp">{px}<span>{_lab[_cat.get(h,"e")]}</span></div></a>' for h,im,n,s,px in _rows)
+    _cmp=('<div class="cmp rv"><div class="cmp-f"><button type="button" class="on" data-c="*">Tout</button><button type="button" data-c="c">Les charges</button><button type="button" data-c="s">Le sol</button><button type="button" data-c="e">Les essentiels</button><button type="button" data-c="k">Les coffrets</button></div>'
+          f'<div class="cmp-t">{_cards}</div><div class="cmp-n"><button type="button" class="cmp-p" aria-label="Précédent"></button><button type="button" class="cmp-x" aria-label="Suivant"></button><div class="cmp-b"><i></i></div></div></div>')
+    _t=_t[:_i]+_cmp+'\n'+_t[_j+len('</div>'):]
+    _t=_t.replace('<p>À quoi sert chacun, et pour qui il est fait.</p>','<p>À quoi sert chacun, en une phrase.</p>',1)
+    _P22['collection']=_t
+for _pg,_t in _P22.items(): (_d15/(_pg+'.html')).write_text(_t)
+# même CSS et JS partout où vaure-col.css est partagé
+for _pg in ['collection','histoire','journal','article','faq','contact','404','cgv','commande','compte','confidentialite','livraison','mentions','panier','recherche','retours','sources']:
+    _f=_d15/(_pg+'.html')
+    if not _f.exists(): continue
+    _t=_f.read_text()
+    if 'id="pg-css"' in _t: continue
+    _t=_t.replace('</head>','<style id="pg-css">'+(_d15/'pg.css').read_text()+'</style></head>',1)
+    if _pg in ('collection','histoire','journal','faq','contact'):
+        _t=_t.replace('</body>','<script>'+(_d15/'pg.js').read_text()+'</script></body>',1)
+    _f.write_text(_t)
+print('pages cinéma ok')
