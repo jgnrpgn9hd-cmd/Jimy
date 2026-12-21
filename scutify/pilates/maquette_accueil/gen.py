@@ -803,6 +803,8 @@ page('sources.html','Sources',"Les sources des chiffres cités sur VAURE.",'''
 <div class="w src-l">
   <div class="rv"><h2>61 %</h2><p>Part des Français de 15 ans et plus qui pratiquent une activité physique ou sportive au moins une fois par semaine.</p><p class="src-n">INJEP, Baromètre national des pratiques sportives 2025, enquête menée en juin et juillet 2025 auprès de 4&nbsp;019 personnes.</p></div>
   <div class="rv"><h2>4 ans</h2><p>Le Pilates est le cours le plus réservé au monde sur ClassPass pour la quatrième année de suite.</p><p class="src-n">ClassPass, Look Back Report 2026 (bilan annuel des réservations).</p></div>
+  <div class="rv"><h2>95 %</h2><p>Part des adultes de 18 à 64 ans, en France, dont l'activité physique est insuffisante pour protéger leur santé. Seuls 5 % atteignent un niveau suffisant.</p><p class="src-n">Anses, avis du 15 février 2022 sur l'activité physique et la sédentarité, à partir de l'étude INCA 3 (2014-2015).</p></div>
+  <div class="rv"><h2>31 %</h2><p>Part des adultes dans le monde qui n'atteignent pas le niveau d'activité physique recommandé, soit près de 1,8 milliard de personnes.</p><p class="src-n">Organisation mondiale de la santé, communiqué du 26 juin 2024 (données 2022, publiées dans The Lancet Global Health).</p></div>
   <div class="rv"><h2>150 min</h2><p>Durée minimale d'activité physique d'intensité modérée conseillée chaque semaine aux adultes.</p><p class="src-n">Organisation mondiale de la santé, Lignes directrices sur l'activité physique et la sédentarité, 2020.</p></div>
   <div class="rv"><h2>25 à 35 €</h2><p>Prix d'une séance de Pilates en studio, relevé lors de l'étude de marché de VAURE. Les calculs du site prennent 30 € par séance.</p></div>
 </div>
@@ -2118,6 +2120,12 @@ _ST='''<section class="ov4" aria-label="Pourquoi VAURE">
   <div data-t="d" class="ov4-s ov4-2"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="" loading="lazy"></div>
    <h2>À l'heure du cours. <em>Devant tout&nbsp;le&nbsp;monde.</em></h2>
    <p class="ov4-p">Même les soirs où vous n'en avez pas envie.</p></div>
+  <div data-t="l" class="ov4-s ov4-pc ov4-pq">
+   <p class="ov4-ki">En France, chez les adultes</p>
+   <div class="ov4-pct" aria-label="95 %"><span data-n="95">95</span><small>%</small></div>
+   <h2>ne bougent <em>pas assez.</em></h2>
+   <p class="ov4-p">L'OMS conseille 150 minutes d'activité par semaine. Un peu plus de 20 minutes par jour.</p>
+   <a class="ov4-src" href="sources.html">Source : Anses, 2022</a></div>
   <div data-t="l" class="ov4-s ov4-3">
    <h2>Et si le studio venait <em>chez vous&nbsp;?</em></h2>
    <p class="ov4-p">Le matériel d'un cours : 79&nbsp;€. Une fois. Et il est à vous.</p>
@@ -2149,7 +2157,7 @@ _ST='''<section class="ov4" aria-label="Pourquoi VAURE">
    <h2>Une question&nbsp;? <em>On vous répond.</em></h2>
    <p class="ov4-p">Livraison, retours sous 30 jours, place à prévoir, premiers pas.</p>
    <a class="ov4-b" href="faq.html">Découvrir la FAQ</a></div>
-  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ov4-h" aria-hidden="true">Faites défiler</div>
  </div>
 </section>

@@ -2076,3 +2076,10 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 ## Les plus belles photos de chaque produit (bloc ag.25 de gen.py)
 - Brique : vaure-piece-brique-detouree (sans frange). Ballon : vaure-tapis-ballon (bas non coupé). Poids : vaure-detoure-poids-1kg-* (plus nets). Bracelets : photo portée aux poignets dans les cartes et le comparatif.
 - Rouleau : le noir (le mieux détouré) recoloré en bleu et en taupe ; remplace vaure-piece-rouleau-bleu/marron.webp (anciens fichiers gardés hors dépôt). Sur Shopify, ces deux fichiers seront à remplacer.
+- Poids : versions beige et gris-vert refaites à partir des poids noirs (mieux détourés). Poids 2,5 kg noir : taches blanches retirées autour des barres. Sur Shopify, ces fichiers seront à remplacer.
+
+## Accueil : diapo « 95 % »
+- Nouvelle diapo claire avant « Et si le studio venait chez vous » : 95 % des adultes en France ne bougent pas assez ; rappel OMS 150 min/semaine (un peu plus de 20 min/jour). Source : Anses 2022, ajoutée à la page Sources (avec OMS 2024, 31 % dans le monde).
+
+## Vérification complète du site
+- Toutes les pages ouvertes sur ordinateur et téléphone : erreurs, images manquantes, liens, débordement horizontal.

@@ -747,6 +747,10 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 :root{
 --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
 --txt:#1D3A42;--doux:#4F666B;
@@ -3406,6 +3410,13 @@ html:not(#e):not(#f) body .ov4-pct span{background:linear-gradient(180deg,#F3F5F
 html:not(#e):not(#f) body .ov4-pc h2{margin-top:1vh!important}
 html:not(#e):not(#f) body .ov4-pc sup{font-size:.6em}
 @media (max-width:700px){html:not(#e):not(#f) body .ov4-pct{font-size:clamp(120px,40vw,190px)}}
+html:not(#e):not(#f) body .ov4-pq{color:#0F2E36;background:radial-gradient(80% 70% at 50% 55%,#F3F5F4 0%,#DAE5E8 75%)}
+html:not(#e):not(#f) body .ov4-pq .ov4-p{color:rgba(15,46,54,.72)!important}
+html:not(#e):not(#f) body .ov4-pq .ov4-ki{color:#174E5C}
+html:not(#e):not(#f) body .ov4-pq .ov4-pct{color:#0F2E36}
+html:not(#e):not(#f) body .ov4-pq .ov4-pct span{background:linear-gradient(180deg,#0F2E36 30%,#174E5C);-webkit-background-clip:text;background-clip:text;color:transparent}
+html:not(#e):not(#f) body .ov4-pq .ov4-pct small{color:#174E5C}
+html:not(#e):not(#f) body .ov4-src{margin-top:18px;font:400 12px/1 Jost,sans-serif;letter-spacing:.04em;color:rgba(15,46,54,.55)!important;text-decoration:underline;text-underline-offset:3px}
 html:not(#e):not(#f) body .bt{padding:120px 48px 110px!important;margin:0!important;background:#F3F5F4}
 html:not(#e):not(#f) body .bt h2{font:400 clamp(44px,5vw,84px)/.96 'Instrument Serif',serif!important;color:#0F2E36!important;margin:0 0 56px!important;text-align:left!important;letter-spacing:-.01em}
 html:not(#e):not(#f) body .bt h2 em{font-style:italic;color:#174E5C!important;opacity:.7}
