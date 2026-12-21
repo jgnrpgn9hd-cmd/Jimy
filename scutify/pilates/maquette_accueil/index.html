@@ -732,6 +732,8 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 
 :root{
   --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
@@ -961,6 +963,10 @@ h1,h2,h3{letter-spacing:0}
 .hero .hcb:hover{background:#0f3a45}
 @media (max-width:900px){.hero .hc{display:none}}
 </style>
+
+
+
+
 
 
 
@@ -4946,6 +4952,21 @@ html:not(#e):not(#f) body .ov4-in h2{font-size:clamp(54px,9vw,160px)!important;m
 html:not(#e):not(#f) body .ov4-in.on .ov4-w{opacity:1;transform:none;filter:none}
 html:not(#e):not(#f) body .ov4-in.out{opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){html:not(#e):not(#f) body .ov4-in{display:none}}
+html:not(#e):not(#f) body .ov4-b.d{background:#0F2E36;color:#F3F5F4!important}
+html:not(#e):not(#f) body .ov4-b.d:hover{background:#174E5C}
+html:not(#e):not(#f) body .ov4-3 .ov4-b{margin-top:26px}
+html:not(#e):not(#f) body .ov4-5{background:#E9EFEF;color:#0F2E36;justify-content:flex-start;padding-top:max(130px,16vh)}
+html:not(#e):not(#f) body .ov4-5 .ov4-p{color:rgba(15,46,54,.7)!important}
+html:not(#e):not(#f) body .ov4-an{position:relative;margin-top:auto;width:min(70vh,620px);height:min(36vh,320px)}
+html:not(#e):not(#f) body .ov4-an img{position:absolute;left:50%;bottom:6vh;width:46%;height:auto!important;margin-left:-23%;mix-blend-mode:normal!important;filter:drop-shadow(0 22px 26px rgba(15,46,54,.18))!important;border-radius:0!important;transition:transform .2s linear}
+html:not(#e):not(#f) body .ov4-an img:nth-child(1){transform:translateX(calc(var(--q,0)*-78%)) rotate(calc(var(--q,0)*-14deg))}
+html:not(#e):not(#f) body .ov4-an img:nth-child(3){transform:translateX(calc(var(--q,0)*78%)) rotate(calc(var(--q,0)*14deg))}
+html:not(#e):not(#f) body .ov4-6 .ov4-bg::after,html:not(#e):not(#f) body .ov4-7 .ov4-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,46,54,.35),rgba(15,46,54,.7))}
+html:not(#e):not(#f) body .ov4-6,html:not(#e):not(#f) body .ov4-7,html:not(#e):not(#f) body .ov4-8{color:#F3F5F4;background:#0F2E36}
+html:not(#e):not(#f) body :is(.ov4-6,.ov4-7,.ov4-8) .ov4-p{color:rgba(243,245,244,.8)!important}
+html:not(#e):not(#f) body .ov4-6 .ov4-bg img{object-position:50% 35%}
+html:not(#e):not(#f) body .ov4-8{background:radial-gradient(90% 70% at 50% 45%,#174E5C 0%,#0F2E36 70%)}
+@media(max-width:900px){html:not(#e):not(#f) body .ov4-5{padding-top:110px}html:not(#e):not(#f) body .ov4-an{width:100%;height:34vh}}
 </style><style id="bt-css">/* ag.17 : grille « Ce qui change à la maison » */
 html:not(#e):not(#f) body .bt{padding:120px 48px 110px!important;margin:0!important;background:#F3F5F4}
 html:not(#e):not(#f) body .bt h2{font:400 clamp(44px,5vw,84px)/.96 'Instrument Serif',serif!important;color:#0F2E36!important;margin:0 0 56px!important;text-align:left!important;letter-spacing:-.01em}
@@ -5092,44 +5113,45 @@ html:not(#e):not(#f) body .fin-b .s:hover{border-color:#0F2E36}
 <section class="ov4" aria-label="Pourquoi VAURE">
  <div class="ov4-k" data-t="d">
   <div class="ov4-in" aria-hidden="true"><h2>Le Pilates, <em>dans votre salon.</em></h2></div>
-  <div class="ov4-s ov4-1 a"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-contrejour-genou.webp" alt="" fetchpriority="high"></div>
+  <div data-t="d" class="ov4-s ov4-1 a"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-contrejour-genou.webp" alt="" fetchpriority="high"></div>
    <h1>25&nbsp;à&nbsp;35&nbsp;€. <em>La séance.</em></h1>
    <p class="ov4-p">C'est le prix d'un cours de Pilates en studio. Chaque semaine.</p></div>
-  <div class="ov4-s ov4-2"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="" loading="lazy"></div>
+  <div data-t="d" class="ov4-s ov4-2"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="" loading="lazy"></div>
    <h2>À l'heure du cours. <em>Devant tout&nbsp;le&nbsp;monde.</em></h2>
    <p class="ov4-p">Même les soirs où vous n'en avez pas envie.</p></div>
-  <div class="ov4-s ov4-3">
+  <div data-t="l" class="ov4-s ov4-3">
    <h2>Et si le studio venait <em>chez vous&nbsp;?</em></h2>
    <p class="ov4-p">Le matériel d'un cours : 79&nbsp;€. Une fois. Et il est à vous.</p>
+   <a class="ov4-b d" href="produit-coffret.html">Découvrir le coffret</a>
    <figure class="ov4-im"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"></figure></div>
-  <div class="ov4-s ov4-4"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-tapis-deroule.webp" alt="Une femme déroule son tapis" loading="lazy"></div>
+  <div data-t="l" class="ov4-s ov4-4"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-tapis-deroule.webp" alt="Une femme déroule son tapis" loading="lazy"></div>
    <div class="ov4-tx"><h2>Votre cours commence <em>quand vous voulez.</em></h2>
    <p class="ov4-p">Vous déroulez le tapis. Personne ne vous regarde.</p>
-   <a class="ov4-b" href="collection.html">Découvrir</a></div></div>
-  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+   <a class="ov4-b" href="collection.html">Découvrir la collection</a></div></div>
+  <div class="ov4-s ov4-5" data-t="l">
+   <h2>Votre coffret, <em>à votre façon.</em></h2>
+   <p class="ov4-p">Choisissez la couleur, puis les pièces. Le total se fait tout seul.</p>
+   <a class="ov4-b d" href="collection.html#cx-compose">Composer mon coffret</a>
+   <div class="ov4-an" aria-hidden="true"><img src="../shopify/assets/vaure-piece-anneau-5lb-beige.webp" alt=""><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt=""><img src="../shopify/assets/vaure-piece-anneau-5lb-noir.webp" alt=""></div></div>
+  <div class="ov4-s ov4-6" data-t="d"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="" loading="lazy"></div>
+   <h2>Pourquoi <em>VAURE&nbsp;?</em></h2>
+   <p class="ov4-p">Comment la marque est née, et ce qu'elle veut vous apporter.</p>
+   <a class="ov4-b" href="histoire.html">Découvrir notre histoire</a></div>
+  <div class="ov4-s ov4-7" data-t="d"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-objets-marques.webp" alt="" loading="lazy"></div>
+   <h2>Débuter chez vous, <em>le guide simple.</em></h2>
+   <p class="ov4-p">Le journal : lire, puis pratiquer.</p>
+   <a class="ov4-b" href="journal.html">Découvrir le journal</a></div>
+  <div class="ov4-s ov4-8" data-t="d">
+   <h2>Une question&nbsp;? <em>On vous répond.</em></h2>
+   <p class="ov4-p">Livraison, retours sous 30 jours, place à prévoir, premiers pas.</p>
+   <a class="ov4-b" href="faq.html">Découvrir la FAQ</a></div>
+  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ov4-h" aria-hidden="true">Faites défiler</div>
  </div>
 </section>
-<section class="bt" aria-labelledby="bt-t">
-  <h2 id="bt-t">Ce qui change <em>à la maison.</em></h2>
-  <div class="bt-g">
-    <div class="bt-t bt-a"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="" loading="lazy"><div class="bt-x"><b>22 h. En pyjama.</b><small>Le cours, c'est quand vous voulez.</small></div></div>
-    <div class="bt-t bt-b"><div class="bt-n"><div><span>Une séance en studio</span><strong data-to="30">30 €</strong></div><div><span>Le coffret, à garder</span><strong data-to="79">79 €</strong></div></div><p>Moins cher que trois séances. Payé une fois, jamais d'abonnement.</p></div>
-    <div class="bt-t bt-c"><div class="bt-r" aria-hidden="true"><img src="../shopify/assets/vaure-piece-anneau-5lb-beige.webp" alt="" loading="lazy"><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt="" loading="lazy"><img src="../shopify/assets/vaure-piece-anneau-5lb-noir.webp" alt="" loading="lazy"></div><div class="bt-x"><b>Tout va ensemble.</b><small>Beige, gris-vert ou noir.</small></div></div>
-    <div class="bt-t bt-d"><img src="../shopify/assets/vaure-photo-objets-marques.webp" alt="Le tapis VAURE noir, avec l'anneau, les poids et les bracelets" loading="lazy"><div class="bt-x"><b>Et après&nbsp;? Ça disparaît.</b><small>Dans un placard, sous le lit.</small></div></div>
-  </div>
-</section>
 
-<section class="cf" aria-labelledby="cf-t">
-  <div class="cf-t">
-    <p class="cf-e">Le coffret de Pilates</p>
-    <h2 id="cf-t">Tout pour commencer,<br><em>dans une boîte.</em></h2>
-    <p class="cf-p">Le matériel d'un cours, pour le prix de deux à trois séances en studio.</p>
-    <ul class="cf-l"><li data-k="an">L'anneau</li><li data-k="ba">Le petit ballon</li><li data-k="ch">Les chaussettes</li><li data-k="sa">La sangle</li><li data-k="bd">Les 3 bandes</li><li>5 fiches de postures</li></ul>
-    <div class="cf-b"><span class="cf-px">79 €</span><button type="button" class="cf-ad" data-a8="coffret" data-n="Le coffret de Pilates" data-p="79" data-i="../shopify/assets/vaure-piece-coffret-cafe.webp">Ajouter au panier</button><a class="cf-d" href="produit-coffret.html">Découvrir</a></div>
-  </div>
-  <figure class="cf-f"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"><button type="button" class="cf-h" data-k="an" style="left:71%;top:23.5%" aria-label="L'anneau"><span>L'anneau</span></button><button type="button" class="cf-h" data-k="ba" style="left:40%;top:55%" aria-label="Le petit ballon"><span>Le petit ballon</span></button><button type="button" class="cf-h" data-k="ch" style="left:21%;top:74%" aria-label="Les chaussettes"><span>Les chaussettes</span></button><button type="button" class="cf-h" data-k="bd" style="left:55%;top:76%" aria-label="Les bandes"><span>Les 3 bandes</span></button><button type="button" class="cf-h" data-k="sa" style="left:85%;top:70%" aria-label="La sangle"><span>La sangle</span></button></figure>
-</section>
+
+
 <script>(function(){var s=document.querySelector('.a8-pr');if(!s||s.dataset.co)return;s.dataset.co=1;var N={beige:'Beige',grisvert:'Gris-vert',noir:'Noir'},n=s.querySelector('.co-n'),bs=[].slice.call(s.querySelectorAll('.co-pick button'));
 function set(c){s.dataset.c=c;bs.forEach(function(x){x.setAttribute('aria-checked',x.dataset.c===c?'true':'false')});n.classList.remove('in');void n.offsetWidth;n.textContent=c?N[c]:'';if(c)n.classList.add('in');
 var first=null;s.querySelectorAll('.a8-pc').forEach(function(a){var d={};try{d=JSON.parse(a.dataset.co||'{}')}catch(e){}var w=a.querySelector('.a8-pim'),k=w.querySelector('img.k');
@@ -5146,34 +5168,12 @@ s.querySelector('.co-pick').addEventListener('keydown',function(e){if(e.key!=='A
 
 
 
-<section class="cpz" aria-labelledby="cpz-t">
-  <div class="cpz-l">
-    <h2 id="cpz-t">Composez votre coffret</h2>
-    <p>Choisissez une couleur, puis vos pièces. Elles se rangent dans la boîte, le total se fait tout seul.</p>
-    <div class="cpz-bx">
-      <div class="cpz-tray" aria-live="polite"><span class="cpz-e">Votre coffret est vide. Touchez une pièce.</span></div>
-      <div class="cpz-sum"><div><span class="cpz-n">Aucune pièce</span><strong class="cpz-t">0 €</strong></div><button type="button" class="cpz-go" disabled>Ajouter au panier</button></div>
-    </div>
-  </div>
-  <div class="cpz-r">
-    <h3>Pour commencer vite</h3>
-    <div class="cpz-pre"><button type="button" data-p="cercle bandes brique ballon">Les bases</button><button type="button" data-p="anneau poids bracelets">Se renforcer</button><button type="button" data-p="tapisepais rouleau ballon">Bien au sol</button></div>
-    <h3>Votre couleur</h3>
-    <div class="cpz-col"><button type="button" data-c="beige" aria-pressed="true"><i style="--c:#DCD3BF"></i>Beige</button><button type="button" data-c="grisvert" aria-pressed="false"><i style="--c:#B7CFC6"></i>Gris-vert</button><button type="button" data-c="noir" aria-pressed="false"><i style="--c:#232323"></i>Noir</button></div>
-    <h3>Vos pièces</h3>
-    <div class="cpz-ls"></div>
-  </div>
-</section>
+
 <section class="fin" aria-label="Pour commencer"><div class="fin-k">
 <h2>Le tapis, les pièces, la place. <em>Il ne manque plus que vous.</em></h2>
 <div class="fin-b"><a class="p" href="collection.html">Voir la collection</a><a class="s" href="collection.html#cx-compose">Composer mon coffret</a></div>
 </div></section>
-<section class="a7-nuit" aria-label="Vos questions">
-  <div class="a7-fq">
-    <div class="lx-r"><h2>Vos<br><em>questions</em></h2><a class="a7-btn" href="faq.html">Toutes les réponses</a></div>
-    <div class="a7-fl lx-r"><details><summary>Comment sont vendus les accessoires ?</summary><p>À l'unité, sans abonnement : vous prenez seulement ce qui vous manque. Il existe aussi un kit, avec une pièce de chaque, à 580 €.</p></details><details><summary>J'ai un petit appartement, j'ai la place ?</summary><p>Oui : la place d'un tapis suffit, et tout se range dans un placard.</p></details><details><summary>Je suis débutante, c'est pour moi ?</summary><p>Oui. Le cercle, la brique et le ballon servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi.</p></details><details><summary>Et si un accessoire ne me convient pas ?</summary><p>Vous avez 30 jours après réception pour le retourner. Voir <a href="retours.html">Retours et remboursements</a>.</p></details></div>
-  </div>
-</section>
+
 
 <footer class="ft"><div class="w">
   <div class="g">
@@ -5182,6 +5182,7 @@ s.querySelector('.co-pick').addEventListener('keydown',function(e){if(e.key!=='A
     <div><p class="fth">Service client</p><ul><li><a href="contact.html">Contact</a></li><li><a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
   
   
   
@@ -5762,7 +5763,7 @@ addEventListener('scroll',u,{passive:true});u()})();
 </script><script>(function(){var st=document.querySelector('.ov4');if(!st)return;var k=st.querySelector('.ov4-k'),S=[].slice.call(st.querySelectorAll('.ov4-s')),D=[].slice.call(st.querySelectorAll('.ov4-d i')),hint=st.querySelector('.ov4-h'),n=S.length;
 st.querySelectorAll('h1,h2').forEach(function(h){var i=0;(function w(el){[].slice.call(el.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/([ \t\n]+)/).forEach(function(p){if(!p)return;if(/^[ \t\n]+$/.test(p)){f.appendChild(document.createTextNode(p))}else{var s=document.createElement('span');s.className='ov4-w';s.style.transitionDelay=(i++*70)+'ms';s.textContent=p;f.appendChild(s)}});el.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR')w(c)})})(h)});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){var I0=st.querySelector('.ov4-in');if(I0)I0.remove();S.forEach(function(s){s.classList.add('a','on')});return}
-var tone=['d','d','l','l'];
+var tone=S.map(function(s){return s.getAttribute('data-t')||'d'});st.style.height=(n*100)+'vh';
 function cl(x){return x<0?0:x>1?1:x}
 function u(){var h=innerHeight,r=st.getBoundingClientRect(),p=Math.min(n-1,Math.max(0,-r.top/h*(n-1)/((st.offsetHeight-h)/h)));
 var c=Math.floor(p),f=p-c,t=cl((f-.55)/.45);if(c>=n-1){c=n-1;t=0;f=0}

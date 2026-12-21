@@ -2042,3 +2042,8 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Accueil : fin d'histoire (ag.20, fin.css/js) « Le tapis, les pièces, la place. Il ne manque plus que vous. » dont les mots s'allument au défilement, puis Voir la collection / Composer mon coffret. Bloc « Vos avis » vide retiré (FAQ gardée).
 - Coffret à composer : se remplit avec « Les bases » quand on arrive dessus.
 - Toutes les pages avec <main> : fondu d'entrée et de sortie entre les pages + fil de lecture en haut (ag.21, vt.css/js).
+
+## Accueil : seulement des slides (demande Jairo)
+- Accueil = 8 écrans plein cadre (section .ov4) + fin. Retirés de l'accueil : bento, coffret à points, « Composez votre coffret », nuit.
+- Chaque écran a son bouton « Découvrir » : coffret, collection, composer (collection#cx-compose), histoire, journal, FAQ.
+- Thème regénéré (conv.py). Pas encore poussé sur Shopify : thème live, modifs en attente non faites par Claude dans le bac à sable.

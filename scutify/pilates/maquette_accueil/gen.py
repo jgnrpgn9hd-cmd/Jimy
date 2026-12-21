@@ -2112,21 +2112,39 @@ _h16=_d15/'index.html'; _t16=_h16.read_text()
 _ST='''<section class="ov4" aria-label="Pourquoi VAURE">
  <div class="ov4-k" data-t="d">
   <div class="ov4-in" aria-hidden="true"><h2>Le Pilates, <em>dans votre salon.</em></h2></div>
-  <div class="ov4-s ov4-1 a"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-contrejour-genou.webp" alt="" fetchpriority="high"></div>
+  <div data-t="d" class="ov4-s ov4-1 a"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-contrejour-genou.webp" alt="" fetchpriority="high"></div>
    <h1>25&nbsp;à&nbsp;35&nbsp;€. <em>La séance.</em></h1>
    <p class="ov4-p">C'est le prix d'un cours de Pilates en studio. Chaque semaine.</p></div>
-  <div class="ov4-s ov4-2"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="" loading="lazy"></div>
+  <div data-t="d" class="ov4-s ov4-2"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-dos-etire.webp" alt="" loading="lazy"></div>
    <h2>À l'heure du cours. <em>Devant tout&nbsp;le&nbsp;monde.</em></h2>
    <p class="ov4-p">Même les soirs où vous n'en avez pas envie.</p></div>
-  <div class="ov4-s ov4-3">
+  <div data-t="l" class="ov4-s ov4-3">
    <h2>Et si le studio venait <em>chez vous&nbsp;?</em></h2>
    <p class="ov4-p">Le matériel d'un cours : 79&nbsp;€. Une fois. Et il est à vous.</p>
+   <a class="ov4-b d" href="produit-coffret.html">Découvrir le coffret</a>
    <figure class="ov4-im"><img src="../shopify/assets/vaure-piece-coffret-cafe.webp" alt="Le coffret de Pilates : anneau, petit ballon, chaussettes, bandes et sangle" loading="lazy"></figure></div>
-  <div class="ov4-s ov4-4"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-tapis-deroule.webp" alt="Une femme déroule son tapis" loading="lazy"></div>
+  <div data-t="l" class="ov4-s ov4-4"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-tapis-deroule.webp" alt="Une femme déroule son tapis" loading="lazy"></div>
    <div class="ov4-tx"><h2>Votre cours commence <em>quand vous voulez.</em></h2>
    <p class="ov4-p">Vous déroulez le tapis. Personne ne vous regarde.</p>
-   <a class="ov4-b" href="collection.html">Découvrir</a></div></div>
-  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+   <a class="ov4-b" href="collection.html">Découvrir la collection</a></div></div>
+  <div class="ov4-s ov4-5" data-t="l">
+   <h2>Votre coffret, <em>à votre façon.</em></h2>
+   <p class="ov4-p">Choisissez la couleur, puis les pièces. Le total se fait tout seul.</p>
+   <a class="ov4-b d" href="collection.html#cx-compose">Composer mon coffret</a>
+   <div class="ov4-an" aria-hidden="true"><img src="../shopify/assets/vaure-piece-anneau-5lb-beige.webp" alt=""><img src="../shopify/assets/vaure-piece-anneau-5lb-grisvert.webp" alt=""><img src="../shopify/assets/vaure-piece-anneau-5lb-noir.webp" alt=""></div></div>
+  <div class="ov4-s ov4-6" data-t="d"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-gainage-vert.webp" alt="" loading="lazy"></div>
+   <h2>Pourquoi <em>VAURE&nbsp;?</em></h2>
+   <p class="ov4-p">Comment la marque est née, et ce qu'elle veut vous apporter.</p>
+   <a class="ov4-b" href="histoire.html">Découvrir notre histoire</a></div>
+  <div class="ov4-s ov4-7" data-t="d"><div class="ov4-bg"><img src="../shopify/assets/vaure-photo-objets-marques.webp" alt="" loading="lazy"></div>
+   <h2>Débuter chez vous, <em>le guide simple.</em></h2>
+   <p class="ov4-p">Le journal : lire, puis pratiquer.</p>
+   <a class="ov4-b" href="journal.html">Découvrir le journal</a></div>
+  <div class="ov4-s ov4-8" data-t="d">
+   <h2>Une question&nbsp;? <em>On vous répond.</em></h2>
+   <p class="ov4-p">Livraison, retours sous 30 jours, place à prévoir, premiers pas.</p>
+   <a class="ov4-b" href="faq.html">Découvrir la FAQ</a></div>
+  <div class="ov4-d" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ov4-h" aria-hidden="true">Faites défiler</div>
  </div>
 </section>
@@ -2249,3 +2267,16 @@ for _f in _d15.glob('*.html'):
     _x=_x.replace('</body>','<script>'+(_d15/'vt.js').read_text()+'</script></body>',1)
     _f.write_text(_x)
 print('fin + fondu ok')
+
+
+# --- accueil : seulement les slides (retire grille, coffret, composer, FAQ) ---
+_h22=_d15/'index.html'; _t=_h22.read_text()
+for _cls in ['bt','cf','cpz','a7-nuit']:
+    _k='<section class="'+_cls+'"'
+    if _k in _t:
+        _i=_t.index(_k); _j=_t.index('</section>',_i)+len('</section>')
+        if _cls=='cpz':
+            _j=_t.index('</section>',_t.index('class="cpz-r"'))+len('</section>')
+        _t=_t[:_i]+_t[_j:]
+_h22.write_text(_t)
+print('accueil en slides ok')

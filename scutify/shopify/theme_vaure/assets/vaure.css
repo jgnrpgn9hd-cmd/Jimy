@@ -717,6 +717,8 @@
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 .pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
 .pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
+.pa .rass{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:12.5px;color:var(--doux)}
+.pa .cnt{font-family:var(--sans);font-size:14px;color:var(--doux);margin-left:6px}
 :root{
 --neige:#FFFFFF;--beige:#E4EEEF;--creme:#F2F7F7;--choco:#174E5C;--bois:#5E9EA3;
 --txt:#1D3A42;--doux:#4F666B;
@@ -3351,6 +3353,21 @@ html:not(#e):not(#f) body .ov4-in h2{font-size:clamp(54px,9vw,160px)!important;m
 html:not(#e):not(#f) body .ov4-in.on .ov4-w{opacity:1;transform:none;filter:none}
 html:not(#e):not(#f) body .ov4-in.out{opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){html:not(#e):not(#f) body .ov4-in{display:none}}
+html:not(#e):not(#f) body .ov4-b.d{background:#0F2E36;color:#F3F5F4!important}
+html:not(#e):not(#f) body .ov4-b.d:hover{background:#174E5C}
+html:not(#e):not(#f) body .ov4-3 .ov4-b{margin-top:26px}
+html:not(#e):not(#f) body .ov4-5{background:#E9EFEF;color:#0F2E36;justify-content:flex-start;padding-top:max(130px,16vh)}
+html:not(#e):not(#f) body .ov4-5 .ov4-p{color:rgba(15,46,54,.7)!important}
+html:not(#e):not(#f) body .ov4-an{position:relative;margin-top:auto;width:min(70vh,620px);height:min(36vh,320px)}
+html:not(#e):not(#f) body .ov4-an img{position:absolute;left:50%;bottom:6vh;width:46%;height:auto!important;margin-left:-23%;mix-blend-mode:normal!important;filter:drop-shadow(0 22px 26px rgba(15,46,54,.18))!important;border-radius:0!important;transition:transform .2s linear}
+html:not(#e):not(#f) body .ov4-an img:nth-child(1){transform:translateX(calc(var(--q,0)*-78%)) rotate(calc(var(--q,0)*-14deg))}
+html:not(#e):not(#f) body .ov4-an img:nth-child(3){transform:translateX(calc(var(--q,0)*78%)) rotate(calc(var(--q,0)*14deg))}
+html:not(#e):not(#f) body .ov4-6 .ov4-bg::after,html:not(#e):not(#f) body .ov4-7 .ov4-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,46,54,.35),rgba(15,46,54,.7))}
+html:not(#e):not(#f) body .ov4-6,html:not(#e):not(#f) body .ov4-7,html:not(#e):not(#f) body .ov4-8{color:#F3F5F4;background:#0F2E36}
+html:not(#e):not(#f) body :is(.ov4-6,.ov4-7,.ov4-8) .ov4-p{color:rgba(243,245,244,.8)!important}
+html:not(#e):not(#f) body .ov4-6 .ov4-bg img{object-position:50% 35%}
+html:not(#e):not(#f) body .ov4-8{background:radial-gradient(90% 70% at 50% 45%,#174E5C 0%,#0F2E36 70%)}
+@media(max-width:900px){html:not(#e):not(#f) body .ov4-5{padding-top:110px}html:not(#e):not(#f) body .ov4-an{width:100%;height:34vh}}
 html:not(#e):not(#f) body .bt{padding:120px 48px 110px!important;margin:0!important;background:#F3F5F4}
 html:not(#e):not(#f) body .bt h2{font:400 clamp(44px,5vw,84px)/.96 'Instrument Serif',serif!important;color:#0F2E36!important;margin:0 0 56px!important;text-align:left!important;letter-spacing:-.01em}
 html:not(#e):not(#f) body .bt h2 em{font-style:italic;color:#174E5C!important;opacity:.7}
