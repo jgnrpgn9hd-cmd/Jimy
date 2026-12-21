@@ -2089,3 +2089,8 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Photos envoyées dans Fichiers : détourés poids 1 kg (3 couleurs), tapis-ballon ; remplacées : rouleau bleu/taupe, poids beige/gris-vert, poids 2,5 kg noir.
 - 6 pages créées : charges, sol, essentiels, coffrets, composer, comparer (gabarits page.<nom>).
 - Correctif : sur Shopify, plusieurs photos produits étaient encore d'anciennes versions sur fond blanc (carrés blancs). Toutes les photos pièces/kits remplacées par les versions détourées, et conv.py ajoute « ?v=2112 » à chaque photo pour contourner le cache. Thème « VAURE nouveau site » mis à jour et republié. Vérifié sur mobile : collection, charges, sol, essentiels, coffrets, composer, comparer, histoire, journal, faq, contact, poids, anneau, rouleau.
+
+## Prix = coût d'achat + 20 € (demande de Jairo, 21/12/2026)
+- Arrondi à l'euro supérieur. Ballon 33, cercle 43, 3 bandes 38, brique 35, bracelets 51, barre 124/187, anneau 73/83/101/123, poids 48/54/59/66, kit pour commencer 357 (fixé, plus la somme des pièces).
+- Inchangés faute de coût d'achat dans Shopify : rouleau 39, tapis épais 69, kit marron 229, coffret 79. Tapis 5 mm (brouillon) non touché.
+- Prix changés dans gen.py, cp.js, accueil.base.htm, FAQ, ouvertures de pages ; phrase « prix de X séances » recalculée (kit : douze séances).

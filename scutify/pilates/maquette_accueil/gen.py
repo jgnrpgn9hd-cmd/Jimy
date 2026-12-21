@@ -304,33 +304,33 @@ EXTRA = '''
 '''
 
 PRODUITS = [
-  dict(h='cercle', nom='Le cercle', ph='vaure-photo-piece-cercle.webp', d='38 cm, deux poignées', prix='39 €', type='acc',
+  dict(h='cercle', nom='Le cercle', ph='vaure-photo-piece-cercle.webp', d='38 cm, deux poignées', prix='43 €', type='acc',
        ey='Accessoire de Pilates au sol', lead="Un cercle avec une poignée de chaque côté, à serrer entre les mains, les genoux ou les chevilles.",
        car=[('Diamètre','38 cm'),('Poignées','2')]),
-  dict(h='bandes', nom='Les 3 bandes', ph='vaure-photo-piece-bandes.webp', d='Légère, moyenne, forte', prix='32 €', type='acc',
+  dict(h='bandes', nom='Les 3 bandes', ph='vaure-photo-piece-bandes.webp', d='Légère, moyenne, forte', prix='38 €', type='acc',
        ey='Accessoire de Pilates au sol', lead="Trois bandes élastiques de résistances différentes. Vous commencez par la légère, puis vous passez à la suivante quand c'est le moment.",
        car=[('Contenu','Lot de 3'),('Résistances','Légère, moyenne, forte')]),
-  dict(h='brique', nom='La brique', ph='vaure-photo-piece-brique.webp', d='22,8 × 15,2 × 7,2 cm, 180 g', prix='29 €', type='acc',
+  dict(h='brique', nom='La brique', ph='vaure-photo-piece-brique.webp', d='22,8 × 15,2 × 7,2 cm, 180 g', prix='35 €', type='acc',
        ey='Accessoire de Pilates au sol', lead="Une brique légère pour vous caler et bien vous placer pendant les exercices, ou pour rendre un mouvement plus accessible.",
        car=[('Dimensions','22,8 × 15,2 × 7,2 cm'),('Poids','180 g')]),
-  dict(h='ballon', nom='Le petit ballon', ph='vaure-photo-piece-ballon.webp', d='25 cm, tube de gonflage inclus', prix='25 €', type='acc',
+  dict(h='ballon', nom='Le petit ballon', ph='vaure-photo-piece-ballon.webp', d='25 cm, tube de gonflage inclus', prix='33 €', type='acc',
        ey='Accessoire de Pilates au sol', lead="Un petit ballon à glisser sous le dos, entre les genoux ou sous les mains. Il est livré avec son tube de gonflage.",
        car=[('Diamètre','25 cm'),('Inclus','Tube de gonflage')]),
-  dict(h='anneau', nom="L'anneau", ph='vaure-piece-anneau-5lb-grisvert.webp', d='5, 8, 10 ou 15 lb, trois coloris', prix='99 €', prix_carte='À partir de 99 €', type='acc', genre='il',
+  dict(h='anneau', nom="L'anneau", ph='vaure-piece-anneau-5lb-grisvert.webp', d='5, 8, 10 ou 15 lb, trois coloris', prix='73 €', prix_carte='À partir de 73 €', type='acc', genre='il',
        ey='Accessoire de Pilates', lead="Un anneau à tenir à deux mains pendant les exercices. Quatre niveaux, de 5 à 15 lb, et trois coloris.",
-       img='vaure-piece-anneau-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('5 lb',99,'5lb'),('8 lb',109,'8lb'),('10 lb',129,'10lb'),('15 lb',149,'15lb')], tlab='Niveau', aide="Première fois avec un anneau de ce type ? Commencez par 5 lb.",
+       img='vaure-piece-anneau-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('5 lb',73,'5lb'),('8 lb',83,'8lb'),('10 lb',101,'10lb'),('15 lb',123,'15lb')], tlab='Niveau', aide="Première fois avec un anneau de ce type ? Commencez par 5 lb.",
        car=[('Niveaux','5, 8, 10 ou 15 lb'),('Coloris','Noir, gris-vert, beige')]),
-  dict(h='poids', nom='Les poids', ph='vaure-piece-poids-1kg-beige.webp', d='La paire, de 1 à 2,5 kg chacun', prix='49 €', prix_carte='À partir de 49 €', type='acc', genre='ils',
+  dict(h='poids', nom='Les poids', ph='vaure-piece-poids-1kg-beige.webp', d='La paire, de 1 à 2,5 kg chacun', prix='48 €', prix_carte='À partir de 48 €', type='acc', genre='ils',
        ey='Accessoire de Pilates', lead="Deux poids de même valeur, de 1 à 2,5 kg chacun, à tenir en main pendant les exercices de bras.",
-       img='vaure-piece-poids-{t}-{c}.webp', coloris=[('Beige', '#E4DDCB', 'beige'), ('Gris-vert', '#B5D3CF', 'grisvert'), ('Noir', '#1d1d1f', 'noir')], tailles=[('1 kg',49,'1kg'),('1,5 kg',55,'15kg'),('2 kg',65,'2kg'),('2,5 kg',75,'25kg')], tlab='Poids', aide="En Pilates, on reste léger : commencez par 1 kg, passez à 1,5 kg quand le geste devient facile.",
+       img='vaure-piece-poids-{t}-{c}.webp', coloris=[('Beige', '#E4DDCB', 'beige'), ('Gris-vert', '#B5D3CF', 'grisvert'), ('Noir', '#1d1d1f', 'noir')], tailles=[('1 kg',48,'1kg'),('1,5 kg',54,'15kg'),('2 kg',59,'2kg'),('2,5 kg',66,'25kg')], tlab='Poids', aide="En Pilates, on reste léger : commencez par 1 kg, passez à 1,5 kg quand le geste devient facile.",
        car=[('Contenu','La paire'),('Poids','1 ; 1,5 ; 2 ou 2,5 kg chacun')]),
-  dict(h='bracelets', nom='Les bracelets lestés', ph='vaure-piece-bracelets-blanc.webp', d='La paire, 450 g chacun', prix='59 €', type='acc', genre='ils',
+  dict(h='bracelets', nom='Les bracelets lestés', ph='vaure-piece-bracelets-blanc.webp', d='La paire, 450 g chacun', prix='51 €', type='acc', genre='ils',
        ey='Accessoire de Pilates', lead="Deux bracelets de 450 g à enrouler autour des poignets ou des chevilles. Vos mains restent libres.",
        img='vaure-piece-bracelets-{c}.webp', coloris=[('Blanc','#EEEAE2','blanc'),('Thé au lait','#A89482','thelait')],
        car=[('Contenu','La paire'),('Poids','450 g chacun'),('Coloris','Blanc, thé au lait')]),
-  dict(h='barre', nom='La barre ondulée', ph='vaure-piece-barre-15kg-grisvert.webp', d='15 kg ou 25 kg, trois coloris', prix='159 €', prix_carte='À partir de 159 €', type='acc', genre='elle',
+  dict(h='barre', nom='La barre ondulée', ph='vaure-piece-barre-15kg-grisvert.webp', d='15 kg ou 25 kg, trois coloris', prix='124 €', prix_carte='À partir de 124 €', type='acc', genre='elle',
        ey='Accessoire de Pilates', lead="Une barre lestée à la forme ondulée, à tenir à deux mains. Deux poids, 15 kg et 25 kg, et trois coloris.",
-       img='vaure-piece-barre-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('15 kg',159,'15kg'),('25 kg',229,'25kg')], tlab='Poids',
+       img='vaure-piece-barre-{t}-{c}.webp', coloris=[('Gris-vert', '#B5D3CF', 'grisvert'), ('Beige', '#E4DDCB', 'beige'), ('Noir', '#1d1d1f', 'noir')], tailles=[('15 kg',124,'15kg'),('25 kg',187,'25kg')], tlab='Poids',
        car=[('Poids','15 kg ou 25 kg'),('Coloris','Noir, gris-vert, beige')]),
   dict(h='tapis', nom='Le tapis', ph='vaure-piece-tapis-beige.webp', d="183 × 68 cm, 5 mm d'épaisseur", prix='89 €', type='acc', genre='il',
        ey='Accessoire de Pilates', lead="Un tapis de 183 × 68 cm et 5 mm d'épaisseur, pour les exercices au sol. Trois coloris.",
@@ -609,7 +609,7 @@ def _kitl(h):
     p=_KP[h]; t=p['tailles'][0] if p.get('tailles') else None
     return (p['nom']+(' '+t[0] if t else ''), t[1] if t else _pxn(p), h, t)
 KIT=[_kitl(h) for h in ('tapis','anneau','poids','bracelets','barre','cercle','bandes','brique','ballon') if h in _KP]
-KIT_PRIX=sum(x[1] for x in KIT)
+KIT_PRIX=357
 KITBLOC=f'''<section class="kit rv"><a class="kit-im" href="produit-kit.html"><img src="{A}vaure-kit-beige.webp" alt="Les neuf pièces du kit, rangées à plat" loading="lazy"></a>
 <div class="kit-tx"><h2>Le kit pour commencer</h2><p>Une pièce de chaque accessoire, pour tout avoir chez vous dès la première séance.</p><p class="kit-px">{KIT_PRIX}&nbsp;€</p><small>Neuf pièces, en beige ou en gris-vert.</small><a class="lx-lien" href="produit-kit.html">Voir le kit</a></div></section>'''
 DOTJS="<script>document.querySelectorAll('.pv .dt i').forEach(function(d){var a=d.closest('.pv'),im=a.querySelector('.im img');d.addEventListener('mouseenter',function(){im.src=d.dataset.s;a.querySelectorAll('.dt i').forEach(function(x){x.classList.toggle('on',x===d)})});d.addEventListener('click',function(e){e.preventDefault();var h=a.getAttribute('href');location.href=h+(h.indexOf('?')<0?'?':'&')+'c='+d.dataset.i})})</script>"
@@ -977,8 +977,8 @@ document.querySelector('[data-recap]').innerHTML=P.map(function(x){return '<div 
 
 # ---------- FAQ
 FAQ=[('Les accessoires',[
- ("Comment sont vendus les accessoires ?","À l'unité, sans abonnement : vous prenez seulement ce qui vous manque. Il existe aussi un kit, avec une pièce de chaque, à 580 €."),
- ("Combien coûtent-ils ?","Le petit ballon coûte 25 €, la brique 29 €, les 3 bandes 32 €, le cercle 39 €. Les bracelets lestés coûtent 59 € la paire. Les poids, la paire : 49 € (1 kg), 55 € (1,5 kg), 65 € (2 kg), 75 € (2,5 kg). L'anneau : 99 € (5 lb), 109 € (8 lb), 129 € (10 lb), 149 € (15 lb). Le tapis coûte 89 €, la barre ondulée 159 € (15 kg) ou 229 € (25 kg). Vous payez une fois, sans abonnement."),
+ ("Comment sont vendus les accessoires ?","À l'unité, sans abonnement : vous prenez seulement ce qui vous manque. Il existe aussi un kit, avec une pièce de chaque, à 357 €."),
+ ("Combien coûtent-ils ?","Le petit ballon coûte 33 €, la brique 35 €, les 3 bandes 38 €, le cercle 43 €. Les bracelets lestés coûtent 51 € la paire. Les poids, la paire : 48 € (1 kg), 54 € (1,5 kg), 59 € (2 kg), 66 € (2,5 kg). L'anneau : 73 € (5 lb), 83 € (8 lb), 101 € (10 lb), 123 € (15 lb). Le tapis coûte 89 €, la barre ondulée 124 € (15 kg) ou 187 € (25 kg). Vous payez une fois, sans abonnement."),
  ("J'ai un petit appartement, j'ai la place ?","Oui : la place d'un tapis suffit, et tout se range dans un placard."),
  ("On trouve des accessoires moins chers ailleurs. Pourquoi VAURE ?","C'est vrai. Nous vendons peu de pièces, dans des coloris sobres qui restent dans un salon sans détonner, et nous répondons à vos questions avant et après l'achat. Si une pièce ne vous convient pas, vous avez 30 jours pour la renvoyer.")]),
 ('Le Pilates à la maison',[
@@ -1155,10 +1155,10 @@ s=_re.sub(r'<!--lst-->.*?<!--/lst-->\n?','',s,flags=_re.S)
 s=_re.sub(r'<style id="lest">.*?</style>','',s,flags=_re.S)
 s=_re.sub(r'<script id="rwjs">.*?</script>\n?','',s,flags=_re.S)
 _C3=[['Gris-vert','#B5D3CF','grisvert'],['Beige','#E4DDCB','beige'],['Noir','#1d1d1f','noir']]
-_RW=[dict(h='bracelets',n='Les bracelets lestés',kg='450 g chacun',big='450<i> g</i>',d="À enrouler autour des chevilles ou des poignets. Vos mains restent libres. Vendus par paire.",p=59,pl='59 €',t='',u='produit-bracelets.html',img='vaure-detoure-bracelets-{c}.webp',th='vaure-piece-bracelets-{c}.webp',col=[['Thé au lait','#A89482','thelait'],['Blanc','#EEEAE2','blanc']]),
-     dict(h='poids',n='Les poids',kg='1 kg chacun',big='1<i> kg</i>',d="Un dans chaque main pendant les exercices de bras. Vendus par paire.",p=49,pl='49 €',t='1 kg',u='produit-poids.html',img='vaure-detoure-poids-1kg-{c}.webp',th='vaure-piece-poids-1kg-{c}.webp',col=_C3),
-     dict(h='poids',n='Les poids',kg='1,5 kg chacun',big='1,5<i> kg</i>',d="Le cran au-dessus, même forme. Quand 1 kg devient facile. Vendus par paire.",p=55,pl='55 €',t='1,5 kg',u='produit-poids.html',img='vaure-detoure-poids-15kg-{c}.webp',th='vaure-piece-poids-15kg-{c}.webp',col=[_C3[1],_C3[0],_C3[2]]),
-     dict(h='anneau',n="L'anneau",kg='5 lb ou 8 lb',big='5<i> lb</i>',d="Tenu à deux mains, debout ou au sol. Le niveau 8 lb se choisit sur sa fiche.",p=99,pl='99 €',t='5 lb',u='produit-anneau.html',img='vaure-detoure-anneau-5lb-{c}.webp',th='vaure-piece-anneau-5lb-{c}.webp',col=[_C3[2],_C3[0],_C3[1]])]
+_RW=[dict(h='bracelets',n='Les bracelets lestés',kg='450 g chacun',big='450<i> g</i>',d="À enrouler autour des chevilles ou des poignets. Vos mains restent libres. Vendus par paire.",p=51,pl='51 €',t='',u='produit-bracelets.html',img='vaure-detoure-bracelets-{c}.webp',th='vaure-piece-bracelets-{c}.webp',col=[['Thé au lait','#A89482','thelait'],['Blanc','#EEEAE2','blanc']]),
+     dict(h='poids',n='Les poids',kg='1 kg chacun',big='1<i> kg</i>',d="Un dans chaque main pendant les exercices de bras. Vendus par paire.",p=48,pl='48 €',t='1 kg',u='produit-poids.html',img='vaure-detoure-poids-1kg-{c}.webp',th='vaure-piece-poids-1kg-{c}.webp',col=_C3),
+     dict(h='poids',n='Les poids',kg='1,5 kg chacun',big='1,5<i> kg</i>',d="Le cran au-dessus, même forme. Quand 1 kg devient facile. Vendus par paire.",p=54,pl='54 €',t='1,5 kg',u='produit-poids.html',img='vaure-detoure-poids-15kg-{c}.webp',th='vaure-piece-poids-15kg-{c}.webp',col=[_C3[1],_C3[0],_C3[2]]),
+     dict(h='anneau',n="L'anneau",kg='5 lb ou 8 lb',big='5<i> lb</i>',d="Tenu à deux mains, debout ou au sol. Le niveau 8 lb se choisit sur sa fiche.",p=73,pl='73 €',t='5 lb',u='produit-anneau.html',img='vaure-detoure-anneau-5lb-{c}.webp',th='vaure-piece-anneau-5lb-{c}.webp',col=[_C3[2],_C3[0],_C3[1]])]
 _ch='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg>'
 _lst=('<!--lst--><section class="lst" aria-labelledby="lst-t"><div class="w"><div class="lt-h rv"><h2 id="lst-t">Un peu plus lourd, <em>quand vous êtes prête.</em></h2>'
   '<p>Les mêmes exercices, avec un peu de charge en plus. On commence par 450 g aux chevilles, on passe aux poids, puis à l\'anneau.</p></div>'
@@ -1379,7 +1379,7 @@ LUXE=f'''<section class="hero lx-h a3-h" aria-label="Accueil">
 <section class="a3-band" aria-labelledby="a3-kit-t">
   <h2 id="a3-kit-t" class="lx-r">Le kit<br>pour commencer</h2>
   <div class="a3-kim lx-r"><img src="{A}vaure-kit-grisvert.webp" alt="Les neuf accessoires VAURE en gris-vert" loading="lazy"><span class="a3-kb"><b>9</b>pièces</span></div>
-  <div class="a3-ktx lx-r"><p>Une pièce de chaque accessoire, en beige ou en gris-vert. Le prix est la somme des pièces.</p><b>{KIT_PRIX}&nbsp;€</b><a class="a3-pill s" href="produit-kit.html">Voir le kit</a></div>
+  <div class="a3-ktx lx-r"><p>Une pièce de chaque accessoire, en beige ou en gris-vert.</p><b>{KIT_PRIX}&nbsp;€</b><a class="a3-pill s" href="produit-kit.html">Voir le kit</a></div>
 </section>
 
 <section class="a3-s3" aria-labelledby="a3-s3-t"><div class="lx-w">
@@ -1625,7 +1625,7 @@ LUXE=f'''<section class="hero lx-h a7-h" aria-label="Accueil">
   <img class="a7-bdi a8-bdi" data-a8py=".08" src="{A}vaure-photo-studio-reformers.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="a8-bdg"><h2 id="a7-bd-t" class="lx-r">Le prix<br>d'une séance</h2><figure class="a8-bdf lx-r"><img src="{A}vaure-photo-reformer-detail.webp" alt="Détail d'un reformer de studio, ressorts et bois clair" loading="lazy"><figcaption>En studio, chaque cours se paie.</figcaption></figure></div>
   <div class="a7-rond a7-gl lx-r" data-n="19"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52"/></svg><b>19</b><span>séances</span></div>
-  <div class="a7-bt lx-r"><p>En studio, une séance coûte 25 à 35&nbsp;€. Le kit complet coûte {KIT_PRIX}&nbsp;€, une seule fois. C'est à peu près le prix de dix-neuf séances, avec une séance à 30&nbsp;€.</p><a class="a7-btn" href="produit-kit.html">Voir le kit</a></div>
+  <div class="a7-bt lx-r"><p>En studio, une séance coûte 25 à 35&nbsp;€. Le kit complet coûte {KIT_PRIX}&nbsp;€, une seule fois. C'est à peu près le prix de douze séances, avec une séance à 30&nbsp;€.</p><a class="a7-btn" href="produit-kit.html">Voir le kit</a></div>
 </section>
 
 <section class="a7-eq" aria-labelledby="a7-eq-t">
@@ -1915,7 +1915,7 @@ _AGH=f"""<section class="hero lx-h a7-h a9-h ag-h" aria-label="Accueil"><div cla
   <p class="ag-bd"><i></i>Pilates au sol, à la maison</p>
   <h1 class="ag-t">Le studio de Pilates,<br><span class="ag-nw"><em>chez vous</em><span class="ag-stk" aria-hidden="true"><img src="{A}vaure-piece-anneau-5lb-grisvert.webp" alt=""></span></span></h1>
   <p class="ag-p">Le matériel des cours de Pilates au sol, vendu pièce par pièce. Vous pratiquez à la maison, à l'heure qui vous va.</p>
-  <div class="ag-ac"><a class="ag-b1" href="collection.html">Voir la collection</a><a class="ag-b2" href="produit-kit.html">Le kit complet, {_ag_px('kit') if 'kit' in _P else '580&nbsp;€'}</a></div>
+  <div class="ag-ac"><a class="ag-b1" href="collection.html">Voir la collection</a><a class="ag-b2" href="produit-kit.html">Le kit complet, {_ag_px('kit') if 'kit' in _P else '357&nbsp;€'}</a></div>
   <img class="ag-obj" src="{A}vaure-piece-barre-15kg-grisvert.webp" alt="" aria-hidden="true">
   <p class="ag-cmp">Une séance en studio coûte 25 à 35&nbsp;€. Le matériel, vous le payez une fois.</p>
 </div></section>"""
@@ -2206,7 +2206,7 @@ if 'class="cx-o"' not in _t and '<section class="ph1"' in _t:
     _cards={}
     for _mm in _re18.finditer(r'<a class="pv[^"]*"[^>]*href="produit-([a-z]+)\.html".*?</a>',_m,flags=_re18.S):
         _cards.setdefault(_mm.group(1),_mm.group(0).replace('class="pv rv"','class="pv"'))
-    _kit='''<a class="pv" href="produit-kit.html"><div class="im"><img src="../shopify/assets/vaure-kit-beige.webp" alt="Le kit pour commencer" loading="lazy"></div><div class="nf"><b>Le kit pour commencer</b><span>580&nbsp;€</span></div><div class="dt"></div></a>'''
+    _kit='''<a class="pv" href="produit-kit.html"><div class="im"><img src="../shopify/assets/vaure-kit-beige.webp" alt="Le kit pour commencer" loading="lazy"></div><div class="nf"><b>Le kit pour commencer</b><span>357&nbsp;€</span></div><div class="dt"></div></a>'''
     _CH=[('cx-charges','Les <em>charges.</em>',['anneau','poids','bracelets','barre']),
          ('cx-sol','Le <em>sol.</em>',['tapisepais','rouleau']),
          ('cx-essentiels','Les <em>essentiels.</em>',['cercle','bandes','brique','ballon']),
@@ -2217,7 +2217,7 @@ if 'class="cx-o"' not in _t and '<section class="ph1"' in _t:
 <img class="cx-f cx-f2" src="../shopify/assets/vaure-piece-barre-15kg-grisvert.webp" alt="" aria-hidden="true">
 <img class="cx-f cx-f3" src="../shopify/assets/vaure-photo-piece-ballon.webp" alt="" aria-hidden="true">
 <img class="cx-f cx-f4" src="../shopify/assets/vaure-piece-poids-1kg-beige.webp" alt="" aria-hidden="true">
-<h1>La <em>collection.</em></h1><p>Onze accessoires, trois coffrets. Dès 25&nbsp;€.</p></div></div></section>
+<h1>La <em>collection.</em></h1><p>Onze accessoires, trois coffrets. Dès 33&nbsp;€.</p></div></div></section>
 <nav class="cx-nav" aria-label="Chapitres"><div>'''+''.join(f'<a href="#{i}">{_re18.sub("<[^>]+>","",t)[:-1]}</a>' for i,t,_ in _CH)+'</div></nav>\n'
     for i,t,hs in _CH:
         n=len(hs); _body+=f'<section class="cx-ch" id="{i}"><div class="cx-ht"><h2>{t}</h2><span>{n} pièce{"s" if n>1 else ""}</span></div><div class="cx-g">'+''.join(_c(h) for h in hs)+'</div></section>\n'
@@ -2419,9 +2419,9 @@ if 'class="dr-w"' not in _t:
     _cmp=_sec(_gui,'<div class="cmp rv">','\n</div></section>') if '<div class="cmp rv">' in _gui else ''
     _A='../shopify/assets/'
     def _im(*L): return ''.join(f'<img src="{_A}{x}.webp" alt="" loading="lazy">' for x in L)
-    _D=[('charges.html','#E3EAEB','4 pièces, dès 49&nbsp;€','Les <em>charges.</em>',"L'anneau, les poids, les bracelets, la barre. De l'effort en plus, sans machine.",'Découvrir les charges','',_im('vaure-piece-anneau-5lb-grisvert','vaure-piece-poids-1kg-beige','vaure-piece-barre-15kg-noir','vaure-piece-bracelets-thelait')),
+    _D=[('charges.html','#E3EAEB','4 pièces, dès 48&nbsp;€','Les <em>charges.</em>',"L'anneau, les poids, les bracelets, la barre. De l'effort en plus, sans machine.",'Découvrir les charges','',_im('vaure-piece-anneau-5lb-grisvert','vaure-piece-poids-1kg-beige','vaure-piece-barre-15kg-noir','vaure-piece-bracelets-thelait')),
         ('sol.html','#DFE7EA','2 pièces, dès 39&nbsp;€','Le <em>sol.</em>','Le tapis épais et le rouleau. Du confort sous le dos et les genoux.','Découvrir le sol','u2',_im('vaure-piece-tapisepais-brume','vaure-piece-rouleau-noir')),
-        ('essentiels.html','#EBEEEA','4 pièces, dès 25&nbsp;€','Les <em>essentiels.</em>','Le cercle, les bandes, la brique, le ballon. De quoi débuter.','Découvrir les essentiels','',_im('vaure-photo-piece-cercle','vaure-photo-piece-bandes','vaure-photo-piece-ballon','vaure-photo-piece-brique')),
+        ('essentiels.html','#EBEEEA','4 pièces, dès 33&nbsp;€','Les <em>essentiels.</em>','Le cercle, les bandes, la brique, le ballon. De quoi débuter.','Découvrir les essentiels','',_im('vaure-photo-piece-cercle','vaure-photo-piece-bandes','vaure-photo-piece-ballon','vaure-photo-piece-brique')),
         ('coffrets.html','#DAE5E8','3 coffrets, dès 79&nbsp;€','Les <em>coffrets.</em>',"Tout ce qu'il faut, dans une seule boîte.",'Découvrir les coffrets','u1',_im('vaure-piece-coffret-cafe')),
         ('composer.html','#E9EFEF','Sur mesure','Créer <em>mon coffret.</em>','Choisissez la couleur, puis les pièces. Le total se fait tout seul.','Créer mon coffret','',_im('vaure-piece-anneau-5lb-beige','vaure-piece-anneau-5lb-grisvert','vaure-piece-anneau-5lb-noir','vaure-piece-poids-1kg-grisvert')),
         ('comparer.html','','Pour choisir','Comparer <em>les accessoires.</em>','À quoi sert chacun, en une phrase. Et son prix.','Comparer','n','')]
@@ -2431,10 +2431,10 @@ if 'class="dr-w"' not in _t:
     _hub=_cxo+'\n<section class="dr-w" aria-label="La collection, par partie">'+_drs+'</section>\n'+_scr
     _cf.write_text(_t[:_ma]+'\n'+_hub+'\n'+_t[_mb:])
     # sous-pages
-    _ORD=[('charges','Les <em>charges.</em>',"L'anneau, les poids, les bracelets lestés, la barre ondulée. De 49 à 229&nbsp;€.",'n4'),
+    _ORD=[('charges','Les <em>charges.</em>',"L'anneau, les poids, les bracelets lestés, la barre ondulée. De 48 à 187&nbsp;€.",'n4'),
           ('sol','Le <em>sol.</em>','Le tapis épais et le rouleau.','n2'),
-          ('essentiels','Les <em>essentiels.</em>','Le cercle, les 3 bandes, la brique, le petit ballon. De 25 à 39&nbsp;€.','n4'),
-          ('coffrets','Les <em>coffrets.</em>',"Le coffret à 79&nbsp;€, le kit marron à 229&nbsp;€, le kit complet à 580&nbsp;€.",'n3'),
+          ('essentiels','Les <em>essentiels.</em>','Le cercle, les 3 bandes, la brique, le petit ballon. De 33 à 43&nbsp;€.','n4'),
+          ('coffrets','Les <em>coffrets.</em>',"Le coffret à 79&nbsp;€, le kit marron à 229&nbsp;€, le kit complet à 357&nbsp;€.",'n3'),
           ('composer','Votre coffret, <em>à votre façon.</em>','Choisissez la couleur, puis les pièces. Le total se fait tout seul.',''),
           ('comparer','Comparer <em>les accessoires.</em>','À quoi sert chacun, en une phrase. Et son prix.','')]
     _NX={'charges':('sol','Le <em>sol.</em>'),'sol':('essentiels','Les <em>essentiels.</em>'),'essentiels':('coffrets','Les <em>coffrets.</em>'),
