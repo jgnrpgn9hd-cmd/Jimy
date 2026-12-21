@@ -2094,3 +2094,4 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Arrondi à l'euro supérieur. Ballon 33, cercle 43, 3 bandes 38, brique 35, bracelets 51, barre 124/187, anneau 73/83/101/123, poids 48/54/59/66, kit pour commencer 357 (fixé, plus la somme des pièces).
 - Inchangés faute de coût d'achat dans Shopify : rouleau 39, tapis épais 69, kit marron 229, coffret 79. Tapis 5 mm (brouillon) non touché.
 - Prix changés dans gen.py, cp.js, accueil.base.htm, FAQ, ouvertures de pages ; phrase « prix de X séances » recalculée (kit : douze séances).
+- Thème « VAURE prix » (214316941649) publié avec les nouveaux prix.
