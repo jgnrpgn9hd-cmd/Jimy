@@ -30,6 +30,7 @@ def coupe(path):
     assert '<style' not in body and '{{' not in body and '{%' not in body
     return css,body
 def ecrire(p,t):
+    if p.endswith(('.liquid','.css')): t=t.replace('.webp','.webp?v=2112')  # force la nouvelle version des photos sur le CDN
     os.makedirs(os.path.dirname(OUT+'/'+p),exist_ok=True);open(OUT+'/'+p,'w').write(t)
 
 # passage en caisse : table des variantes construite par Liquid, comparée aux choix du tiroir
