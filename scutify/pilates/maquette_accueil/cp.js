@@ -27,4 +27,5 @@ R.querySelectorAll('.cpz-pre button').forEach(function(b){b.addEventListener('cl
  L.forEach(function(h){setTimeout(function(){tog(h,true)},d);d+=140})})});
 go.addEventListener('click',function(){if(!window.vaureAjout)return;P.forEach(function(x){if(sel[x.h])window.vaureAjout({k:x.k(CN[col]),n:x.n,c:x.col?x.d+', '+CN[col]:x.d,p:x.p,i:src(x)},1)});
  var t=go.textContent;go.textContent='Ajouté au panier';setTimeout(function(){go.textContent=t},2000)});
-draw();sync()})();
+draw();sync();
+if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){o.disconnect();if(Object.keys(sel).some(function(k){return sel[k]}))return;var b=R.querySelector('.cpz-pre button');if(b)setTimeout(function(){b.click()},350)}})},{threshold:.35}).observe(R.querySelector('.cpz-tray'))}})();

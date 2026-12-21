@@ -2224,3 +2224,28 @@ for _pg in ['histoire','journal','article','faq','contact','404','cgv','commande
         _t=_t.replace('</head>','<style id="cp-css">'+(_d15/'cp.css').read_text()+'</style></head>',1)
     _f.write_text(_t)
 print('styles partagés ok')
+
+# --- ag.20 : fin de l'histoire sur l'accueil + avis vides retirés ---
+_h20=_d15/'index.html'; _t=_h20.read_text()
+_t=_re18.sub(r'\s*<h2 id="a7-av-t" class="lx-r">Vos avis</h2>\s*<div class="a9-av">.*?</div>\s*</div>','',_t,count=1,flags=_re18.S) if False else _t
+_a=_t.find('<h2 id="a7-av-t"'); _b=_t.find('<div class="a7-fq">')
+if _a>0 and _b>_a: _t=_t[:_a]+_t[_b:]
+_t=_t.replace('aria-labelledby="a7-av-t"','aria-label="Vos questions"',1)
+_FIN='''<section class="fin" aria-label="Pour commencer"><div class="fin-k">
+<h2>Le tapis, les pièces, la place. <em>Il ne manque plus que vous.</em></h2>
+<div class="fin-b"><a class="p" href="collection.html">Voir la collection</a><a class="s" href="collection.html#cx-compose">Composer mon coffret</a></div>
+</div></section>
+'''
+if 'class="fin"' not in _t and '<section class="a7-nuit"' in _t:
+    _t=_t.replace('<section class="a7-nuit"',_FIN+'<section class="a7-nuit"',1)
+    _t=_t.replace('</head>','<style id="fin-css">'+(_d15/'fin.css').read_text()+'</style></head>',1)
+    _t=_t.replace('</body>','<script>'+(_d15/'fin.js').read_text()+'</script></body>',1)
+_h20.write_text(_t)
+# ag.21 : fondu entre pages, sur toutes les pages
+for _f in _d15.glob('*.html'):
+    _x=_f.read_text()
+    if '<main' not in _x or 'id="vt-css"' in _x: continue
+    _x=_x.replace('</head>','<style id="vt-css">'+(_d15/'vt.css').read_text()+'</style></head>',1)
+    _x=_x.replace('</body>','<script>'+(_d15/'vt.js').read_text()+'</script></body>',1)
+    _f.write_text(_x)
+print('fin + fondu ok')

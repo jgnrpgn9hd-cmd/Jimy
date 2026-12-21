@@ -193,4 +193,11 @@ var a=document.querySelector('.pp-am'),R=matchMedia('(prefers-reduced-motion: re
 function f(){var y=scrollY,H=innerHeight;g.style.setProperty('--s',Math.min(y/H,1).toFixed(3));
 if(a){var r=a.getBoundingClientRect(),k=1-Math.max(0,Math.min(1,(r.top+H*.1)/(H*.9)));a.style.setProperty('--k',k.toFixed(3));
 var t=Math.max(0,Math.min(1,-r.top/(r.height-H)));a.style.setProperty('--t',t.toFixed(3))}}
-if(!R){addEventListener('scroll',f,{passive:true});addEventListener('resize',f)}f()})();</script>
+if(!R){addEventListener('scroll',f,{passive:true});addEventListener('resize',f)}f()})();</script><script>(function(){var b=document.createElement('div');b.className='vt-bar';document.body.appendChild(b);
+function u(){var H=document.documentElement.scrollHeight-innerHeight;b.style.transform='scaleX('+(H>0?Math.min(1,scrollY/H):0)+')'}addEventListener('scroll',u,{passive:true});u();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download'))return;
+ var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash)||u.href===location.href)return;
+ e.preventDefault();document.documentElement.classList.add('vt-out');setTimeout(function(){location.href=u.href},300)});
+addEventListener('pageshow',function(){document.documentElement.classList.remove('vt-out')})})();
+</script>

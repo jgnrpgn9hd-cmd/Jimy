@@ -1,0 +1,6 @@
+/* ag.21 : fondu entre les pages + fil de lecture */
+@keyframes vtin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html:not(#e):not(#f) body>main{animation:vtin .8s cubic-bezier(.2,.7,.2,1) both}
+html.vt-out body>main{opacity:0!important;transform:translateY(-10px)!important;transition:opacity .32s ease,transform .32s ease!important}
+.vt-bar{position:fixed;left:0;top:0;height:2px;width:100%;background:#174E5C;transform-origin:0 50%;transform:scaleX(0);z-index:9999;pointer-events:none}
+@media(prefers-reduced-motion:reduce){html:not(#e):not(#f) body>main{animation:none}.vt-bar{display:none}}

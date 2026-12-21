@@ -98,10 +98,11 @@ s.querySelector('.co-pick').addEventListener('keydown',function(e){if(e.key!=='A
     <div class="cpz-ls"></div>
   </div>
 </section>
-<section class="a7-nuit" aria-labelledby="a7-av-t">
-  <h2 id="a7-av-t" class="lx-r">Vos avis</h2>
-  <div class="a9-av"><p class="a9-avp lx-r">Ils arrivent ici au fil des commandes, écrits par des clientes qui pratiquent avec leur pièce.</p>
-    </div>
+<section class="fin" aria-label="Pour commencer"><div class="fin-k">
+<h2>Le tapis, les pièces, la place. <em>Il ne manque plus que vous.</em></h2>
+<div class="fin-b"><a class="p" href="/collections/all">Voir la collection</a><a class="s" href="/collections/all#cx-compose">Composer mon coffret</a></div>
+</div></section>
+<section class="a7-nuit" aria-label="Vos questions">
   <div class="a7-fq">
     <div class="lx-r"><h2>Vos<br><em>questions</em></h2><a class="a7-btn" href="/pages/faq">Toutes les réponses</a></div>
     <div class="a7-fl lx-r"><details><summary>Comment sont vendus les accessoires ?</summary><p>À l'unité, sans abonnement : vous prenez seulement ce qui vous manque. Il existe aussi un kit, avec une pièce de chaque, à 580 €.</p></details><details><summary>J'ai un petit appartement, j'ai la place ?</summary><p>Oui : la place d'un tapis suffit, et tout se range dans un placard.</p></details><details><summary>Je suis débutante, c'est pour moi ?</summary><p>Oui. Le cercle, la brique et le ballon servent aux mouvements de base du Pilates au sol, faits pour débuter chez soi.</p></details><details><summary>Et si un accessoire ne me convient pas ?</summary><p>Vous avez 30 jours après réception pour le retourner. Voir <a href="/policies/refund-policy">Retours et remboursements</a>.</p></details></div>
@@ -115,6 +116,7 @@ s.querySelector('.co-pick').addEventListener('keydown',function(e){if(e.key!=='A
     <div><p class="fth">Service client</p><ul><li><a href="/pages/contact">Contact</a></li><li><a href="mailto:contact@studio-vaure.com">contact@studio-vaure.com</a></li><li><a href="/policies/shipping-policy">Livraison</a></li><li><a href="/policies/refund-policy">Retours</a></li><li><a href="/pages/faq">FAQ</a></li></ul></div>
     <div><p class="fth">Suivre VAURE</p><ul><li>Instagram</li><li>TikTok</li></ul></div>
   </div>
+  
   
   
   
@@ -748,7 +750,13 @@ R.querySelectorAll('.cpz-pre button').forEach(function(b){b.addEventListener('cl
  L.forEach(function(h){setTimeout(function(){tog(h,true)},d);d+=140})})});
 go.addEventListener('click',function(){if(!window.vaureAjout)return;P.forEach(function(x){if(sel[x.h])window.vaureAjout({k:x.k(CN[col]),n:x.n,c:x.col?x.d+', '+CN[col]:x.d,p:x.p,i:src(x)},1)});
  var t=go.textContent;go.textContent='Ajouté au panier';setTimeout(function(){go.textContent=t},2000)});
-draw();sync()})();
+draw();sync();
+if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){o.disconnect();if(Object.keys(sel).some(function(k){return sel[k]}))return;var b=R.querySelector('.cpz-pre button');if(b)setTimeout(function(){b.click()},350)}})},{threshold:.35}).observe(R.querySelector('.cpz-tray'))}})();
+</script><script>(function(){var s=document.querySelector('.fin');if(!s)return;var h=s.querySelector('h2'),W=[];
+(function x(el){[].slice.call(el.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/([ \t\n]+)/).forEach(function(p){if(!p)return;if(/^[ \t\n]+$/.test(p))f.appendChild(document.createTextNode(p));else{var sp=document.createElement('span');sp.className='fw';sp.textContent=p;W.push(sp);f.appendChild(sp)}});el.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR')x(c)})})(h);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){s.classList.add('d');return}
+function u(){var r=s.getBoundingClientRect(),H=s.offsetHeight-innerHeight,k=Math.min(1,Math.max(0,-r.top/Math.max(1,H)));var n=Math.round(k*1.25*W.length);W.forEach(function(w,i){w.classList.toggle('l',i<n)});s.classList.toggle('d',n>=W.length)}
+addEventListener('scroll',u,{passive:true});u()})();
 </script>
 {% schema %}
 {"name":"Accueil VAURE","tag":"div","class":"vaure-sec"}
