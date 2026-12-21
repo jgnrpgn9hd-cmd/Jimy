@@ -4,7 +4,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden;background:var(--nuit)}
 .c{position:absolute;inset:0;overflow:hidden;font-family:Jost,sans-serif}
-.nuit{background:radial-gradient(120% 80% at 50% 62%,#163F4A 0%,#0F2E36 55%,#0B242B 100%);color:var(--blanc)}
+.nuit{background:var(--nuit);color:var(--blanc)}
 .jour{background:var(--ciel);color:var(--nuit)}
 .s{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.015em;line-height:.96}
 .s em{font-style:italic}
@@ -12,10 +12,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:var(--nuit)}
 .p{font-size:42px;font-weight:300;line-height:1.32}
 .nuit .p{color:#C6D6D9}
 .ab{position:absolute}
-.lampe{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#EEF3F2 0%,#E4EDEE 38%,#D3E3E5 56%,rgba(196,219,222,.86) 66%,rgba(178,206,210,.52) 76%,rgba(150,185,191,.22) 87%,rgba(120,160,168,.07) 95%,rgba(120,160,168,0) 100%)}
+.lampe{position:absolute;border-radius:50%;background:#DCE8EA}
 .ombre{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(11,36,43,.34),rgba(11,36,43,.12) 60%,rgba(11,36,43,0))}
-.c::after{content:'';position:absolute;inset:-50%;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.16;mix-blend-mode:overlay;animation:grain 1s steps(6) infinite}
-.c::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(130% 100% at 50% 50%,transparent 62%,rgba(6,22,27,.38))}
+.c::after{content:'';position:absolute;inset:-50%;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay;animation:grain 1s steps(6) infinite}
+.c::before{content:none}
 .jour::before{background:none}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,6%)}80%{transform:translate(5%,1%)}100%{transform:translate(0,0)}}
 @keyframes rev{from{clip-path:inset(0 0 100% 0);transform:translateY(60px)}to{clip-path:inset(-10% 0 -20% 0);transform:none}}
@@ -32,6 +32,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:var(--nuit)}
 .pied span{opacity:.7}
 .li{display:flex;justify-content:space-between;border-top:1px solid rgba(243,245,244,.22);padding:22px 0;font-size:42px;font-weight:300}
 .li:last-child{border-bottom:1px solid rgba(243,245,244,.22)}
+.pill{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:10px 30px 12px;font-size:38px;font-weight:400;line-height:1}
 .a{animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
 @keyframes up{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -43,4 +44,4 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:var(--nuit)}
 </style></head><body><div class='c nuit'><div class='traits' style='left:84px;top:84px'><i class='on'></i><i class='on'></i><i class=''></i></div>
 <p class='l ab' style='left:84px;top:190px'>Dans la boîte</p>
 <div class='ab' style='left:84px;right:84px;top:260px'><div class='li'><span>L'anneau</span></div><div class='li'><span>Le petit ballon</span></div><div class='li'><span>Les 3 bandes en tissu</span></div><div class='li'><span>La sangle</span></div><div class='li'><span>Les chaussettes</span></div><div class='li'><span>5 fiches de postures</span></div></div>
-<div class='lampe ' style='left:480px;top:894.0px;width:600px;height:372.0px;'></div><div class='ombre ' style='left:595.2px;top:1184.84px;width:369.59999999999997px;height:64px;'></div><img class='ob ' src='../../shopify/assets/vaure-detoure-coffret-cafe.webp' style='left:560.0px;top:929.0px;width:440px;height:302px;transform:rotate(0deg);' alt=''><div class='pied' style='bottom:80px'><b>VAURE</b><span>Sous la lampe</span></div></div><script></script></body></html>
+<div class='lampe ' style='left:546.8px;top:846.8px;width:466.40000000000003px;height:466.40000000000003px;'></div><div class='ombre ' style='left:604.0px;top:1180.8px;width:352.0px;height:56px;'></div><img class='ob ' src='../../shopify/assets/vaure-detoure-coffret-cafe.webp' style='left:560.0px;top:929.0px;width:440px;height:302px;transform:rotate(0deg);' alt=''><div class='pied' style='bottom:80px'><b>VAURE</b><span>Sous la lampe</span></div></div><script></script></body></html>

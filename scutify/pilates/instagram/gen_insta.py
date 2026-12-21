@@ -11,7 +11,7 @@ CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:WPX;height:HPX;overflow:hidden;background:var(--nuit)}
 .c{position:absolute;inset:0;overflow:hidden;font-family:Jost,sans-serif}
-.nuit{background:radial-gradient(120% 80% at 50% 62%,#163F4A 0%,#0F2E36 55%,#0B242B 100%);color:var(--blanc)}
+.nuit{background:var(--nuit);color:var(--blanc)}
 .jour{background:var(--ciel);color:var(--nuit)}
 .s{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.015em;line-height:.96}
 .s em{font-style:italic}
@@ -19,10 +19,10 @@ html,body{width:WPX;height:HPX;overflow:hidden;background:var(--nuit)}
 .p{font-size:42px;font-weight:300;line-height:1.32}
 .nuit .p{color:#C6D6D9}
 .ab{position:absolute}
-.lampe{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#EEF3F2 0%,#E4EDEE 38%,#D3E3E5 56%,rgba(196,219,222,.86) 66%,rgba(178,206,210,.52) 76%,rgba(150,185,191,.22) 87%,rgba(120,160,168,.07) 95%,rgba(120,160,168,0) 100%)}
+.lampe{position:absolute;border-radius:50%;background:#DCE8EA}
 .ombre{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(11,36,43,.34),rgba(11,36,43,.12) 60%,rgba(11,36,43,0))}
-.c::after{content:'';position:absolute;inset:-50%;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.16;mix-blend-mode:overlay;animation:grain 1s steps(6) infinite}
-.c::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(130% 100% at 50% 50%,transparent 62%,rgba(6,22,27,.38))}
+.c::after{content:'';position:absolute;inset:-50%;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay;animation:grain 1s steps(6) infinite}
+.c::before{content:none}
 .jour::before{background:none}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,6%)}80%{transform:translate(5%,1%)}100%{transform:translate(0,0)}}
 @keyframes rev{from{clip-path:inset(0 0 100% 0);transform:translateY(60px)}to{clip-path:inset(-10% 0 -20% 0);transform:none}}
@@ -39,6 +39,7 @@ html,body{width:WPX;height:HPX;overflow:hidden;background:var(--nuit)}
 .pied span{opacity:.7}
 .li{display:flex;justify-content:space-between;border-top:1px solid rgba(243,245,244,.22);padding:22px 0;font-size:42px;font-weight:300}
 .li:last-child{border-bottom:1px solid rgba(243,245,244,.22)}
+.pill{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:10px 30px 12px;font-size:38px;font-weight:400;line-height:1}
 .a{animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
 @keyframes up{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -63,15 +64,13 @@ def pied(serie, h, bas=80):
     return f"<div class='pied' style='bottom:{bas}px'><b>VAURE</b><span>{serie}</span></div>"
 
 def lampe(cx, cy, r, f, ow, oh, rot=0, oy=0, rai=True, anim=''):
-    """Rond de lumière centré (cx,cy) de rayon r, objet f (ow×oh) posé dedans."""
-    s = ''
-    if rai:
-        s += f"<div class='rai {anim and 'a'}' style='left:{cx-r*1.1}px;top:0;width:{r*2.2}px;height:{cy}px;{anim and f'animation:allume 1.1s {anim}s both'}'></div>"
-    s += f"<div class='lampe {anim and 'a'}' style='left:{cx-r}px;top:{cy-r*0.62}px;width:{2*r}px;height:{1.24*r}px;{anim and f'animation:allume 1.1s {anim}s both'}'></div>"
+    """Pièce posée sur un disque clair net, centré (cx,cy). r garde la taille d'origine pour les appels existants."""
+    d = max(ow, oh) * 1.06
+    s = f"<div class='lampe {anim and 'a'}' style='left:{cx-d/2}px;top:{cy-d/2}px;width:{d}px;height:{d}px;{anim and f'animation:pose .8s {anim}s both'}'></div>"
     st = f"left:{cx-ow/2}px;top:{cy-oh/2+oy}px;width:{ow}px;height:{oh}px;transform:rotate({rot}deg);"
     if anim:
-        st += f"animation:pose .9s {float(anim)+.35}s both"
-    s += f"<div class='ombre {anim and 'a'}' style='left:{cx-ow*0.42}px;top:{cy+oh*0.42+oy-22}px;width:{ow*0.84}px;height:64px;{anim and f'animation:fade .8s {float(anim)+.7}s both'}'></div>"
+        st += f"animation:pose .9s {float(anim)+.25}s both"
+    s += f"<div class='ombre {anim and 'a'}' style='left:{cx-ow*0.4}px;top:{cy+oh*0.40+oy-20}px;width:{ow*0.8}px;height:56px;{anim and f'animation:fade .8s {float(anim)+.6}s both'}'></div>"
     s += f"<img class='ob {anim and 'a'}' src='{A}{f}' style='{st}' alt=''>"
     return s
 
@@ -143,13 +142,13 @@ page('g6_charges_1', *P, f"""<div class='c nuit'>{traits(0)}
 <h1 class='s ab' style='left:80px;top:150px;font-size:170px'>Les <em>charges.</em></h1>
 <p class='p ab' style='left:84px;top:1110px'>Quatre pièces, de 48 à 187 €.</p>{pied('Sous la lampe', 0)}</div>""")
 LAY = [  # (cx, cy, r, échelle, haut du titre) : une mise en page différente pour chaque pièce
-    (600, 560, 600, 1.25, 960), (470, 640, 560, 1.35, 1010), (560, 600, 580, 1.3, 980), (540, 560, 640, 1.18, 980)]
+    (620, 520, 600, 1.15, 930), (460, 540, 560, 1.2, 930), (600, 520, 580, 1.15, 930), (540, 520, 640, 1.1, 930)]
 for i, (n, px, sp, f, ow, oh, rot) in enumerate(CH):
     cx, cy, r, k, ty = LAY[i]
     page(f'g6_charges_{i+2}', *P, f"""<div class='c nuit'>{traits(min(i+1,3))}
 {lampe(cx, cy, r, f, ow*k, oh*k, rot=rot)}
 <h1 class='s ab' style='left:80px;top:{ty}px;font-size:124px'>{n}</h1>
-<div class='ab' style='left:84px;right:84px;top:{ty+150}px;display:flex;justify-content:space-between;font-size:40px'><span style='font-weight:300;opacity:.85'>{sp}</span><span>{px}</span></div>
+<p class='p ab' style='left:84px;top:{ty+148}px'>{sp}</p><span class='pill ab' style='right:84px;top:84px'>{px}</span>
 {pied('Sous la lampe', 0)}</div>""")
 
 # G7 Sous la lampe : le kit marron
@@ -172,11 +171,11 @@ page('g9_sol_1', *P, f"""<div class='c nuit'>{traits(1)}
 page('g9_sol_2', *P, f"""<div class='c nuit'>{traits(2)}
 {lampe(540, 500, 520, 'vaure-piece-tapisepais-brume.webp', 700, 700)}
 <h1 class='s ab' style='left:80px;top:900px;font-size:120px'>Le tapis <em>épais</em></h1>
-<div class='ab' style='left:84px;right:84px;top:1060px;display:flex;justify-content:space-between;font-size:40px'><span style='font-weight:300;opacity:.85'>183 × 61 cm, 6 ou 8 mm</span><span>Dès 57 €</span></div>{pied('Sous la lampe', 0)}</div>""")
+<p class='p ab' style='left:84px;top:1060px'>183 × 61 cm, 6 ou 8 mm</p><span class='pill ab' style='right:84px;top:84px'>Dès 57 €</span>{pied('Sous la lampe', 0)}</div>""")
 page('g9_sol_3', *P, f"""<div class='c nuit'>{traits(3)}
 {lampe(540, 500, 480, 'vaure-piece-rouleau-bleu.webp', 600, 600, rot=-12)}
 <h1 class='s ab' style='left:80px;top:900px;font-size:120px'>Le <em>rouleau</em></h1>
-<div class='ab' style='left:84px;right:84px;top:1060px;display:flex;justify-content:space-between;font-size:40px'><span style='font-weight:300;opacity:.85'>30 × 10 cm, mousse EVA</span><span>42 €</span></div>{pied('Sous la lampe', 0)}</div>""")
+<p class='p ab' style='left:84px;top:1060px'>30 × 10 cm, mousse EVA</p><span class='pill ab' style='right:84px;top:84px'>42 €</span>{pied('Sous la lampe', 0)}</div>""")
 
 # ================= REELS (1080 × 1920, zones sûres : 250 px en haut, 380 px en bas) =================
 page('reel1_calcul', *V, f"""
