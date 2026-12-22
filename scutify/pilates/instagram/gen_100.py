@@ -64,7 +64,8 @@ def fiche(nom, h, k, vertical=False):
     ink, deco = cadre(fond, tl, prix, 'Les gestes', H)
     y0, hh = (400, 720) if vertical else (150, 560)
     y_lab = 1150 if vertical else 730
-    x, w, r = [(90, 900, -6), (300, 1000, 10), (-260, 1000, -16)][k]
+    x, w, r, dy = [(90, 900, -6, 0), (300, 860, 10, 60), (-260, 1000, -16, 0)][k]
+    y0, hh = y0 + dy, hh - dy
     corps = f"""<div class='c fx' style='background:{fond};color:{ink}'>
 <img src='{A}{img}' style='position:absolute;left:{x}px;top:{y0}px;width:{w}px;height:{hh}px;object-fit:contain;transform:rotate({r}deg);filter:drop-shadow(0 40px 34px rgba(8,24,29,.35))' alt=''>
 <p class='lab' style='top:{y_lab}px'>Avec {art}, geste {k+1}</p>
@@ -76,9 +77,10 @@ def fiche(nom, h, k, vertical=False):
 def coloris(nom, titre, imgs, noms, sous, prix, fond=BRUME, iw=300, ih=300):
     ink, deco = cadre(fond, 80, prix, 'Les coloris')
     n = len(imgs); larg = 920 // n
-    items = ''.join(f"<div style='position:absolute;left:{80+i*larg}px;top:430px;width:{larg}px;text-align:center'><img src='{A}{f}' style='width:{iw}px;height:{ih}px;object-fit:contain;filter:drop-shadow(0 30px 24px rgba(8,24,29,.3))' alt=''><p style='font-size:34px;margin-top:20px'>{c}</p></div>" for i, (f, c) in enumerate(zip(imgs, noms)))
+    iw = larg - 24; ih = 440
+    items = ''.join(f"<div style='position:absolute;left:{80+i*larg}px;top:440px;width:{larg}px;text-align:center'><img src='{A}{f}' style='width:{iw}px;height:{ih}px;object-fit:contain;filter:drop-shadow(0 30px 24px rgba(8,24,29,.3))' alt=''><p style='font-size:38px;margin-top:26px'>{c}</p></div>" for i, (f, c) in enumerate(zip(imgs, noms)))
     corps = f"""<div class='c fx' style='background:{fond};color:{ink}'>{items}
-<h1 style='position:absolute;left:80px;right:80px;top:210px;font-size:140px'>{titre}</h1>
+<h1 style='position:absolute;left:80px;right:80px;top:210px;font-size:120px'>{titre}</h1>
 <p style='position:absolute;left:80px;right:80px;bottom:170px;font-size:38px'>{sous}</p>{deco}</div>"""
     page(nom, 1080, 1350, corps)
 

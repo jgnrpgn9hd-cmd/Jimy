@@ -2125,3 +2125,4 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - 64 publications : 26 fiches gestes (2 par pièce, textes d'exercices du site), 6 coloris, 9 pièces devant un mot géant, 23 photos d'ambiance pas encore utilisées. 26 stories (quiz, sondages, réponses, une par pièce). 10 reels « Trois gestes avec… » montés par ffmpeg (14,4 s, muets).
 - Nouveaux détourés opaques (rembg) pour tous les coloris : anneau, poids, bracelets, barre, tapis, tapis épais, rouleau, kit marron, coffret.
 - Que des faits du site. Licence des photos d'ambiance toujours à confirmer. Rien publié sur Instagram.
+- Retouches : coloris (pièces plus grandes, titres sur une ligne), fiches geste 2 (pièce plus basse, ne touche plus l'étiquette prix), reels remontés.
