@@ -10,3 +10,4 @@ Planches : https://claude.ai/artifact/X4YnAJMv6qwmy7kzzFkx6Y
 - Images : aucune image IA. Dessins vectoriels et vraies photos uniquement.
 - Le site raconte une histoire : deux arbres, l'olivier (l'huile) et le chêne (le jambon), réunis à table.
 - `logo/` : nom et icône ronde. `illustrations/` : jambon et chorizo (sombre et clair), carreaux andalous répétables.
+- Espagnol : quelques mots connus de tous seulement (amigos, gracias, mamá) et les noms de produits. Chaque mot espagnol porte un astérisque, traduit en bas à gauche du cadre.
