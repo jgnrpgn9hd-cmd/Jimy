@@ -1,0 +1,168 @@
+{
+const $ = s => document.querySelector(s), vue = $("#vue"), home = $("#home");
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const eur = n => n.toFixed(2).replace(".", ",") + "\u00a0€";
+const P = id => PRODUITS.find(p => p.id === id);
+const note = l => l.length ? `<p class="note">* ${l.join(" · ")}</p>` : "";
+const src = p => `img/${p.img}.${p.img === "jambon-papier" ? "svg" : "jpg"}`;
+
+// ---------- panier ----------
+let panier = [];
+try { panier = JSON.parse(localStorage.getItem("panier") || "[]").filter(l => P(l.id)?.f.some(f => f.id === l.f) && l.q > 0); } catch {}
+const compte = () => { $("#compte").textContent = panier.reduce((s, l) => s + l.q, 0); try { localStorage.setItem("panier", JSON.stringify(panier)); } catch {} };
+let minuteur;
+function ajouter(id, f, q = 1) {
+  const l = panier.find(x => x.id === id && x.f === f);
+  l ? l.q += q : panier.push({ id, f, q });
+  compte(); goutte();
+  $("#mot span").textContent = P(id).nom.replace(/\*/g, "") + " : ajouté au panier.";
+  $("#mot").hidden = false; clearTimeout(minuteur); minuteur = setTimeout(() => $("#mot").hidden = true, 5000);
+}
+// Une seule suggestion, jamais plus
+function conseil() {
+  const a = c => panier.some(l => P(l.id).cat === c), x = !a("huile") ? ["Il manque le filet d’huile.", "huile-coupage", "u"] : !a("jambon") && !a("epaule") ? ["De l’huile, du pain… et le jambon ?", "jambon-b100", "couteau"] : null;
+  if (!x) return ""; const p = P(x[1]), f = p.f.find(y => y.id === x[2]);
+  return `<div class="pan"><div><p class="accroche" style="margin:0">${x[0]}</p><p>${p.nom}, ${eur(f.p)}</p></div><button type="button" class="lien" data-plus="${p.id},${f.id}">L’ajouter</button></div>`;
+}
+function vuePanier() {
+  if (!panier.length) return `<section class="sec" style="min-height:60vh"><h1>Votre panier</h1><p class="intro">Il est vide. Un bon jambon arrangerait ça.</p><a class="lien" href="#boutique">Voir la boutique</a></section>`;
+  let fixe = 0, peser = 0;
+  const L = panier.map((l, i) => { const p = P(l.id), f = p.f.find(x => x.id === l.f); f.p ? fixe += f.p * l.q : peser += l.q;
+    return `<div class="pan"><div><h3><a href="#${p.id}">${p.nom}</a></h3><p>${f.n}${f.p ? ", " + eur(f.p) : ""}</p></div><div class="qte"><button type="button" data-q="${i},-1" aria-label="Un de moins">−</button><span>${l.q}</span><button type="button" data-q="${i},1" aria-label="Un de plus">+</button></div><button type="button" class="lien" style="font-size:18px" data-q="${i},0">Retirer</button><b>${f.p ? eur(f.p * l.q) : eur(f.k) + "/kg"}</b></div>`; }).join("");
+  const notes = [...new Set(panier.flatMap(l => P(l.id).notes.filter(n => !n.startsWith("pimentón") && !n.startsWith("lomo :"))))];
+  return `<section class="sec n"><h1 style="margin-bottom:36px">Votre panier</h1>${L}${conseil()}<div class="tot">${fixe ? `<div><span>${peser ? "Sous-total, hors pièces au kilo" : "Sous-total"}</span><b>${eur(fixe)}</b></div>` : ""}${peser ? `<div><span>Pièces à peser</span><b>${peser}</b></div><p>On pèse chaque pièce, on vous envoie le prix exact, et vous payez seulement après avoir dit oui.</p>` : ""}<p>Livraison calculée à l’étape suivante.</p><button type="button" class="lien gros" id="payer">Passer commande</button><p class="ok" id="suite" role="status"></p><a href="#boutique">Continuer mes achats</a></div>${note(notes)}</section>`;
+}
+
+// ---------- jeu : quel jambon etes-vous ? ----------
+const JEU = [["C’est pour quand ?", ["Ce soir, à l’apéro", "Un cadeau", "Une grande tablée"]], ["Et vous aimez plutôt ?", ["Doux, tout le monde se sert", "Intense, on en parle après"]]];
+const FIN = [["jambon-cebo", "jambon-b100"], ["huile-coffret", "jambon-jabugo"], ["jambon-campo", "epaule-b100"]];
+const POURQUOI = [["Doux et facile. Un sachet, du pain, et l’apéro est prêt.", "Un sachet suffit. Mais prenez-en deux."], ["Trois huiles à comparer. Ça plaît même à ceux qui ont déjà tout.", "Le plus haut du comptoir. On ne l’oublie pas."], ["Prenez-le entier ou désossé, et laissez chacun se servir.", "Une épaule entière au milieu de la table, et personne ne s’en va."]];
+let rep = [];
+function jeu() {
+  const b = $("#jeu"); if (!b) return;
+  if (rep.length < 2) { const [q, r] = JEU[rep.length]; b.innerHTML = `<h2>${rep.length ? q : "Quel jambon êtes-vous ?"}</h2>${rep.length ? "" : `<p class="intro">Deux questions, et on vous dit quoi goûter. ${q}</p>`}<div class="choix">${r.map((x, i) => `<button type="button" class="lien" data-r="${i}">${x}</button>`).join("")}</div>`; }
+  else { const p = P(FIN[rep[0]][rep[1]]); b.innerHTML = `<p class="intro" style="margin:0 0 10px">Pour vous, c’est :</p><h2>${p.nom}</h2><p class="intro">${POURQUOI[rep[0]][rep[1]]}</p><div class="choix"><a class="lien gros" href="#${p.id}">Voir ce produit</a><button type="button" class="lien" style="font-size:20px" data-r="x">Recommencer</button></div>${note(p.notes)}`; }
+  b.classList.toggle("fini", rep.length === 2);
+}
+// ---------- animations ----------
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goutte() {
+  if (calme) return;
+  const r = $("#compte").getBoundingClientRect(), haut = r.top > 0, d = document.createElement("div");
+  d.className = "goutte"; d.style.left = (haut ? r.left + r.width / 2 : innerWidth / 2) + "px"; d.style.top = (haut ? r.top - 14 : innerHeight - 110) + "px";
+  d.innerHTML = `<svg viewBox="0 0 60 48"><g transform="translate(30 24) rotate(-24)"><ellipse rx="25" ry="19" fill="#8F2B1B"/><circle cx="14" r="7" fill="#F2E6CF"/></g></svg>`;
+  document.body.append(d); setTimeout(() => d.remove(), 1200);
+}
+const oeil = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { (x.target.cible || x.target).classList.add("vu"); oeil.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });
+function animer(racine) {
+  if (calme) return;
+  oeil.disconnect(); racine.querySelectorAll(".repere").forEach(r => { r.cible?.classList.add("vu"); r.remove(); });
+  racine.querySelectorAll("section:not(.entree):not(.fiche)").forEach(s => {
+    if (s.getBoundingClientRect().top < innerHeight * .8) return;
+    const photos = [...s.children].filter(c => c.children.length === 1 && c.firstElementChild.tagName === "IMG");
+    [...s.children].forEach(c => { if (c.classList.contains("note") || c.id === "jeu") return;
+      const cible = photos.includes(c) ? [c] : c.matches(".cartes,.duo,.infos,dl") || c.style.display === "grid" ? [...c.children] : [c];
+      cible.forEach((x, i) => { if (x.classList.contains("vu")) return; x.classList.add(photos.includes(x) ? "av-img" : "av"); x.style.transitionDelay = Math.min(i, 5) * 70 + "ms"; if (photos.includes(x)) { const r = document.createElement("i"); r.className = "repere"; r.cible = x; x.before(r); oeil.observe(r); } else oeil.observe(x); }); });
+  });
+}
+let vuScroll = false;
+addEventListener("scroll", () => { if (calme || vuScroll) return; vuScroll = true; requestAnimationFrame(() => { vuScroll = false; document.querySelectorAll(".mur,#home>div>div[aria-hidden]").forEach(m => { const t = m.getBoundingClientRect().top; if (t > -200 && t < innerHeight + 50) m.style.backgroundPositionX = `calc(50% + ${(t * .25).toFixed(1)}px)`; }); }); }, { passive: true });
+
+// ---------- avis ----------
+const olive = `<svg viewBox="0 0 60 48" aria-hidden="true"><g transform="translate(30 24) rotate(-24)"><ellipse rx="25" ry="18"/><circle cx="13" r="6"/></g></svg>`;
+const AVIS = []; // Seulement de vrais avis : { produit: "jambon-b100", note: 5, nom: "…", texte: "…" }
+const listeAvis = id => { const a = AVIS.filter(x => !id || x.produit === id);
+  return a.length ? a.map(x => `<div class="ligne"><div><h3>${esc(x.nom)}</h3><p>${x.note} olives sur 5</p></div><p style="flex:2 1 300px">${esc(x.texte)}</p></div>`).join("") : `<p class="intro">Pas encore d’avis. Les premiers arriveront avec les premières commandes.</p>`; };
+const formAvis = id => `<form data-form="avis"><fieldset><legend>Combien d’olives ?</legend><div class="olives">${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="olives" id="o${n}" value="${n}" required aria-label="${n} sur 5">${olive}</label>`).join("")}</div></fieldset>${id ? "" : `<label class="ch">Produit<select id="av-produit">${PRODUITS.map(p => `<option>${p.nom.replace(/\*/g, "")}</option>`).join("")}</select></label>`}<label class="ch">Prénom<input id="av-nom" required autocomplete="given-name"></label><label class="ch">Votre avis<textarea id="av-texte" rows="4" required></textarea></label><label class="ch">Numéro de commande<input id="av-commande" required></label><button class="lien gros" style="margin-top:16px">Envoyer mon avis</button><p class="ok" role="status"></p></form>`;
+const vueAvis = () => `<section class="sec"><h1>Vos avis</h1>${listeAvis()}</section><div class="mur" aria-hidden="true"></div><section class="sec"><h2>Vous avez goûté ?</h2><p class="intro">Un avis est publié seulement s’il vient d’une vraie commande. Bon ou mauvais, on le garde.</p>${formAvis()}</section>`;
+
+// ---------- boutique ----------
+const LAB = { os: "avec l’os, au kilo", desosse: "désossé, au kilo", machine: "100 g, machine", couteau: "100 g, couteau" };
+const ligne = p => `<div class="ligne"><div><h3><a href="#${p.id}">${p.court}</a></h3><p>${p.sous}</p></div><div class="prix">${["os", "desosse", "machine", "couteau"].map(k => { const f = p.f.find(x => x.id === k); return f ? `<div>${k === "os" ? (p.cat === "jambon" ? "Entier" : "Entière") + ", au kilo" : k === "desosse" ? "Désossé" + (p.cat === "jambon" ? "" : "e") + ", au kilo" : LAB[k]}<b>${eur(f.p || f.k)}</b></div>` : `<div aria-hidden="true"></div>`; }).join("")}</div></div>`;
+const item = p => `<div class="item"><div><h3><a href="#${p.id}">${p.nom}</a></h3><i></i><b>${eur(p.f[0].k)}/kg</b></div><p>${p.sous}</p></div>`;
+const carte = p => `<div class="carte"><a class="ph ${p.img === "trio" ? "" : "zoom"}" href="#${p.id}" aria-label="${p.nom}"><img src="${src(p)}" alt=""></a><h3><a href="#${p.id}">${p.nom}</a></h3><p>${p.sous}</p><b>${eur(p.f[0].p)}</b><button type="button" class="lien" style="margin-top:auto" data-add="${p.id},u">Ajouter au panier</button></div>`;
+const cat = c => PRODUITS.filter(p => p.cat === c);
+const vueBoutique = () => `<div class="mur" aria-hidden="true"></div><section class="sec" style="padding-bottom:16px"><h1>Tout le comptoir</h1><p class="intro">Cinq jambons, cinq épaules, dix charcuteries et trois huiles de La Matilla.</p><nav class="ancres" aria-label="Rayons"><a href="#jambons">Jambons</a><a href="#epaules">Épaules</a><a href="#charcuterie">Charcuterie</a><a href="#huiles">Huiles d’olive</a></nav></section>
+<section class="sec n" id="r-jambons"><h2>Jambons</h2><p class="intro" style="margin-bottom:32px">La patte arrière du porc ibérique, la plus grande et la plus longuement affinée.</p>${cat("jambon").map(ligne).join("")}${note([N.bellota, N.campo, N.cebo])}</section>
+<section class="sec n" id="r-epaules"><h2>Épaules</h2><p class="intro" style="margin-bottom:32px">La patte avant : plus petite, plus intense, et plus douce pour le budget.</p>${cat("epaule").map(ligne).join("")}${note([N.bellota, N.campo, N.cebo])}</section>
+<section class="sec n terre" id="r-charcuterie" style="padding-bottom:170px"><h2>Charcuterie ibérique</h2><p class="intro" style="margin-bottom:28px">Vendue à la pièce, prix au kilo.</p><div class="duo">${cat("charcuterie").map(item).join("")}</div>${note([N.lomo, N.lomito, N.bellota, N.campo, N.salch, N.jabu, N.morcon, N.pim])}</section>
+<section class="sec" id="r-huiles"><h2>Huiles de La Matilla</h2><p class="intro">Vierge extra, d’Andalousie, récoltées tôt et pressées à froid.</p><div class="cartes">${cat("huile").map(carte).join("")}</div></section>`;
+
+// ---------- fiche produit ----------
+const NOMCAT = { jambon: ["Jambons", "jambons"], epaule: ["Épaules", "epaules"], charcuterie: ["Charcuterie", "charcuterie"], huile: ["Huiles d’olive", "huiles"] };
+const CONSEILS = {
+  jambon: ["Comment le servir", ["Sortez-le avant", "Vingt minutes avant de manger. Froid, le jambon perd son goût."], ["Étalez les tranches", "Sur une assiette, sans les empiler. Le gras doit devenir brillant."], ["Gardez-le simple", "Du pain, un filet d’huile, et c’est tout. Avec les doigts, c’est encore mieux."]],
+  epaule: ["Comment la servir", ["Sortez-la avant", "Vingt minutes avant de manger. Froide, l’épaule perd son goût."], ["Coupez petit", "Des tranches courtes et fines : l’épaule a plus de caractère que le jambon."], ["Avec quoi ?", "Du pain grillé, une tomate frottée, un filet d’huile."]],
+  huile: ["Comment la goûter", ["Sur du pain", "Un bon pain, un filet d’huile, une pincée de sel. Rien d’autre."], ["À la fin", "Versez-la au dernier moment, sur le plat chaud. Le parfum monte tout de suite."], ["À l’ombre", "Gardez-la fermée, loin de la lumière et de la plaque de cuisson."]]
+};
+const pair = { jambon: ["epaule-b100", "chorizo", "huile-arbequina"], epaule: ["jambon-b100", "salchichon", "huile-coupage"], charcuterie: ["jambon-campo", "jabuguito", "huile-coupage"], huile: ["jambon-b100", "chorizo", "huile-coffret"] };
+let qte = 1;
+function vueFiche(p) {
+  qte = 1;
+  const [cn, ch] = NOMCAT[p.cat], un = p.f.length === 1;
+  const c = CONSEILS[p.cat] || ["Comment le servir", ["À table", p.servir], ["Sortez-le avant", "Vingt minutes hors du froid. Le goût revient."], ["Coupez au fur et à mesure", "Tranchez seulement ce que vous mangez. Le reste sèche moins vite."]];
+  const autres = pair[p.cat].filter(x => x !== p.id).map(P);
+  return `<section class="fiche"><div class="vis ${p.fond}"><img src="${src(p)}" alt="${p.cat === "charcuterie" ? "Saucissons et chorizos alignés" : p.cat === "huile" ? p.nom + ", huile La Matilla" : p.cat === "jambon" ? "Tranche de jambon sur la lame d’un couteau" : "Dessin d’une patte de porc affinée"}"></div>
+<div class="txt"><p class="fil"><a href="#boutique">Boutique</a> / <a href="#${ch}">${cn}</a></p><h1>${p.nom}</h1><p class="accroche">${p.accroche}</p><p style="font-size:22px;margin:18px 0 0">${p.intro}</p>
+<form data-form="ajout" data-id="${p.id}" style="margin:0"><fieldset><legend>${un ? "Le format" : "Choisir le format"}</legend>${p.f.map((f, i) => `<label class="opt"><input type="radio" name="format" value="${f.id}" ${i ? "" : "checked"}><span><b>${f.n}</b><small>${f.d}</small></span><b>${f.p ? eur(f.p) : eur(f.k) + "/kg"}</b></label>`).join("")}</fieldset>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;margin-top:18px"><div class="qte" role="group" aria-label="Quantité"><button type="button" data-n="-1" aria-label="Un de moins">−</button><span id="n">1</span><button type="button" data-n="1" aria-label="Un de plus">+</button></div><button class="lien gros">Ajouter au panier</button></div></form>${note(p.notes)}</div></section>
+<div class="mur" aria-hidden="true"></div>
+<section class="sec"><h2>${c[0]}</h2><div class="infos">${c.slice(1).map(x => `<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></section>
+${p.titre ? `<section class="sec n brique"><h2>${p.titre}</h2>${p.texte.map(x => `<p class="intro">${x}</p>`).join("")}${p.texte.join().includes("*") ? note([N.bellota]) : ""}</section>` : ""}
+<section class="sec"><h2>La fiche</h2><dl>${p.fiche.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
+<section class="sec terre"><h2>Les avis</h2>${listeAvis(p.id)}<details><summary class="lien">Donner mon avis</summary>${formAvis(p.id)}</details></section>
+<section class="sec n"><h2 style="margin-bottom:24px">À poser à côté</h2>${autres.map(a => `<div class="item"><div><h3><a href="#${a.id}">${a.nom}</a></h3><i></i><b>${a.f[0].p ? eur(a.f[0].p) : eur(a.f[0].k) + "/kg"}</b></div><p>${a.sous}${a.f.length > 1 ? ". Sachet de 100 g" : ""}</p></div>`).join("")}${note([...new Set(autres.flatMap(a => a.notes))])}</section>`;
+}
+
+// ---------- textes ----------
+const autresPages = { livraison: "Livraison", retours: "Retours", questions: "Questions", contact: "Contact" };
+const vueTexte = k => { const [t, i, s] = PAGES[k]; return `<div class="mur" aria-hidden="true"></div><section class="sec"><div class="texte"><h1>${t}</h1>${i ? `<p class="intro">${i}</p>` : ""}${s.map(([a, b]) => `<h2>${a}</h2><p>${b}</p>`).join("")}</div><nav class="ancres" style="margin-top:48px" aria-label="Aide">${Object.entries(autresPages).filter(([x]) => x !== k).map(([x, n]) => `<a href="#${x}">${n}</a>`).join("")}</nav></section>`; };
+const vueContact = () => `<div class="mur" aria-hidden="true"></div><section class="sec"><h1>Nous écrire</h1><p class="intro">Une question sur un jambon, une commande, un cadeau ? Écrivez-nous, on répond en français.</p><form data-form="contact"><label class="ch">Prénom<input id="ct-nom" required autocomplete="given-name"></label><label class="ch">E-mail<input id="ct-mail" type="email" required autocomplete="email"></label><label class="ch">Votre message<textarea id="ct-texte" rows="6" required></textarea></label><button class="lien gros" style="margin-top:16px">Envoyer</button><p class="ok" role="status"></p></form><p style="margin-top:32px">Ou directement : [E-MAIL] · [TÉLÉPHONE]</p></section>`;
+
+// ---------- navigation ----------
+const rayons = ["jambons", "epaules", "charcuterie", "huiles"];
+function aller() {
+  const h = location.hash.slice(1), p = P(h);
+  const accueil = !h || h === "accueil" || h === "histoire";
+  home.hidden = !accueil; vue.hidden = accueil; $("#mot").hidden = true;
+  let html = "", titre = "";
+  if (p) [html, titre] = [vueFiche(p), p.nom.replace(/\*/g, "")];
+  else if (h === "boutique" || rayons.includes(h)) [html, titre] = [vueBoutique(), "Boutique"];
+  else if (h === "panier") [html, titre] = [vuePanier(), "Panier"];
+  else if (h === "avis") [html, titre] = [vueAvis(), "Avis"];
+  else if (h === "contact") [html, titre] = [vueContact(), "Contact"];
+  else if (PAGES[h]) [html, titre] = [vueTexte(h), PAGES[h][0]];
+  else if (!accueil) { location.hash = "accueil"; return; }
+  vue.innerHTML = html;
+  document.title = titre ? `${titre} | ${MARQUE.nom}` : `${MARQUE.nom}, jambon et huile d’olive d’Espagne`;
+  document.querySelectorAll(".tete nav a").forEach(a => a.getAttribute("href") === "#" + h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const cible = h === "histoire" ? $("#histoire") : rayons.includes(h) ? $("#r-" + h) : null;
+  cible ? cible.scrollIntoView() : scrollTo(0, 0);
+  animer(accueil ? home : vue);
+}
+addEventListener("hashchange", aller);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"), a = e.target.closest("a[href^='#']");
+  if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); aller(); }
+  if (!b) return;
+  if (b.dataset.add) { const [i, f] = b.dataset.add.split(","); ajouter(i, f); }
+  if (b.dataset.plus) { ajouter(...b.dataset.plus.split(",")); vue.innerHTML = vuePanier(); }
+  if (b.dataset.n) { qte = Math.max(1, qte + +b.dataset.n); $("#n").textContent = qte; }
+  if (b.dataset.q) { const [i, d] = b.dataset.q.split(",").map(Number); d ? panier[i].q += d : panier[i].q = 0; panier = panier.filter(l => l.q > 0); compte(); vue.innerHTML = vuePanier(); vue.querySelector(`[data-q="${i},${d}"]`)?.focus(); }
+  if (b.dataset.r) { b.dataset.r === "x" ? rep = [] : rep.push(+b.dataset.r); jeu(); $("#jeu").classList.remove("joue"); void $("#jeu").offsetWidth; $("#jeu").classList.add("joue"); $("#jeu").querySelector("button,a").focus({ preventScroll: true }); }
+  if (b.id === "payer") $("#suite").textContent = "Le paiement sera branché à l’ouverture de la boutique.";
+});
+document.addEventListener("change", e => { if (e.target.name === "olives") e.target.closest(".olives").querySelectorAll("label").forEach((l, i) => l.classList.toggle("on", i < +e.target.value)); });
+document.addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target;
+  if (f.dataset.form === "ajout") { ajouter(f.dataset.id, f.elements.format.value, qte); qte = 1; $("#n").textContent = 1; return; }
+  f.querySelector(".ok").textContent = f.dataset.form === "avis" ? "Merci ! Ceci est une maquette : l’avis n’est pas encore envoyé." : "Merci ! Ceci est une maquette : le message n’est pas encore envoyé.";
+});
+document.querySelectorAll("[data-logo]").forEach(i => { i.src = MARQUE[i.dataset.logo]; i.alt = MARQUE.nom; });
+jeu(); compte(); aller();
+// Garde les champs remplis si la page est mise à jour
+const champs = () => [...vue.querySelectorAll("input[id],textarea[id],select[id]")];
+window.claude?.hot?.snapshot?.(() => champs().map(c => [c.id, c.type === "radio" ? c.checked : c.value]));
+const remettre = d => { for (const [i, v] of Array.isArray(d) ? d : []) { const c = document.getElementById(i); if (!c) continue; if (c.type === "radio") { if (v) c.click(); } else c.value = v; } };
+window.claude?.hot?.ready ? window.claude.hot.ready(remettre) : remettre(window.claude?.hot?.data);
+}
