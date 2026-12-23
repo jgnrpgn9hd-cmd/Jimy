@@ -1,0 +1,16 @@
+{
+ "type": "header",
+ "name": "En-tête",
+ "sections": {
+  "tete": {
+   "type": "en-tete",
+   "settings": {
+    "menu": "los-jimenez",
+    "aide": "los-jimenez-aide"
+   }
+  }
+ },
+ "order": [
+  "tete"
+ ]
+}

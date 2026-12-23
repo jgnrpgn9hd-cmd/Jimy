@@ -1,0 +1,1 @@
+{% form 'product', p, class: 'ajout', style: 'margin:auto 0 0' %}<input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}"><button class="lien" aria-label="Ajouter au panier : {{ p.title | escape }}"{% unless p.available %} disabled{% endunless %}>{% if p.available %}Ajouter au panier{% else %}Bientôt de retour{% endif %}</button>{% endform %}

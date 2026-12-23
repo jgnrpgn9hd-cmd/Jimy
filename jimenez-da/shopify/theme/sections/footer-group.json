@@ -1,0 +1,17 @@
+{
+ "type": "footer",
+ "name": "Pied de page",
+ "sections": {
+  "pied": {
+   "type": "pied",
+   "settings": {
+    "boutique": "los-jimenez-boutique",
+    "maison": "los-jimenez-maison",
+    "aide": "los-jimenez-aide"
+   }
+  }
+ },
+ "order": [
+  "pied"
+ ]
+}

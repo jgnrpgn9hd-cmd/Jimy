@@ -1,0 +1,10 @@
+{
+ "sections": {
+  "r": {
+   "type": "recherche"
+  }
+ },
+ "order": [
+  "r"
+ ]
+}

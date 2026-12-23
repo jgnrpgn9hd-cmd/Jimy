@@ -1,0 +1,10 @@
+{
+ "sections": {
+  "boutique": {
+   "type": "boutique"
+  }
+ },
+ "order": [
+  "boutique"
+ ]
+}

@@ -1,0 +1,28 @@
+{%- liquid
+  assign v = p.selected_or_first_available_variant
+  if sachet
+    for x in p.variants
+      if x.title contains 'couteau'
+        assign v = x
+        break
+      endif
+    endfor
+  else
+    for x in p.variants
+      if x.title contains 'avec l’os'
+        assign v = x
+        break
+      endif
+    endfor
+  endif
+  if v.title contains 'au kilo'
+    echo v.price | money_without_currency
+    echo ' €/kg'
+  elsif sachet == false and v.unit_price_measurement
+    echo v.unit_price | money_without_currency
+    echo ' €/kg'
+  else
+    echo v.price | money_without_currency
+    echo ' €'
+  endif
+-%}

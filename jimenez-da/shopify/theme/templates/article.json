@@ -1,0 +1,10 @@
+{
+ "sections": {
+  "a": {
+   "type": "article"
+  }
+ },
+ "order": [
+  "a"
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "sections": {
+  "banniere": {
+   "type": "banniere"
+  },
+  "hero": {
+   "type": "hero"
+  },
+  "histoire": {
+   "type": "histoire"
+  },
+  "recolte": {
+   "type": "recolte"
+  },
+  "huiles": {
+   "type": "huiles",
+   "settings": {
+    "produits": [
+     "huile-arbequina",
+     "huile-coupage",
+     "huile-coffret"
+    ]
+   }
+  },
+  "carrelage": {
+   "type": "carrelage"
+  },
+  "chene": {
+   "type": "chene"
+  },
+  "bandeau": {
+   "type": "bandeau"
+  },
+  "a-jambons": {
+   "type": "a-jambons",
+   "settings": {
+    "produits": [
+     "jambon-jabugo",
+     "jambon-b100",
+     "jambon-campo"
+    ]
+   }
+  },
+  "a-charcuterie": {
+   "type": "a-charcuterie",
+   "settings": {
+    "produits": [
+     "chorizo",
+     "salchichon"
+    ]
+   }
+  },
+  "jeu": {
+   "type": "jeu"
+  },
+  "table": {
+   "type": "table"
+  },
+  "avis": {
+   "type": "avis-accueil",
+   "settings": {
+    "lien": "/pages/avis"
+   }
+  },
+  "faq": {
+   "type": "faq",
+   "settings": {
+    "titre": "On nous demande souvent",
+    "fond": "brique",
+    "bouton": "Toutes les questions",
+    "lien": "/pages/faq"
+   },
+   "blocks": {
+    "b0": {
+     "type": "question",
+     "settings": {
+      "question": "Quelle différence entre un jambon et une épaule ?",
+      "reponse": "Le jambon est la patte arrière, plus grande et plus longuement affinée. L’épaule est la patte avant : plus petite, plus intense, moins chère."
+     }
+    },
+    "b1": {
+     "type": "question",
+     "settings": {
+      "question": "C’est vraiment espagnol ?",
+      "reponse": "Espagnol de chez espagnol. Les jambons et la charcuterie viennent des montagnes d’Aracena, près de Huelva. Les huiles viennent d’Andalousie, du domaine La Matilla."
+     }
+    },
+    "b2": {
+     "type": "question",
+     "settings": {
+      "question": "Je n’ai jamais coupé un jambon entier. Je fais comment ?",
+      "reponse": "Le plus simple : prenez-le désossé, ou en sachets. Un jambon entier demande un support, un couteau long et un peu de patience."
+     }
+    },
+    "b3": {
+     "type": "question",
+     "settings": {
+      "question": "Combien coûte la livraison ?",
+      "reponse": "5,90 € en point relais, 9,90 € à la maison. Offerte dès 90 € de commande."
+     }
+    },
+    "b4": {
+     "type": "question",
+     "settings": {
+      "question": "Pourquoi certains prix sont au kilo ?",
+      "reponse": "Parce que chaque pièce a son propre poids. Vous choisissez une tranche de poids, et vous payez le prix du poids le plus bas de la tranche. Pour une pièce désossée, écrivez-nous : on vous donne le prix exact."
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ]
+  },
+  "fin": {
+   "type": "fin"
+  }
+ },
+ "order": [
+  "banniere",
+  "hero",
+  "histoire",
+  "recolte",
+  "huiles",
+  "carrelage",
+  "chene",
+  "bandeau",
+  "a-jambons",
+  "a-charcuterie",
+  "jeu",
+  "table",
+  "avis",
+  "faq",
+  "fin"
+ ]
+}

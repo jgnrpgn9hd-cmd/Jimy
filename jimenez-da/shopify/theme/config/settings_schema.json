@@ -1,0 +1,27 @@
+[
+ {
+  "name": "theme_info",
+  "theme_name": "Los Jimenez",
+  "theme_version": "1.0.0",
+  "theme_author": "Los Jimenez",
+  "theme_documentation_url": "https://help.shopify.com",
+  "theme_support_url": "https://help.shopify.com"
+ },
+ {
+  "name": "Livraison",
+  "settings": [
+   {
+    "type": "number",
+    "id": "offert_des",
+    "label": "Livraison offerte dès (€)",
+    "default": 90
+   },
+   {
+    "type": "textarea",
+    "id": "phrase_livraison",
+    "label": "Phrase dans le panier",
+    "default": "5,90 € en point relais, 9,90 € à la maison. Vous choisissez à l’étape suivante."
+   }
+  ]
+ }
+]

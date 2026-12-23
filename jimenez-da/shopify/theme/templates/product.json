@@ -1,0 +1,10 @@
+{
+ "sections": {
+  "produit": {
+   "type": "produit"
+  }
+ },
+ "order": [
+  "produit"
+ ]
+}

@@ -1,0 +1,14 @@
+<section class="sec"><h1>{{ section.settings.titre }}</h1>{% render 'avis' %}</section><div class="mur" aria-hidden="true"></div><section class="sec"><h2>Vous avez goûté ?</h2><p class="intro">Un avis est publié seulement s’il vient d’une vraie commande. Bon ou mauvais, on le garde.</p>{% render 'form-avis' %}</section>
+{% schema %}
+{
+ "name": "Avis des clients",
+ "settings": [
+  {
+   "type": "text",
+   "id": "titre",
+   "label": "Titre",
+   "default": "Vos avis"
+  }
+ ]
+}
+{% endschema %}

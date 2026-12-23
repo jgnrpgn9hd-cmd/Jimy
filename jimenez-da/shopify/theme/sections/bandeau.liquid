@@ -1,0 +1,18 @@
+<section class="bandeau"><div><img src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1600 }}{% else %}{{ 'tranches.jpg' | asset_url }}{% endif %}" loading="lazy" alt="Tranches de jambon ibérique, brillantes, vues de très près"></div></section>
+{% schema %}
+{
+ "name": "Grande photo",
+ "settings": [
+  {
+   "type": "image_picker",
+   "id": "image",
+   "label": "Photo"
+  }
+ ],
+ "presets": [
+  {
+   "name": "Grande photo"
+  }
+ ]
+}
+{% endschema %}

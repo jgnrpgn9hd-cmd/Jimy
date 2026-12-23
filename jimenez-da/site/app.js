@@ -138,9 +138,9 @@ function prixChoisi() { const f = $("form[data-form=ajout]"); if (!f) return; co
 const autresPages = { livraison: "Livraison", retours: "Retours", faq: "FAQ", contact: "Contact" };
 const vueTexte = k => { const [t, i, s] = PAGES[k]; return `<div class="mur" aria-hidden="true"></div><section class="sec"><div class="texte"><h1>${t}</h1>${i ? `<p class="intro">${i}</p>` : ""}${s.map(([a, b]) => `<h2>${a}</h2><p>${b}</p>`).join("")}</div><nav class="ancres" style="margin-top:48px" aria-label="Aide">${Object.entries(autresPages).filter(([x]) => x !== k).map(([x, n]) => `<a href="#${x}">${n}</a>`).join("")}</nav></section>`; };
 const uneQ = ([q, r]) => `<details class="q"><summary>${q}</summary><p>${r}</p></details>`;
-const vueFaq = () => `<div class="mur" aria-hidden="true"></div><section class="sec n"><h1>FAQ</h1><p class="intro">Toutes les questions qu’on se pose devant un jambon. Même celles qu’on n’ose pas poser au boucher.</p>${FAQ.map(([t, l]) => `<h2 class="theme">${t}</h2>${l.map(uneQ).join("")}`).join("")}${note([N.bellota, N.campo, N.cebo])}</section><section class="sec terre"><h2>Pas trouvé votre réponse ?</h2><p class="intro">Écrivez-nous. Un humain vous répond, en français.</p><div class="choix"><a class="lien gros" href="#contact">Nous écrire</a></div></section>`;
+const vueFaq = () => `<div class="mur" aria-hidden="true"></div><section class="sec n"><h1>FAQ</h1><p class="intro">Toutes les questions qu’on se pose devant un jambon. Même celles qu’on n’ose pas poser au boucher.</p>${FAQ.map(([t, l]) => `<h2 class="theme">${t}</h2>${l.map(uneQ).join("")}`).join("")}${note([N.bellota, N.campo, N.cebo])}</section>`;
 $("#faq-accueil").innerHTML = `<h2>On nous demande souvent</h2><div style="margin-top:28px">${FAQ.flatMap(x => x[1]).filter(q => q[2]).map(uneQ).join("")}</div><div class="choix"><a class="lien gros" href="#faq">Toutes les questions</a></div>`;
-const vueContact = () => `<div class="mur" aria-hidden="true"></div><section class="sec"><h1>Nous écrire</h1><p class="intro">Une question sur un jambon, une commande, un cadeau ? Écrivez-nous, on répond en français.</p><form data-form="contact"><label class="ch">Prénom<input id="ct-nom" required autocomplete="given-name"></label><label class="ch">E-mail<input id="ct-mail" type="email" required autocomplete="email"></label><label class="ch">Votre message<textarea id="ct-texte" rows="6" required></textarea></label><button class="lien gros" style="margin-top:16px">Envoyer</button><p class="ok" role="status"></p></form><p style="margin-top:32px">Ou directement : [E-MAIL] · [TÉLÉPHONE]</p></section>`;
+const vueContact = () => `<div class="mur" aria-hidden="true"></div><section class="sec"><h1>Nous écrire</h1><p class="intro">Une question sur un jambon, une commande, un cadeau ? Écrivez-nous.</p><form data-form="contact"><label class="ch">Prénom<input id="ct-nom" required autocomplete="given-name"></label><label class="ch">E-mail<input id="ct-mail" type="email" required autocomplete="email"></label><label class="ch">Votre message<textarea id="ct-texte" rows="6" required></textarea></label><button class="lien gros" style="margin-top:16px">Envoyer</button><p class="ok" role="status"></p></form><p style="margin-top:32px">Ou directement : [E-MAIL] · [TÉLÉPHONE]</p></section>`;
 
 // ---------- navigation ----------
 const rayons = ["jambons", "epaules", "charcuterie", "huiles"];
@@ -150,7 +150,7 @@ $("#voile").addEventListener("click", () => menu(false));
 matchMedia("(min-width:701px)").addEventListener("change", () => menu(false));
 function aller() {
   const h = location.hash.slice(1), p = P(h);
-  const accueil = !h || h === "accueil" || h === "histoire";
+  const accueil = !h || ["accueil", "histoire", "jeu"].includes(h);
   home.hidden = !accueil; vue.hidden = accueil; $("#mot").hidden = true;
   let html = "", titre = "";
   if (p) [html, titre] = [vueFiche(p), p.nom.replace(/\*/g, "")];
@@ -164,7 +164,7 @@ function aller() {
   vue.innerHTML = html; prixChoisi(); menu(false); document.body.classList.toggle("avec-achat", !!p);
   document.title = titre ? `${titre} | ${MARQUE.nom}` : `${MARQUE.nom}, jambon et huile d’olive d’Espagne`;
   document.querySelectorAll(".tete nav a").forEach(a => a.getAttribute("href") === "#" + h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  const cible = h === "histoire" ? $("#histoire") : rayons.includes(h) ? $("#r-" + h) : null;
+  const cible = h === "histoire" || h === "jeu" ? $("#" + h) : rayons.includes(h) ? $("#r-" + h) : null;
   cible ? cible.scrollIntoView() : scrollTo(0, 0);
   animer(accueil ? home : vue); enVolume(); enCarreaux(accueil ? home : vue);
 }

@@ -1,0 +1,30 @@
+<section class="sec"><h2>{{ section.settings.titre }}</h2>{% render 'avis' %}<a class="lien" href="{{ section.settings.lien }}">{{ section.settings.bouton }}</a></section>
+{% schema %}
+{
+ "name": "Avis (accueil)",
+ "settings": [
+  {
+   "type": "text",
+   "id": "titre",
+   "label": "Titre",
+   "default": "Ils ont goûté"
+  },
+  {
+   "type": "text",
+   "id": "bouton",
+   "label": "Bouton",
+   "default": "Donner mon avis"
+  },
+  {
+   "type": "url",
+   "id": "lien",
+   "label": "Lien"
+  }
+ ],
+ "presets": [
+  {
+   "name": "Avis (accueil)"
+  }
+ ]
+}
+{% endschema %}

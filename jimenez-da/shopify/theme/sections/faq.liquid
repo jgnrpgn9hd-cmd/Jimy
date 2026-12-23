@@ -1,0 +1,104 @@
+<section class="sec {{ section.settings.fond }}{% if section.settings.note != blank %} n{% endif %}"><{{ section.settings.niveau }}>{{ section.settings.titre }}</{{ section.settings.niveau }}>{% if section.settings.intro != blank %}<p class="intro">{{ section.settings.intro }}</p>{% endif %}<div style="margin-top:28px">{% for block in section.blocks %}{% if block.type == 'theme' %}<h2 class="theme" {{ block.shopify_attributes }}>{{ block.settings.titre }}</h2>{% else %}<details class="q" {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><p>{{ block.settings.reponse }}</p></details>{% endif %}{% endfor %}</div>{% if section.settings.bouton != blank %}<div class="choix"><a class="lien gros" href="{{ section.settings.lien }}">{{ section.settings.bouton }}</a></div>{% endif %}{% if section.settings.note != blank %}<p class="note">{{ section.settings.note }}</p>{% endif %}</section>
+{% schema %}
+{
+ "name": "Questions",
+ "settings": [
+  {
+   "type": "text",
+   "id": "titre",
+   "label": "Titre",
+   "default": "FAQ"
+  },
+  {
+   "type": "select",
+   "id": "niveau",
+   "label": "Niveau du titre",
+   "options": [
+    {
+     "value": "h1",
+     "label": "Titre de page"
+    },
+    {
+     "value": "h2",
+     "label": "Titre de section"
+    }
+   ],
+   "default": "h2"
+  },
+  {
+   "type": "select",
+   "id": "fond",
+   "label": "Fond",
+   "options": [
+    {
+     "value": "",
+     "label": "Papier"
+    },
+    {
+     "value": "brique",
+     "label": "Brique"
+    },
+    {
+     "value": "terre",
+     "label": "Terre"
+    }
+   ],
+   "default": ""
+  },
+  {
+   "type": "textarea",
+   "id": "intro",
+   "label": "Introduction"
+  },
+  {
+   "type": "text",
+   "id": "bouton",
+   "label": "Bouton"
+  },
+  {
+   "type": "url",
+   "id": "lien",
+   "label": "Lien du bouton"
+  },
+  {
+   "type": "textarea",
+   "id": "note",
+   "label": "Traduction (en bas)"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "theme",
+   "name": "Thème",
+   "settings": [
+    {
+     "type": "text",
+     "id": "titre",
+     "label": "Titre"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "name": "Question",
+   "settings": [
+    {
+     "type": "text",
+     "id": "question",
+     "label": "Question"
+    },
+    {
+     "type": "textarea",
+     "id": "reponse",
+     "label": "Réponse"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Questions"
+  }
+ ]
+}
+{% endschema %}

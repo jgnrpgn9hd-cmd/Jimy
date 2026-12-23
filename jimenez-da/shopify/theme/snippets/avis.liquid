@@ -1,0 +1,13 @@
+{%- liquid
+  assign n = 0
+  assign ex = false
+  for a in shop.metaobjects.avis_client.values
+    if produit == blank or a.produit.value.handle == produit.handle
+      assign n = n | plus: 1
+      if a.exemple.value or a.prenom.value == blank
+        assign ex = true
+      endif
+    endif
+  endfor
+-%}
+{% if n == 0 %}<p class="intro">Pas encore d’avis. Les premiers arriveront avec les premières commandes.</p>{% else %}{% if ex %}<p class="exemple">Exemples de mise en page. Les vrais avis des clients viendront ici.</p>{% endif %}<div class="lesavis">{% for a in shop.metaobjects.avis_client.values %}{% if produit == blank or a.produit.value.handle == produit.handle %}<article class="avis"><div class="notes" role="img" aria-label="{{ a.olives.value }} olives sur 5">{% for i in (1..5) %}<i class="{% if i <= a.olives.value %}on{% endif %}">{% render 'olive' %}</i>{% endfor %}</div><p>{{ a.texte.value | escape }}</p><footer><b>{% if a.exemple.value or a.prenom.value == blank %}[Prénom]{% else %}{{ a.prenom.value | escape }}{% endif %}</b>{% if produit == blank %}<a href="{{ a.produit.value.url }}">{{ a.produit.value.title }}</a>{% endif %}{% if a.exemple.value or a.prenom.value == blank %}<small>Exemple</small>{% endif %}</footer></article>{% endif %}{% endfor %}</div>{% endif %}

@@ -1,0 +1,20 @@
+<section class="sec terre"><h2>{{ section.settings.titre }}</h2><p class="intro">{{ section.settings.texte }}</p><div class="choix"><a class="lien gros" href="/pages/contact">Nous écrire</a></div></section>
+{% schema %}
+{
+ "name": "Nous écrire",
+ "settings": [
+  {
+   "type": "text",
+   "id": "titre",
+   "label": "Titre",
+   "default": "Pas trouvé votre réponse ?"
+  },
+  {
+   "type": "textarea",
+   "id": "texte",
+   "label": "Texte",
+   "default": "Écrivez-nous."
+  }
+ ]
+}
+{% endschema %}

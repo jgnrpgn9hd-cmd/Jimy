@@ -1,0 +1,14 @@
+<div class="mur" aria-hidden="true"></div><section class="sec"><h1>Nous écrire</h1><p class="intro">{{ section.settings.intro }}</p>{% form 'contact' %}{% if form.posted_successfully? %}<p class="ok" role="status">Merci ! Votre message est parti. On vous répond vite.</p>{% else %}{{ form.errors | default_errors }}<label class="ch">Prénom<input name="contact[Prénom]" required autocomplete="given-name"></label><label class="ch">E-mail<input name="contact[email]" type="email" required autocomplete="email"></label><label class="ch">Votre message<textarea name="contact[body]" rows="6" required></textarea></label><button class="lien gros" style="margin-top:16px">Envoyer</button>{% endif %}{% endform %}</section>
+{% schema %}
+{
+ "name": "Contact",
+ "settings": [
+  {
+   "type": "textarea",
+   "id": "intro",
+   "label": "Introduction",
+   "default": "Une question sur un jambon, une commande, un cadeau ? Écrivez-nous."
+  }
+ ]
+}
+{% endschema %}
