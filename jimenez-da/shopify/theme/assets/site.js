@@ -88,3 +88,24 @@ jeu(); prix(); animer(home || vue); enVolume(); enCarreaux(home || vue);
   addEventListener("load", () => { voir(); setTimeout(voir, 2500); });
   if (b) b.addEventListener("click", () => window.privacyBanner.showPreferences());
 }
+{
+  // fenetre des offres : une seule fois, 20 secondes apres l'arrivee sur le site
+  const f = document.querySelector("#fenetre"), J = 864e5;
+  const lire = (s, k) => { try { return s.getItem(k); } catch { return null; } }, ecrire = (s, k, v) => { try { s.setItem(k, v); } catch {} };
+  if (f) {
+    const attente = +f.dataset.attente * 1000, formu = f.querySelector("form"), tel = f.querySelector("#fenetre-tel");
+    const plusTard = n => ecrire(localStorage, "lj-offres", Date.now() + n * J);
+    if (!lire(sessionStorage, "lj-arrivee")) ecrire(sessionStorage, "lj-arrivee", Date.now());
+    const occupe = () => { const c = document.querySelector("#shopify-pc__banner"), a = document.activeElement; return document.hidden || document.querySelector(".tete.ouvert") || (c && c.getBoundingClientRect().height > 0) || (a && a.matches("input:not([type=radio]),textarea,select")); };
+    const ouvrir = () => { if (occupe()) return setTimeout(ouvrir, 2000); f.showModal(); };
+    if (lire(sessionStorage, "lj-envoi")) { try { sessionStorage.removeItem("lj-envoi"); } catch {} if (/customer_posted=true/.test(location.search) || f.querySelector(".errors")) f.showModal(); }
+    else if (!(+lire(localStorage, "lj-offres") > Date.now())) setTimeout(ouvrir, Math.max(1500, attente - (Date.now() - (+lire(sessionStorage, "lj-arrivee") || Date.now()))));
+    f.addEventListener("close", () => { if (!(+lire(localStorage, "lj-offres") > Date.now())) plusTard(30); });
+    f.addEventListener("click", e => { if (e.target === f || e.target.closest(".ferme,.non")) { plusTard(30); f.close(); } });
+    if (formu) formu.addEventListener("submit", () => {
+      const n = tel.value.replace(/[^+\d]/g, "").replace(/^00/, "+").replace(/^0/, "+33");
+      formu.querySelector('[name="contact[tags]"]').value = "newsletter,accord-sms,tel " + n;
+      ecrire(sessionStorage, "lj-envoi", 1); plusTard(365); f.close();
+    });
+  }
+}

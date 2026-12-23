@@ -1,7 +1,7 @@
 // Pages de texte. Tout ce qui est entre [crochets] reste à compléter avant l'ouverture.
 const PAGES = {
   livraison: ["Livraison", "Un jambon, ça voyage bien. Encore faut-il bien l’emballer.", [
-    ["Combien ça coûte ?", "5,90 € en point relais, 9,90 € à la maison. Offerte dès 90 € de commande."],
+    ["Combien ça coûte ?", "8,90 € en point relais, 12,90 € à la maison. Offerte dès 120 € de commande."],
     ["Où livrez-vous ?", "En France métropolitaine, pour commencer."],
     ["En combien de temps ?", "On prépare votre colis sous 2 jours ouvrés. Comptez ensuite 2 à 3 jours à la maison, 3 à 5 jours en point relais. Vous recevez un numéro de suivi quand il part."],
     ["Quand partent les colis ?", "Du lundi au jeudi, pour éviter qu’un jambon passe le week-end dans un entrepôt."],

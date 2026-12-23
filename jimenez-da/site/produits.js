@@ -1,7 +1,7 @@
 // Tout le catalogue. Changer un prix ou un texte ici le change partout.
 const MARQUE = { nom: "Los Jimenez", logo: "img/logo.svg", logoClair: "img/logo-clair.svg" };
 // Livraison : changer les montants ici suffit.
-const LIVRAISON = { offertDes: 90, modes: { relais: { n: "En point relais", d: "3 à 5 jours après l’envoi", p: 5.9 }, domicile: { n: "À la maison", d: "2 à 3 jours après l’envoi", p: 9.9 } } };
+const LIVRAISON = { offertDes: 120, modes: { relais: { n: "En point relais", d: "3 à 5 jours après l’envoi", p: 8.9 }, domicile: { n: "À la maison", d: "2 à 3 jours après l’envoi", p: 12.9 } } };
 const N = { bellota: "bellota : gland", campo: "cebo de campo : engraissé en plein air", cebo: "cebo : engraissé aux céréales", paleta: "paleta : épaule", lomo: "caña de lomo : longe séchée", lomito: "lomito : échine séchée", salch: "salchichón : saucisson sec", jabu: "jabuguito : petit chorizo", morcon: "morcón : gros saucisson", pim: "pimentón : paprika espagnol" };
 const RACES = {
   jabugo: { h: "Celui qu’on goûte en silence.", he: "La petite sœur qui a du caractère.", n: "Bellota* 100 % ibérique AOP Jabugo", c: "Porc 100 % ibérique, nourri aux glands, AOP Jabugo", bague: "Noire", race: "100 % ibérique", ali: "Glands et herbe, en liberté sous les chênes", note: [N.bellota],
@@ -39,8 +39,8 @@ function patte(k, r, a, b, m, c) {
 }
 const charc = (id, nom, sous, k, notes, intro, servir) => ({ id, cat: "charcuterie", nom, court: nom, sous, intro, notes, servir, img: "etal", fond: "", f: [{ id: "piece", n: "À la pièce", d: "Prix au kilo, pièce pesée à la commande", k }],
   fiche: [["Vendu", "À la pièce, entière"], ["Ingrédients", "[LISTE DE L’ÉTIQUETTE]"], ["Poids d’une pièce", "[POIDS]"], ["Origine", LIEU], ["Conservation", "[CONSIGNE DE L’ÉTIQUETTE]"]] });
-const huile = (id, nom, sous, p, d, img, intro, x) => ({ id, cat: "huile", nom, court: nom, sous, intro, notes: [], img, fond: "huile", f: [{ id: "u", n: id === "huile-coffret" ? "Le coffret" : id === "huile-bidon" ? "Le bidon" : "La bouteille", d, p }],
-  fiche: [["Domaine", "La Matilla"], ["Type", "Huile d’olive vierge extra"], ...x, ["Origine", "Andalousie, Espagne"], ["Conservation", "À l’abri de la lumière et de la chaleur"]] });
+const huile = (id, nom, sous, p, d, img, intro, x) => ({ id, cat: "huile", nom, court: nom, sous, intro, notes: [], img, fond: "large", f: [{ id: "u", n: id === "huile-coffret" ? "Le coffret" : id === "huile-bidon" ? "Le bidon" : "La bouteille", d, p }],
+  fiche: [["Domaine", "La Matilla, à Carmona"], ["Type", "Huile d’olive vierge extra"], ["Extraction", "À froid"], ...x, ["Origine", "Andalousie, Espagne"], ["Conservation", "À l’abri de la lumière et de la chaleur"]] });
 const PRODUITS = [
   jambon("jabugo", 57, 108, 17, 18), jambon("b100", 53, 99, 14, 16), jambon("b50", 47, 89, 13, 15), jambon("campo", 35, 60, 12, 13), jambon("cebo", 33, 56, 11, 12),
   epaule("jabugo", 38, 69), epaule("b100", 36, 65, 14, 16), epaule("b50", 35, 63), epaule("campo", 31, 55, 12, 13), epaule("cebo", 29, 51, 11, 12),
@@ -54,9 +54,9 @@ const PRODUITS = [
   charc("jabuguito", "Jabuguito* ibérique", "Petit chorizo pour l’apéritif", 13, [N.jabu], "Un chorizo en miniature. On le pose sur la table et il disparaît.", "Entier, avec les doigts. Ou quelques minutes à la poêle."),
   charc("morcon-lomo", "Morcón* de lomo ibérique", "Gros saucisson de longe", 27, [N.morcon, "lomo : longe"], "De gros morceaux de longe dans un gros boyau. À la coupe, on voit bien la viande.", "En grandes tranches fines."),
   charc("morcon-chorizo", "Morcón* de chorizo ibérique", "Gros chorizo, plus moelleux", 21, [N.morcon], "Le chorizo dans sa version large. Comme il est plus gros, il reste plus moelleux.", "En grandes tranches, dans un bon pain."),
-  huile("huile-arbequina", "Arbequina, première récolte", "La plus vive. À goûter crue, sur une tomate.", 23, "[CONTENANCE]", "arbequina", "Pomme verte, amande, et un piquant en fin de bouche. Elle pique un peu : c’est bon signe.", [["Olive", "Arbequina"], ["Contenance", "[CONTENANCE]"], ["À utiliser", "Crue, sur une tomate, du poisson ou du pain grillé"]]),
+  huile("huile-arbequina", "Arbequina, première récolte", "La plus vive. À goûter crue, sur une tomate.", 23, "[CONTENANCE]", "arbequina", "Suave et fruitée, avec un piquant en fin de bouche. Elle arrive dans une bouteille en céramique blanche, avec un bouchon en bois et une attache en cuir.", [["Olive", "Arbequina"], ["Contenance", "[CONTENANCE]"], ["À utiliser", "Crue, sur une tomate, du poisson ou du pain grillé"]]),
   huile("huile-verte", "Arbequina, bouteille verte", "Fruitée et vive, pour tous les jours. 50 cl.", 14, "50 cl, soit 28,00 €/L", "verte", "Fruitée, avec un goût d’herbe fraîche. Celle qu’on verse sans compter.", [["Olive", "Arbequina"], ["Contenance", "50 cl"], ["À utiliser", "Crue, sur des tomates ou du poisson, ou en cuisson douce"]]),
-  huile("huile-coupage", "Coupage", "Picual et arbequina, rond et équilibré. 50 cl.", 13, "50 cl, soit 26,00 €/L", "coupage", "Deux olives dans la même bouteille : le caractère de la picual, la douceur de l’arbequina.", [["Olives", "Picual et arbequina"], ["Contenance", "50 cl"], ["À utiliser", "Tous les jours, crue ou en cuisine"]]),
+  huile("huile-coupage", "Coupage", "Picual et arbequina, rond et équilibré. 50 cl.", 13, "50 cl, soit 26,00 €/L", "coupage", "Deux olives dans la même bouteille : la douceur de l’arbequina, le caractère de la picual. Un goût d’herbe verte et d’amande, un peu amer et un peu piquant.", [["Olives", "Picual et arbequina"], ["Contenance", "50 cl"], ["À utiliser", "Tous les jours, surtout crue"]]),
   huile("huile-bidon", "Arbequina, bidon 1 L", "Douce et fruitée, pour toute la cuisine.", 12, "1 L, soit 12,00 €/L", "bidon", "Le même olivier, en grand format. Douce, avec un petit goût d’amande.", [["Olive", "Arbequina"], ["Contenance", "1 L"], ["À utiliser", "Sur les légumes, dans les salades, ou en cuisson douce"]]),
   huile("huile-coffret", "Coffret dégustation", "Trois olives à comparer sur du pain, 3 × 25 cl.", 42, "3 × 25 cl, soit 56,00 €/L", "trio", "Trois bouteilles, trois olives. On coupe du pain, on goûte, et chacun choisit sa préférée.", [["Olives", "Hojiblanca, arbosana et picual"], ["Contenance", "3 × 25 cl"], ["À offrir", "À quelqu’un qui aime cuisiner"]])
 ];
