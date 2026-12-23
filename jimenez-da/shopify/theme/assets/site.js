@@ -10,15 +10,49 @@ const $ = s => document.querySelector(s), home = $("#home"), vue = $("#vue");
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const eur = c => LJ.monnaie.replace("@", (c / 100).toFixed(2).replace(".", ","));
 let JP = {}; try { JP = JSON.parse($("#jeu-produits").textContent); } catch {}
-const JEU = [["C’est pour quand\u00a0?", ["Ce soir, à l’apéro", "Un cadeau", "Une grande tablée"]], ["Et vous aimez plutôt\u00a0?", ["Doux, tout le monde se sert", "Intense, on en parle après"]]];
-const FIN = [["jambon-cebo", "jambon-b100"], ["huile-coffret", "jambon-jabugo"], ["jambon-campo", "epaule-b100"]];
-const POURQUOI = [["Doux et facile. Un sachet, du pain, et l’apéro est prêt.", "Un sachet suffit. Mais prenez-en deux."], ["Trois huiles à comparer. Ça plaît même à ceux qui ont déjà tout.", "Le plus haut du comptoir. On ne l’oublie pas."], ["Prenez-le entier, et laissez chacun se servir.", "Une épaule entière au milieu de la table, et personne ne s’en va."]];
-let rep = [];
+// jeu : trois questions sur la personne. Chaque reponse vaut 0, 1 ou 2, du plus doux au plus entier.
+const JEU = [
+  ["On vous attend à 20\u00a0h. Vous arrivez\u00a0?", ["En avance, avec le pain", "À 20\u00a0h pile", "En dernier, et on vous attendait"]],
+  ["Il reste une seule tranche dans l’assiette.", ["Vous la proposez à tout le monde", "Vous la coupez en deux", "Quelle tranche\u00a0?"]],
+  ["À table, on vous reconnaît à quoi\u00a0?", ["Vous riez à toutes les blagues", "Vous écoutez, puis vous placez la bonne", "Vous racontez, et on se tait"]]
+];
+const PROFILS = {
+  "jambon-cebo": ["Vous êtes facile à vivre.", "On vous invite partout, et tout le monde vous aime bien. Lui, c’est pareil : il est doux, et on se ressert sans réfléchir."],
+  "jambon-campo": ["Vous avez besoin d’air.", "Vous êtes simple et franc, sans chichis. Lui aussi : son cochon a vécu en plein air, et ça se goûte."],
+  "jambon-b50": ["Vous cachez bien votre jeu.", "Calme au début, puis on découvre votre caractère. Lui aussi : la douceur d’abord, le goût du gland après."],
+  "jambon-b100": ["Vous avez du caractère.", "Vous savez ce que vous aimez, et vous ne faites pas semblant. Lui non plus : 100\u00a0% ibérique, nourri aux glands."],
+  "jambon-jabugo": ["Vous ne passez pas inaperçu.", "Quand vous arrivez, la table se tait. Lui, c’est le plus haut du comptoir : on en parle encore le lendemain."]
+};
+const profil = () => Object.keys(PROFILS)[[0, 0, 1, 2, 3, 3, 4][rep.reduce((a, b) => a + b, 0)]];
+let rep = [], finJeu;
+const imageJeu = $("#jeu-image")?.innerHTML;
 function jeu() {
-  const b = $("#jeu"); if (!b) return;
-  if (rep.length < 2) { const [q, r] = JEU[rep.length]; b.innerHTML = `<h2>${rep.length ? q : "Quel jambon êtes-vous\u00a0?"}</h2>${rep.length ? "" : `<p class="intro">Deux questions, et on vous dit quoi goûter. ${q}</p>`}<div class="choix">${r.map((x, i) => `<button type="button" class="lien vide" data-r="${i}">${x}</button>`).join("")}</div>`; }
-  else { const p = JP[FIN[rep[0]][rep[1]]]; b.innerHTML = `<p class="intro" style="margin:0 0 10px">Pour vous, c’est :</p><h2>${p.nom.replace(" %", "\u00a0%")}</h2><p class="intro">${POURQUOI[rep[0]][rep[1]]}</p><div class="choix"><a class="lien gros" href="${p.url}">Voir ce produit</a><button type="button" class="lien nu" data-r="x">Recommencer</button></div>${p.note?.length ? `<p class="note">* ${p.note.join(" · ")}</p>` : ""}`; }
-  b.classList.toggle("fini", rep.length === 2);
+  const b = $("#jeu"), n = rep.length; if (!b) return;
+  const p = n === 3 && JP[profil()];
+  if (n < 3) {
+    const [q, r] = JEU[n];
+    b.innerHTML = `${n ? "" : `<h2>Quel jambon êtes-vous\u00a0?</h2><p class="intro">Trois petites questions, et on vous présente le vôtre.</p>`}<p class="pas"><span aria-hidden="true">${JEU.map((_, i) => `<i${i <= n ? ' class="on"' : ""}></i>`).join("")}</span>Question ${n + 1} sur 3</p><h3 tabindex="-1">${q}</h3><div class="choix">${r.map((x, i) => `<button type="button" class="lien vide" data-r="${i}">${x}</button>`).join("")}${n ? `<button type="button" class="lien nu" data-r="retour">Question d’avant</button>` : ""}</div>`;
+  } else {
+    const [titre, texte] = PROFILS[profil()];
+    b.innerHTML = `<p class="intro verdict">${titre}</p><h2 tabindex="-1">${esc(p.nom).replace(" %", "\u00a0%")}</h2><p class="intro">${texte}</p><div class="choix">${p.v ? `<form class="ajout" method="post" action="${LJ.ajout}"><input type="hidden" name="id" value="${p.v}"><input type="hidden" name="quantity" value="1"><button class="lien gros">Goûter un sachet de 100\u00a0g, ${eur(p.prix)}</button><p class="erreur" role="alert" hidden></p></form>` : ""}<a class="lien vide" href="${p.url}">Voir ce jambon</a><span class="suite"><button type="button" class="lien nu" data-r="envoyer">Envoyer à un ami</button><button type="button" class="lien nu" data-r="x">Recommencer</button></span></div>${p.note?.length ? `<p class="note">* ${p.note.map(esc).join(" · ")}</p>` : ""}`;
+  }
+  const im = $("#jeu-image"); im.classList.toggle("plein", n === 3);
+  im.innerHTML = n === 3 ? `<img src="${esc(p.img)}" alt="${esc(p.alt || p.nom.replace("*", ""))}" width="1000" height="1000">` : imageJeu;
+  b.classList.toggle("encours", n > 0); clearTimeout(finJeu); if (n === 3) finJeu = setTimeout(() => b.classList.remove("encours"), 12000);
+}
+function repondre(r) {
+  if (r === "envoyer") {
+    const texte = "Je suis un " + JP[profil()].nom.replace("*", "").replace("Jambon", "jambon") + ". Et vous ?", url = location.origin + "/#jeu";
+    const dire = m => { $("#mot span").textContent = m; $("#mot").hidden = false; clearTimeout(minuteur); minuteur = setTimeout(() => $("#mot").hidden = true, 5000); };
+    if (navigator.share) navigator.share({ text: texte, url }).catch(() => {});
+    else navigator.clipboard?.writeText(texte + " " + url).then(() => dire("Message copié. Collez-le où vous voulez."), () => {});
+    return;
+  }
+  r === "x" ? rep = [] : r === "retour" ? rep.pop() : rep.push(+r); jeu();
+  const b = $("#jeu"), s = $("#quel-jambon"), h = s.getBoundingClientRect().top;
+  for (const x of [b, $("#jeu-image")]) { x.classList.remove("joue"); void x.offsetWidth; x.classList.add("joue"); }
+  b.querySelector("[tabindex]").focus({ preventScroll: true });
+  if (innerWidth < 701 && (h < 0 || h > innerHeight * .4)) s.scrollIntoView({ behavior: calme ? "auto" : "smooth" });
 }
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function goutte() {
@@ -36,7 +70,7 @@ function animer(racine) {
     if (s.getBoundingClientRect().top < innerHeight * .8) return;
     s.querySelectorAll("h2").forEach(h => { if (!h.closest("#jeu,details")) motAMot(h); });
     const photos = [...s.children].filter(c => c.children.length === 1 && c.firstElementChild.tagName === "IMG");
-    [...s.children].forEach(c => { if (c.classList.contains("note") || c.id === "jeu") return;
+    [...s.children].forEach(c => { if (c.classList.contains("note") || c.classList.contains("scene")) return;
       const cible = photos.includes(c) ? [c] : c.matches(".glisse,.cartes") && innerWidth < 701 ? [c] : c.matches(".cartes,.duo,.infos,dl") || c.style.display === "grid" ? [...c.children] : [c];
       cible.forEach((x, i) => { if (x.classList.contains("vu")) return; x.classList.add(photos.includes(x) ? "av-img" : "av"); x.style.transitionDelay = Math.min(i, 5) * 70 + "ms"; if (photos.includes(x)) { const r = document.createElement("i"); r.className = "repere"; r.cible = x; x.before(r); oeil.observe(r); } else oeil.observe(x); }); });
   });
@@ -77,7 +111,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.id === "ouvre") menu(!$(".tete").classList.contains("ouvert"));
   if (b.dataset.n) { qte = Math.max(1, qte + +b.dataset.n); $("#n").textContent = qte; b.closest("form").elements.quantity.value = qte; prix(); }
-  if (b.dataset.r) { b.dataset.r === "x" ? rep = [] : rep.push(+b.dataset.r); jeu(); $("#jeu").classList.remove("joue"); void $("#jeu").offsetWidth; $("#jeu").classList.add("joue"); $("#jeu").querySelector("button,a").focus({ preventScroll: true }); }
+  if (b.dataset.r) repondre(b.dataset.r);
 });
 jeu(); prix(); animer(home || vue); enVolume(); enCarreaux(home || vue);
 }
@@ -96,7 +130,7 @@ jeu(); prix(); animer(home || vue); enVolume(); enCarreaux(home || vue);
     const attente = +f.dataset.attente * 1000, formu = f.querySelector("form"), tel = f.querySelector("#fenetre-tel");
     const plusTard = n => ecrire(localStorage, "lj-offres", Date.now() + n * J);
     if (!lire(sessionStorage, "lj-arrivee")) ecrire(sessionStorage, "lj-arrivee", Date.now());
-    const occupe = () => { const c = document.querySelector("#shopify-pc__banner"), a = document.activeElement; return document.hidden || document.querySelector(".tete.ouvert") || (c && c.getBoundingClientRect().height > 0) || (a && a.matches("input:not([type=radio]),textarea,select")); };
+    const occupe = () => { const c = document.querySelector("#shopify-pc__banner"), a = document.activeElement; return document.hidden || document.querySelector(".tete.ouvert,.jeu.encours") || (c && c.getBoundingClientRect().height > 0) || (a && a.matches("input:not([type=radio]),textarea,select")); };
     const ouvrir = () => { if (occupe()) return setTimeout(ouvrir, 2000); f.showModal(); };
     if (lire(sessionStorage, "lj-envoi")) { try { sessionStorage.removeItem("lj-envoi"); } catch {} if (/customer_posted=true/.test(location.search) || f.querySelector(".errors")) f.showModal(); }
     else if (!(+lire(localStorage, "lj-offres") > Date.now())) setTimeout(ouvrir, Math.max(1500, attente - (Date.now() - (+lire(sessionStorage, "lj-arrivee") || Date.now()))));

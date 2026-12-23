@@ -73,12 +73,13 @@ Sans accents, un SMS peut contenir 160 caractères. Avec certains accents, il en
 > 1. ¿Hacen envíos a Francia a clientes particulares?
 > 2. ¿Cuánto cuesta un paquete de 1 kg, 5 kg y 10 kg?
 > 3. ¿Cuántos días tarda en llegar?
-> 4. ¿Con qué transportista trabajan? ¿Podemos enviarles nosotros la etiqueta?
-> 5. ¿Pueden poner el paquete sin factura ni precios dentro?
-> 6. Si una botella llega rota o un paquete se pierde, ¿quién se hace cargo?
+> 4. ¿Con qué transportista trabajan? ¿Tienen ya una tarifa para Francia y el resto de Europa?
+> 5. Si contratamos nosotros el transporte, ¿pueden imprimir y pegar la etiqueta que les enviamos? ¿A qué hora puede pasar el transportista a recoger el paquete?
+> 6. ¿Pueden poner el paquete sin factura ni precios dentro?
+> 7. Si una botella llega rota o un paquete se pierde, ¿quién se hace cargo?
 >
 > Muchas gracias. Un saludo,
 
-**En français :** on demande s'ils livrent les particuliers en France, le prix pour 1, 5 et 10 kg, le délai, le transporteur, si on peut leur envoyer l'étiquette, si le colis peut partir sans prix dedans, et qui paie en cas de casse ou de perte.
+**En français :** on demande s'ils livrent les particuliers en France, le prix pour 1, 5 et 10 kg, le délai, leur transporteur et ses tarifs, s'ils peuvent imprimer notre étiquette et à quelle heure le transporteur peut passer, si le colis peut partir sans prix dedans, et qui paie en cas de casse ou de perte.
 
 À La Matilla, ajoutez : *¿Nos puede enviar el certificado ecológico de la botella verde?* (Pouvez-vous nous envoyer le certificat bio de la bouteille verte ?)

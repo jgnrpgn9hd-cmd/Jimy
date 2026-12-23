@@ -233,3 +233,9 @@ h1,h2,h3{text-wrap:balance}
 #fenetre .lien{width:100%;display:block}#fenetre .non{display:block;margin:6px auto 0;min-height:44px;padding:0 16px;border:0;background:none;color:inherit;font:400 18px Alegreya,serif;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){#fenetre[open]{animation:monte .4s both}}
 .galerie{display:flex;gap:12px;max-width:1040px;margin:0 auto 56px;padding:0 20px}.galerie div{min-width:0}.galerie img{display:block;width:100%;height:auto}
+.scene .jeu-image{flex:1 1 300px;max-width:480px;margin:auto}.jeu-image img{display:block;width:100%;height:auto}.jeu-image.plein{background:var(--papier);border-radius:6px;padding:12px;box-sizing:border-box}
+.jeu h3{font-size:clamp(24px,2.6vw,34px);line-height:1.15;margin:0}.jeu [tabindex]:focus{outline:0}.jeu .verdict{margin:0 0 8px;font-weight:700}
+.pas{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font-size:18px}.pas span{display:flex;gap:6px}.pas i{width:15px;height:20px;box-sizing:border-box;border:2px solid var(--papier);border-radius:50% 50% 50% 50%/40% 40% 60% 60%;transform:rotate(24deg)}.pas i.on{background:var(--papier)}
+.jeu .choix{gap:12px;margin-top:22px;align-items:stretch;max-width:460px}.jeu .choix button,.jeu .choix a{font-size:20px;width:100%}.jeu .choix button:hover{transform:translateY(-2px)}.jeu .choix form{margin:0}.jeu .suite{display:flex;gap:8px}.jeu .choix .nu{background:none}.jeu-image.joue{animation:monte .8s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:700px){.scene .jeu-image{order:-1;flex:0 0 auto;max-width:150px}.scene .jeu-image.plein{max-width:none;width:100%;padding:0}.jeu-image.plein img{max-width:300px;margin:auto}.jeu{min-height:0}.pas{margin-top:18px}.jeu .choix button,.jeu .choix a{font-size:19px;padding-left:10px;padding-right:10px}#quel-jambon{scroll-margin-top:60px}}
+@media(prefers-reduced-motion:reduce){.jeu-image.joue{animation:none}}
