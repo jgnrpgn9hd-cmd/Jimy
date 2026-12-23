@@ -1,4 +1,4 @@
-<section id="fin"><img src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1600 }}{% else %}{{ 'ceramique.jpg' | asset_url }}{% endif %}" loading="lazy" alt="Balustres andalous en céramique peinte bleu et blanc"><div><img src="{{ 'logo-clair.svg' | asset_url }}" alt=""><a class="lien gros" href="{{ routes.all_products_collection_url }}">{{ section.settings.bouton1 }}</a></div></section>
+<section id="fin"><img src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1600 }}{% else %}{{ 'ceramique.jpg' | asset_img_url: '1400x' }}{% endif %}"{% unless section.settings.image %} srcset="{{ 'ceramique.jpg' | asset_img_url: '600x' }} 600w, {{ 'ceramique.jpg' | asset_img_url: '900x' }} 900w, {{ 'ceramique.jpg' | asset_img_url: '1400x' }} 1400w" sizes="(max-width: 700px) 60vw, 50vw"{% endunless %} loading="lazy" alt="Balustres andalous en céramique peinte bleu et blanc"><div><img src="{{ 'logo-clair.svg' | asset_url }}" alt=""><a class="lien gros" href="{{ routes.all_products_collection_url }}">{{ section.settings.bouton1 }}</a></div></section>
 {% schema %}
 {
  "name": "Fin de page",

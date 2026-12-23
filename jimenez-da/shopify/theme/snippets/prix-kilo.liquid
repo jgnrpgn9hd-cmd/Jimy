@@ -15,10 +15,14 @@
       endif
     endfor
   endif
+  assign huile = false
+  if p.type contains 'Huile'
+    assign huile = true
+  endif
   if v.title contains 'au kilo'
     echo v.price | money_without_currency
     echo ' €/kg'
-  elsif sachet == false and v.unit_price_measurement
+  elsif sachet == false and v.unit_price_measurement and huile == false
     echo v.unit_price | money_without_currency
     echo ' €/kg'
   else

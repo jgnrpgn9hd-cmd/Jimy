@@ -1,4 +1,4 @@
-<section class="sec"><h2>{{ section.settings.titre }}</h2>{% render 'avis' %}<a class="lien" href="{{ section.settings.lien }}">{{ section.settings.bouton }}</a></section>
+{%- assign vrais = 0 -%}{%- for a in shop.metaobjects.avis_client.values -%}{%- unless a.exemple.value or a.prenom.value == blank -%}{%- assign vrais = vrais | plus: 1 -%}{%- endunless -%}{%- endfor -%}{% if vrais > 0 or request.design_mode %}<section class="sec"><h2>{{ section.settings.titre }}</h2>{% render 'avis' %}<a class="lien" href="{{ section.settings.lien }}">{{ section.settings.bouton }}</a></section>{% endif %}
 {% schema %}
 {
  "name": "Avis (accueil)",

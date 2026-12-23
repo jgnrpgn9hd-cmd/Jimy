@@ -30,7 +30,7 @@ const FAQ = [
     ["Combien de temps un jambon est-il affiné ?", "D’environ 24 mois à plus de 36 mois selon le jambon, et au moins 12 mois pour une épaule. La durée est écrite sur chaque fiche."],
     ["Où trouver les ingrédients et les allergènes ?", "Sur la fiche de chaque produit, et sur son étiquette. En cas d’allergie, écrivez-nous avant de commander."]]],
   ["À la maison", [
-    ["Je n’ai jamais coupé un jambon entier. Je fais comment ?", "Le plus simple : prenez-le désossé, ou en sachets. Un jambon entier demande un support, un couteau long et un peu de patience.", 1],
+    ["Je n’ai jamais coupé un jambon entier. Je fais comment ?", "Le plus simple : prenez-le en sachets, déjà tranché. Un jambon entier demande un support, un couteau long et un peu de patience.", 1],
     ["Quand faut-il sortir le jambon ?", "Vingt minutes avant de manger. Froid, il perd son goût."],
     ["Il y a des points blancs sur mon jambon. C’est normal ?", "Oui. Ce sont le plus souvent de petits cristaux qui se forment pendant l’affinage. Ils se mangent."],
     ["Comment garder un jambon entamé ?", "Au frais et au sec, la coupe bien couverte. Tranchez seulement ce que vous mangez, et suivez la consigne de l’étiquette."],

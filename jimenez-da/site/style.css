@@ -204,3 +204,8 @@ summary.lien{list-style:none}summary.lien::-webkit-details-marker{display:none}
 @media(max-width:900px){.pied .haut{padding-top:52px}.pied nav{width:100%;grid-template-columns:repeat(3,1fr);gap:32px 24px}}
 @media(max-width:600px){.pied nav{grid-template-columns:1fr 1fr}.pied nav a{padding:9px 0}.pied .haut{padding-bottom:40px}.pied .bas span{flex:1 0 100%}}
 .pied .ecrire .gros{text-wrap:balance;font-size:clamp(30px,3.2vw,44px)}.pied .bas{align-items:baseline}
+
+/* finitions */
+h1,h2,h3{text-wrap:balance}
+.intro+.lien,.intro+details{margin-top:22px;display:inline-block}
+.ligne,.item{position:relative}.ligne h3 a:after,.item h3 a:after{content:"";position:absolute;inset:0}

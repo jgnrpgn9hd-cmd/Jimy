@@ -44,7 +44,7 @@ function vuePanier() {
 // ---------- jeu : quel jambon etes-vous ? ----------
 const JEU = [["C’est pour quand ?", ["Ce soir, à l’apéro", "Un cadeau", "Une grande tablée"]], ["Et vous aimez plutôt ?", ["Doux, tout le monde se sert", "Intense, on en parle après"]]];
 const FIN = [["jambon-cebo", "jambon-b100"], ["huile-coffret", "jambon-jabugo"], ["jambon-campo", "epaule-b100"]];
-const POURQUOI = [["Doux et facile. Un sachet, du pain, et l’apéro est prêt.", "Un sachet suffit. Mais prenez-en deux."], ["Trois huiles à comparer. Ça plaît même à ceux qui ont déjà tout.", "Le plus haut du comptoir. On ne l’oublie pas."], ["Prenez-le entier ou désossé, et laissez chacun se servir.", "Une épaule entière au milieu de la table, et personne ne s’en va."]];
+const POURQUOI = [["Doux et facile. Un sachet, du pain, et l’apéro est prêt.", "Un sachet suffit. Mais prenez-en deux."], ["Trois huiles à comparer. Ça plaît même à ceux qui ont déjà tout.", "Le plus haut du comptoir. On ne l’oublie pas."], ["Prenez-le entier, et laissez chacun se servir.", "Une épaule entière au milieu de la table, et personne ne s’en va."]];
 let rep = [];
 function jeu() {
   const b = $("#jeu"); if (!b) return;
@@ -113,13 +113,13 @@ const CONSEILS = {
   epaule: ["Comment la servir", ["Sortez-la avant", "Vingt minutes avant de manger. Froide, l’épaule perd son goût."], ["Coupez petit", "Des tranches courtes et fines : l’épaule a plus de caractère que le jambon."], ["Avec quoi ?", "Du pain grillé, une tomate frottée, un filet d’huile."]],
   huile: ["Comment la goûter", ["Sur du pain", "Un bon pain, un filet d’huile, une pincée de sel. Rien d’autre."], ["À la fin", "Versez-la au dernier moment, sur le plat chaud. Le parfum monte tout de suite."], ["À l’ombre", "Gardez-la fermée, loin de la lumière et de la plaque de cuisson."]]
 };
-const pair = { jambon: ["epaule-b100", "chorizo", "huile-arbequina"], epaule: ["jambon-b100", "salchichon", "huile-coupage"], charcuterie: ["jambon-campo", "jabuguito", "huile-coupage"], huile: ["jambon-b100", "chorizo", "huile-coffret"] };
+const pair = { jambon: ["epaule-b100", "chorizo", "huile-arbequina"], epaule: ["jambon-b100", "salchichon", "huile-coupage"], charcuterie: ["jambon-campo", "salchichon", "huile-coupage", "chorizo"], huile: ["jambon-b100", "chorizo", "huile-coffret", "huile-coupage"] };
 let qte = 1;
 function vueFiche(p) {
   qte = 1;
   const [cn, ch] = NOMCAT[p.cat], un = p.f.length === 1;
   const c = CONSEILS[p.cat] || ["Comment le servir", ["À table", p.servir], ["Sortez-le avant", "Vingt minutes hors du froid. Le goût revient."], ["Coupez au fur et à mesure", "Tranchez seulement ce que vous mangez. Le reste sèche moins vite."]];
-  const autres = pair[p.cat].filter(x => x !== p.id).map(P);
+  const autres = pair[p.cat].filter(x => x !== p.id).slice(0, 3).map(P);
   return `<div class="achat"><b id="prix"></b><button type="button" class="lien" id="acheter">Ajouter au panier</button></div><section class="fiche"><div class="vis ${p.fond}"><img src="${src(p)}" alt="${p.alt ? p.alt : p.cat === "charcuterie" ? "Saucissons et chorizos alignés" : p.cat === "huile" ? p.nom + ", huile La Matilla" : p.cat === "jambon" ? "Tranche de jambon sur la lame d’un couteau" : "Dessin d’une patte de porc affinée"}">${p.fond.includes("objet") ? `` : ""}</div>
 <div class="txt"><p class="fil"><a href="#boutique">Boutique</a> / <a href="#${ch}">${cn}</a></p><h1>${p.nom}</h1><p class="accroche">${p.accroche}</p><p style="font-size:22px;margin:18px 0 0">${p.intro}</p>
 <form data-form="ajout" data-id="${p.id}" style="margin:0"><fieldset><legend>${un ? "Le format" : "Choisir le format"}</legend>${p.f.map((f, i) => `<label class="opt"><input type="radio" name="format" value="${f.id}" ${i ? "" : "checked"}><span><b>${f.n}</b><small>${f.d}</small></span><b>${f.p ? eur(f.p) : eur(f.k) + "/kg"}</b></label>`).join("")}</fieldset>

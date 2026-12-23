@@ -1,0 +1,51 @@
+{%- liquid
+  assign titre = page_title
+  assign texte = page_description
+  case request.page_type
+    when 'index'
+      assign titre = 'Los Jimenez | Jambon ibérique, charcuterie et huile d’olive d’Espagne'
+      assign texte = 'Jambon ibérique, charcuterie et huile d’olive vierge extra, venus d’Espagne. Livré en France, offert dès 90 €.'
+    when 'cart'
+      assign texte = 'Votre panier Los Jimenez.'
+    when 'collection'
+      if collection.handle == 'all'
+        assign titre = 'La boutique'
+        assign texte = 'Tous nos produits : jambons et épaules ibériques, charcuterie et huiles d’olive d’Espagne. Livré en France, offert dès 90 €.'
+      elsif collection.handle == 'jambons'
+        assign titre = 'Jambon ibérique, bellota et cebo'
+        assign texte = 'Jambons ibériques bellota, cebo de campo et cebo, entiers ou en sachets de 100 g déjà tranchés. Livrés en France.'
+      elsif collection.handle == 'epaules'
+        assign titre = 'Épaule ibérique, bellota et cebo'
+        assign texte = 'Épaules ibériques entières ou tranchées : plus petites que le jambon, au goût plus intense. Livrées en France.'
+      elsif collection.handle == 'charcuterie'
+        assign titre = 'Charcuterie ibérique, chorizo et saucisson'
+        assign texte = 'Chorizo, saucisson et autres charcuteries ibériques d’Espagne. Livrés en France.'
+      elsif collection.handle == 'huiles'
+        assign titre = 'Huile d’olive vierge extra d’Espagne'
+        assign texte = 'Huiles d’olive vierge extra La Matilla : arbequina, coupage, bidon d’un litre et coffret. Livrées en France.'
+      endif
+    when 'page'
+      case page.handle
+        when 'livraison'
+          assign texte = 'Livraison en France métropolitaine : 5,90 € en point relais, 9,90 € à la maison, offerte dès 90 € de commande.'
+        when 'retours'
+          assign texte = 'Un produit abîmé, une erreur, un changement d’avis : comment faire.'
+        when 'faq'
+          assign titre = 'Questions fréquentes'
+          assign texte = 'Bellota, cebo, jambon ou épaule, conservation, livraison : les réponses aux questions qu’on se pose devant un jambon ibérique.'
+        when 'avis'
+          assign titre = 'Avis des clients'
+          assign texte = 'Les avis des clients Los Jimenez.'
+        when 'contact'
+          assign texte = 'Une question sur un jambon, une commande ou un cadeau ? Écrivez à Los Jimenez.'
+      endcase
+  endcase
+  assign texte = texte | strip_html | replace: '*', '' | strip_newlines | truncate: 158
+-%}
+<title>{{ titre }}{% unless titre contains 'Los Jimenez' %} | Los Jimenez{% endunless %}</title>
+{% if texte != blank %}<meta name="description" content="{{ texte | escape }}"><meta property="og:description" content="{{ texte | escape }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:title" content="{{ titre | escape }}"><meta property="og:site_name" content="Los Jimenez"><meta property="og:url" content="{{ canonical_url }}"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
+<meta property="og:image" content="https:{% if request.page_type == 'product' and page_image %}{{ page_image | image_url: width: 1200 }}{% else %}{{ 'etal.jpg' | asset_img_url: '1200x' }}{% endif %}"><meta name="twitter:card" content="summary_large_image">
+<style>#grain{background-image:url({{ 'grain.png' | asset_img_url: '512x' }})}</style>
+{% if request.page_type == 'index' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Los Jimenez","url":{{ shop.url | json }},"logo":"https:{{ 'icone.png' | asset_url }}"}</script>{% endif %}

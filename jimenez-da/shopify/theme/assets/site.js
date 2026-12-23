@@ -1,16 +1,23 @@
 {
+  // pas de « % » ni de « ? » seul en debut de ligne
+  document.querySelectorAll("h1,h2,h3,h3 a").forEach(h => h.childNodes.forEach(n => { if (n.nodeType === 3) n.data = n.data.replace(/ ([%?!:])/g, "\u00a0$1"); }));
+  // demande de prix : le message est deja commence
+  const p = new URLSearchParams(location.search).get("produit"), m = document.querySelector('textarea[name="contact[body]"]');
+  if (p && m && !m.value) m.value = "Bonjour, je voudrais le poids et le prix de : " + p.slice(0, 120) + ".";
+}
+{
 const $ = s => document.querySelector(s), home = $("#home"), vue = $("#vue");
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const eur = c => LJ.monnaie.replace("@", (c / 100).toFixed(2).replace(".", ","));
 let JP = {}; try { JP = JSON.parse($("#jeu-produits").textContent); } catch {}
-const JEU = [["C’est pour quand ?", ["Ce soir, à l’apéro", "Un cadeau", "Une grande tablée"]], ["Et vous aimez plutôt ?", ["Doux, tout le monde se sert", "Intense, on en parle après"]]];
+const JEU = [["C’est pour quand\u00a0?", ["Ce soir, à l’apéro", "Un cadeau", "Une grande tablée"]], ["Et vous aimez plutôt\u00a0?", ["Doux, tout le monde se sert", "Intense, on en parle après"]]];
 const FIN = [["jambon-cebo", "jambon-b100"], ["huile-coffret", "jambon-jabugo"], ["jambon-campo", "epaule-b100"]];
-const POURQUOI = [["Doux et facile. Un sachet, du pain, et l’apéro est prêt.", "Un sachet suffit. Mais prenez-en deux."], ["Trois huiles à comparer. Ça plaît même à ceux qui ont déjà tout.", "Le plus haut du comptoir. On ne l’oublie pas."], ["Prenez-le entier ou désossé, et laissez chacun se servir.", "Une épaule entière au milieu de la table, et personne ne s’en va."]];
+const POURQUOI = [["Doux et facile. Un sachet, du pain, et l’apéro est prêt.", "Un sachet suffit. Mais prenez-en deux."], ["Trois huiles à comparer. Ça plaît même à ceux qui ont déjà tout.", "Le plus haut du comptoir. On ne l’oublie pas."], ["Prenez-le entier, et laissez chacun se servir.", "Une épaule entière au milieu de la table, et personne ne s’en va."]];
 let rep = [];
 function jeu() {
   const b = $("#jeu"); if (!b) return;
-  if (rep.length < 2) { const [q, r] = JEU[rep.length]; b.innerHTML = `<h2>${rep.length ? q : "Quel jambon êtes-vous ?"}</h2>${rep.length ? "" : `<p class="intro">Deux questions, et on vous dit quoi goûter. ${q}</p>`}<div class="choix">${r.map((x, i) => `<button type="button" class="lien vide" data-r="${i}">${x}</button>`).join("")}</div>`; }
-  else { const p = JP[FIN[rep[0]][rep[1]]]; b.innerHTML = `<p class="intro" style="margin:0 0 10px">Pour vous, c’est :</p><h2>${p.nom}</h2><p class="intro">${POURQUOI[rep[0]][rep[1]]}</p><div class="choix"><a class="lien gros" href="${p.url}">Voir ce produit</a><button type="button" class="lien nu" data-r="x">Recommencer</button></div>${p.note?.length ? `<p class="note">* ${p.note.join(" · ")}</p>` : ""}`; }
+  if (rep.length < 2) { const [q, r] = JEU[rep.length]; b.innerHTML = `<h2>${rep.length ? q : "Quel jambon êtes-vous\u00a0?"}</h2>${rep.length ? "" : `<p class="intro">Deux questions, et on vous dit quoi goûter. ${q}</p>`}<div class="choix">${r.map((x, i) => `<button type="button" class="lien vide" data-r="${i}">${x}</button>`).join("")}</div>`; }
+  else { const p = JP[FIN[rep[0]][rep[1]]]; b.innerHTML = `<p class="intro" style="margin:0 0 10px">Pour vous, c’est :</p><h2>${p.nom.replace(" %", "\u00a0%")}</h2><p class="intro">${POURQUOI[rep[0]][rep[1]]}</p><div class="choix"><a class="lien gros" href="${p.url}">Voir ce produit</a><button type="button" class="lien nu" data-r="x">Recommencer</button></div>${p.note?.length ? `<p class="note">* ${p.note.join(" · ")}</p>` : ""}`; }
   b.classList.toggle("fini", rep.length === 2);
 }
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
