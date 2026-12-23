@@ -30,15 +30,29 @@ Un doute sur un produit ou sur la livraison ? Répondez à cet e-mail.
 
 Los Jimenez
 
-## 2. Après la commande (e-mail, le lendemain)
+## 2a. Commande validée (e-mail, juste après la commande, à tous les clients)
 
-**Objet :** Merci pour votre commande
+Shopify l'envoie déjà tout seul, avec le numéro, les produits et le total. Il suffit de changer l'objet et le texte.
+
+**Objet :** Votre commande {{ name }} est validée
+
+**Texte :**
+
+Merci, votre commande est validée. On la prépare sous 2 jours ouvrés. Vous recevrez un autre e-mail avec le suivi dès son départ.
+
+## 2b. Le lendemain (e-mail, 24 heures après la commande)
+
+**Objet :** Votre commande, la suite
 
 Bonjour [prénom],
 
-Merci, votre commande est bien notée. Vous recevrez un e-mail avec le suivi dès son départ.
+Merci encore pour votre commande. Voici la suite.
 
-Le jambon et l'huile ne partent pas du même endroit. Il est possible que vous receviez deux colis. Vous ne payez la livraison qu'une seule fois.
+Vous recevrez le numéro de suivi dès le départ du colis. Comptez ensuite 3 à 5 jours.
+
+Le jambon et l'huile ne partent pas du même endroit. Si vous avez pris les deux, vous recevrez peut-être deux colis. Vous ne payez la livraison qu'une seule fois.
+
+Une question ? Répondez à cet e-mail.
 
 Los Jimenez
 
@@ -82,7 +96,8 @@ Sans accents, un SMS peut contenir 160 caractères. Avec certains accents, il en
 |---|---|---|---|
 | 0. Bienvenue | Messaging | Bienvenue aux nouveaux abonnés | Tout de suite |
 | 1. Panier | Messaging | Paiement abandonné | 2 heures |
-| 2. Merci | Messaging | Remerciement après achat | 1 jour |
+| 2a. Commande validée | Shopify, Notifications | Confirmation de commande | Tout de suite |
+| 2b. Le lendemain | Messaging | Remerciement après achat | 24 heures |
 | 3. Avis | Judge.me | Demande d'avis, après l'envoi | 14 jours |
 | 4. Relance | Messaging | Reconquête de clients | 45 jours |
 
