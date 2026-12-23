@@ -61,12 +61,12 @@ function animer(racine) {
     if (s.getBoundingClientRect().top < innerHeight * .8) return;
     const photos = [...s.children].filter(c => c.children.length === 1 && c.firstElementChild.tagName === "IMG");
     [...s.children].forEach(c => { if (c.classList.contains("note") || c.id === "jeu") return;
-      const cible = photos.includes(c) ? [c] : c.matches(".cartes,.duo,.infos,dl") || c.style.display === "grid" ? [...c.children] : [c];
+      const cible = photos.includes(c) ? [c] : c.matches(".glisse,.cartes") && innerWidth < 701 ? [c] : c.matches(".cartes,.duo,.infos,dl") || c.style.display === "grid" ? [...c.children] : [c];
       cible.forEach((x, i) => { if (x.classList.contains("vu")) return; x.classList.add(photos.includes(x) ? "av-img" : "av"); x.style.transitionDelay = Math.min(i, 5) * 70 + "ms"; if (photos.includes(x)) { const r = document.createElement("i"); r.className = "repere"; r.cible = x; x.before(r); oeil.observe(r); } else oeil.observe(x); }); });
   });
 }
 let vuScroll = false;
-addEventListener("scroll", () => { if (calme || vuScroll) return; vuScroll = true; requestAnimationFrame(() => { vuScroll = false; document.querySelectorAll(".mur,#home>div>div[aria-hidden]").forEach(m => { const t = m.getBoundingClientRect().top; if (t > -200 && t < innerHeight + 50) m.style.backgroundPositionX = `calc(50% + ${(t * .25).toFixed(1)}px)`; }); }); }, { passive: true });
+addEventListener("scroll", () => { if (calme || vuScroll) return; vuScroll = true; requestAnimationFrame(() => { vuScroll = false; document.querySelectorAll(".mur,#home>div[aria-hidden]").forEach(m => { const t = m.getBoundingClientRect().top; if (t > -200 && t < innerHeight + 50) m.style.backgroundPositionX = `calc(50% + ${(t * .25).toFixed(1)}px)`; }); }); }, { passive: true });
 
 // ---------- avis ----------
 const olive = `<svg viewBox="0 0 60 48" aria-hidden="true"><g transform="translate(30 24) rotate(-24)"><ellipse rx="25" ry="18"/><circle cx="13" r="6"/></g></svg>`;
@@ -78,11 +78,12 @@ const vueAvis = () => `<section class="sec"><h1>Vos avis</h1>${listeAvis()}</sec
 
 // ---------- boutique ----------
 const LAB = { os: "avec l’os, au kilo", desosse: "désossé, au kilo", machine: "100 g, machine", couteau: "100 g, couteau" };
-const ligne = p => `<div class="ligne"><div><h3><a href="#${p.id}">${p.court}</a></h3><p>${p.sous}</p></div><div class="prix">${["os", "desosse", "machine", "couteau"].map(k => { const f = p.f.find(x => x.id === k); return f ? `<div>${k === "os" ? (p.cat === "jambon" ? "Entier" : "Entière") + ", au kilo" : k === "desosse" ? "Désossé" + (p.cat === "jambon" ? "" : "e") + ", au kilo" : LAB[k]}<b>${eur(f.p || f.k)}</b></div>` : `<div aria-hidden="true"></div>`; }).join("")}</div></div>`;
+const desPrix = p => { const f = p.f[0]; return `<div class="des-prix"><b>${eur(f.p || f.k)}</b>${f.p ? "les 100 g" : "le kilo"}</div>`; };
+const ligne = p => `<div class="ligne"><div><h3><a href="#${p.id}">${p.court}</a></h3><p>${p.sous}</p></div><div class="prix">${["os", "desosse", "machine", "couteau"].map(k => { const f = p.f.find(x => x.id === k); return f ? `<div>${k === "os" ? (p.cat === "jambon" ? "Entier" : "Entière") + ", au kilo" : k === "desosse" ? "Désossé" + (p.cat === "jambon" ? "" : "e") + ", au kilo" : LAB[k]}<b>${eur(f.p || f.k)}</b></div>` : `<div aria-hidden="true"></div>`; }).join("")}</div>${desPrix(p)}</div>`;
 const item = p => `<div class="item"><div><h3><a href="#${p.id}">${p.nom}</a></h3><i></i><b>${eur(p.f[0].k)}/kg</b></div><p>${p.sous}</p></div>`;
 const carte = p => `<div class="carte"><a class="ph ${p.img === "trio" ? "" : "zoom"}" href="#${p.id}" aria-label="${p.nom}"><img src="${src(p)}" alt=""></a><h3><a href="#${p.id}">${p.nom}</a></h3><p>${p.sous}</p><b>${eur(p.f[0].p)}</b><button type="button" class="lien" style="margin-top:auto" data-add="${p.id},u">Ajouter au panier</button></div>`;
 const cat = c => PRODUITS.filter(p => p.cat === c);
-const vueBoutique = () => `<div class="mur" aria-hidden="true"></div><section class="sec" style="padding-bottom:16px"><h1>Tout le comptoir</h1><p class="intro">Cinq jambons, cinq épaules, dix charcuteries et trois huiles de La Matilla.</p><nav class="ancres" aria-label="Rayons"><a href="#jambons">Jambons</a><a href="#epaules">Épaules</a><a href="#charcuterie">Charcuterie</a><a href="#huiles">Huiles d’olive</a></nav></section>
+const vueBoutique = () => `<div class="mur" aria-hidden="true"></div><section class="sec" style="padding-bottom:16px"><h1>Tout le comptoir</h1><p class="intro">Cinq jambons, cinq épaules, dix charcuteries et trois huiles de La Matilla.</p></section><nav class="ancres rayons" aria-label="Rayons"><a href="#jambons">Jambons</a><a href="#epaules">Épaules</a><a href="#charcuterie">Charcuterie</a><a href="#huiles">Huiles d’olive</a></nav>
 <section class="sec n" id="r-jambons"><h2>Jambons</h2><p class="intro" style="margin-bottom:32px">La patte arrière du porc ibérique, la plus grande et la plus longuement affinée.</p>${cat("jambon").map(ligne).join("")}${note([N.bellota, N.campo, N.cebo])}</section>
 <section class="sec n" id="r-epaules"><h2>Épaules</h2><p class="intro" style="margin-bottom:32px">La patte avant : plus petite, plus intense, et plus douce pour le budget.</p>${cat("epaule").map(ligne).join("")}${note([N.bellota, N.campo, N.cebo])}</section>
 <section class="sec n terre" id="r-charcuterie" style="padding-bottom:170px"><h2>Charcuterie ibérique</h2><p class="intro" style="margin-bottom:28px">Vendue à la pièce, prix au kilo.</p><div class="duo">${cat("charcuterie").map(item).join("")}</div>${note([N.lomo, N.lomito, N.bellota, N.campo, N.salch, N.jabu, N.morcon, N.pim])}</section>
@@ -102,7 +103,7 @@ function vueFiche(p) {
   const [cn, ch] = NOMCAT[p.cat], un = p.f.length === 1;
   const c = CONSEILS[p.cat] || ["Comment le servir", ["À table", p.servir], ["Sortez-le avant", "Vingt minutes hors du froid. Le goût revient."], ["Coupez au fur et à mesure", "Tranchez seulement ce que vous mangez. Le reste sèche moins vite."]];
   const autres = pair[p.cat].filter(x => x !== p.id).map(P);
-  return `<section class="fiche"><div class="vis ${p.fond}"><img src="${src(p)}" alt="${p.cat === "charcuterie" ? "Saucissons et chorizos alignés" : p.cat === "huile" ? p.nom + ", huile La Matilla" : p.cat === "jambon" ? "Tranche de jambon sur la lame d’un couteau" : "Dessin d’une patte de porc affinée"}"></div>
+  return `<div class="achat"><b id="prix"></b><button type="button" class="lien" id="acheter">Ajouter au panier</button></div><section class="fiche"><div class="vis ${p.fond}"><img src="${src(p)}" alt="${p.cat === "charcuterie" ? "Saucissons et chorizos alignés" : p.cat === "huile" ? p.nom + ", huile La Matilla" : p.cat === "jambon" ? "Tranche de jambon sur la lame d’un couteau" : "Dessin d’une patte de porc affinée"}"></div>
 <div class="txt"><p class="fil"><a href="#boutique">Boutique</a> / <a href="#${ch}">${cn}</a></p><h1>${p.nom}</h1><p class="accroche">${p.accroche}</p><p style="font-size:22px;margin:18px 0 0">${p.intro}</p>
 <form data-form="ajout" data-id="${p.id}" style="margin:0"><fieldset><legend>${un ? "Le format" : "Choisir le format"}</legend>${p.f.map((f, i) => `<label class="opt"><input type="radio" name="format" value="${f.id}" ${i ? "" : "checked"}><span><b>${f.n}</b><small>${f.d}</small></span><b>${f.p ? eur(f.p) : eur(f.k) + "/kg"}</b></label>`).join("")}</fieldset>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;margin-top:18px"><div class="qte" role="group" aria-label="Quantité"><button type="button" data-n="-1" aria-label="Un de moins">−</button><span id="n">1</span><button type="button" data-n="1" aria-label="Un de plus">+</button></div><button class="lien gros">Ajouter au panier</button></div></form>${note(p.notes)}</div></section>
@@ -114,6 +115,7 @@ ${p.titre ? `<section class="sec n brique"><h2>${p.titre}</h2>${p.texte.map(x =>
 <section class="sec n"><h2 style="margin-bottom:24px">À poser à côté</h2>${autres.map(a => `<div class="item"><div><h3><a href="#${a.id}">${a.nom}</a></h3><i></i><b>${a.f[0].p ? eur(a.f[0].p) : eur(a.f[0].k) + "/kg"}</b></div><p>${a.sous}${a.f.length > 1 ? ". Sachet de 100 g" : ""}</p></div>`).join("")}${note([...new Set(autres.flatMap(a => a.notes))])}</section>`;
 }
 
+function prixChoisi() { const f = $("form[data-form=ajout]"); if (!f) return; const x = P(f.dataset.id).f.find(y => y.id === f.elements.format.value); $("#prix").textContent = x.p ? eur(x.p * qte) : eur(x.k) + "/kg"; }
 // ---------- textes ----------
 const autresPages = { livraison: "Livraison", retours: "Retours", questions: "Questions", contact: "Contact" };
 const vueTexte = k => { const [t, i, s] = PAGES[k]; return `<div class="mur" aria-hidden="true"></div><section class="sec"><div class="texte"><h1>${t}</h1>${i ? `<p class="intro">${i}</p>` : ""}${s.map(([a, b]) => `<h2>${a}</h2><p>${b}</p>`).join("")}</div><nav class="ancres" style="margin-top:48px" aria-label="Aide">${Object.entries(autresPages).filter(([x]) => x !== k).map(([x, n]) => `<a href="#${x}">${n}</a>`).join("")}</nav></section>`; };
@@ -121,6 +123,8 @@ const vueContact = () => `<div class="mur" aria-hidden="true"></div><section cla
 
 // ---------- navigation ----------
 const rayons = ["jambons", "epaules", "charcuterie", "huiles"];
+function menu(o) { $(".tete").classList.toggle("ouvert", o); $("#ouvre").setAttribute("aria-expanded", o); $("#ouvre").textContent = o ? "Fermer" : "Menu"; document.body.style.overflow = o ? "hidden" : ""; }
+addEventListener("keydown", e => e.key === "Escape" && menu(false));
 function aller() {
   const h = location.hash.slice(1), p = P(h);
   const accueil = !h || h === "accueil" || h === "histoire";
@@ -133,7 +137,7 @@ function aller() {
   else if (h === "contact") [html, titre] = [vueContact(), "Contact"];
   else if (PAGES[h]) [html, titre] = [vueTexte(h), PAGES[h][0]];
   else if (!accueil) { location.hash = "accueil"; return; }
-  vue.innerHTML = html;
+  vue.innerHTML = html; prixChoisi(); menu(false); document.body.classList.toggle("avec-achat", !!p);
   document.title = titre ? `${titre} | ${MARQUE.nom}` : `${MARQUE.nom}, jambon et huile d’olive d’Espagne`;
   document.querySelectorAll(".tete nav a").forEach(a => a.getAttribute("href") === "#" + h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const cible = h === "histoire" ? $("#histoire") : rayons.includes(h) ? $("#r-" + h) : null;
@@ -146,16 +150,18 @@ document.addEventListener("click", e => {
   if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); aller(); }
   if (!b) return;
   if (b.dataset.add) { const [i, f] = b.dataset.add.split(","); ajouter(i, f); }
+  if (b.id === "ouvre") menu(!$(".tete").classList.contains("ouvert"));
+  if (b.id === "acheter") $("form[data-form=ajout]").requestSubmit();
   if (b.dataset.plus) { ajouter(...b.dataset.plus.split(",")); vue.innerHTML = vuePanier(); }
-  if (b.dataset.n) { qte = Math.max(1, qte + +b.dataset.n); $("#n").textContent = qte; }
+  if (b.dataset.n) { qte = Math.max(1, qte + +b.dataset.n); $("#n").textContent = qte; prixChoisi(); }
   if (b.dataset.q) { const [i, d] = b.dataset.q.split(",").map(Number); d ? panier[i].q += d : panier[i].q = 0; panier = panier.filter(l => l.q > 0); compte(); vue.innerHTML = vuePanier(); vue.querySelector(`[data-q="${i},${d}"]`)?.focus(); }
   if (b.dataset.r) { b.dataset.r === "x" ? rep = [] : rep.push(+b.dataset.r); jeu(); $("#jeu").classList.remove("joue"); void $("#jeu").offsetWidth; $("#jeu").classList.add("joue"); $("#jeu").querySelector("button,a").focus({ preventScroll: true }); }
   if (b.id === "payer") $("#suite").textContent = "Le paiement sera branché à l’ouverture de la boutique.";
 });
-document.addEventListener("change", e => { if (e.target.name === "olives") e.target.closest(".olives").querySelectorAll("label").forEach((l, i) => l.classList.toggle("on", i < +e.target.value)); });
+document.addEventListener("change", e => { if (e.target.name === "format") prixChoisi(); if (e.target.name === "olives") e.target.closest(".olives").querySelectorAll("label").forEach((l, i) => l.classList.toggle("on", i < +e.target.value)); });
 document.addEventListener("submit", e => {
   e.preventDefault(); const f = e.target;
-  if (f.dataset.form === "ajout") { ajouter(f.dataset.id, f.elements.format.value, qte); qte = 1; $("#n").textContent = 1; return; }
+  if (f.dataset.form === "ajout") { ajouter(f.dataset.id, f.elements.format.value, qte); qte = 1; $("#n").textContent = 1; prixChoisi(); return; }
   f.querySelector(".ok").textContent = f.dataset.form === "avis" ? "Merci ! Ceci est une maquette : l’avis n’est pas encore envoyé." : "Merci ! Ceci est une maquette : le message n’est pas encore envoyé.";
 });
 document.querySelectorAll("[data-logo]").forEach(i => { i.src = MARQUE[i.dataset.logo]; i.alt = MARQUE.nom; });
