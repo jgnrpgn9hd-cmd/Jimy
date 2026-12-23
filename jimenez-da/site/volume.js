@@ -13,7 +13,7 @@ else v.x*=mix(.35,1.,abs(cy));
 d=v.z;float w=3.6-v.z;gl_Position=vec4(v.xy*e*3.6,(-v.z*.2)*w,w);}`;
 const FS = `precision highp float;uniform sampler2D c,b;uniform float o,f,s;varying vec2 u;varying vec3 n;varying float d;
 void main(){if(o>.5){float a=texture2D(b,u).a;gl_FragColor=vec4(0.,0.,0.,a*.5);return;}
-vec4 k=texture2D(c,u);if(f>.5){vec2 g=min(u,1.-u);gl_FragColor=vec4(k.rgb,1.)*(smoothstep(0.,.14,u.x)*smoothstep(0.,.02,1.-u.x)*smoothstep(0.,.05,g.y));return;}
+vec4 k=texture2D(c,u);if(f>.5){vec2 g=min(u,1.-u);gl_FragColor=vec4(max(k.rgb-vec3(1.,2.,1.)/255.,0.),1.)*(smoothstep(0.,.14,u.x)*smoothstep(0.,.02,1.-u.x)*smoothstep(0.,.05,g.y));return;}
 if(k.a<.45)discard;vec3 m=normalize(n);float l=max(dot(m,normalize(vec3(-.55,.55,.75))),0.);
 vec3 q=k.rgb/max(k.a,.01);q*=.62+.52*l;q+=pow(max(dot(m,normalize(vec3(-.35,.4,1.))),0.),26.)*.10*q;if(s<0.)q*=.42;gl_FragColor=vec4(q,1.)*smoothstep(.45,.7,k.a);}`;
 let arret = null;
