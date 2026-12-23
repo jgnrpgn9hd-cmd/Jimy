@@ -39,7 +39,7 @@ function patte(k, r, a, b, m, c) {
 }
 const charc = (id, nom, sous, k, notes, intro, servir) => ({ id, cat: "charcuterie", nom, court: nom, sous, intro, notes, servir, img: "etal", fond: "", f: [{ id: "piece", n: "À la pièce", d: "Prix au kilo, pièce pesée à la commande", k }],
   fiche: [["Vendu", "À la pièce, entière"], ["Ingrédients", "[LISTE DE L’ÉTIQUETTE]"], ["Poids d’une pièce", "[POIDS]"], ["Origine", LIEU], ["Conservation", "[CONSIGNE DE L’ÉTIQUETTE]"]] });
-const huile = (id, nom, sous, p, d, img, intro, x) => ({ id, cat: "huile", nom, court: nom, sous, intro, notes: [], img, fond: "huile", f: [{ id: "u", n: id === "huile-coffret" ? "Le coffret" : "La bouteille", d, p }],
+const huile = (id, nom, sous, p, d, img, intro, x) => ({ id, cat: "huile", nom, court: nom, sous, intro, notes: [], img, fond: "huile", f: [{ id: "u", n: id === "huile-coffret" ? "Le coffret" : id === "huile-bidon" ? "Le bidon" : "La bouteille", d, p }],
   fiche: [["Domaine", "La Matilla"], ["Type", "Huile d’olive vierge extra"], ...x, ["Origine", "Andalousie, Espagne"], ["Conservation", "À l’abri de la lumière et de la chaleur"]] });
 const PRODUITS = [
   jambon("jabugo", 57, 108, 17, 18), jambon("b100", 53, 99, 14, 16), jambon("b50", 47, 89, 13, 15), jambon("campo", 35, 60, 12, 13), jambon("cebo", 33, 56, 11, 12),
@@ -55,7 +55,9 @@ const PRODUITS = [
   charc("morcon-lomo", "Morcón* de lomo ibérique", "Gros saucisson de longe", 27, [N.morcon, "lomo : longe"], "De gros morceaux de longe dans un gros boyau. À la coupe, on voit bien la viande.", "En grandes tranches fines."),
   charc("morcon-chorizo", "Morcón* de chorizo ibérique", "Gros chorizo, plus moelleux", 21, [N.morcon], "Le chorizo dans sa version large. Comme il est plus gros, il reste plus moelleux.", "En grandes tranches, dans un bon pain."),
   huile("huile-arbequina", "Arbequina, première récolte", "La plus vive. À goûter crue, sur une tomate.", 23, "[CONTENANCE]", "arbequina", "Pomme verte, amande, et un piquant en fin de bouche. Elle pique un peu : c’est bon signe.", [["Olive", "Arbequina"], ["Contenance", "[CONTENANCE]"], ["À utiliser", "Crue, sur une tomate, du poisson ou du pain grillé"]]),
+  huile("huile-verte", "Arbequina, bouteille verte", "Fruitée et vive, pour tous les jours. 50 cl.", 14, "50 cl, soit 28,00 €/L", "verte", "Fruitée, avec un goût d’herbe fraîche. Celle qu’on verse sans compter.", [["Olive", "Arbequina"], ["Contenance", "50 cl"], ["À utiliser", "Crue, sur des tomates ou du poisson, ou en cuisson douce"]]),
   huile("huile-coupage", "Coupage", "Picual et arbequina, rond et équilibré. 50 cl.", 13, "50 cl, soit 26,00 €/L", "coupage", "Deux olives dans la même bouteille : le caractère de la picual, la douceur de l’arbequina.", [["Olives", "Picual et arbequina"], ["Contenance", "50 cl"], ["À utiliser", "Tous les jours, crue ou en cuisine"]]),
+  huile("huile-bidon", "Arbequina, bidon 1 L", "Douce et fruitée, pour toute la cuisine.", 12, "1 L, soit 12,00 €/L", "bidon", "Le même olivier, en grand format. Douce, avec un petit goût d’amande.", [["Olive", "Arbequina"], ["Contenance", "1 L"], ["À utiliser", "Sur les légumes, dans les salades, ou en cuisson douce"]]),
   huile("huile-coffret", "Coffret dégustation", "Trois olives à comparer sur du pain, 3 × 25 cl.", 42, "3 × 25 cl, soit 56,00 €/L", "trio", "Trois bouteilles, trois olives. On coupe du pain, on goûte, et chacun choisit sa préférée.", [["Olives", "Hojiblanca, arbosana et picual"], ["Contenance", "3 × 25 cl"], ["À offrir", "À quelqu’un qui aime cuisiner"]])
 ];
 Object.entries({
@@ -63,6 +65,7 @@ Object.entries({
   "lomito-bellota": "Petit morceau, longue mémoire.", "lomito": "Le secret bien gardé du comptoir.", "chorizo": "Encore une tranche ? Oui, encore une.",
   "salchichon": "Coupez-en plus que prévu.", "jabuguito": "On dit qu’on en prend un. On en prend six.", "morcon-lomo": "De grandes tranches pour de grandes faims.",
   "morcon-chorizo": "Le chorizo qui voit large.", "huile-arbequina": "Elle pique un peu. C’est bon signe.", "huile-coupage": "Celle qui finit toujours la première.",
+  "huile-verte": "Posée sur la table, elle n’en repart plus.", "huile-bidon": "Un litre. On se croit tranquille.",
   "huile-coffret": "Trois bouteilles, un débat à table."
 }).forEach(([id, a]) => PRODUITS.find(p => p.id === id).accroche = a);
 // Photos propres a un produit. "etal" reste pour ceux qui n'en ont pas encore.

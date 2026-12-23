@@ -17,7 +17,9 @@
    "settings": {
     "produits": [
      "huile-arbequina",
+     "huile-verte",
      "huile-coupage",
+     "huile-bidon",
      "huile-coffret"
     ]
    }

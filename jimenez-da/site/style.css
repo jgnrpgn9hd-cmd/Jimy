@@ -27,8 +27,8 @@ footer img{display:block;width:240px}footer nav{display:flex;flex-wrap:wrap;gap:
 .prix{flex:2 1 300px;display:flex;flex-wrap:wrap;gap:14px 20px}.prix div{flex:1 1 128px;font-size:17px}.prix b{display:block;font-size:20px;white-space:nowrap}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 72px}
 .item{padding:13px 0}.item>div{display:flex;align-items:baseline;gap:10px}.item h3{font-size:23px}.item i{flex:1;min-width:16px;border-bottom:3px dotted;opacity:.6}.item b{font-size:22px;white-space:nowrap}.item p{margin:2px 0 0;font-size:18px}
-.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px 24px;margin-top:36px}
-.carte{display:flex;flex-direction:column}.carte .ph{height:340px;overflow:hidden;display:block}.carte .ph img{width:100%;height:100%;object-fit:cover;display:block}.zoom img{transform:scale(1.32) translateY(-4%)}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:32px 24px;margin-top:36px}
+.carte{display:flex;flex-direction:column}.carte .ph{height:340px;overflow:hidden;display:block}.carte .ph img{width:100%;height:100%;object-fit:cover;display:block}.carte .zoom img{object-fit:contain;transform:scale(1.5) translateY(-4%)}
 .carte h3{margin-top:18px}.carte p{margin:6px 0 0;font-size:18px}.carte b{margin:8px 0 6px}
 .fiche{display:flex;flex-wrap:wrap;align-items:stretch}
 .fiche .vis{flex:1 1 340px;min-height:min(560px,100vw);position:relative;overflow:hidden}
@@ -60,7 +60,7 @@ form{max-width:620px;margin-top:28px}label.ch{display:block;font-weight:700;marg
 @media(prefers-reduced-motion:no-preference){
 .jeu .choix button{transition:transform .25s}
 
-.ph img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.zoom:hover img{transform:scale(1.4) translateY(-4%)}
+.ph img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.carte .zoom:hover img{transform:scale(1.58) translateY(-4%)}
 .av{opacity:0;transform:translateY(28px)}.av.vu{opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .av-img{clip-path:inset(0 0 100% 0)}.av-img.vu{clip-path:inset(0);transition:clip-path 1.1s cubic-bezier(.6,0,.15,1)}
 .av-img img{transform:scale(1.12)}.av-img.vu img{transform:none;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
@@ -130,7 +130,7 @@ h1{font-size:38px}h2,#home h2{font-size:32px!important}
 .ligne h3 a,.item h3 a{text-decoration:none}.ligne h3 a::after,.item h3 a::after{content:"";position:absolute;inset:0}
 .item{position:relative;border-top:3px dotted;padding:15px 0}.item i{border:0}
 /* fiche */
-.fiche .vis{flex:1 1 100%;min-height:0;height:min(78vw,42svh)}
+.fiche .vis{flex:1 1 100%;min-height:0;height:min(78vw,42svh)}.fiche .vis.huile,.fiche .vis.large{height:min(100vw,50svh)}
 .fiche .txt{flex:1 1 100%;padding:24px 20px 40px}
 .fiche h1{font-size:34px;margin-top:8px}.accroche{font-size:23px;margin-top:10px}
 fieldset{margin-top:20px}.opt{padding:12px 0}
