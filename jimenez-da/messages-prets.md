@@ -1,0 +1,84 @@
+# Messages prêts à copier
+
+Les mots entre crochets, comme [prénom], sont à remplacer par le champ de l'application.
+
+## 1. Le client a rempli son panier sans payer (e-mail, 2 heures après)
+
+**Objet :** Votre panier vous attend
+
+Bonjour,
+
+Vous avez laissé de belles choses dans votre panier. On vous les a gardées.
+
+Un doute sur un produit ou sur la livraison ? Répondez à cet e-mail.
+
+**Bouton :** Reprendre mon panier
+
+Los Jimenez
+
+## 2. Après la commande (e-mail, le lendemain)
+
+**Objet :** Merci pour votre commande
+
+Bonjour [prénom],
+
+Merci, votre commande est bien notée. Vous recevrez un e-mail avec le suivi dès son départ.
+
+Les jambons et les huiles ne partent pas du même endroit. Il est possible que vous receviez deux colis. Vous ne payez la livraison qu'une seule fois.
+
+Los Jimenez
+
+## 3. Demande d'avis (e-mail, 10 jours après la réception)
+
+**Objet :** Alors, c'était comment ?
+
+Bonjour [prénom],
+
+Vous avez eu le temps de goûter. Qu'en avez-vous pensé ?
+
+Deux lignes suffisent, même si quelque chose ne vous a pas plu.
+
+**Bouton :** Donner mon avis
+
+Los Jimenez
+
+## 4. Le client n'a rien racheté (e-mail, 45 jours après)
+
+**Objet :** Il en reste ?
+
+Bonjour [prénom],
+
+Le jambon doit être fini, et la bouteille d'huile bien entamée. Le comptoir est toujours ouvert.
+
+**Bouton :** Voir le comptoir
+
+Los Jimenez
+
+## 5. SMS (seulement à ceux qui ont coché la case)
+
+**Bienvenue :** Los Jimenez : merci, c'est note ! Vous serez prevenu en premier de nos offres. STOP au [numéro]
+
+**Offre :** Los Jimenez : [produit] a [prix] jusqu'a [jour]. [lien] STOP au [numéro]
+
+Sans accents, un SMS peut contenir 160 caractères. Avec certains accents, il en contient beaucoup moins et coûte plus cher. La mention STOP est obligatoire. Pas d'envoi la nuit, le dimanche ni les jours fériés.
+
+## 6. Message aux deux producteurs, en espagnol
+
+> Hola:
+>
+> Vendemos sus productos en Francia, en nuestra tienda en línea Los Jimenez. Queremos que los pedidos salgan directamente de su almacén hasta la casa del cliente.
+>
+> ¿Nos puede decir, por favor?
+>
+> 1. ¿Hacen envíos a Francia a clientes particulares?
+> 2. ¿Cuánto cuesta un paquete de 1 kg, 5 kg y 10 kg?
+> 3. ¿Cuántos días tarda en llegar?
+> 4. ¿Con qué transportista trabajan? ¿Podemos enviarles nosotros la etiqueta?
+> 5. ¿Pueden poner el paquete sin factura ni precios dentro?
+> 6. Si una botella llega rota o un paquete se pierde, ¿quién se hace cargo?
+>
+> Muchas gracias. Un saludo,
+
+**En français :** on demande s'ils livrent les particuliers en France, le prix pour 1, 5 et 10 kg, le délai, le transporteur, si on peut leur envoyer l'étiquette, si le colis peut partir sans prix dedans, et qui paie en cas de casse ou de perte.
+
+À La Matilla, ajoutez : *¿Nos puede enviar el certificado ecológico de la botella verde?* (Pouvez-vous nous envoyer le certificat bio de la bouteille verte ?)
