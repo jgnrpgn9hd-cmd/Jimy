@@ -18,6 +18,14 @@ function ajouter(id, f, q = 1) {
   $("#mot span").textContent = P(id).nom.replace(/\*/g, "") + " : ajouté au panier.";
   $("#mot").hidden = false; clearTimeout(minuteur); minuteur = setTimeout(() => $("#mot").hidden = true, 5000);
 }
+let mode = "relais";
+try { const m = localStorage.getItem("livraison"); if (LIVRAISON.modes[m]) mode = m; } catch {}
+function port(fixe, peser) {
+  const L = LIVRAISON, reste = L.offertDes - fixe, offert = reste <= 0;
+  const phrase = offert ? "La livraison est offerte." : peser ? `Livraison offerte dès ${L.offertDes}\u00a0€, pièces pesées comprises.` : `Plus que ${eur(reste)} et la livraison est offerte.`;
+  const cout = offert ? 0 : L.modes[mode].p;
+  return `<p class="accroche" style="margin:20px 0 0">${phrase}</p><span class="jauge" aria-hidden="true"><i style="width:${Math.min(100, fixe / L.offertDes * 100)}%"></i></span><fieldset style="margin-top:16px"><legend>La livraison</legend>${Object.entries(L.modes).map(([k, m]) => `<label class="opt"><input type="radio" name="mode" id="mode-${k}" value="${k}" ${k === mode ? "checked" : ""}><span><b>${m.n}</b><small>${m.d}</small></span><b>${offert ? "Offerte" : eur(m.p)}</b></label>`).join("")}</fieldset>${peser ? `<p>Le total complet vous est envoyé après la pesée.</p>` : `<div><span>Total</span><b id="total">${eur(fixe + cout)}</b></div>`}`;
+}
 // Une seule suggestion, jamais plus
 function conseil() {
   const a = c => panier.some(l => P(l.id).cat === c), x = !a("huile") ? ["Il manque le filet d’huile.", "huile-coupage", "u"] : !a("jambon") && !a("epaule") ? ["De l’huile, du pain… et le jambon ?", "jambon-b100", "couteau"] : null;
@@ -30,7 +38,7 @@ function vuePanier() {
   const L = panier.map((l, i) => { const p = P(l.id), f = p.f.find(x => x.id === l.f); f.p ? fixe += f.p * l.q : peser += l.q;
     return `<div class="pan"><div><h3><a href="#${p.id}">${p.nom}</a></h3><p>${f.n}${f.p ? ", " + eur(f.p) : ""}</p></div><div class="qte"><button type="button" data-q="${i},-1" aria-label="Un de moins">−</button><span>${l.q}</span><button type="button" data-q="${i},1" aria-label="Un de plus">+</button></div><button type="button" class="lien" style="font-size:18px" data-q="${i},0">Retirer</button><b>${f.p ? eur(f.p * l.q) : eur(f.k) + "/kg"}</b></div>`; }).join("");
   const notes = [...new Set(panier.flatMap(l => P(l.id).notes.filter(n => !n.startsWith("pimentón") && !n.startsWith("lomo :"))))];
-  return `<section class="sec n"><h1 style="margin-bottom:36px">Votre panier</h1>${L}${conseil()}<div class="tot">${fixe ? `<div><span>${peser ? "Sous-total, hors pièces au kilo" : "Sous-total"}</span><b>${eur(fixe)}</b></div>` : ""}${peser ? `<div><span>Pièces à peser</span><b>${peser}</b></div><p>On pèse chaque pièce, on vous envoie le prix exact, et vous payez seulement après avoir dit oui.</p>` : ""}<p>Livraison calculée à l’étape suivante.</p><button type="button" class="lien gros" id="payer">Passer commande</button><p class="ok" id="suite" role="status"></p><a href="#boutique">Continuer mes achats</a></div>${note(notes)}</section>`;
+  return `<section class="sec n"><h1 style="margin-bottom:36px">Votre panier</h1>${L}${conseil()}<div class="tot">${fixe ? `<div><span>${peser ? "Sous-total, hors pièces au kilo" : "Sous-total"}</span><b>${eur(fixe)}</b></div>` : ""}${peser ? `<div><span>Pièces à peser</span><b>${peser}</b></div><p>On pèse chaque pièce, on vous envoie le prix exact, et vous payez seulement après avoir dit oui.</p>` : ""}${port(fixe, peser)}<button type="button" class="lien gros" id="payer">Passer commande</button><p class="ok" id="suite" role="status"></p><a href="#boutique">Continuer mes achats</a></div>${note(notes)}</section>`;
 }
 
 // ---------- jeu : quel jambon etes-vous ? ----------
@@ -103,7 +111,7 @@ function vueFiche(p) {
   const [cn, ch] = NOMCAT[p.cat], un = p.f.length === 1;
   const c = CONSEILS[p.cat] || ["Comment le servir", ["À table", p.servir], ["Sortez-le avant", "Vingt minutes hors du froid. Le goût revient."], ["Coupez au fur et à mesure", "Tranchez seulement ce que vous mangez. Le reste sèche moins vite."]];
   const autres = pair[p.cat].filter(x => x !== p.id).map(P);
-  return `<div class="achat"><b id="prix"></b><button type="button" class="lien" id="acheter">Ajouter au panier</button></div><section class="fiche"><div class="vis ${p.fond}"><img src="${src(p)}" alt="${p.cat === "charcuterie" ? "Saucissons et chorizos alignés" : p.cat === "huile" ? p.nom + ", huile La Matilla" : p.cat === "jambon" ? "Tranche de jambon sur la lame d’un couteau" : "Dessin d’une patte de porc affinée"}"></div>
+  return `<div class="achat"><b id="prix"></b><button type="button" class="lien" id="acheter">Ajouter au panier</button></div><section class="fiche"><div class="vis ${p.fond}"><img src="${src(p)}" alt="${p.alt ? p.alt : p.cat === "charcuterie" ? "Saucissons et chorizos alignés" : p.cat === "huile" ? p.nom + ", huile La Matilla" : p.cat === "jambon" ? "Tranche de jambon sur la lame d’un couteau" : "Dessin d’une patte de porc affinée"}"></div>
 <div class="txt"><p class="fil"><a href="#boutique">Boutique</a> / <a href="#${ch}">${cn}</a></p><h1>${p.nom}</h1><p class="accroche">${p.accroche}</p><p style="font-size:22px;margin:18px 0 0">${p.intro}</p>
 <form data-form="ajout" data-id="${p.id}" style="margin:0"><fieldset><legend>${un ? "Le format" : "Choisir le format"}</legend>${p.f.map((f, i) => `<label class="opt"><input type="radio" name="format" value="${f.id}" ${i ? "" : "checked"}><span><b>${f.n}</b><small>${f.d}</small></span><b>${f.p ? eur(f.p) : eur(f.k) + "/kg"}</b></label>`).join("")}</fieldset>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;margin-top:18px"><div class="qte" role="group" aria-label="Quantité"><button type="button" data-n="-1" aria-label="Un de moins">−</button><span id="n">1</span><button type="button" data-n="1" aria-label="Un de plus">+</button></div><button class="lien gros">Ajouter au panier</button></div></form>${note(p.notes)}</div></section>
@@ -158,7 +166,7 @@ document.addEventListener("click", e => {
   if (b.dataset.r) { b.dataset.r === "x" ? rep = [] : rep.push(+b.dataset.r); jeu(); $("#jeu").classList.remove("joue"); void $("#jeu").offsetWidth; $("#jeu").classList.add("joue"); $("#jeu").querySelector("button,a").focus({ preventScroll: true }); }
   if (b.id === "payer") $("#suite").textContent = "Le paiement sera branché à l’ouverture de la boutique.";
 });
-document.addEventListener("change", e => { if (e.target.name === "format") prixChoisi(); if (e.target.name === "olives") e.target.closest(".olives").querySelectorAll("label").forEach((l, i) => l.classList.toggle("on", i < +e.target.value)); });
+document.addEventListener("change", e => { if (e.target.name === "format") prixChoisi(); if (e.target.name === "mode") { mode = e.target.value; try { localStorage.setItem("livraison", mode); } catch {} vue.innerHTML = vuePanier(); $("#mode-" + mode).focus({ preventScroll: true }); } if (e.target.name === "olives") e.target.closest(".olives").querySelectorAll("label").forEach((l, i) => l.classList.toggle("on", i < +e.target.value)); });
 document.addEventListener("submit", e => {
   e.preventDefault(); const f = e.target;
   if (f.dataset.form === "ajout") { ajouter(f.dataset.id, f.elements.format.value, qte); qte = 1; $("#n").textContent = 1; prixChoisi(); return; }

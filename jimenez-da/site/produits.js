@@ -1,5 +1,7 @@
 // Tout le catalogue. Changer un prix ou un texte ici le change partout.
 const MARQUE = { nom: "Jimenez", logo: "img/logo.svg", logoClair: "img/logo-clair.svg" };
+// Livraison : changer les montants ici suffit.
+const LIVRAISON = { offertDes: 90, modes: { relais: { n: "En point relais", d: "3 à 5 jours après l’envoi", p: 5.9 }, domicile: { n: "À la maison", d: "2 à 3 jours après l’envoi", p: 9.9 } } };
 const N = { bellota: "bellota : gland", campo: "cebo de campo : engraissé en plein air", cebo: "cebo : engraissé aux céréales", paleta: "paleta : épaule", lomo: "caña de lomo : longe séchée", lomito: "lomito : échine séchée", salch: "salchichón : saucisson sec", jabu: "jabuguito : petit chorizo", morcon: "morcón : gros saucisson", pim: "pimentón : paprika espagnol" };
 const RACES = {
   jabugo: { h: "Celui qu’on goûte en silence.", he: "La petite sœur qui a du caractère.", n: "Bellota* 100 % ibérique AOP Jabugo", c: "Porc 100 % ibérique, nourri aux glands, AOP Jabugo", bague: "Noire", race: "100 % ibérique", ali: "Glands et herbe, en liberté sous les chênes", note: [N.bellota],
@@ -55,3 +57,5 @@ Object.entries({
   "morcon-chorizo": "Le chorizo qui voit large.", "huile-arbequina": "Elle pique un peu. C’est bon signe.", "huile-coupage": "Celle qui finit toujours la première.",
   "huile-coffret": "Trois bouteilles, un débat à table."
 }).forEach(([id, a]) => PRODUITS.find(p => p.id === id).accroche = a);
+// Photos propres a un produit. Les autres gardent la photo de leur rayon.
+Object.entries({ chorizo: ["chorizo", "Chorizo coupé en tranches épaisses sur une planche"] }).forEach(([id, [img, alt]]) => Object.assign(PRODUITS.find(p => p.id === id), { img, alt }));

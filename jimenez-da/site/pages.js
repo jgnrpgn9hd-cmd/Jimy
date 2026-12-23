@@ -1,9 +1,12 @@
 // Pages de texte. Tout ce qui est entre [crochets] reste à compléter avant l'ouverture.
 const PAGES = {
   livraison: ["Livraison", "Un jambon, ça voyage bien. Encore faut-il bien l’emballer.", [
-    ["Où livrez-vous ?", "[PAYS LIVRÉS]"], ["Combien ça coûte ?", "[TARIF DE LIVRAISON]. Le montant exact s’affiche avant le paiement."], ["En combien de temps ?", "[DÉLAI DE PRÉPARATION], puis [DÉLAI DU TRANSPORTEUR]. Vous recevez un numéro de suivi quand le colis part."],
+    ["Combien ça coûte ?", "5,90 € en point relais, 9,90 € à la maison. Offerte dès 90 € de commande."],
+    ["Où livrez-vous ?", "En France métropolitaine, pour commencer."],
+    ["En combien de temps ?", "On prépare votre colis sous 2 jours ouvrés. Comptez ensuite 2 à 3 jours à la maison, 3 à 5 jours en point relais. Vous recevez un numéro de suivi quand il part."],
+    ["Quand partent les colis ?", "Du lundi au jeudi, pour éviter qu’un jambon passe le week-end dans un entrepôt."],
     ["Et les pièces vendues au kilo ?", "Chaque pièce a son propre poids. On la pèse, on vous donne le prix exact, et vous payez seulement après avoir dit oui."],
-    ["À l’arrivée", "Ouvrez le colis tout de suite. Si quelque chose est abîmé, prenez une photo et écrivez-nous."]]],
+    ["À l’arrivée", "Ouvrez le colis tout de suite, et suivez la consigne de conservation de l’étiquette. Si quelque chose est abîmé, prenez une photo et écrivez-nous."]]],
   retours: ["Retours", "Un souci avec votre commande ? On s’en occupe.", [
     ["Produit abîmé ou erreur", "Écrivez-nous avec une photo et votre numéro de commande. On remplace ou on rembourse."],
     ["Changer d’avis", "[RÈGLE À VALIDER]. La loi donne 14 jours pour se rétracter, sauf exceptions, par exemple pour les produits qui s’abîment vite ou les produits scellés ouverts après la livraison."],
