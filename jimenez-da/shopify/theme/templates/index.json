@@ -119,6 +119,10 @@
   },
   "fin": {
    "type": "fin"
+  },
+  "offres": {
+   "type": "offres",
+   "settings": {}
   }
  },
  "order": [
@@ -136,6 +140,7 @@
   "table",
   "avis",
   "faq",
+  "offres",
   "fin"
  ]
 }

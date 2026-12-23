@@ -1,0 +1,14 @@
+<section class="sec" id="offres"><h2>{{ section.settings.titre }}</h2><p class="intro">{{ section.settings.texte }}</p>
+{% form 'customer', id: 'form-offres' %}{% if form.posted_successfully? %}<p class="ok" role="status">C’est noté, merci ! À bientôt dans votre boîte mail.</p>{% else %}{{ form.errors | default_errors }}<input type="hidden" name="contact[tags]" value="newsletter"><label class="ch">Votre e-mail<input type="email" name="contact[email]" value="{{ form.email | escape }}" required autocomplete="email"></label><button class="lien gros" style="margin-top:16px">{{ section.settings.bouton }}</button><p class="envoi">{{ section.settings.accord }} <a href="/policies/privacy-policy"><b>Politique de confidentialité</b></a></p>{% endif %}{% endform %}</section>
+{% schema %}
+{
+ "name": "Recevoir les offres",
+ "settings": [
+  {"type": "text", "id": "titre", "label": "Titre", "default": "Les bonnes affaires, en premier"},
+  {"type": "textarea", "id": "texte", "label": "Texte", "default": "Une nouvelle huile, un jambon en promo : on vous écrit seulement quand ça vaut le coup."},
+  {"type": "text", "id": "bouton", "label": "Bouton", "default": "Recevoir les offres"},
+  {"type": "textarea", "id": "accord", "label": "Accord (obligatoire)", "default": "En vous inscrivant, vous acceptez de recevoir nos offres par e-mail. Vous pouvez vous désinscrire à tout moment."}
+ ],
+ "presets": [{"name": "Recevoir les offres"}]
+}
+{% endschema %}

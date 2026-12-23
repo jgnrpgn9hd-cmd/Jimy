@@ -223,3 +223,4 @@ h1,h2,h3{text-wrap:balance}
 .ligne,.item{position:relative}.ligne h3 a:after,.item h3 a:after{content:"";position:absolute;inset:0}
 .fiche .vis.large{display:block!important}
 @media(max-width:700px){.fiche .vis.large{height:auto}.fiche .vis.large img{position:static;height:auto}}
+#cookies{font:inherit;color:inherit;background:none;border:0;padding:8px 0;cursor:pointer}

@@ -81,3 +81,10 @@ document.addEventListener("click", e => {
 });
 jeu(); prix(); animer(home || vue); enVolume(); enCarreaux(home || vue);
 }
+{
+  // bouton cookies : visible seulement si la banniere Shopify est activee
+  const b = document.querySelector("#cookies");
+  const voir = () => { if (b && window.privacyBanner) b.hidden = false; };
+  addEventListener("load", () => { voir(); setTimeout(voir, 2500); });
+  if (b) b.addEventListener("click", () => window.privacyBanner.showPreferences());
+}
