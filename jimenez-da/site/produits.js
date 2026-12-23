@@ -1,7 +1,7 @@
 // Tout le catalogue. Changer un prix ou un texte ici le change partout.
 const MARQUE = { nom: "Los Jimenez", logo: "img/logo.svg", logoClair: "img/logo-clair.svg" };
 // Livraison : changer les montants ici suffit.
-const LIVRAISON = { offertDes: 120, modes: { relais: { n: "En point relais", d: "3 à 5 jours après l’envoi", p: 8.9 }, domicile: { n: "À la maison", d: "2 à 3 jours après l’envoi", p: 12.9 } } };
+const LIVRAISON = { offertDes: 180, modes: { domicile: { n: "À la maison", d: "3 à 5 jours après l’envoi", p: 14.9 } } };
 const N = { bellota: "bellota : gland", campo: "cebo de campo : engraissé en plein air", cebo: "cebo : engraissé aux céréales", paleta: "paleta : épaule", lomo: "caña de lomo : longe séchée", lomito: "lomito : échine séchée", salch: "salchichón : saucisson sec", jabu: "jabuguito : petit chorizo", morcon: "morcón : gros saucisson", pim: "pimentón : paprika espagnol" };
 const RACES = {
   jabugo: { h: "Celui qu’on goûte en silence.", he: "La petite sœur qui a du caractère.", n: "Bellota* 100 % ibérique AOP Jabugo", c: "Porc 100 % ibérique, nourri aux glands, AOP Jabugo", bague: "Noire", race: "100 % ibérique", ali: "Glands et herbe, en liberté sous les chênes", note: [N.bellota],

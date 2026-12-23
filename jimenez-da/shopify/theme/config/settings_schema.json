@@ -14,13 +14,13 @@
     "type": "number",
     "id": "offert_des",
     "label": "Livraison offerte dès (€)",
-    "default": 120
+    "default": 180
    },
    {
     "type": "textarea",
     "id": "phrase_livraison",
     "label": "Phrase dans le panier",
-    "default": "8,90 € en point relais, 12,90 € à la maison. Vous choisissez à l’étape suivante."
+    "default": "14,90 € à la maison, 3 à 5 jours après l’envoi."
    }
   ]
  }

@@ -131,14 +131,14 @@
      "type": "question",
      "settings": {
       "question": "Combien coûte la livraison ?",
-      "reponse": "8,90 € en point relais, 12,90 € à la maison. Offerte dès 120 € de commande."
+      "reponse": "14,90 € à la maison. Offerte dès 180 € de commande."
      }
     },
     "b18": {
      "type": "question",
      "settings": {
       "question": "Quand vais-je recevoir mon colis ?",
-      "reponse": "On le prépare sous 2 jours ouvrés. Comptez ensuite 2 à 3 jours à la maison, 3 à 5 jours en point relais. Les colis partent du lundi au jeudi."
+      "reponse": "On le prépare sous 2 jours ouvrés. Comptez ensuite 3 à 5 jours. Les colis partent du lundi au jeudi."
      }
     },
     "b19": {

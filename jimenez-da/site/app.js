@@ -18,7 +18,7 @@ function ajouter(id, f, q = 1) {
   $("#mot span").textContent = P(id).nom.replace(/\*/g, "") + " : ajouté au panier.";
   $("#mot").hidden = false; clearTimeout(minuteur); minuteur = setTimeout(() => $("#mot").hidden = true, 5000);
 }
-let mode = "relais";
+let mode = "domicile";
 try { const m = localStorage.getItem("livraison"); if (LIVRAISON.modes[m]) mode = m; } catch {}
 function port(fixe, peser) {
   const L = LIVRAISON, reste = L.offertDes - fixe, offert = reste <= 0;
