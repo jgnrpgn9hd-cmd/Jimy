@@ -11,12 +11,14 @@ float cy=cos(r.x),sy=sin(r.x),cx=cos(r.y),sx=sin(r.y);
 if(o<.5){v=vec3(cy*v.x+sy*v.z,v.y,-sy*v.x+cy*v.z);v=vec3(v.x,cx*v.y-sx*v.z,sx*v.y+cx*v.z);n=vec3(cy*n.x+sy*n.z,n.y,-sy*n.x+cy*n.z);n=vec3(n.x,cx*n.y-sx*n.z,sx*n.y+cx*n.z);}
 else v.x*=mix(.35,1.,abs(cy));
 d=v.z;float w=3.6-v.z;gl_Position=vec4(v.xy*e*3.6,(-v.z*.2)*w,w);}`;
-const FS = `precision highp float;uniform sampler2D c,b;uniform float o,f;varying vec2 u;varying vec3 n;varying float d;
+const FS = `precision highp float;uniform sampler2D c,b;uniform float o,f,s;varying vec2 u;varying vec3 n;varying float d;
 void main(){if(o>.5){float a=texture2D(b,u).a;gl_FragColor=vec4(0.,0.,0.,a*.5);return;}
 vec4 k=texture2D(c,u);if(f>.5){vec2 g=min(u,1.-u);gl_FragColor=vec4(k.rgb,1.)*(smoothstep(0.,.14,u.x)*smoothstep(0.,.02,1.-u.x)*smoothstep(0.,.05,g.y));return;}
 if(k.a<.45)discard;vec3 m=normalize(n);float l=max(dot(m,normalize(vec3(-.55,.55,.75))),0.);
-vec3 q=k.rgb/max(k.a,.01);q*=.62+.52*l;q+=pow(max(dot(m,normalize(vec3(-.35,.4,1.))),0.),26.)*.10*q;gl_FragColor=vec4(q,1.)*smoothstep(.45,.7,k.a);}`;
+vec3 q=k.rgb/max(k.a,.01);q*=.62+.52*l;q+=pow(max(dot(m,normalize(vec3(-.35,.4,1.))),0.),26.)*.10*q;if(s<0.)q*=.42;gl_FragColor=vec4(q,1.)*smoothstep(.45,.7,k.a);}`;
 let arret = null;
+// angle maximum : au-dela, on verrait le dos, qu'aucune photo ne montre
+const MAXI = .62;
 // hauteur : plus on est loin du bord, plus c'est epais
 function relief(img, plat) {
   const N = 128, k = document.createElement("canvas"); k.width = k.height = N; const x = k.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, N, N);
@@ -50,20 +52,21 @@ function volume(boite, img, plat) {
     const m = plat ? Math.min(Math.max(w, h) * 1.1, w * 1.4) : Math.min(w, h) * .96; g.uniform2f(U.e, m / w, m / h); };
   const trait = (s, o) => { g.uniform1f(U.s, s); g.uniform1f(U.o, o); g.drawElements(g.TRIANGLES, I.length, g.UNSIGNED_SHORT, 0); };
   function image(ms) {
-    id = 0; if (fini) return; if (!toile.isConnected) return stop(); t0 = t0 || ms; const t = (ms - t0) / 1000, k = Math.min(1, t / 1.9), entree = plat ? 0 : (1 - k) ** 3 * -Math.PI * 2;
+    id = 0; if (fini) return; if (!toile.isConnected) return stop(); t0 = t0 || ms; const t = (ms - t0) / 1000, k = Math.min(1, t / 1.9), entree = plat ? 0 : (1 - k) ** 3 * -.95;
     if (!prise) { garde = Math.max(0, garde - 1 / 200); vx *= .94; x += vx; const m = garde > 0 ? .004 : .03; x += (0 - x) * m; y += (vy - y) * .05; }
-    g.uniform2f(U.r, entree + x + Math.sin(t * .55) * (plat ? .10 : .30) * (prise ? 0 : 1 - Math.min(1, garde * 1.5)), y + Math.sin(t * .4) * .05); g.uniform1f(U.t, t);
-    g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); if (!plat) { g.depthMask(false); trait(1, 1); g.depthMask(true); trait(-1, 0); } trait(1, 0);
+    const lac = entree + x + Math.sin(t * .55) * (plat ? .10 : .24) * (prise ? 0 : 1 - Math.min(1, garde * 1.5));
+    g.uniform2f(U.r, plat ? lac : MAXI * Math.tanh(lac / MAXI), y + Math.sin(t * .4) * .05); g.uniform1f(U.t, t);
+    g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); if (!plat) { g.depthMask(false); trait(1, 1); g.depthMask(true); trait(-.22, 0); } trait(1, 0);
     if (!boite.classList.contains("en3d")) boite.classList.add("en3d");
     if (vu && !document.hidden) id = requestAnimationFrame(image);
   }
   const lance = () => { if (!id && !fini && vu && !document.hidden) id = requestAnimationFrame(image); };
   const oeil = new IntersectionObserver(e => { vu = e[0].isIntersecting; lance(); }), cadre = new ResizeObserver(() => { taille(); lance(); });
-  const bouge = e => { if (prise) { const dx = (e.clientX - prise) / boite.clientWidth; prise = e.clientX; x += dx * 4.4; vx = dx * 2; } else if (e.pointerType === "mouse") { const b = boite.getBoundingClientRect(); vy = ((e.clientY - b.top) / b.height - .5) * .5; if (plat) x += (((e.clientX - b.left) / b.width - .5) * .6 - x) * .08; } };
+  const bouge = e => { if (prise) { const dx = (e.clientX - prise) / boite.clientWidth; prise = e.clientX; x = Math.max(-1.3, Math.min(1.3, x + dx * 2.6)); vx = dx; } else if (e.pointerType === "mouse") { const b = boite.getBoundingClientRect(); vy = ((e.clientY - b.top) / b.height - .5) * .5; if (plat) x += (((e.clientX - b.left) / b.width - .5) * .6 - x) * .08; } };
   const lache = () => { if (prise) { prise = null; garde = 1; } };
   function stop() { fini = true; cancelAnimationFrame(id); oeil.disconnect(); cadre.disconnect(); removeEventListener("pointerup", lache); removeEventListener("pointercancel", lache); document.removeEventListener("visibilitychange", lance); g.getExtension("WEBGL_lose_context")?.loseContext(); toile.remove(); boite.classList.remove("en3d"); }
   toile.addEventListener("webglcontextlost", () => fini || stop());
-  if (!plat) toile.addEventListener("pointerdown", e => { prise = e.clientX; x %= Math.PI * 2; boite.classList.add("touche"); try { toile.setPointerCapture(e.pointerId); } catch {} });
+  if (!plat) toile.addEventListener("pointerdown", e => { prise = e.clientX; boite.classList.add("touche"); try { toile.setPointerCapture(e.pointerId); } catch {} });
   boite.addEventListener("pointermove", bouge); boite.addEventListener("pointerleave", () => vy = 0); addEventListener("pointerup", lache); addEventListener("pointercancel", lache); document.addEventListener("visibilitychange", lance);
   oeil.observe(boite); cadre.observe(boite); return stop;
 }
