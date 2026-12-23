@@ -46,6 +46,6 @@
 {% if texte != blank %}<meta name="description" content="{{ texte | escape }}"><meta property="og:description" content="{{ texte | escape }}">{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
 <meta property="og:title" content="{{ titre | escape }}"><meta property="og:site_name" content="Los Jimenez"><meta property="og:url" content="{{ canonical_url }}"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
-<meta property="og:image" content="https:{% if request.page_type == 'product' and page_image %}{{ page_image | image_url: width: 1200 }}{% else %}{{ 'etal.jpg' | asset_img_url: '1200x' }}{% endif %}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https:{% if page_image %}{{ page_image | image_url: width: 1200 }}{% else %}{{ 'etal.jpg' | asset_img_url: '1200x' }}{% endif %}"><meta name="twitter:card" content="summary_large_image">
 <style>#grain{background-image:url({{ 'grain.png' | asset_img_url: '512x' }})}</style>
 {% if request.page_type == 'index' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Los Jimenez","url":{{ shop.url | json }},"logo":"https:{{ 'icone.png' | asset_url }}"}</script>{% endif %}
