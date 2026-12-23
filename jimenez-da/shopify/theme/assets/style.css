@@ -221,3 +221,5 @@ h1,h2,h3{text-wrap:balance}
 .envoi{font-size:17px;margin:16px 0 0;max-width:460px;text-wrap:balance}
 .dem{white-space:nowrap;color:var(--brique)}.opt.epuise{opacity:1}.opt.epuise input{opacity:.35}
 .ligne,.item{position:relative}.ligne h3 a:after,.item h3 a:after{content:"";position:absolute;inset:0}
+.fiche .vis.large{display:block!important}
+@media(max-width:700px){.fiche .vis.large{height:auto}.fiche .vis.large img{position:static;height:auto}}

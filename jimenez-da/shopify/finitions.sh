@@ -106,3 +106,10 @@ cat > snippets/partage.liquid <<'EOF'
 EOF
 sed -i '/^<title>/,/^<meta property="og:title"/d' layout/theme.liquid
 sed -i "s/^<link rel=\"icon\"/{% render 'partage', page_title: page_title, page_description: page_description, page_image: page_image, canonical_url: canonical_url %}\n&/" layout/theme.liquid
+cat >> assets/style.css <<'EOF'
+.fiche .vis.large{display:block!important}
+@media(max-width:700px){.fiche .vis.large{height:auto}.fiche .vis.large img{position:static;height:auto}}
+EOF
+sed -i 's/<button type="submit" form="achat-form" class="lien" id="acheter"{% unless product.available %} disabled{% endunless %}>Ajouter au panier<\/button>/{% if product.available %}<button type="submit" form="achat-form" class="lien" id="acheter">Ajouter au panier<\/button>{% else %}<a class="lien" href="\/pages\/contact?produit={{ product.title | url_encode }}">Demander le poids<\/a>{% endif %}/' sections/produit.liquid
+sed -i 's/<div class="qte" role="group" aria-label="Quantité">/<div class="qte" role="group" aria-label="Quantité"{% unless product.available %} style="display:none"{% endunless %}>/' sections/produit.liquid
+sed -i 's/<b id="prix">{{ v0.price | money_without_currency }}[^<{]*</<b id="prix">{{ v0.price | money_without_currency }} €{% if v0.title contains "au kilo" %}\/kg{% endif %}</' sections/produit.liquid
