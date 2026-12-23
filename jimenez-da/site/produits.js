@@ -72,7 +72,7 @@ Object.entries({
   "lomito-bellota": ["v-lomito-bellota", "Échine séchée très persillée, en tranches"], lomito: ["v-lomito", "Pièce d’échine séchée entière"], salchichon: ["v-salchichon", "Saucisson sec coupé sur une planche"],
   "morcon-lomo": ["v-morcon-lomo", "Gros saucisson entier, ficelé"], "morcon-chorizo": ["v-morcon-chorizo", "Gros chorizo ficelé, ouvert en deux"],
   ...Object.fromEntries(Object.keys(RACES).flatMap(r => [["jambon-" + r, ["v-jambon-" + r, "Jambon entier, déjà entamé"]], ["epaule-" + r, ["v-epaule", "Épaule désossée, coupée en deux"]]]))
-}).forEach(([id, [img, alt]]) => Object.assign(PRODUITS.find(p => p.id === id), { img, alt }, img.startsWith("v-") ? { fond: /lomo-b|lomo-c|lomito-b|salch/.test(img) ? "clair bord" : "clair" } : {}));
+}).forEach(([id, [img, alt]]) => Object.assign(PRODUITS.find(p => p.id === id), { img, alt }, img.startsWith("v-") ? { fond: /lomo-b|lomo-c|lomito-b|salch/.test(img) ? "clair bord" : "clair objet" } : {}));
 // Fiches des charcuteries : poids, affinage, ingredients.
 const LONGE = "Longe de porc ibérique, sel, sucre, épices, antioxydant E301, conservateurs E250 et E252";
 const GROS = "sel, pimentón, dextrine, sirop de glucose, épices, protéines végétales, dextrose, fibres végétales, amidon, stabilisants E450 et E451, ferments, antioxydants E301 et E330, conservateur E252, colorant";

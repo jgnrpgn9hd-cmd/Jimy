@@ -4,7 +4,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const eur = n => n.toFixed(2).replace(".", ",") + "\u00a0€";
 const P = id => PRODUITS.find(p => p.id === id);
 const note = l => l.length ? `<p class="note">* ${l.join(" · ")}</p>` : "";
-const src = p => `img/${p.img}.${p.img === "jambon-papier" ? "svg" : "jpg"}`;
+const src = p => `img/${p.img}.${p.img === "jambon-papier" ? "svg" : p.fond.includes("objet") ? "webp" : "jpg"}`;
 
 // ---------- panier ----------
 let panier = [];
@@ -30,13 +30,13 @@ function port(fixe, peser) {
 function conseil() {
   const a = c => panier.some(l => P(l.id).cat === c), x = !a("huile") ? ["Il manque le filet d’huile.", "huile-coupage", "u"] : !a("jambon") && !a("epaule") ? ["De l’huile, du pain… et le jambon ?", "jambon-b100", "couteau"] : null;
   if (!x) return ""; const p = P(x[1]), f = p.f.find(y => y.id === x[2]);
-  return `<div class="pan"><div><p class="accroche" style="margin:0">${x[0]}</p><p>${p.nom}, ${eur(f.p)}</p></div><button type="button" class="lien" data-plus="${p.id},${f.id}">L’ajouter</button></div>`;
+  return `<div class="pan"><div><p class="accroche" style="margin:0">${x[0]}</p><p>${p.nom}, ${eur(f.p)}</p></div><button type="button" class="lien vide" data-plus="${p.id},${f.id}">L’ajouter</button></div>`;
 }
 function vuePanier() {
   if (!panier.length) return `<section class="sec" style="min-height:60vh"><h1>Votre panier</h1><p class="intro">Il est vide. Un bon jambon arrangerait ça.</p><a class="lien" href="#boutique">Voir la boutique</a></section>`;
   let fixe = 0, peser = 0;
   const L = panier.map((l, i) => { const p = P(l.id), f = p.f.find(x => x.id === l.f); f.p ? fixe += f.p * l.q : peser += l.q;
-    return `<div class="pan"><div><h3><a href="#${p.id}">${p.nom}</a></h3><p>${f.n}${f.p ? ", " + eur(f.p) : ""}</p></div><div class="qte"><button type="button" data-q="${i},-1" aria-label="Un de moins">−</button><span>${l.q}</span><button type="button" data-q="${i},1" aria-label="Un de plus">+</button></div><button type="button" class="lien" style="font-size:18px" data-q="${i},0">Retirer</button><b>${f.p ? eur(f.p * l.q) : eur(f.k) + "/kg"}</b></div>`; }).join("");
+    return `<div class="pan"><div><h3><a href="#${p.id}">${p.nom}</a></h3><p>${f.n}${f.p ? ", " + eur(f.p) : ""}</p></div><div class="qte"><button type="button" data-q="${i},-1" aria-label="Un de moins">−</button><span>${l.q}</span><button type="button" data-q="${i},1" aria-label="Un de plus">+</button></div><button type="button" class="lien nu" style="font-size:18px" data-q="${i},0">Retirer</button><b>${f.p ? eur(f.p * l.q) : eur(f.k) + "/kg"}</b></div>`; }).join("");
   const notes = [...new Set(panier.flatMap(l => P(l.id).notes.filter(n => !n.startsWith("pimentón") && !n.startsWith("lomo :"))))];
   return `<section class="sec n"><h1 style="margin-bottom:36px">Votre panier</h1>${L}${conseil()}<div class="tot">${fixe ? `<div><span>${peser ? "Sous-total, hors pièces au kilo" : "Sous-total"}</span><b>${eur(fixe)}</b></div>` : ""}${peser ? `<div><span>Pièces à peser</span><b>${peser}</b></div><p>On pèse chaque pièce, on vous envoie le prix exact, et vous payez seulement après avoir dit oui.</p>` : ""}${port(fixe, peser)}<button type="button" class="lien gros" id="payer">Passer commande</button><p class="ok" id="suite" role="status"></p><a href="#boutique">Continuer mes achats</a></div>${note(notes)}</section>`;
 }
@@ -48,8 +48,8 @@ const POURQUOI = [["Doux et facile. Un sachet, du pain, et l’apéro est prêt.
 let rep = [];
 function jeu() {
   const b = $("#jeu"); if (!b) return;
-  if (rep.length < 2) { const [q, r] = JEU[rep.length]; b.innerHTML = `<h2>${rep.length ? q : "Quel jambon êtes-vous ?"}</h2>${rep.length ? "" : `<p class="intro">Deux questions, et on vous dit quoi goûter. ${q}</p>`}<div class="choix">${r.map((x, i) => `<button type="button" class="lien" data-r="${i}">${x}</button>`).join("")}</div>`; }
-  else { const p = P(FIN[rep[0]][rep[1]]); b.innerHTML = `<p class="intro" style="margin:0 0 10px">Pour vous, c’est :</p><h2>${p.nom}</h2><p class="intro">${POURQUOI[rep[0]][rep[1]]}</p><div class="choix"><a class="lien gros" href="#${p.id}">Voir ce produit</a><button type="button" class="lien" style="font-size:20px" data-r="x">Recommencer</button></div>${note(p.notes)}`; }
+  if (rep.length < 2) { const [q, r] = JEU[rep.length]; b.innerHTML = `<h2>${rep.length ? q : "Quel jambon êtes-vous ?"}</h2>${rep.length ? "" : `<p class="intro">Deux questions, et on vous dit quoi goûter. ${q}</p>`}<div class="choix">${r.map((x, i) => `<button type="button" class="lien vide" data-r="${i}">${x}</button>`).join("")}</div>`; }
+  else { const p = P(FIN[rep[0]][rep[1]]); b.innerHTML = `<p class="intro" style="margin:0 0 10px">Pour vous, c’est :</p><h2>${p.nom}</h2><p class="intro">${POURQUOI[rep[0]][rep[1]]}</p><div class="choix"><a class="lien gros" href="#${p.id}">Voir ce produit</a><button type="button" class="lien nu" data-r="x">Recommencer</button></div>${note(p.notes)}`; }
   b.classList.toggle("fini", rep.length === 2);
 }
 // ---------- animations ----------
@@ -61,7 +61,7 @@ function goutte() {
   d.innerHTML = `<svg viewBox="0 0 60 48"><g transform="translate(30 24) rotate(-24)"><ellipse rx="25" ry="19" fill="#8F2B1B"/><circle cx="14" r="7" fill="#F2E6CF"/></g></svg>`;
   document.body.append(d); setTimeout(() => d.remove(), 1200);
 }
-const oeil = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { (x.target.cible || x.target).classList.add("vu"); oeil.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });
+const oeil = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting || x.boundingClientRect.top < innerHeight * .9) { (x.target.cible || x.target).classList.add("vu"); oeil.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });
 function animer(racine) {
   if (calme) return;
   oeil.disconnect(); racine.querySelectorAll(".repere").forEach(r => { r.cible?.classList.add("vu"); r.remove(); });
@@ -74,7 +74,7 @@ function animer(racine) {
   });
 }
 let vuScroll = false;
-addEventListener("scroll", () => { if (calme || vuScroll) return; vuScroll = true; requestAnimationFrame(() => { vuScroll = false; document.querySelectorAll(".mur,#home>div[aria-hidden]").forEach(m => { const t = m.getBoundingClientRect().top; if (t > -200 && t < innerHeight + 50) m.style.backgroundPositionX = `calc(50% + ${(t * .25).toFixed(1)}px)`; }); }); }, { passive: true });
+addEventListener("scroll", () => { if (calme || vuScroll) return; vuScroll = true; requestAnimationFrame(() => { vuScroll = false; document.querySelectorAll(".av:not(.vu),.repere").forEach(m => { const b = m.getBoundingClientRect(); if ((b.height || m.cible) && b.top < innerHeight * .92) (m.cible || m).classList.add("vu"); }); }); }, { passive: true });
 
 // ---------- avis ----------
 const olive = `<svg viewBox="0 0 60 48" aria-hidden="true"><g transform="translate(30 24) rotate(-24)"><ellipse rx="25" ry="18"/><circle cx="13" r="6"/></g></svg>`;
@@ -111,12 +111,13 @@ function vueFiche(p) {
   const [cn, ch] = NOMCAT[p.cat], un = p.f.length === 1;
   const c = CONSEILS[p.cat] || ["Comment le servir", ["À table", p.servir], ["Sortez-le avant", "Vingt minutes hors du froid. Le goût revient."], ["Coupez au fur et à mesure", "Tranchez seulement ce que vous mangez. Le reste sèche moins vite."]];
   const autres = pair[p.cat].filter(x => x !== p.id).map(P);
-  return `<div class="achat"><b id="prix"></b><button type="button" class="lien" id="acheter">Ajouter au panier</button></div><section class="fiche"><div class="vis ${p.fond}"><img src="${src(p)}" alt="${p.alt ? p.alt : p.cat === "charcuterie" ? "Saucissons et chorizos alignés" : p.cat === "huile" ? p.nom + ", huile La Matilla" : p.cat === "jambon" ? "Tranche de jambon sur la lame d’un couteau" : "Dessin d’une patte de porc affinée"}"></div>
+  return `<div class="achat"><b id="prix"></b><button type="button" class="lien" id="acheter">Ajouter au panier</button></div><section class="fiche"><div class="vis ${p.fond}"><img src="${src(p)}" alt="${p.alt ? p.alt : p.cat === "charcuterie" ? "Saucissons et chorizos alignés" : p.cat === "huile" ? p.nom + ", huile La Matilla" : p.cat === "jambon" ? "Tranche de jambon sur la lame d’un couteau" : "Dessin d’une patte de porc affinée"}">${p.fond.includes("objet") ? `<span class="aide" aria-hidden="true">Faites-le tourner</span>` : ""}</div>
 <div class="txt"><p class="fil"><a href="#boutique">Boutique</a> / <a href="#${ch}">${cn}</a></p><h1>${p.nom}</h1><p class="accroche">${p.accroche}</p><p style="font-size:22px;margin:18px 0 0">${p.intro}</p>
 <form data-form="ajout" data-id="${p.id}" style="margin:0"><fieldset><legend>${un ? "Le format" : "Choisir le format"}</legend>${p.f.map((f, i) => `<label class="opt"><input type="radio" name="format" value="${f.id}" ${i ? "" : "checked"}><span><b>${f.n}</b><small>${f.d}</small></span><b>${f.p ? eur(f.p) : eur(f.k) + "/kg"}</b></label>`).join("")}</fieldset>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;margin-top:18px"><div class="qte" role="group" aria-label="Quantité"><button type="button" data-n="-1" aria-label="Un de moins">−</button><span id="n">1</span><button type="button" data-n="1" aria-label="Un de plus">+</button></div><button class="lien gros">Ajouter au panier</button></div></form>${note(p.notes)}</div></section>
 <div class="mur" aria-hidden="true"></div>
 <section class="sec"><h2>${c[0]}</h2><div class="infos">${c.slice(1).map(x => `<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></section>
+${p.cat === "jambon" ? `<section class="bandeau"><div><img src="img/tranches.jpg" loading="lazy" alt="Tranches de jambon ibérique, brillantes, vues de très près"></div></section>` : ""}
 ${p.titre ? `<section class="sec n brique"><h2>${p.titre}</h2>${p.texte.map(x => `<p class="intro">${x}</p>`).join("")}${p.texte.join().includes("*") ? note([N.bellota]) : ""}</section>` : ""}
 <section class="sec"><h2>La fiche</h2><dl>${p.fiche.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
 <section class="sec terre"><h2>Les avis</h2>${listeAvis(p.id)}<details><summary class="lien">Donner mon avis</summary>${formAvis(p.id)}</details></section>
@@ -132,7 +133,9 @@ const vueContact = () => `<div class="mur" aria-hidden="true"></div><section cla
 // ---------- navigation ----------
 const rayons = ["jambons", "epaules", "charcuterie", "huiles"];
 function menu(o) { $(".tete").classList.toggle("ouvert", o); $("#ouvre").setAttribute("aria-expanded", o); $("#ouvre").textContent = o ? "Fermer" : "Menu"; document.body.style.overflow = o ? "hidden" : ""; }
-addEventListener("keydown", e => e.key === "Escape" && menu(false));
+addEventListener("keydown", e => { if (e.key === "Escape" && $(".tete").classList.contains("ouvert")) { menu(false); $("#ouvre").focus(); } });
+$("#voile").addEventListener("click", () => menu(false));
+matchMedia("(min-width:701px)").addEventListener("change", () => menu(false));
 function aller() {
   const h = location.hash.slice(1), p = P(h);
   const accueil = !h || h === "accueil" || h === "histoire";
@@ -150,7 +153,7 @@ function aller() {
   document.querySelectorAll(".tete nav a").forEach(a => a.getAttribute("href") === "#" + h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const cible = h === "histoire" ? $("#histoire") : rayons.includes(h) ? $("#r-" + h) : null;
   cible ? cible.scrollIntoView() : scrollTo(0, 0);
-  animer(accueil ? home : vue);
+  animer(accueil ? home : vue); enVolume(); enCarreaux(accueil ? home : vue);
 }
 addEventListener("hashchange", aller);
 document.addEventListener("click", e => {
