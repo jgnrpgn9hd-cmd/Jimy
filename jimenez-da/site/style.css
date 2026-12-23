@@ -145,3 +145,5 @@ footer{padding:36px 20px;gap:18px}footer img{width:170px}footer nav{display:grid
 @media(max-width:700px){.bloc .note{flex:none}.photo,.bloc{flex-shrink:0!important}}
 @media(min-width:701px) and (max-width:900px){.tete{gap:8px 20px}.tete img{width:136px}.tete nav{gap:0 14px;font-size:17px}}
 .jauge{display:block;height:10px;border:2px solid;border-radius:6px;margin-top:10px;overflow:hidden}.jauge i{display:block;height:100%;background:currentColor}
+.fiche .clair{background:#2A1812}.fiche .clair img{object-fit:contain}.fiche .bord img{object-fit:cover;object-position:0 50%}
+@media(max-width:700px){.fiche .clair{height:min(100vw,54svh)}}

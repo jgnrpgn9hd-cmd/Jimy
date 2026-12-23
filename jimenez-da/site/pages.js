@@ -13,6 +13,7 @@ const PAGES = {
     ["Comment faire", "Contactez-nous avant de renvoyer quoi que ce soit. On vous dit où envoyer le colis."]]],
   questions: ["Vos questions", "Les choses qu’on nous demandera le plus souvent.", [
     ["Quelle différence entre un jambon et une épaule ?", "Le jambon est la patte arrière, plus grande et plus longuement affinée. L’épaule est la patte avant : plus petite, plus intense, moins chère."],
+    ["D’où viennent vos jambons ?", "Des montagnes d’Aracena, près de Huelva, en Andalousie. C’est le pays du jambon de Jabugo. Ils sont affinés sur place, dans un séchoir naturel."],
     ["Couteau ou machine ?", "Au couteau, les tranches sont irrégulières et le goût change à chaque bouchée. À la machine, elles sont très fines et toutes pareilles."],
     ["Il y a des points blancs sur mon jambon", "Ce sont le plus souvent de petits cristaux qui se forment pendant l’affinage. Ils se mangent."],
     ["Je n’ai jamais coupé un jambon entier", "Prenez-le désossé, ou en sachets. Un jambon entier demande un support, un couteau long et un peu de patience."],

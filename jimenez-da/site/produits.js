@@ -13,24 +13,32 @@ const RACES = {
   b50: { h: "Le gland, sans se ruiner.", he: "Le bon plan des gourmands.", n: "Bellota* 50 % ibérique", c: "Porc 50 % ibérique, nourri aux glands", bague: "Rouge", race: "50 % ibérique", ali: "Glands et herbe, en liberté sous les chênes", note: [N.bellota],
     i: "Le même repas de glands, avec un cochon croisé. Le goût du gland, un peu plus doux pour le budget.",
     t: "50 %, ça veut dire quoi ?", p: ["La mère est de race ibérique pure, le père est d’une autre race. La viande est un peu moins persillée.", "Le reste ne change pas : le cochon a fini sa vie sous les chênes, à manger des glands."] },
-  campo: { h: "Le premier bon jambon d’une longue série.", he: "Pour la planche du vendredi soir.", n: "Cebo de campo* ibérique", c: "Porc ibérique avec accès au plein air", bague: "Verte", race: "Ibérique, [POURCENTAGE]", ali: "Céréales, légumineuses et herbe", note: [N.campo],
+  campo: { h: "Le premier bon jambon d’une longue série.", he: "Pour la planche du vendredi soir.", n: "Cebo de campo* ibérique", c: "Porc ibérique avec accès au plein air", bague: "Verte", race: "Ibérique, de 50 à 100 % selon la pièce", ali: "Céréales, légumineuses et herbe", note: [N.campo],
     i: "Un cochon qui a vu le jour. Il vit avec un accès au plein air et mange des céréales et de l’herbe.",
     t: "Entre la ferme et la forêt", p: ["Ici, pas de saison des glands. Le cochon mange des céréales, et l’herbe qu’il trouve dehors.", "Le goût est franc et équilibré. C’est un très bon jambon pour commencer."] },
-  cebo: { h: "Celui qui ne finit jamais la soirée entier.", he: "Posez-la au milieu, et laissez faire.", n: "Cebo* ibérique", c: "Porc ibérique nourri aux céréales", bague: "Blanche", race: "Ibérique, [POURCENTAGE]", ali: "Céréales et légumineuses", note: [N.cebo],
+  cebo: { h: "Celui qui ne finit jamais la soirée entier.", he: "Posez-la au milieu, et laissez faire.", n: "Cebo* ibérique", c: "Porc ibérique nourri aux céréales", bague: "Blanche", race: "Ibérique, de 50 à 100 % selon la pièce", ali: "Céréales et légumineuses", note: [N.cebo],
     i: "L’ibérique de tous les jours. Plus doux, plus simple, parfait pour les grandes tablées.",
     t: "Le bon choix pour partager", p: ["Le cochon est ibérique, nourri aux céréales à la ferme. Son goût est plus doux que celui d’un bellota.", "C’est le jambon qu’on ouvre sans attendre une grande occasion."] }
 };
+// Informations relevees chez le producteur. A verifier sur les etiquettes avant l'ouverture.
+const LIEU = "Montagnes d’Aracena, à Huelva, en Espagne";
+const A1 = "sucre, conservateur E252, antioxydant E301, correcteur d’acidité E331iii", A2 = "sucre, antioxydant E316, conservateurs E250 et E252";
+const PIECES = {
+  "jambon-jabugo": [7, 8.5, "Plus de 36 mois", A1], "jambon-b100": [7, 8.5, "Environ 36 mois, jusqu’à 48", A1], "jambon-b50": [7.5, 9, "Plus de 36 mois", "sucre, conservateurs E252 et E250, antioxydant E300"],
+  "jambon-campo": [7.5, 9, "De 24 à 36 mois", "antioxydant E316, conservateurs E250 et E252"], "jambon-cebo": [7.5, 9, "Environ 24 mois", A2],
+  "epaule-jabugo": [4.5, 6, "18 mois minimum", A1], "epaule-b100": [4, 5.5, "18 mois minimum", A1], "epaule-b50": [5, 6.5, "18 mois minimum", A1], "epaule-campo": [4.5, 6, "12 mois minimum", A1], "epaule-cebo": [4.5, 6, "12 mois minimum", A2]
+};
 const jambon = (r, a, b, m, c) => patte("jambon", r, a, b, m, c), epaule = (r, a, b, m, c) => patte("epaule", r, a, b, m, c);
 function patte(k, r, a, b, m, c) {
-  const R = RACES[r], J = k === "jambon", e = J ? "" : "e", f = [];
+  const R = RACES[r], J = k === "jambon", D = PIECES[`${k}-${r}`], f = [];
   if (c) f.push({ id: "couteau", n: "Sachet de 100 g, coupé au couteau", d: `Tranches irrégulières, soit ${c * 10},00 €/kg`, p: c });
   if (m) f.push({ id: "machine", n: "Sachet de 100 g, coupé à la machine", d: `Tranches très fines, soit ${m * 10},00 €/kg`, p: m });
-  f.push({ id: "os", n: `${J ? "Jambon entier" : "Épaule entière"}, avec l’os`, d: "Prix au kilo, pièce pesée à la commande", k: a }, { id: "desosse", n: `${J ? "Jambon désossé" : "Épaule désossée"}`, d: "Prix au kilo, pièce pesée à la commande", k: b });
+  f.push({ id: "os", n: `${J ? "Jambon entier" : "Épaule entière"}, avec l’os`, d: `${D[0]} à ${D[1]} kg, soit environ ${Math.round(D[0] * a)} à ${Math.round(D[1] * a)} €`.replaceAll(".", ","), k: a }, { id: "desosse", n: `${J ? "Jambon désossé" : "Épaule désossée"}`, d: "Prix au kilo, pièce pesée à la commande", k: b });
   return { id: `${k}-${r}`, cat: k, court: R.n, nom: `${J ? "Jambon" : "Épaule"} ${R.n[0].toLowerCase() + R.n.slice(1)}`, sous: R.c, accroche: J ? R.h : R.he, intro: R.i + (J ? "" : " L’épaule est plus petite que le jambon, et son goût est plus intense."), titre: J ? R.t : R.t.replace("le plus cher", "la plus chère"), texte: R.p.map(x => J ? x : x.replace("un très bon jambon", "une très bonne épaule").replace("C’est le jambon qu’on", "C’est l’épaule qu’on").replace("du jambon est suivi", "de l’épaule est suivi")), notes: R.note, f, img: J ? "lame" : "jambon-papier", fond: J ? "terre" : "brique",
-    fiche: [["Morceau", J ? "Patte arrière" : "Patte avant"], ["Race", R.race], ["Nourriture", R.ali], ["Bague sur la patte", R.bague], ["Affinage", "[DURÉE]"], ["Ingrédients", "[LISTE DE L’ÉTIQUETTE]"], ["Origine", "Espagne, [PRODUCTEUR]"], ["Conservation", "[CONSIGNE DE L’ÉTIQUETTE]"]] };
+    fiche: [["Morceau", J ? "Patte arrière" : "Patte avant"], ["Race", R.race], ["Nourriture", R.ali], ["Bague sur la patte", R.bague], ["Poids d’une pièce", `${D[0]} à ${D[1]} kg`.replaceAll(".", ",")], ["Affinage", D[2]], ["Ingrédients", `${J ? "Jambon" : "Épaule"} de porc ibérique, sel, ${D[3]}`], ["Allergènes", "Aucun, et sans gluten"], ["Origine", LIEU], ["Conservation", "Au frais et au sec. Retirez la housse de transport dès l’arrivée."]] };
 }
 const charc = (id, nom, sous, k, notes, intro, servir) => ({ id, cat: "charcuterie", nom, court: nom, sous, intro, notes, servir, img: "etal", fond: "", f: [{ id: "piece", n: "À la pièce", d: "Prix au kilo, pièce pesée à la commande", k }],
-  fiche: [["Vendu", "À la pièce, entière"], ["Ingrédients", "[LISTE DE L’ÉTIQUETTE]"], ["Poids d’une pièce", "[POIDS]"], ["Origine", "Espagne, [PRODUCTEUR]"], ["Conservation", "[CONSIGNE DE L’ÉTIQUETTE]"]] });
+  fiche: [["Vendu", "À la pièce, entière"], ["Ingrédients", "[LISTE DE L’ÉTIQUETTE]"], ["Poids d’une pièce", "[POIDS]"], ["Origine", LIEU], ["Conservation", "[CONSIGNE DE L’ÉTIQUETTE]"]] });
 const huile = (id, nom, sous, p, d, img, intro, x) => ({ id, cat: "huile", nom, court: nom, sous, intro, notes: [], img, fond: "huile", f: [{ id: "u", n: id === "huile-coffret" ? "Le coffret" : "La bouteille", d, p }],
   fiche: [["Domaine", "La Matilla"], ["Type", "Huile d’olive vierge extra"], ...x, ["Origine", "Andalousie, Espagne"], ["Conservation", "À l’abri de la lumière et de la chaleur"]] });
 const PRODUITS = [
@@ -57,5 +65,25 @@ Object.entries({
   "morcon-chorizo": "Le chorizo qui voit large.", "huile-arbequina": "Elle pique un peu. C’est bon signe.", "huile-coupage": "Celle qui finit toujours la première.",
   "huile-coffret": "Trois bouteilles, un débat à table."
 }).forEach(([id, a]) => PRODUITS.find(p => p.id === id).accroche = a);
-// Photos propres a un produit. Les autres gardent la photo de leur rayon.
-Object.entries({ chorizo: ["chorizo", "Chorizo coupé en tranches épaisses sur une planche"] }).forEach(([id, [img, alt]]) => Object.assign(PRODUITS.find(p => p.id === id), { img, alt }));
+// Photos propres a un produit. "etal" reste pour ceux qui n'en ont pas encore.
+Object.entries({
+  chorizo: ["chorizo", "Chorizo coupé en tranches épaisses sur une planche"],
+  "lomo-bellota-100": ["v-lomo-bellota-100", "Longe séchée et ses tranches sur une planche"], "lomo-bellota": ["v-lomo-bellota", "Longe séchée, coupée, sur une planche"], "lomo-campo": ["v-lomo-campo", "Longe séchée, coupée, sur une planche"],
+  "lomito-bellota": ["v-lomito-bellota", "Échine séchée très persillée, en tranches"], lomito: ["v-lomito", "Pièce d’échine séchée entière"], salchichon: ["v-salchichon", "Saucisson sec coupé sur une planche"],
+  "morcon-lomo": ["v-morcon-lomo", "Gros saucisson entier, ficelé"], "morcon-chorizo": ["v-morcon-chorizo", "Gros chorizo ficelé, ouvert en deux"],
+  ...Object.fromEntries(Object.keys(RACES).flatMap(r => [["jambon-" + r, ["v-jambon-" + r, "Jambon entier, déjà entamé"]], ["epaule-" + r, ["v-epaule", "Épaule désossée, coupée en deux"]]]))
+}).forEach(([id, [img, alt]]) => Object.assign(PRODUITS.find(p => p.id === id), { img, alt }, img.startsWith("v-") ? { fond: /lomo-b|lomo-c|lomito-b|salch/.test(img) ? "clair bord" : "clair" } : {}));
+// Fiches des charcuteries : poids, affinage, ingredients.
+const LONGE = "Longe de porc ibérique, sel, sucre, épices, antioxydant E301, conservateurs E250 et E252";
+const GROS = "sel, pimentón, dextrine, sirop de glucose, épices, protéines végétales, dextrose, fibres végétales, amidon, stabilisants E450 et E451, ferments, antioxydants E301 et E330, conservateur E252, colorant";
+Object.entries({
+  "lomo-bellota-100": [.5, .6, "Environ 90 jours", LONGE], "lomo-bellota": [.5, .6, "Environ 90 jours", LONGE], "lomo-campo": [.5, .6, "Environ 90 jours", LONGE],
+  "lomito-bellota": [.45, 0, "Environ 3 mois", "Échine de porc ibérique, sel, ail, épices, sucre, antioxydant E301, conservateurs E252 et E250"], lomito: [.45, 0, "Environ 3 mois", "Échine de porc ibérique, sel, ail, épices, sucre, antioxydant E301, conservateurs E252 et E250"],
+  chorizo: [.5, .6, "", "Viande de porc ibérique, pimentón, sel, ail, dextrine, épices, protéines de porc, dextrose, stabilisants E451 et E452, antioxydants E316 et E331, conservateurs E252 et E250, colorant E120"],
+  salchichon: [.5, .6, "", "Viande de porc ibérique, sel, sirop de glucose, sucre, dextrose, épices, dextrine, ferments, émulsifiants E451 et E450, antioxydant E316, conservateur E252, colorant E120"],
+  "morcon-lomo": [.7, .8, "", "Viande de porc ibérique (dont longe, 15 % minimum), " + GROS], "morcon-chorizo": [.7, .8, "", "Viande de porc ibérique, " + GROS]
+}).forEach(([id, [a, b, duree, ingr]]) => {
+  const p = PRODUITS.find(x => x.id === id), k = p.f[0].k, g = x => Math.round(x * 1000);
+  p.f[0].d = b ? `${g(a)} à ${g(b)} g, soit environ ${Math.round(a * k)} à ${Math.round(b * k)} €` : `Environ ${g(a)} g, soit environ ${Math.round(a * k)} €`;
+  p.fiche = [["Vendu", "À la pièce, sous vide"], ["Poids d’une pièce", b ? `${g(a)} à ${g(b)} g` : `Environ ${g(a)} g`], ...(duree ? [["Affinage", duree]] : []), ["Ingrédients", ingr], ["Allergènes", "Aucun, et sans gluten"], ["Origine", LIEU], ["Conservation", "Au frais et au sec. Ouvrez le sachet un peu avant de servir."]];
+});
