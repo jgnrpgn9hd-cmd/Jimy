@@ -67,20 +67,29 @@ function animer(racine) {
   oeil.disconnect(); racine.querySelectorAll(".repere").forEach(r => { r.cible?.classList.add("vu"); r.remove(); });
   racine.querySelectorAll("section:not(.entree):not(.fiche)").forEach(s => {
     if (s.getBoundingClientRect().top < innerHeight * .8) return;
+    s.querySelectorAll("h2").forEach(h => { if (!h.closest("#jeu,details")) motAMot(h); });
     const photos = [...s.children].filter(c => c.children.length === 1 && c.firstElementChild.tagName === "IMG");
     [...s.children].forEach(c => { if (c.classList.contains("note") || c.id === "jeu") return;
       const cible = photos.includes(c) ? [c] : c.matches(".glisse,.cartes") && innerWidth < 701 ? [c] : c.matches(".cartes,.duo,.infos,dl") || c.style.display === "grid" ? [...c.children] : [c];
       cible.forEach((x, i) => { if (x.classList.contains("vu")) return; x.classList.add(photos.includes(x) ? "av-img" : "av"); x.style.transitionDelay = Math.min(i, 5) * 70 + "ms"; if (photos.includes(x)) { const r = document.createElement("i"); r.className = "repere"; r.cible = x; x.before(r); oeil.observe(r); } else oeil.observe(x); }); });
   });
 }
+// titres qui arrivent mot par mot
+function motAMot(h) {
+  if (h.dataset.mots || h.querySelector("a,span,button")) return; h.dataset.mots = 1;
+  h.innerHTML = h.textContent.trim().split(/[ \n]+/).map((m, i) => `<span class="mm"><span style="transition-delay:${120 + i * 70}ms">${esc(m)}</span></span>`).join(" ");
+}
+// l'accueil s'efface doucement quand on descend
+const depart = () => { const e = $("#home .entree"), b = e.firstElementChild, k = Math.min(1, Math.max(0, scrollY / (e.offsetHeight * .9))); b.style.translate = `0 ${k * 70}px`; b.style.opacity = 1 - k * .9; };
 let vuScroll = false;
-addEventListener("scroll", () => { if (calme || vuScroll) return; vuScroll = true; requestAnimationFrame(() => { vuScroll = false; document.querySelectorAll(".av:not(.vu),.repere").forEach(m => { const b = m.getBoundingClientRect(); if ((b.height || m.cible) && b.top < innerHeight * .92) (m.cible || m).classList.add("vu"); }); }); }, { passive: true });
+addEventListener("scroll", () => { if (calme || vuScroll) return; vuScroll = true; requestAnimationFrame(() => { vuScroll = false; if (!home.hidden) depart(); document.querySelectorAll(".av:not(.vu),.repere").forEach(m => { const b = m.getBoundingClientRect(); if ((b.height || m.cible) && b.top < innerHeight * .92) (m.cible || m).classList.add("vu"); }); }); }, { passive: true });
 
 // ---------- avis ----------
 const olive = `<svg viewBox="0 0 60 48" aria-hidden="true"><g transform="translate(30 24) rotate(-24)"><ellipse rx="25" ry="18"/><circle cx="13" r="6"/></g></svg>`;
-const AVIS = []; // Seulement de vrais avis : { produit: "jambon-b100", note: 5, nom: "…", texte: "…" }
+// EXEMPLES DE MISE EN PAGE, pas de vrais clients. À remplacer par de vrais avis avant l'ouverture, puis retirer exemple: 1.
+const AVIS = [["jambon-b100", 5, "Le gras fond tout seul. Je voulais en garder pour le lendemain, c’est raté."], ["jambon-campo", 4, "Très bon goût, tranches bien fines. J’aurais dû prendre deux sachets."], ["huile-arbequina", 5, "Sur une tomate, avec du sel, et rien d’autre. Elle pique un peu, j’adore."], ["chorizo", 5, "Posé sur la table à 19 h. À 19 h 10, il restait la ficelle."], ["epaule-b100", 4, "Plus corsée que le jambon. Il faut aimer, et moi j’aime."], ["huile-coffret", 5, "Offert à mon beau-père. Il compare les trois huiles depuis dimanche."], ["lomo-bellota", 5, "Je ne connaissais pas. Fin, fondant, parfait à l’apéro."], ["jambon-jabugo", 5, "Tout le monde s’est tu pendant une minute. Chez nous, c’est rare."]].map(([produit, note, texte]) => ({ produit, note, texte, nom: "[Prénom]", exemple: 1 }));
 const listeAvis = id => { const a = AVIS.filter(x => !id || x.produit === id);
-  return a.length ? a.map(x => `<div class="ligne"><div><h3>${esc(x.nom)}</h3><p>${x.note} olives sur 5</p></div><p style="flex:2 1 300px">${esc(x.texte)}</p></div>`).join("") : `<p class="intro">Pas encore d’avis. Les premiers arriveront avec les premières commandes.</p>`; };
+  return a.length ? `${a.some(x => x.exemple) ? `<p class="exemple">Exemples pour la maquette. Les vrais avis des clients viendront ici.</p>` : ""}<div class="lesavis">${a.map(x => `<article class="avis"><div class="notes" role="img" aria-label="${x.note} olives sur 5">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= x.note ? "on" : ""}">${olive}</i>`).join("")}</div><p>${esc(x.texte)}</p><footer><b>${esc(x.nom)}</b>${id ? "" : `<a href="#${x.produit}">${P(x.produit).nom.replace(/\*/g, "")}</a>`}${x.exemple ? "<small>Exemple</small>" : ""}</footer></article>`).join("")}</div>` : `<p class="intro">Pas encore d’avis. Les premiers arriveront avec les premières commandes.</p>`; };
 const formAvis = id => `<form data-form="avis"><fieldset><legend>Combien d’olives ?</legend><div class="olives">${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="olives" id="o${n}" value="${n}" required aria-label="${n} sur 5">${olive}</label>`).join("")}</div></fieldset>${id ? "" : `<label class="ch">Produit<select id="av-produit">${PRODUITS.map(p => `<option>${p.nom.replace(/\*/g, "")}</option>`).join("")}</select></label>`}<label class="ch">Prénom<input id="av-nom" required autocomplete="given-name"></label><label class="ch">Votre avis<textarea id="av-texte" rows="4" required></textarea></label><label class="ch">Numéro de commande<input id="av-commande" required></label><button class="lien gros" style="margin-top:16px">Envoyer mon avis</button><p class="ok" role="status"></p></form>`;
 const vueAvis = () => `<section class="sec"><h1>Vos avis</h1>${listeAvis()}</section><div class="mur" aria-hidden="true"></div><section class="sec"><h2>Vous avez goûté ?</h2><p class="intro">Un avis est publié seulement s’il vient d’une vraie commande. Bon ou mauvais, on le garde.</p>${formAvis()}</section>`;
 
@@ -126,8 +135,11 @@ ${p.titre ? `<section class="sec n brique"><h2>${p.titre}</h2>${p.texte.map(x =>
 
 function prixChoisi() { const f = $("form[data-form=ajout]"); if (!f) return; const x = P(f.dataset.id).f.find(y => y.id === f.elements.format.value); $("#prix").textContent = x.p ? eur(x.p * qte) : eur(x.k) + "/kg"; }
 // ---------- textes ----------
-const autresPages = { livraison: "Livraison", retours: "Retours", questions: "Questions", contact: "Contact" };
+const autresPages = { livraison: "Livraison", retours: "Retours", faq: "FAQ", contact: "Contact" };
 const vueTexte = k => { const [t, i, s] = PAGES[k]; return `<div class="mur" aria-hidden="true"></div><section class="sec"><div class="texte"><h1>${t}</h1>${i ? `<p class="intro">${i}</p>` : ""}${s.map(([a, b]) => `<h2>${a}</h2><p>${b}</p>`).join("")}</div><nav class="ancres" style="margin-top:48px" aria-label="Aide">${Object.entries(autresPages).filter(([x]) => x !== k).map(([x, n]) => `<a href="#${x}">${n}</a>`).join("")}</nav></section>`; };
+const uneQ = ([q, r]) => `<details class="q"><summary>${q}</summary><p>${r}</p></details>`;
+const vueFaq = () => `<div class="mur" aria-hidden="true"></div><section class="sec n"><h1>FAQ</h1><p class="intro">Toutes les questions qu’on se pose devant un jambon. Même celles qu’on n’ose pas poser au boucher.</p>${FAQ.map(([t, l]) => `<h2 class="theme">${t}</h2>${l.map(uneQ).join("")}`).join("")}${note([N.bellota, N.campo, N.cebo])}</section><section class="sec terre"><h2>Pas trouvé votre réponse ?</h2><p class="intro">Écrivez-nous. Un humain vous répond, en français.</p><div class="choix"><a class="lien gros" href="#contact">Nous écrire</a></div></section>`;
+$("#faq-accueil").innerHTML = `<h2>On nous demande souvent</h2><div style="margin-top:28px">${FAQ.flatMap(x => x[1]).filter(q => q[2]).map(uneQ).join("")}</div><div class="choix"><a class="lien gros" href="#faq">Toutes les questions</a></div>`;
 const vueContact = () => `<div class="mur" aria-hidden="true"></div><section class="sec"><h1>Nous écrire</h1><p class="intro">Une question sur un jambon, une commande, un cadeau ? Écrivez-nous, on répond en français.</p><form data-form="contact"><label class="ch">Prénom<input id="ct-nom" required autocomplete="given-name"></label><label class="ch">E-mail<input id="ct-mail" type="email" required autocomplete="email"></label><label class="ch">Votre message<textarea id="ct-texte" rows="6" required></textarea></label><button class="lien gros" style="margin-top:16px">Envoyer</button><p class="ok" role="status"></p></form><p style="margin-top:32px">Ou directement : [E-MAIL] · [TÉLÉPHONE]</p></section>`;
 
 // ---------- navigation ----------
@@ -145,6 +157,7 @@ function aller() {
   else if (h === "boutique" || rayons.includes(h)) [html, titre] = [vueBoutique(), "Boutique"];
   else if (h === "panier") [html, titre] = [vuePanier(), "Panier"];
   else if (h === "avis") [html, titre] = [vueAvis(), "Avis"];
+  else if (h === "faq" || h === "questions") [html, titre] = [vueFaq(), "FAQ"];
   else if (h === "contact") [html, titre] = [vueContact(), "Contact"];
   else if (PAGES[h]) [html, titre] = [vueTexte(h), PAGES[h][0]];
   else if (!accueil) { location.hash = "accueil"; return; }
