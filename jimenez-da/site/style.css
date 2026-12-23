@@ -175,3 +175,5 @@ summary.lien{list-style:none}summary.lien::-webkit-details-marker{display:none}
 @keyframes mot{from{transform:translateY(110%) rotate(5deg)}}.entree h1{animation:none!important}
 @media(prefers-reduced-motion:reduce){.mot>span{animation:none}}
 @media(max-width:700px){.achat .lien{font-size:19px;min-height:48px;padding:9px 20px}.jeu .choix{gap:10px}.jeu .choix button{width:100%}.lien.gros{width:100%}.qte+.lien.gros{width:auto}}
+.tete img{width:230px}footer img{width:300px}@media(min-width:701px) and (max-width:900px){.tete img{width:176px}}@media(max-width:700px){.tete{gap:clamp(12px,4.2vw,20px)}.tete img{width:clamp(136px,41vw,170px)}footer img{width:220px}}
+.tete .p{white-space:nowrap}@media(max-width:350px){.tete img{width:116px}}

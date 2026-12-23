@@ -47,7 +47,7 @@ function volume(boite, img, plat) {
   toile.className = "volume"; toile.setAttribute("aria-hidden", "true"); boite.append(toile);
   let vu = true, fini = false, id = 0, t0 = 0, x = 0, y = 0, vx = 0, vy = 0, prise = null, garde = 0;
   const taille = () => { const q = Math.min(devicePixelRatio || 1, 2), w = toile.clientWidth, h = toile.clientHeight; toile.width = w * q; toile.height = h * q; g.viewport(0, 0, w * q, h * q);
-    const m = plat ? Math.max(w, h) * 1.1 : Math.min(w, h) * .96; g.uniform2f(U.e, m / w, m / h); };
+    const m = plat ? Math.min(Math.max(w, h) * 1.1, w * 1.4) : Math.min(w, h) * .96; g.uniform2f(U.e, m / w, m / h); };
   const trait = (s, o) => { g.uniform1f(U.s, s); g.uniform1f(U.o, o); g.drawElements(g.TRIANGLES, I.length, g.UNSIGNED_SHORT, 0); };
   function image(ms) {
     id = 0; if (fini) return; if (!toile.isConnected) return stop(); t0 = t0 || ms; const t = (ms - t0) / 1000, k = Math.min(1, t / 1.9), entree = plat ? 0 : (1 - k) ** 3 * -Math.PI * 2;

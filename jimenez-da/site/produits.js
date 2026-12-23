@@ -1,5 +1,5 @@
 // Tout le catalogue. Changer un prix ou un texte ici le change partout.
-const MARQUE = { nom: "Jimenez", logo: "img/logo.svg", logoClair: "img/logo-clair.svg" };
+const MARQUE = { nom: "Los Jimenez", logo: "img/logo.svg", logoClair: "img/logo-clair.svg" };
 // Livraison : changer les montants ici suffit.
 const LIVRAISON = { offertDes: 90, modes: { relais: { n: "En point relais", d: "3 à 5 jours après l’envoi", p: 5.9 }, domicile: { n: "À la maison", d: "2 à 3 jours après l’envoi", p: 9.9 } } };
 const N = { bellota: "bellota : gland", campo: "cebo de campo : engraissé en plein air", cebo: "cebo : engraissé aux céréales", paleta: "paleta : épaule", lomo: "caña de lomo : longe séchée", lomito: "lomito : échine séchée", salch: "salchichón : saucisson sec", jabu: "jabuguito : petit chorizo", morcon: "morcón : gros saucisson", pim: "pimentón : paprika espagnol" };
