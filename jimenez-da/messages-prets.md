@@ -2,6 +2,20 @@
 
 Les mots entre crochets, comme [prénom], sont à remplacer par le champ de l'application.
 
+## 0. Bienvenue (e-mail, tout de suite après l'inscription)
+
+**Objet :** Bienvenue au comptoir
+
+Bonjour,
+
+Votre inscription est bien notée. Vous serez prévenu de nos offres et des nouveaux produits, sans plus.
+
+En attendant, le jambon, la charcuterie et les huiles d'olive sont au comptoir.
+
+**Bouton :** Voir le comptoir
+
+Los Jimenez
+
 ## 1. Le client a rempli son panier sans payer (e-mail, 2 heures après)
 
 **Objet :** Votre panier vous attend
@@ -24,11 +38,11 @@ Bonjour [prénom],
 
 Merci, votre commande est bien notée. Vous recevrez un e-mail avec le suivi dès son départ.
 
-Les jambons et les huiles ne partent pas du même endroit. Il est possible que vous receviez deux colis. Vous ne payez la livraison qu'une seule fois.
+Le jambon et l'huile ne partent pas du même endroit. Il est possible que vous receviez deux colis. Vous ne payez la livraison qu'une seule fois.
 
 Los Jimenez
 
-## 3. Demande d'avis (e-mail, 10 jours après la réception)
+## 3. Demande d'avis (e-mail, 14 jours après l'envoi du colis)
 
 **Objet :** Alors, c'était comment ?
 
@@ -61,6 +75,16 @@ Los Jimenez
 **Offre :** Los Jimenez : [produit] a [prix] jusqu'a [jour]. [lien] STOP au [numéro]
 
 Sans accents, un SMS peut contenir 160 caractères. Avec certains accents, il en contient beaucoup moins et coûte plus cher. La mention STOP est obligatoire. Pas d'envoi la nuit, le dimanche ni les jours fériés.
+
+## Où coller chaque message
+
+| Message | Application | Modèle à choisir | Délai |
+|---|---|---|---|
+| 0. Bienvenue | Messaging | Bienvenue aux nouveaux abonnés | Tout de suite |
+| 1. Panier | Messaging | Paiement abandonné | 2 heures |
+| 2. Merci | Messaging | Remerciement après achat | 1 jour |
+| 3. Avis | Judge.me | Demande d'avis, après l'envoi | 14 jours |
+| 4. Relance | Messaging | Reconquête de clients | 45 jours |
 
 ## 6. Message aux deux producteurs, en espagnol
 
