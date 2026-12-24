@@ -1,13 +1,11 @@
-ANNONCE - PUBLICATION (une seule image : annonce-publication)
-N’en parlez à personne.
+ANNONCE - PUBLICATION (image sans texte : annonce-publication)
+La boutique ouvre bientôt.
 
-On ouvre bientôt une boutique en ligne : jambon ibérique, charcuterie et huile d’olive, tout droit d’Andalousie.
+Jambon ibérique, charcuterie, huile d’olive. Tout vient d’Andalousie, et ça arrivera chez vous.
 
-Bon, vous pouvez le dire à une seule personne. Celle qui prend toujours la dernière tranche. Identifiez-la, elle se reconnaîtra.
-
-On vous prévient ici le jour de l’ouverture.
+Avec qui vous partagez la première tranche ?
 
 #jamboniberique #charcuterie #huiledolive #andalousie #espagne
 
-ANNONCE - STORY
-Aucun texte à ajouter.
+ANNONCE - STORY (image sans texte : annonce-story)
+À écrire directement dans Instagram : La boutique ouvre bientôt.
