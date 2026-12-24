@@ -1,13 +1,16 @@
 {
   "sections": {
     "banniere": {
-      "type": "banniere"
+      "type": "banniere",
+      "settings": {
+        "mots": "Jambon ibérique de Huelva\nHuile d’olive vierge extra\nAffiné jusqu’à 48 mois\nCoupé au couteau\nLivré chez vous en France"
+      }
     },
     "hero": {
       "type": "hero",
       "settings": {
-        "titre": "Jambon ibérique et huile d’olive.",
-        "texte1": "On fait venir d’Andalousie, dans le sud de l’Espagne, des jambons, de la charcuterie et de l’huile d’olive. Livrés chez vous.",
+        "titre": "Jambon ibérique et huile d’olive d’Andalousie",
+        "texte1": "Jambons, charcuterie et huiles d’olive vierge extra, choisis chez des producteurs d’Andalousie et livrés chez vous.",
         "bouton1": "Voir les jambons",
         "bouton2": "Voir les huiles"
       }
@@ -149,7 +152,7 @@
           "settings": {
             "rayon": "epaules",
             "image": "shopify://shop_images/v-epaule.png",
-            "texte": "Comme le jambon, en plus petit"
+            "texte": "Entières ou en sachets"
           }
         },
         "r3": {
@@ -165,7 +168,7 @@
           "settings": {
             "rayon": "huiles",
             "image": "shopify://shop_images/huile-verte-1.jpg",
-            "texte": "Vierge extra, en bouteille"
+            "texte": "Vierge extra d’Andalousie"
           }
         }
       },
@@ -176,7 +179,7 @@
         "r4"
       ],
       "settings": {
-        "titre": "Ce qu’on vend"
+        "titre": "Nos produits"
       }
     }
   },
