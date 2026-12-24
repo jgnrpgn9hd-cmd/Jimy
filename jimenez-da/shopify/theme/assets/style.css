@@ -245,6 +245,6 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:700px){.tete .cpte{display:none}}
 
 @media(max-width:700px){body.avec-achat shopify-chat{height:auto!important;bottom:calc(72px + env(safe-area-inset-bottom))!important}}
-.fetes{margin:0;padding:12px 20px;background:var(--brique);color:#F2E6CF;text-align:center;font-size:19px;line-height:1.35}
+.fetes{margin:0;padding:12px 20px;background:var(--terre);color:#F2E6CF;text-align:center;font-size:19px;line-height:1.35}
 .fetes-ici{margin:18px 0;padding:14px 18px;border:2px solid currentColor;border-radius:8px;font-size:19px;line-height:1.35}
 @media(max-width:700px){.fetes{padding:10px 18px;font-size:17px}}
