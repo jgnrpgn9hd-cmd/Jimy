@@ -1,0 +1,72 @@
+<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href=polices.css><body style="margin:0;background:#000"><canvas id=o width=1080 height=1920></canvas><script>
+const W=1080,H=1920,CR='#F2E6CF',MA='#2A1812',BR='#8F2B1B';
+const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+const O=document.getElementById('o'),o=O.getContext('2d'),C=mk(),c=C.getContext('2d'),G=mk(),g=G.getContext('webgl',{preserveDrawingBuffer:true,premultipliedAlpha:true,antialias:false});
+const VS='attribute vec2 p;varying vec2 q;void main(){q=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}';
+const FS=`precision highp float;varying vec2 q;uniform sampler2D t,d;uniform vec2 sz,ce,tl;uniform float z,li,lk,mo,ti,am,ox;
+void main(){vec2 px=(q-.5)*vec2(1080.,1920.);
+ if(mo<.5){vec2 b=ce+px/(z*sz);vec2 u=b;for(int i=0;i<4;i++){float h=texture2D(d,u).r-.45;u=b+tl*h*vec2(1.,sz.x/sz.y);}
+  vec4 k=texture2D(t,u);float l=dot(k.rgb,vec3(.3,.6,.1));float a=(q.x*.8+q.y*1.0)-li;float s=exp(-a*a*26.);
+  k.rgb*=1.+s*lk*.55;k.rgb+=k.a*s*lk*vec3(1.,.93,.8)*pow(l,2.2)*.7;gl_FragColor=k;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)gl_FragColor=vec4(0.);return;}
+ // la lame reste droite, la tranche se balance dessous
+ vec2 s=ce*1400.+px/z;s.x-=ox;float yb=402.+(s.x-212.)*.2888;vec2 r=s;
+ for(int i=0;i<3;i++){float w=clamp((r.y-(402.+(r.x-212.)*.2888)-45.)/470.,0.,1.3);w=w*w*(1.6-.5*w);float on=smoothstep(560.,620.,r.x)*(1.-smoothstep(1180.,1290.,r.x));
+  float ph=ti*5.2-w*1.5;r=s-on*vec2(am*w*(sin(ph)+.18*sin(ph*1.9+r.y*.012)),-am*.20*w*cos(ph)*(r.x-800.)/220.);}
+ vec2 u=r/1400.;vec4 k=vec4(texture2D(t,u).rgb,1.);vec3 bg=vec3(42.,24.,18.)/255.;
+ if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)k.rgb=bg;
+ float dif=length(k.rgb-bg);float m=smoothstep(.05,.2,dif);float l=dot(k.rgb,vec3(.3,.6,.1));
+ float a=(r.x-r.y*.35)/1400.-li;float sp=exp(-a*a*90.);
+ k.rgb=mix(bg,k.rgb*(1.04+sp*lk*.5)+m*sp*lk*vec3(1.,.9,.75)*pow(l,1.5)*.6,smoothstep(.012,.05,dif));
+ float bl=1.-smoothstep(10.,26.,abs(s.y-yb-14.));float gl=exp(-pow((s.x-(li*1700.-150.))/80.,2.));k.rgb+=m*bl*gl*lk*vec3(.9,.86,.78);
+ gl_FragColor=k;}`;
+const sh=(y,s)=>{const x=g.createShader(y);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);return x};
+const P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,VS));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);g.useProgram(P);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const pl=g.getAttribLocation(P,'p');g.enableVertexAttribArray(pl);g.vertexAttribPointer(pl,2,g.FLOAT,false,0,0);
+const UL=n=>g.getUniformLocation(P,n),un={};for(const n of['sz','ce','tl','z','li','lk','mo','ti','am','ox','t','d'])un[n]=UL(n);g.uniform1i(un.t,0);g.uniform1i(un.d,1);
+const T={};const im=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>j(s);i.src=s});
+const tex=i=>{const x=g.createTexture();g.bindTexture(g.TEXTURE_2D,x);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,i);for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);return x};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),out=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x*x*(3-2*x)};
+function gl(n,u){const k=T[n];g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,k.t);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,k.d);
+ const v={ce:[.5,.5],tl:[0,0],z:1,li:-9,lk:0,mo:0,ti:0,am:0,ox:0,...u};g.uniform2f(un.sz,k.w,k.h);g.uniform2f(un.ce,...v.ce);g.uniform2f(un.tl,...v.tl);for(const n of['z','li','lk','mo','ti','am','ox'])g.uniform1f(un[n],v[n]);
+ g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
+// une photo plein cadre : on avance dedans, le relief bouge, la lumière passe
+function photo(x,n,s,u,{z0=1.08,z1=1.2,ce=[.5,.5],tx=.02,ty=.01,h=.42}={}){const k=T[n],b=Math.max(W/k.w,H/k.h);const m=u/s;gl(n,{z:b*(z0+(z1-z0)*m),ce,tl:[tx*(m*2-1),ty*(m*2-1)],li:-.1+2.1*m,lk:.8});x.drawImage(G,0,0);
+ const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(42,24,18,.86)');gr.addColorStop(h*.62,'rgba(42,24,18,.6)');gr.addColorStop(h+.1,'rgba(42,24,18,0)');gr.addColorStop(.86,'rgba(42,24,18,0)');gr.addColorStop(1,'rgba(42,24,18,.45)');x.fillStyle=gr;x.fillRect(0,0,W,H)}
+// texte : chaque ligne monte de derrière une ligne invisible
+function txt(x,s,y,px,u,{col=CR,d=.38,f='Caprasimo',w=400,al=0}={}){if(u<=0)return;const k=out(u/d);x.save();x.beginPath();x.rect(0,y-px*1.0,W,px*1.36);x.clip();x.font=`${w} ${px}px ${f}`;x.textAlign=al?'right':'center';x.fillStyle=col;x.fillText(s,al||W/2,y+(1-k)*px*1.35);x.restore()}
+const S=[ // début, dessin
+[0,(x,u)=>{const e=out(u/.55);const am=95*Math.exp(-u*.75)+14;gl('lame',{mo:1,ce:[(706-8*u)/1400,(640-6*u)/1400],z:.95+.012*u,ti:u+.12,am:u<.02?60:am,ox:(1-e)*400,li:-.05+.42*u,lk:.95});x.drawImage(G,0,0);
+  txt(x,'Cette tranche',440,120,u-.06);txt(x,'a attendu 3 ans.',578,116,u-.7)}],
+[3,(x,u)=>{photo(x,'glands',2,u,{tx:.035,ty:.02,z1:1.24});txt(x,'Des glands,',440,118,u-.06);txt(x,'sous les chênes.',574,112,u-.5)}],
+[5,(x,u)=>{x.fillStyle=CR;x.fillRect(0,0,W,H);const m=u/2,a=(-.035+.07*io(m))*1+.06*Math.exp(-u*2.2)*Math.cos(u*7);x.save();x.translate(300,700);x.rotate(a);x.translate(-300,-700);
+  gl('jambon',{z:.70+.02*m,ce:[.515,.43],tl:[.05*(m*2-1),0],li:.1+1.7*m,lk:.55});x.shadowColor='rgba(42,24,18,.34)';x.shadowBlur=60;x.shadowOffsetX=-26;x.shadowOffsetY=46;x.drawImage(G,0,0);x.restore();
+  txt(x,'Du sel.',370,120,u-.04,{col:MA,d:.28,al:1000});txt(x,'De l’air.',502,120,u-.5,{col:MA,d:.28,al:1000});txt(x,'Du temps.',634,120,u-1,{col:MA,d:.28,al:1000})}],
+[7,(x,u)=>{gl('lame',{mo:1,ce:[(872-14*u)/1400,(700+8*u)/1400],z:1.55+.1*u,ti:u*.9+.5,am:46*Math.exp(-u*.6)+16,li:.02+.36*u,lk:.6});x.drawImage(G,0,0);
+  txt(x,'Et ça fond',400,126,u-.06);txt(x,'en bouche.',544,126,u-.5)}],
+[9,(x,u)=>{photo(x,'chorizo',.6,u,{ce:[.44,.53],z0:1.05,z1:1.13,h:.3});txt(x,'Chorizo.',470,150,u+.02,{d:.22})}],
+[9.5,(x,u)=>{photo(x,'saucisson',.6,u,{ce:[.33,.5],z0:1.04,z1:1.12,h:.36});txt(x,'Saucisson.',470,150,u+.02,{d:.22})}],
+[10,(x,u)=>{photo(x,'etal',.6,u,{z0:1.06,z1:1.16});txt(x,'Charcuterie.',470,136,u+.02,{d:.22})}],
+[10.5,(x,u)=>{photo(x,'olives',1.1,u,{tx:.03,ty:.02,z0:1.05,z1:1.2});txt(x,'Huile d’olive.',470,132,u+.02,{d:.22})}],
+[11.5,(x,u)=>{const e=out(u/.6);gl('lame',{mo:1,ce:[706/1400,.665],z:.8+.006*u,ti:u+.12,am:70*Math.exp(-u*.7)+12,ox:(1-e)*520+0,li:-.05+.36*u,lk:.9});x.drawImage(G,0,0);
+  txt(x,'La vôtre',360,128,u-.1);txt(x,'est prête.',502,128,u-.3);
+  const b=out((u-.85)/.5);if(u>.85){const pu=1+.022*Math.sin(cl((u-1.5)/2,0,1)*Math.PI*4)*(u>1.5?1:0);x.save();x.globalAlpha=b;x.translate(W/2,1240+(1-b)*60);x.scale(pu,pu);x.fillStyle=CR;x.beginPath();x.roundRect(-345,-66,690,132,14);x.fill();x.fillStyle=MA;x.font='400 70px Caprasimo';x.textAlign='center';x.fillText('losjimenez.com',0,23);x.restore()}
+  const l=out((u-.6)/.5);if(u>.6){x.save();x.globalAlpha=l;x.drawImage(T.logo.i,W/2-190,1065+(1-l)*30,380,380*T.logo.i.height/T.logo.i.width);x.restore()}
+  txt(x,'Jambon, charcuterie et huile d’olive d’Espagne',1372,42,u-1.1,{f:'Alegreya',w:700})}]
+];
+const AN=[0,-16.1,16.1,-16.1,16.1,-16.1,16.1,-16.1,16.1];
+const L=mk(),lx=L.getContext('2d');
+function scene(i,u,x){x.save();x.globalAlpha=1;S[i][1](x,u);x.restore()}
+function draw(t){let i=S.length-1;while(S[i][0]>t+1e-6)i--;const u=t-S[i][0];const D=i&&S[i][0]>=9&&S[i][0]<11.4?.2:.34;
+ if(!i||u>=D){scene(i,u,c);return}
+ // le coup de couteau : l'image d'avant se fend et s'écarte
+ const m=u/D,e=m*m*(1.6-.6*m);scene(i,u,c);lx.clearRect(0,0,W,H);scene(i-1,S[i][0]-S[i-1][0]+u,lx);const a=AN[i]*Math.PI/180,di=i%2?1:-1;
+ for(const s of[-1,1]){c.save();const nx=-Math.sin(a),ny=Math.cos(a),k=e*1500,f=e*160*di*s;c.translate(nx*s*k+Math.cos(a)*f,ny*s*k+Math.sin(a)*f);c.beginPath();c.save();c.translate(W/2,H*.52);c.rotate(a);c.rect(-1600,s<0?-2200:0,3200,2200);c.restore();c.clip();c.drawImage(L,0,0);
+  c.translate(W/2,H*.52);c.rotate(a);c.fillStyle='rgba(42,24,18,.55)';c.fillRect(-1600,s<0?-5:0,3200,5);c.restore()}
+ const q=cl(m/.45);if(q<1){c.save();c.translate(W/2,H*.52);c.rotate(a);const X=di*(-1100+2200*out(q*.9)),gr=c.createLinearGradient(X-di*900,0,X,0);gr.addColorStop(0,'rgba(255,248,230,0)');gr.addColorStop(1,'rgba(255,250,238,.98)');c.fillStyle=gr;c.beginPath();c.moveTo(X-di*900,0);c.lineTo(X,-7);c.lineTo(X+di*40,0);c.lineTo(X,7);c.fill();c.restore()}}
+let grain=[];
+window.init=async()=>{await Promise.all(['400 100px Caprasimo','700 40px Alegreya'].map(f=>document.fonts.load(f,'éàô’')));
+ for(const n of['lame','glands','jambon','macro','chorizo','saucisson','etal','olives']){const i=await im('t/'+n+(n=='jambon'?'.png':'.jpg')),d=await im('t/'+n+'-d.png');T[n]={t:tex(i),d:tex(d),w:i.width,h:i.height}}T.logo={i:await im('t/logo.png')};
+ let r=7;const rn=()=>(r=(r*16807)%2147483647)/2147483647;for(let k=0;k<4;k++){const x=document.createElement('canvas');x.width=x.height=540;const y=x.getContext('2d'),d=y.createImageData(540,540);for(let p=0;p<d.data.length;p+=4){const v=rn();d.data[p]=d.data[p+1]=d.data[p+2]=v>.5?255:0;d.data[p+3]=Math.abs(v-.5)*22}y.putImageData(d,0,0);grain.push(x)}return document.fonts.check('400 100px Caprasimo')};
+window.frame=(f,fps,q)=>{const t=f/fps;const near=S.some(s=>t-s[0]>=-1e-6&&t-s[0]<.36)||t<.5;const N=near?14:1;o.globalAlpha=1;for(let k=0;k<N;k++){draw(Math.min(t+(k/N)*.55/fps,14.999));o.globalAlpha=1/(k+1);o.drawImage(C,0,0)}
+ o.globalAlpha=1;const gg=grain[f%4];for(let a=0;a<2;a++)for(let b=0;b<4;b++)o.drawImage(gg,a*540,b*540);return O.toDataURL('image/jpeg',q||.96)};
+</script>
