@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>Votre colis arrive aujourd’hui</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width">
+<style>
+body{margin:0;padding:0;background:#F2E6CF;-webkit-text-size-adjust:100%}
+table{border-spacing:0;border-collapse:collapse}
+.body,.row{width:100%}
+.body{background:#F2E6CF}
+td,p,h2,h3,h4,span,strong,b,dt,dd,small,address{font-family:Georgia,serif;color:#2A1812}
+td{font-size:17px;line-height:1.5;padding:0;vertical-align:top}
+a,a:hover,a:visited{color:#2A1812;text-decoration:none}
+.container{width:100%;max-width:600px;margin:0 auto;text-align:left}
+.pleine{display:block;width:100%;max-width:600px;height:auto;border:0;font-family:Georgia,serif;font-size:32px;color:#2A1812}
+.numero{padding:0 20px 24px;text-align:center;font-size:16px}
+.content__cell{padding:32px 24px 34px}
+.content__cell h2{margin:0 0 14px;font-size:28px;line-height:1.2;text-align:center}
+.content__cell p{margin:0 0 12px;text-align:center}
+.etapes{margin-top:26px}
+.etape{width:25%;text-align:center;font-size:15px}
+.section__cell{padding:0 24px 30px}
+.section h3{margin:0 0 20px;padding-top:28px;border-top:3px dotted #2A1812;font-size:22px;line-height:1.2}
+h4{margin:0 0 6px;font-size:17px;color:#8F2B1B}
+p{margin:0;line-height:1.5}
+.order-list__item table{width:100%}
+.order-list__item__cell,.order-list__parent_item__cell{padding:0 0 18px;width:100%}
+.order-list__image-cell,.order-list__parent-image-cell{width:76px;padding-right:16px}
+.order-list__product-image,.order-list__no-product-image{display:block;border-radius:6px}
+.order-list__product-description-cell{width:100%;padding-right:10px}
+.order-list__item-title{font-weight:bold;line-height:1.35}
+.order-list__item-variant,.order-list__unit-price{font-size:15px}
+.order-list__item-refunded,.order-list__item-discount-allocation span,.subtotal-line__discount span,.total-discount,.total-discount span{font-size:15px;color:#8F2B1B}
+.order-list__price-cell,.order-list__parent_price-cell,.order-list__parent-price-cell{white-space:nowrap;text-align:right}
+.order-list__item-price{font-weight:bold;text-align:right}
+.order-list__item-original-price{display:block;font-size:15px;text-align:right}
+.order-list__item-property dt,.order-list__item-property dd{display:inline;margin:0;font-size:15px}
+.order-list__delivery-method-type-separator{height:0;margin:6px 0 20px;border:0;border-top:3px dotted #2A1812}
+.order-list__estimated-delivery{margin:0 0 14px}
+.discount-tag-icon{display:none}
+.nested-line-item-spacer-cell,.nested-line-item-spacer-cell--right,.curved-line-cell-container,.vertical-line,.parent-vertical-line__cell{display:none}
+.subtotal-lines{margin-top:4px;border-top:3px dotted #2A1812}
+.subtotal-spacer{width:0}
+.subtotal-table{width:100%;margin-top:14px}
+.subtotal-line__title{padding:4px 0}
+.subtotal-line__value{padding:4px 0;text-align:right;white-space:nowrap}
+.subtotal-table--total .subtotal-line span,.subtotal-table--total .subtotal-line strong{font-size:22px;font-weight:bold}
+.subtotal-table--total .total-discount,.subtotal-table--total .total-discount span{font-size:15px}
+.customer-info__item{width:50%;padding:0 12px 20px 0}
+.customer-info__item-credit{height:24px;vertical-align:middle}
+.footer__cell{padding:0 24px 32px}
+.pied{padding-top:28px;border-top:3px dotted #2A1812;text-align:center}
+.marque{margin-top:6px;font-size:22px;font-weight:bold;text-align:center}
+.spacer{display:none}
+@media (max-width:480px){.content__cell h2{font-size:25px}.content__cell,.section__cell,.footer__cell{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+<table role="presentation" class="body" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
+<table role="presentation" class="container" width="600" align="center" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://cdn.shopify.com/s/files/1/1114/9675/7593/files/mail-carreaux.jpg" alt="" width="600" class="pleine"></td></tr>
+<tr><td align="center" style="padding:30px 20px 10px;text-align:center"><img src="https://cdn.shopify.com/s/files/1/1114/9675/7593/files/mail-logo.png" alt="Los Jimenez" width="220" style="width:220px;height:auto;display:inline-block;border:0;font-size:26px"></td></tr>
+<tr><td align="center" class="numero">Commande {{ name }}</td></tr>
+<tr><td><img src="https://cdn.shopify.com/s/files/1/1114/9675/7593/files/mail-aujourdhui.jpg" alt="C’est pour aujourd’hui." width="600" class="pleine"></td></tr>
+<tr><td class="content__cell">
+<h2>Votre colis arrive aujourd’hui</h2>
+<p>Le livreur est en route. Prévoyez quelqu’un à la maison, et un peu de pain.</p>
+<table role="presentation" class="row etapes" width="100%" cellpadding="0" cellspacing="0"><tr><td width="25%" align="center" class="etape"><div style="width:16px;height:16px;margin:0 auto 8px;border-radius:14px;background:#8F2B1B;border:3px solid #8F2B1B"></div><b style="color:#8F2B1B">Validée</b></td><td width="25%" align="center" class="etape"><div style="width:16px;height:16px;margin:0 auto 8px;border-radius:14px;background:#8F2B1B;border:3px solid #8F2B1B"></div><b style="color:#8F2B1B">Partie</b></td><td width="25%" align="center" class="etape"><div style="width:16px;height:16px;margin:0 auto 8px;border-radius:14px;background:#8F2B1B;border:3px solid #8F2B1B"></div><b style="color:#8F2B1B">En route</b></td><td width="25%" align="center" class="etape"><div style="width:16px;height:16px;margin:0 auto 8px;border-radius:14px;background:#F2E6CF;border:3px solid #2A1812"></div>Livrée</td></tr></table>
+{% assign lien = fulfillment.tracking_urls | first %}
+{% if lien != blank %}<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:26px auto 8px"><tr><td align="center" bgcolor="#2A1812" style="background:#2A1812;border-radius:6px"><a href="{{ lien }}" style="display:inline-block;padding:16px 28px;font-family:Georgia,serif;font-size:18px;font-weight:bold;color:#F2E6CF;text-decoration:none">Suivre mon colis</a></td></tr></table>
+{% elsif order_status_url %}<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:26px auto 8px"><tr><td align="center" bgcolor="#2A1812" style="background:#2A1812;border-radius:6px"><a href="{{ order_status_url }}" style="display:inline-block;padding:16px 28px;font-family:Georgia,serif;font-size:18px;font-weight:bold;color:#F2E6CF;text-decoration:none">Voir ma commande</a></td></tr></table>
+{% endif %}
+</td></tr>
+<tr><td class="section section__cell">
+{% if fulfillment.tracking_numbers.size > 0 %}
+<h3>Votre suivi</h3>
+{% if fulfillment.tracking_company != blank %}<p>Transporteur : <b>{{ fulfillment.tracking_company }}</b></p>{% endif %}
+{% for numero in fulfillment.tracking_numbers %}{% assign url = fulfillment.tracking_urls[forloop.index0] %}
+<p>Numéro de suivi : <b>{% if url != blank %}<a href="{{ url }}">{{ numero }}</a>{% else %}{{ numero }}{% endif %}</b></p>
+{% endfor %}<div style="height:28px;line-height:28px">&nbsp;</div>
+{% endif %}
+{% if fulfillment.fulfillment_line_items.size > 0 %}
+<h3>Dans ce colis</h3>
+<table role="presentation" class="row" width="100%">
+{% for ligne in fulfillment.fulfillment_line_items %}{% assign article = ligne.line_item %}
+<tr class="order-list__item"><td class="order-list__item__cell"><table role="presentation" width="100%"><tr>
+<td class="order-list__image-cell">{% if article.image %}<img src="{{ article | img_url: 'compact_cropped' }}" width="60" height="60" class="order-list__product-image" alt="">{% endif %}</td>
+<td class="order-list__product-description-cell"><span class="order-list__item-title">{{ article.product.title | default: article.title }}&nbsp;&times;&nbsp;{{ ligne.quantity }}</span>
+{% if article.variant.title != blank and article.variant.title != 'Default Title' %}<br><span class="order-list__item-variant">{{ article.variant.title }}</span>{% endif %}</td>
+</tr></table></td></tr>
+{% endfor %}
+</table>
+{% endif %}
+</td></tr>
+<tr><td class="footer__cell"><p class="pied">Une question ? Répondez à cet e-mail.<!-- shopify-managed-taxes-footer --></p><p class="marque">Los Jimenez</p></td></tr>
+<tr><td><img src="https://cdn.shopify.com/s/files/1/1114/9675/7593/files/mail-carreaux.jpg" alt="" width="600" class="pleine"></td></tr>
+</table>
+</td></tr></table>
+</body>
+</html>
