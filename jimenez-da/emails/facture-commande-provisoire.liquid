@@ -1,0 +1,765 @@
+{% assign confirm_order = false %}{% if payment_terms %}{% unless amount_due_now > 0 %}{% assign confirm_order = true %}{% endunless %}{% endif %}{% capture email_title %}{% if confirm_order %}Votre commande est prête à confirmer{% else %}Votre commande est prête à payer{% endif %}{% endcapture %}
+{% capture email_body %}
+{% if item_count > 1 %}
+Ces articles vous seront réservés jusqu’au {{ reserve_inventory_until | date: format: 'date_at_time' }}.
+{% else %}
+Cet article vous sera réservé jusqu’au {{ reserve_inventory_until | date: format: 'date_at_time' }}.
+{% endif %}
+{% endcapture %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>{{ email_title }}</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width">
+<style>
+body{margin:0;padding:0;background:#F2E6CF;-webkit-text-size-adjust:100%}
+table{border-spacing:0;border-collapse:collapse}
+.body,.row{width:100%}
+.body{background:#F2E6CF}
+td,p,h2,h3,h4,span,strong,b,dt,dd,small,address{font-family:Georgia,serif;color:#2A1812}
+td{font-size:17px;line-height:1.5;padding:0;vertical-align:top}
+a,a:hover,a:visited{color:#2A1812;text-decoration:none}
+.container{width:100%;max-width:600px;margin:0 auto;text-align:left}
+.pleine{display:block;width:100%;max-width:600px;height:auto;border:0;font-family:Georgia,serif;font-size:32px;color:#2A1812}
+.numero{padding:0 20px 24px;text-align:center;font-size:16px}
+.content__cell{padding:32px 24px 34px}
+.content__cell h2{margin:0 0 14px;font-size:28px;line-height:1.2;text-align:center}
+.content__cell p{margin:0 0 12px;text-align:center}
+.etapes{margin-top:26px}
+.etape{width:25%;text-align:center;font-size:15px}
+.section__cell{padding:0 24px 30px}
+.section h3{margin:0 0 20px;padding-top:28px;border-top:3px dotted #2A1812;font-size:22px;line-height:1.2}
+h4{margin:0 0 6px;font-size:17px;color:#8F2B1B}
+p{margin:0;line-height:1.5}
+.order-list__item table{width:100%}
+.order-list__item__cell,.order-list__parent_item__cell{padding:0 0 18px;width:100%}
+.order-list__image-cell,.order-list__parent-image-cell{width:76px;padding-right:16px}
+.order-list__product-image,.order-list__no-product-image{display:block;border-radius:6px}
+.order-list__product-description-cell{width:100%;padding-right:10px}
+.order-list__item-title{font-weight:bold;line-height:1.35}
+.order-list__item-variant,.order-list__unit-price{font-size:15px}
+.order-list__item-refunded,.order-list__item-discount-allocation span,.subtotal-line__discount span,.total-discount,.total-discount span{font-size:15px;color:#8F2B1B}
+.order-list__price-cell,.order-list__parent_price-cell,.order-list__parent-price-cell{white-space:nowrap;text-align:right}
+.order-list__item-price{font-weight:bold;text-align:right}
+.order-list__item-original-price{display:block;font-size:15px;text-align:right}
+.order-list__item-property dt,.order-list__item-property dd{display:inline;margin:0;font-size:15px}
+.order-list__delivery-method-type-separator{height:0;margin:6px 0 20px;border:0;border-top:3px dotted #2A1812}
+.order-list__estimated-delivery{margin:0 0 14px}
+.discount-tag-icon{display:none}
+.nested-line-item-spacer-cell,.nested-line-item-spacer-cell--right,.curved-line-cell-container,.vertical-line,.parent-vertical-line__cell{display:none}
+.subtotal-lines{margin-top:4px;border-top:3px dotted #2A1812}
+.subtotal-spacer{width:0}
+.subtotal-table{width:100%;margin-top:14px}
+.subtotal-line__title{padding:4px 0}
+.subtotal-line__value{padding:4px 0;text-align:right;white-space:nowrap}
+.subtotal-table--total .subtotal-line span,.subtotal-table--total .subtotal-line strong{font-size:22px;font-weight:bold}
+.subtotal-table--total .total-discount,.subtotal-table--total .total-discount span{font-size:15px}
+.customer-info__item{width:50%;padding:0 12px 20px 0}
+.customer-info__item-credit{height:24px;vertical-align:middle}
+.footer__cell{padding:0 24px 32px}
+.pied{padding-top:28px;border-top:3px dotted #2A1812;text-align:center}
+.marque{margin-top:6px;font-size:22px;font-weight:bold;text-align:center}
+.spacer{display:none}
+@media (max-width:480px){.content__cell h2{font-size:25px}.content__cell,.section__cell,.footer__cell{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+<table role="presentation" class="body buyer-email-total-wrapping">
+<tr>
+<td>
+<table role="presentation" class="row" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
+<table role="presentation" class="container" width="600" align="center" cellpadding="0" cellspacing="0">
+<tr><td><img src="https://cdn.shopify.com/s/files/1/1114/9675/7593/files/mail-carreaux.jpg" alt="" width="600" class="pleine"></td></tr>
+<tr><td align="center" style="padding:30px 20px 10px;text-align:center"><img src="https://cdn.shopify.com/s/files/1/1114/9675/7593/files/mail-logo.png" alt="Los Jimenez" width="220" style="width:220px;height:auto;display:inline-block;border:0;font-size:26px"></td></tr>
+<tr><td align="center" class="numero">Commande {{ name }}{% if po_number %}<br>Bon de commande nº {{ po_number }}{% endif %}</td></tr>
+</table></td></tr></table>
+<table role="presentation" class="row content">
+<tr>
+<td class="content__cell">
+<center>
+<table role="presentation" class="container">
+<tr>
+<td>
+<h2>{{ email_title }}</h2>
+{% if custom_message != blank %}
+<p>{{ custom_message }}</p>
+{% elsif reserve_inventory_until %}
+<p>{{ email_body }}</p>
+{% else %}
+<p>Vérifiez vos articles, puis touchez le bouton pour finir.</p>
+{% endif %}
+{% if confirm_order %}<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:26px auto 8px"><tr><td align="center" bgcolor="#2A1812" style="background:#2A1812;border-radius:6px"><a href="{{ invoice_url }}" style="display:inline-block;padding:16px 28px;font-family:Georgia,serif;font-size:18px;font-weight:bold;color:#F2E6CF;text-decoration:none">Confirmer ma commande</a></td></tr></table>{% else %}<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:26px auto 8px"><tr><td align="center" bgcolor="#2A1812" style="background:#2A1812;border-radius:6px"><a href="{{ invoice_url }}" style="display:inline-block;padding:16px 28px;font-family:Georgia,serif;font-size:18px;font-weight:bold;color:#F2E6CF;text-decoration:none">Payer ma commande</a></td></tr></table>{% endif %}
+</td>
+</tr>
+</table>
+</center>
+</td>
+</tr>
+</table>
+<table role="presentation" class="row section">
+<tr>
+<td class="section__cell">
+<center>
+<table role="presentation" class="container">
+<tr>
+<td>
+<h3>Votre commande</h3>
+</td>
+</tr>
+</table>
+<table role="presentation" class="container">
+<tr>
+<td>
+<table role="presentation" class="row">
+{% for line in subtotal_line_items %}
+{% comment %} Skip child add-ons since they will be rendered under the parent line item {% endcomment %}
+{% unless line.nested_line_child? %}
+{% assign is_parent = false %}
+{% assign is_nested_line_parent = line.nested_line_parent? %}
+{% if line.bundle_parent? or line.nested_line_parent? %}
+{% assign is_parent = true %}
+{% endif %}
+{% if is_nested_line_parent %}
+{% assign css_order_list_cell_nested_line_parent_class = 'order-list__parent-cell' %}
+{% assign css_order_list_parent_image_cell_nested_line_parent_class = 'order-list__nested-parent-image-cell' %}
+{% endif %}
+<tr class="order-list__item">
+<td class="order-list__item__cell {{ css_order_list_cell_nested_line_parent_class }}">
+<table role="presentation" height="100%">
+<td style="padding-bottom: 0px;">
+<table role="presentation" height="100%">
+<tr valign="top">
+{% if true and is_parent %}
+<td class="order-list__parent-image-cell {{ css_order_list_parent_image_cell_nested_line_parent_class }}">
+{% if line.image %}
+<img src="{{ line | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image" alt=""/>
+{% else %}
+<div class="order-list__no-image-cell">
+<img src="{{ 'notifications/no-image.png' | shopify_asset_url }}" align="left" class="order-list__no-product-image" alt=""/>
+</div>
+{% endif %}
+</td>
+{% else %}
+<td class="order-list__image-cell">
+{% if line.image %}
+<img src="{{ line | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image" alt=""/>
+{% else %}
+<div class="order-list__no-image-cell">
+<img src="{{ 'notifications/no-image.png' | shopify_asset_url }}" align="left" width="60" height="60" class="order-list__no-product-image" alt=""/>
+</div>
+{% endif %}
+</td>
+{% endif %}
+</tr>
+{% if is_nested_line_parent %}
+<tr height="100%">
+<td style="padding: 0px;" height="100%">
+<table role="presentation" height="100%">
+<tr>
+<td height="100%" class="nested-line-item-spacer-cell">
+<div class="nested-line-item-spacer"></div>
+</td>
+<td height="100%" class="parent-vertical-line__cell">
+<div class="parent-vertical-line__content"></div>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+{% endif %}
+</table>
+</td>
+<td class="order-list__product-description-cell">
+{% if line.presentment_title %}
+{% assign line_title = line.presentment_title %}
+{% elsif line.title %}
+{% assign line_title = line.title %}
+{% else %}
+{% assign line_title = line.product.title %}
+{% endif %}
+{% if line.quantity < line.quantity %}
+{% capture line_display %}
+{{ line.quantity }} sur {{ line.quantity }}
+{% endcapture %}
+{% else %}
+{% assign line_display = line.quantity %}
+{% endif %}
+<span class="order-list__item-title">{{ line_title }}&nbsp;&times;&nbsp;{{ line_display }}</span><br/>
+{% if line.variant.title != 'Default Title' and is_parent == false %}
+<span class="order-list__item-variant">{{ line.variant.title }}</span><br/>
+{% elsif line.variant.title != 'Default Title' and line.nested_line_parent? %}
+<span class="order-list__item-variant">{{ line.variant.title }}</span><br/>
+{% elsif line.variant.title != 'Default Title' and line.bundle_parent? and true == false %}
+<span class="order-list__item-variant">{{ line.variant.title }}</span><br/>
+{% endif %}
+{% if true %}{% if line.bundle_parent? and line.selling_plan_allocation %}
+<span class="order-list__item-variant">{{ line.selling_plan_allocation.selling_plan.name }}</span><br/>
+{% endif %}
+{% for child_line in line.bundle_components %}
+{% if true %}
+{% assign css_class = 'order-list__bundle-item' %}
+{% assign css_image_class = 'order-list__image-cell' %}
+{% assign css_description_class = 'order-list__product-description-cell' %}
+{% else %}
+{% assign css_class = 'order-list__deliverable-item_abandoned' %}
+{% assign css_image_class = 'order-list__image-cell--nested-line-item' %}
+{% assign css_description_class = 'order-list__product-description-cell--nested-line-item' %}
+{% if false %}
+{% assign css_curved_line_cell_container_class = 'curved-line-cell-container__top-spacer-cell--show-border' %}
+{% assign css_hide_vertical_line_class = 'vertical-line__content--hide' %}
+{% assign css_curved_line_cell_container_cell__no_padding_class = 'curved-line-cell-container__cell--no-padding' %}
+{% endif %}
+{% endif %}
+<table role="presentation" height="100%">
+<tr class="order-list__item">
+<td class="{{ css_class }}" height="100%">
+<table role="presentation" height="100%">
+<td class="{{ css_image_class }}">
+{% if child_line.image %}
+<img src="{{ child_line | img_url: 'compact_cropped' }}" align="left" width="40" height="40" class="order-list__product-image small" alt=""/>
+{% else %}
+<div class="order-list__no-image-cell small">
+<img src="{{ 'notifications/no-image.png' | shopify_asset_url }}" align="left" width="20" height="20" class="order-list__no-product-image small" alt=""/>
+</div>
+{% endif %}
+</td>
+<td class="{{ css_description_class }}">
+{% if child_line.product.title %}
+{% assign item_title = child_line.product.title %}
+{% else %}
+{% assign item_title = child_line.title %}
+{% endif %}
+{% assign item_display = child_line.quantity %}
+<span class="order-list__item-title">{{ item_display }}&nbsp;&times;&nbsp;{{ item_title }}</span><br>
+{% if child_line.variant.title != 'Default Title'%}
+<span class="order-list__item-variant">{{ child_line.variant.title }}</span><br/>
+{% endif %}
+{% if child_line.selling_plan_allocation and line.selling_plan_allocation == nil %}
+<span class="order-list__item-variant">{{ child_line.selling_plan_allocation.selling_plan.name }}</span>
+{% endif %}
+</td>
+</table>
+</td>
+</tr>
+</table>
+{% endfor %}
+{% else %}
+{% for group in line.groups %}
+{% if group.deliverable? %}
+<span class="order-list__item-variant">Pour : {{ group.display_title }}</span><br/>
+{% else %}
+<span class="order-list__item-variant">Partie de : {{ group.display_title }}</span><br/>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% if line.gift_card and line.properties["__shopify_send_gift_card_to_recipient"] %}
+{% for property in line.properties %}
+{% assign property_first_char = property.first | slice: 0 %}
+{% if property.last != blank and property_first_char != '_' %}
+<div class="order-list__item-property">
+<dt>{{ property.first }}:</dt>
+<dd>
+{% if property.last contains '/uploads/' %}
+<a href="{{ property.last }}" class="link" target="_blank">
+{{ property.last | split: '/' | last }}
+</a>
+{% else %}
+{{ property.last }}
+{% endif %}
+</dd>
+</div>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% if line.selling_plan_allocation %}{% unless true and line.bundle_parent? %}
+<span class="order-list__item-variant">{{ line.selling_plan_allocation.selling_plan.name }}</span><br/>
+{% endunless %}{% endif %}
+{% if line.refunded_quantity > 0 %}
+<span class="order-list__item-refunded">Remboursé</span>
+{% endif %}
+{% if line.discount_allocations %}
+{% for discount_allocation in line.discount_allocations %}
+{% if discount_allocation.discount_application.target_selection != 'all' %}
+<p>
+<span class="order-list__item-discount-allocation">
+<img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" alt="" />
+<span>
+{{ discount_allocation.discount_application.title | upcase }}
+(-{{ discount_allocation.amount | money }})
+</span>
+</span>
+</p>
+{% endif %}
+{% endfor %}
+{% endif %}
+</td>
+{% if true and is_parent %}
+<td class="order-list__parent-price-cell">
+{% else %}
+<td class="order-list__price-cell">
+{% endif %}
+{% if line.original_line_price != line.final_line_price %}
+<del class="order-list__item-original-price">{{ line.original_line_price | money }}</del>
+{% endif %}
+<p class="order-list__item-price">
+{% if line.final_line_price > 0 %}
+{{ line.final_line_price | money }}
+{% if line.unit_price_measurement %}
+<div class="order-list__unit-price">{{- line.unit_price | unit_price_with_measurement: line.unit_price_measurement -}}</div>
+{% endif %}
+{% else %}
+Gratuit
+{% endif %}
+</p>
+</td>
+{% if line.nested_line_parent? %}
+{% for child_line in line.nested_lines %}
+{% if false %}
+{% assign css_class = 'order-list__bundle-item' %}
+{% assign css_image_class = 'order-list__image-cell' %}
+{% assign css_description_class = 'order-list__product-description-cell' %}
+{% else %}
+{% assign css_class = 'order-list__deliverable-item_abandoned' %}
+{% assign css_image_class = 'order-list__image-cell--nested-line-item' %}
+{% assign css_description_class = 'order-list__product-description-cell--nested-line-item' %}
+{% if forloop.last %}
+{% assign css_curved_line_cell_container_class = 'curved-line-cell-container__top-spacer-cell--show-border' %}
+{% assign css_hide_vertical_line_class = 'vertical-line__content--hide' %}
+{% assign css_curved_line_cell_container_cell__no_padding_class = 'curved-line-cell-container__cell--no-padding' %}
+{% endif %}
+{% endif %}
+<table role="presentation" height="100%">
+<tr class="order-list__item">
+<td class="{{ css_class }}" height="100%">
+<table role="presentation" height="100%">
+<td class="nested-line-item-spacer-cell"style="padding: 1px;">
+<div class="nested-line-item-spacer"></div>
+</td>
+<td class="curved-line-cell-container" valign="top">
+<div style="width: 0px;">
+<table role="presentation">
+<tr>
+<td class="{{ css_curved_line_cell_container_cell__no_padding_class }}" style="mso-padding-right-alt: 10px;">
+<div class="curved-line-cell-container__top-spacer {{ css_curved_line_cell_container_class }}"></div>
+</td>
+</tr>
+<tr>
+<td class="curved-line-cell-container__curvedLine-cell">
+<div class="curved-line-cell-container__curvedLine-cell__curvedLine"></div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td class="vertical-line" height="100%">
+<div class="vertical-line__content {{ css_hide_vertical_line_class }}"></div>
+</td>
+<td class="nested-line-item-spacer-cell--right">
+<div class="nested-line-item-spacer"></div>
+</td>
+<td class="{{ css_image_class }}">
+{% if child_line.image %}
+<img src="{{ child_line | img_url: 'compact_cropped' }}" align="left" width="40" height="40" class="order-list__product-image small" alt=""/>
+{% else %}
+<div class="order-list__no-image-cell small">
+<img src="{{ 'notifications/no-image.png' | shopify_asset_url }}" align="left" width="20" height="20" class="order-list__no-product-image small" alt=""/>
+</div>
+{% endif %}
+</td>
+<td class="{{ css_description_class }}">
+{% if child_line.product.title %}
+{% assign item_title = child_line.product.title %}
+{% else %}
+{% assign item_title = child_line.title %}
+{% endif %}
+{% assign item_display = child_line.quantity %}
+<span class="order-list__item-title">{{ item_title }}&nbsp;&times;&nbsp;{{ item_display }}</span><br>
+{% if child_line.variant.title != 'Default Title'%}
+<span class="order-list__item-variant">{{ child_line.variant.title }}</span><br/>
+{% endif %}
+{% if child_line.selling_plan_allocation %}
+<span class="order-list__item-variant">{{ child_line.selling_plan_allocation.selling_plan.name }}</span>
+{% endif %}
+</td>
+</table>
+</td>
+</tr>
+</table>
+{% endfor %}
+{% endif %}
+</table>
+</td>
+</tr>
+{% endunless %}
+{% endfor %}
+</table>
+<table role="presentation" class="row subtotal-lines">
+<tr>
+<td class="subtotal-spacer"></td>
+<td>
+<table role="presentation" class="row subtotal-table">
+{% assign order_discount_count = 0 %}
+{% assign total_order_discount_amount = 0 %}
+{% assign subtotal_order_amount = 0 %}
+{% assign has_shipping_discount = false %}
+{% for discount_application in discount_applications %}
+{% if discount_application.target_selection == 'all' and discount_application.target_type == 'line_item' %}
+{% assign order_discount_count = order_discount_count | plus: 1 %}
+{% assign total_order_discount_amount = total_order_discount_amount | plus: discount_application.total_allocated_amount  %}
+{% assign subtotal_order_amount = subtotal_order_amount | plus: discount_application.total_allocated_amount  %}
+{% endif %}
+{% if discount_application.target_type == 'shipping_line' %}
+{% assign has_shipping_discount = true %}
+{% assign shipping_discount = discount_application.title %}
+{% assign shipping_amount = discount_application.total_allocated_amount %}
+{% assign discounted_shipping_price = shipping_price | minus: shipping_amount %}
+{% endif %}
+{% endfor %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Sous-total</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ subtotal_price | plus: subtotal_order_amount | money }}</strong>
+</td>
+</tr>
+{% if order_discount_count > 0 %}
+{% if order_discount_count == 1 %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Réduction sur la commande</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>-{{ total_order_discount_amount | money }}</strong>
+</td>
+</tr>
+{% else %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Réductions sur la commande</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>-{{ total_order_discount_amount | money }}</strong>
+</td>
+</tr>
+{% endif %}
+{% for discount_application in discount_applications %}
+{% if discount_application.target_selection == 'all' and discount_application.target_type != 'shipping_line' %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title" colspan="2">
+<p>
+<span class="subtotal-line__discount">
+<img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" alt="" />
+<span class="subtotal-line__discount-title subtotal-line__discount-title--wrapping">
+{{ discount_application.title }} <span class="subtotal-line__discount-value--nowrap">(-{{ discount_application.total_allocated_amount | money }})</span>
+</span>
+</span>
+</p>
+</td>
+</tr>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% if delivery_method == 'pick-up' %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Ramassage</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ shipping_price | money }}</strong>
+</td>
+</tr>
+{% else %}
+{% if has_shipping_discount %}
+{% if discounted_shipping_price > 0 %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Livraison</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ discounted_shipping_price | money }}</strong>
+</td>
+</tr>
+<tr class="subtotal-line">
+<td class="subtotal-line__title" colspan="2">
+<p>
+<span class="subtotal-line__discount">
+<img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" alt="" />
+<span class="subtotal-line__discount-title subtotal-line__discount-title--wrapping">
+{{ shipping_discount }} <span class="subtotal-line__discount-value--nowrap">(-{{ shipping_amount | money }})</span>
+</span>
+</span>
+</p>
+</td>
+</tr>
+{% else %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Livraison</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>Gratuit</strong>
+</td>
+</tr>
+<tr class="subtotal-line">
+<td class="subtotal-line__title" colspan="2">
+<p>
+<span class="subtotal-line__discount">
+<img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" alt="" />
+<span class="subtotal-line__discount-title subtotal-line__discount-title--wrapping">
+{{ shipping_discount }} <span class="subtotal-line__discount-value--nowrap">(-{{ shipping_amount | money }})</span>
+</span>
+</span>
+</p>
+</td>
+</tr>
+{% endif %}
+{% else %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Livraison</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ shipping_price | money }}</strong>
+</td>
+</tr>
+{% endif %}
+{% endif %}
+{% for fee in fees %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>{{ fee.title }}</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ fee.subtotal | money }}</strong>
+</td>
+</tr>
+{% endfor %}
+{% if total_duties %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Droits</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ total_duties | money }}</strong>
+</td>
+</tr>
+{% endif %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Taxes estimées</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ tax_price | money }}</strong>
+</td>
+</tr>
+{% if total_tip and total_tip > 0 %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Pourboire</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ total_tip | money }}</strong>
+</td>
+</tr>
+{% endif %}
+</table>
+<table role="presentation" class="row subtotal-table subtotal-table--total">
+{% if payment_terms %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Total dû aujourd’hui</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ amount_due_now | money_with_currency }}</strong>
+</td>
+</tr>
+<div class="payment-terms">
+{% assign next_payment = payment_terms.next_payment %}
+{% assign due_at_date = next_payment.due_at | date: format: 'date' %}
+{% assign next_amount_due = total_price | minus: amount_due_now %}
+{% if payment_terms.type == 'receipt' %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Total dû à la réception</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ next_amount_due | money_with_currency }}</strong>
+</td>
+</tr>
+{% elsif payment_terms.type == 'fulfillment' %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Total dû une fois la commande traitée</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ next_amount_due | money_with_currency }}</strong>
+</td>
+</tr>
+{% elsif payment_terms.type == 'relative' %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Total à payer ultérieurement</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ next_amount_due | money_with_currency }}</strong>
+</td>
+</tr>
+{% else %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Total dû {{ due_at_date }}</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ next_amount_due | money_with_currency }}</strong>
+</td>
+</tr>
+{% endif %}
+</div>
+{% else %}
+<tr class="subtotal-line">
+<td class="subtotal-line__title">
+<p>
+<span>Total</span>
+</p>
+</td>
+<td class="subtotal-line__value">
+<strong>{{ total_price | money_with_currency }}</strong>
+</td>
+</tr>
+{% endif %}
+</table>
+{% if total_discounts > 0 %}
+<p class="total-discount">
+Vous avez économisé <span class="total-discount--amount">{{ total_discounts | money }}</span>
+</p>
+{% endif %}
+{% unless payment_terms %}
+{% endunless %}
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</center>
+</td>
+</tr>
+</table>
+{% if shipping_method or company_location or payment_terms %}
+<table role="presentation" class="row section">
+<tr>
+<td class="section__cell">
+<center>
+<table role="presentation" class="container">
+<tr>
+<td>
+<h3>Vos informations</h3>
+</td>
+</tr>
+</table>
+<table role="presentation" class="container">
+<tr>
+<td>
+{% if shipping_method or company_location or payment_terms %}
+<table role="presentation" class="row">
+<tr>
+{% if company_location %}
+<td class="customer-info__item">
+<h4>Emplacement</h4>
+<p>
+{{ company_location.name }}
+</p>
+</td>
+{% endif %}
+{% if payment_terms %}
+<td class="customer-info__item">
+<h4>Paiement</h4>
+{% assign due_date = payment_terms.next_payment.due_at | default: nil %}
+{% if payment_terms.type == 'receipt' or payment_terms.type == 'fulfillment' or payment_terms.type == 'relative' %}
+<p>{{ payment_terms.translated_name }}</p>
+{% else %}
+<p>{{ payment_terms.translated_name }} : Dû le {{ due_date | date: format: 'date' }}</p>
+{% endif %}
+</td>
+{% endif %}
+</tr>
+<tr>
+{% if shipping_method %}
+<td class="customer-info__item customer-info__item--last">
+<h4>Mode de livraison</h4>
+{% if local_pickup %}
+<p>Retrait : {{ shipping_method.title }}</p>
+{% else %}
+<p>{{ shipping_method.title }}<br/>{{ shipping_method.price | money }}</p>
+{% endif %}
+</td>
+<td class="customer-info__item customer-info__item--last">
+</td>
+{% endif %}
+</tr>
+</table>
+{% endif %}
+</td>
+</tr>
+</table>
+</center>
+</td>
+</tr>
+</table>
+{% endif %}
+<table role="presentation" class="row footer">
+<tr>
+<td class="footer__cell">
+<center>
+<table role="presentation" class="container">
+<tr>
+<td>
+<p class="pied">Une question ? Répondez à cet e-mail.<!-- shopify-managed-taxes-footer --></p><p class="marque">Los Jimenez</p>
+</td>
+</tr>
+</table>
+</center>
+</td>
+</tr>
+</table>
+<table role="presentation" class="container" width="600" align="center" cellpadding="0" cellspacing="0"><tr><td><img src="https://cdn.shopify.com/s/files/1/1114/9675/7593/files/mail-carreaux.jpg" alt="" width="600" class="pleine"></td></tr></table>
+<img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" class="spacer" height="1" alt="" />
+</td>
+</tr>
+</table>
+</body>
+</html>

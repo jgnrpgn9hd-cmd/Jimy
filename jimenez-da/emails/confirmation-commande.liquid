@@ -3327,22 +3327,6 @@ Vous avez économisé <span class="total-discount--amount">{{ total_discounts | 
 <td>
 <table role="presentation" class="row">
 <tr>
-{% if requires_shipping and shipping_address %}
-<td class="customer-info__item">
-<h4>Adresse de livraison</h4>
-{{ shipping_address | format_address }}
-</td>
-{% endif %}
-{% if billing_address %}
-<td class="customer-info__item">
-<h4>Adresse de facturation</h4>
-{{ billing_address | format_address }}
-</td>
-{% endif %}
-</tr>
-</table>
-<table role="presentation" class="row">
-<tr>
 {% if company_location %}
 <td class="customer-info__item">
 <h4>Emplacement</h4>
