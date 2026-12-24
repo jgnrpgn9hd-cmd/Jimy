@@ -1,4 +1,4 @@
-ANNONCE - PUBLICATION À FAIRE GLISSER (annonce-1-couverture, 2, 3, 4)
+ANNONCE - PUBLICATION (une seule image : annonce-publication)
 N’en parlez à personne.
 
 On ouvre bientôt une boutique en ligne : jambon ibérique, charcuterie et huile d’olive, tout droit d’Andalousie.
