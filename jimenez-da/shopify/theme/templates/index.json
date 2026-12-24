@@ -9,8 +9,8 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "titre": "Jambon ibérique et huile d’olive d’Andalousie",
-        "texte1": "Du producteur à votre table.",
+        "titre": "Jambon ibérique et huile d’olive",
+        "texte1": "D’Andalousie à votre table.",
         "bouton1": "Voir les jambons",
         "bouton2": "Voir les huiles"
       }
