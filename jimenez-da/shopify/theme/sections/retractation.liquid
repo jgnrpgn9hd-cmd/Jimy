@@ -1,0 +1,15 @@
+<div class="mur" aria-hidden="true"></div><section class="sec"><h1>{{ page.title }}</h1><p class="intro">{{ section.settings.intro }}</p>{% form 'contact', id: 'retrait' %}{% if form.posted_successfully? %}<p class="ok" role="status">Votre rétractation est envoyée. Vous recevez un accusé de réception par e-mail, avec la date et l’heure de votre demande, et l’adresse de retour.</p>{% else %}{{ form.errors | default_errors }}<input type="hidden" name="contact[Sujet]" value="RÉTRACTATION"><div id="r1"><label class="ch">Prénom et nom<input name="contact[Nom]" required autocomplete="name"></label><label class="ch">E-mail<input name="contact[email]" type="email" required autocomplete="email"></label><label class="ch">Numéro de commande<input name="contact[Commande]" required></label><label class="ch">Produits concernés<input name="contact[Produits]" placeholder="Toute la commande"></label><button type="button" class="lien gros" id="suite" style="margin-top:16px" hidden>Renoncer au contrat</button></div><div id="r2" tabindex="-1" style="outline:0"><p id="recap" class="intro"></p><input type="hidden" name="contact[body]" id="corps" value="Je renonce au contrat pour cette commande."><button class="lien gros" style="margin-top:16px">Confirmer la rétractation</button> <button type="button" class="lien vide" id="retour" style="margin-top:16px" hidden>Corriger</button></div>{% endif %}{% endform %}<div class="texte rte" style="margin-top:40px">{{ page.content }}</div></section>
+<script>(()=>{const $=i=>document.getElementById(i),a=$('r1'),b=$('r2'),s=$('suite');if(!s)return;const f=s.form,v=n=>f.elements['contact['+n+']'].value.trim();b.hidden=true;s.hidden=$('retour').hidden=false;const go=()=>{if(!f.reportValidity())return;const p=v('Produits')||'toute la commande';$('recap').textContent=v('Nom')+', vous renoncez au contrat pour la commande '+v('Commande')+' ('+p+'). L’accusé de réception part à '+v('email')+'.';$('corps').value='Je renonce au contrat pour la commande '+v('Commande')+' : '+p+'. Demande faite le '+new Date().toLocaleString('fr-FR')+'.';a.hidden=true;b.hidden=false;b.focus()};s.onclick=go;f.addEventListener('submit',e=>{if(b.hidden){e.preventDefault();go()}});$('retour').onclick=()=>{b.hidden=true;a.hidden=false}})()</script>
+{% schema %}
+{
+ "name": "Rétractation",
+ "settings": [
+  {
+   "type": "textarea",
+   "id": "intro",
+   "label": "Introduction",
+   "default": "Vous avez changé d’avis ? Remplissez ceci pour renoncer au contrat. Pas besoin de compte."
+  }
+ ]
+}
+{% endschema %}

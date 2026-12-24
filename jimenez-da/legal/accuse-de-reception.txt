@@ -1,0 +1,15 @@
+À envoyer au client dès qu'une demande de rétractation arrive.
+
+Objet : Votre rétractation est bien reçue
+
+Bonjour [PRÉNOM],
+
+Nous avons bien reçu votre rétractation le [DATE] à [HEURE].
+Commande : [NUMÉRO]
+Produits : [PRODUITS OU « toute la commande »]
+Votre message : [COPIER LE MESSAGE]
+
+Renvoyez les produits, non ouverts, dans les 14 jours, à cette adresse : [ADRESSE DE RETOUR].
+Nous vous remboursons au plus tard 14 jours après votre demande, dès que nous avons reçu les produits ou la preuve d'envoi.
+
+Los Jimenez
