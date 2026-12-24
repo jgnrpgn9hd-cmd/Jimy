@@ -240,4 +240,6 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:700px){.scene .jeu-image{order:-1;flex:0 0 auto;max-width:150px}.scene .jeu-image.plein{max-width:none;width:100%;padding:0}.jeu-image.plein img{max-width:300px;margin:auto}.jeu{min-height:0}.pas{margin-top:18px}.jeu .choix button,.jeu .choix a{font-size:19px;padding-left:10px;padding-right:10px}#quel-jambon{scroll-margin-top:60px}}
 @media(prefers-reduced-motion:reduce){.jeu-image.joue{animation:none}}
 
-@media(min-width:701px) and (max-width:1080px){.tete{gap:8px 14px;padding-left:20px;padding-right:20px;flex-wrap:nowrap}.tete img{width:clamp(118px,15vw,150px)}.tete nav{gap:0 clamp(8px,1.4vw,14px)!important;font-size:clamp(15.5px,2vw,18px);flex-wrap:nowrap;white-space:nowrap}}
+@media(min-width:701px) and (max-width:1240px){.tete{gap:8px 14px;padding-left:20px;padding-right:20px;flex-wrap:nowrap}.tete img{width:clamp(118px,15vw,150px)}.tete nav{gap:0 clamp(8px,1.4vw,14px)!important;font-size:clamp(15.5px,2vw,18px);flex-wrap:nowrap;white-space:nowrap}}
+.tete .cpte{display:flex;padding:10px 0}.tete .cpte:hover{color:var(--brique)}
+@media(max-width:700px){.tete .cpte{display:none}}
