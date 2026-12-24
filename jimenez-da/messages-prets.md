@@ -40,6 +40,30 @@ Shopify l'envoie déjà tout seul, avec le numéro, les produits et le total. Il
 
 Merci, votre commande est validée. On la prépare sous 2 jours ouvrés. Vous recevrez un autre e-mail avec le suivi dès son départ.
 
+## 2c. Colis parti (e-mail, dès que le numéro de suivi est enregistré)
+
+Shopify, Notifications, « Confirmation d'expédition ».
+
+**Objet :** Votre colis est parti
+
+**Texte :** Votre colis vient de quitter l'Espagne. Comptez 3 à 5 jours. Le jambon et l'huile voyagent dans deux colis : chacun a son numéro de suivi.
+
+## 2d. Colis en cours de livraison
+
+Shopify, Notifications, « En cours de livraison ».
+
+**Objet :** Votre colis arrive aujourd'hui
+
+**Texte :** Le livreur est en route. Prévoyez quelqu'un à la maison, et un peu de pain.
+
+## 2e. Colis livré
+
+Shopify, Notifications, « Livrée ».
+
+**Objet :** Votre colis est arrivé
+
+**Texte :** Ouvrez-le tout de suite et suivez la consigne de conservation de l'étiquette. Si quelque chose est abîmé, prenez une photo et répondez à cet e-mail.
+
 ## 2b. Le lendemain (e-mail, 24 heures après la commande)
 
 **Objet :** Votre commande, la suite
@@ -97,6 +121,7 @@ Sans accents, un SMS peut contenir 160 caractères. Avec certains accents, il en
 | 0. Bienvenue | Messaging | Bienvenue aux nouveaux abonnés | Tout de suite |
 | 1. Panier | Messaging | Paiement abandonné | 2 heures |
 | 2a. Commande validée | Shopify, Notifications | Confirmation de commande | Tout de suite |
+| 2c, 2d, 2e. Suivi du colis | Shopify, Notifications | Expédition, en cours de livraison, livrée | Tout seul, avec le numéro de suivi |
 | 2b. Le lendemain | Messaging | Remerciement après achat | 24 heures |
 | 3. Avis | Judge.me | Demande d'avis, après l'envoi | 14 jours |
 | 4. Relance | Messaging | Reconquête de clients | 45 jours |
