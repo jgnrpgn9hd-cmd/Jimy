@@ -243,3 +243,5 @@ h1,h2,h3{text-wrap:balance}
 @media(min-width:701px) and (max-width:1240px){.tete{gap:8px 14px;padding-left:20px;padding-right:20px;flex-wrap:nowrap}.tete img{width:clamp(118px,15vw,150px)}.tete nav{gap:0 clamp(8px,1.4vw,14px)!important;font-size:clamp(15.5px,2vw,18px);flex-wrap:nowrap;white-space:nowrap}}
 .tete .cpte{display:flex;padding:10px 0}.tete .cpte:hover{color:var(--brique)}
 @media(max-width:700px){.tete .cpte{display:none}}
+
+@media(max-width:700px){body.avec-achat shopify-chat{height:auto!important;bottom:calc(72px + env(safe-area-inset-bottom))!important}}
