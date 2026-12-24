@@ -30,43 +30,29 @@ function gl(n,u){const k=T[n];g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTUR
  const v={ce:[.5,.5],tl:[0,0],z:1,li:-9,lk:0,mo:0,ti:0,am:0,ox:0,...u};g.uniform2f(un.sz,k.w,k.h);g.uniform2f(un.ce,...v.ce);g.uniform2f(un.tl,...v.tl);for(const n of['z','li','lk','mo','ti','am','ox'])g.uniform1f(un[n],v[n]);
  g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
 // une photo plein cadre : on avance dedans, le relief bouge, la lumière passe
-function photo(x,n,s,u,{z0=1.08,z1=1.2,ce=[.5,.5],tx=.02,ty=.01,h=.42}={}){const k=T[n],b=Math.max(W/k.w,H/k.h);const m=u/s;gl(n,{z:b*(z0+(z1-z0)*m),ce,tl:[tx*(m*2-1),ty*(m*2-1)],li:-.1+2.1*m,lk:.8});x.drawImage(G,0,0);
+function photo(x,n,s,u,{z0=1.08,z1=1.2,ce=[.5,.5],tx=.02,ty=.01,h=.42}={}){const k=T[n],b=Math.max(W/k.w,H/k.h);const m=u/s;gl(n,{z:b*(z0+(z1-z0)*m),ce,tl:[tx*(m*2-1),ty*(m*2-1)],lk:0});x.drawImage(G,0,0);
  const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(42,24,18,.86)');gr.addColorStop(h*.62,'rgba(42,24,18,.6)');gr.addColorStop(h+.1,'rgba(42,24,18,0)');gr.addColorStop(.86,'rgba(42,24,18,0)');gr.addColorStop(1,'rgba(42,24,18,.45)');x.fillStyle=gr;x.fillRect(0,0,W,H)}
 // texte : chaque ligne monte de derrière une ligne invisible
 function txt(x,s,y,px,u,{col=CR,d=.38,f='Caprasimo',w=400,al=0}={}){if(u<=0)return;const k=out(u/d);x.save();x.beginPath();x.rect(0,y-px*1.0,W,px*1.36);x.clip();x.font=`${w} ${px}px ${f}`;x.textAlign=al?'right':'center';x.fillStyle=col;x.fillText(s,al||W/2,y+(1-k)*px*1.35);x.restore()}
-const S=[ // début, dessin
-[0,(x,u)=>{const e=out(u/.7),z=1.62-.66*e;gl('lame',{mo:1,ce:[(862-156*e)/1400,(690-50*e)/1400],z,ti:u*1.15+.25,am:120*Math.exp(-u*.9)+14,ox:0,li:.05+.42*u,lk:.8});x.drawImage(G,0,0);
-  txt(x,'Cette tranche',440,120,u+.3);txt(x,'a attendu 3 ans.',578,116,u-.2,{d:.3})}],
-[2.00000,(x,u)=>{photo(x,'glands',2.8,u,{tx:.035,ty:.02,z1:1.24});txt(x,'En Andalousie,',440,118,u-.06);txt(x,'sous les chênes.',574,112,u-.62)}],
-[4.66667,(x,u)=>{x.fillStyle=CR;x.fillRect(0,0,W,H);const m=u/2.8,a=(-.035+.07*io(m))*1+.06*Math.exp(-u*2.2)*Math.cos(u*7);x.save();x.translate(300,700);x.rotate(a);x.translate(-300,-700);
-  gl('jambon',{z:.70+.02*m,ce:[.515,.43],tl:[.05*(m*2-1),0],li:.1+1.7*m,lk:.55});x.shadowColor='rgba(42,24,18,.34)';x.shadowBlur=60;x.shadowOffsetX=-26;x.shadowOffsetY=46;x.drawImage(G,0,0);x.restore();
-  txt(x,'Du sel.',370,120,u-.04,{col:MA,d:.28,al:1000});txt(x,'De l’air.',502,120,u-.63,{col:MA,d:.28,al:1000});txt(x,'Du temps.',634,120,u-1.3,{col:MA,d:.28,al:1000})}],
-[7.33333,(x,u)=>{gl('lame',{mo:1,ce:[(872-14*u)/1400,(700+8*u)/1400],z:1.55+.1*u,ti:u*.9+.5,am:46*Math.exp(-u*.6)+16,li:.02+.36*u,lk:.6});x.drawImage(G,0,0);
-  txt(x,'Et ça fond',400,126,u-.06);txt(x,'en bouche.',544,126,u-.62)}],
-[10.00000,(x,u)=>{photo(x,'chorizo',.8,u,{ce:[.44,.53],z0:1.05,z1:1.13,h:.3});txt(x,'Chorizo.',470,150,u+.02,{d:.22})}],
-[10.66667,(x,u)=>{photo(x,'saucisson',.8,u,{ce:[.33,.5],z0:1.04,z1:1.12,h:.36});txt(x,'Saucisson.',470,150,u+.02,{d:.22})}],
-[11.33333,(x,u)=>{photo(x,'etal',.8,u,{z0:1.06,z1:1.16});txt(x,'Charcuterie.',470,136,u+.02,{d:.22})}],
-[12.00000,(x,u)=>{photo(x,'olives',1.0,u,{tx:.03,ty:.02,z0:1.05,z1:1.2});txt(x,'Huile d’olive.',470,132,u+.02,{d:.22})}],
-[12.66667,(x,u)=>{const e=out(u/.6);gl('lame',{mo:1,ce:[706/1400,.665],z:.8+.006*u,ti:u+.12,am:70*Math.exp(-u*.7)+12,ox:(1-e)*520+0,li:-.05+.36*u,lk:.9});x.drawImage(G,0,0);
-  txt(x,'La vôtre',360,128,u-.1);txt(x,'est prête.',502,128,u-.3);
-  const b=out((u-.85)/.5);if(u>.85){const pu=1+.07*Math.exp(-Math.max(0,u-2.667)*5)*(u>2.66?1:0)+0*Math.sin(cl((u-1.5)/2,0,1)*Math.PI*4)*(u>1.5?1:0);x.save();x.globalAlpha=b;x.translate(W/2,1240+(1-b)*60);x.scale(pu,pu);x.fillStyle=CR;x.beginPath();x.roundRect(-440,-64,880,128,14);x.fill();x.fillStyle=MA;x.font='400 50px Caprasimo';x.textAlign='center';x.fillText('Commandez sur losjimenez.com',0,17);x.restore()}
-  const l=out((u-.6)/.5);if(u>.6){x.save();x.globalAlpha=l;x.drawImage(T.logo.i,W/2-190,1065+(1-l)*30,380,380*T.logo.i.height/T.logo.i.width);x.restore()}
-  txt(x,'Livraison en France métropolitaine, hors Corse',1372,42,u-1.0,{f:'Alegreya',w:700})}]
+// version simple : cinq images nettes, un léger zoom, rien d'autre
+const T2=(x,l1,l2,col)=>{txt(x,l1,380,112,9,{col});if(l2)txt(x,l2,510,112,9,{col})};
+const S=[
+[0,(x,u)=>{gl('lame',{mo:1,ce:[706/1400,640/1400],z:.96+.02*u,ti:0,am:0});x.drawImage(G,0,0);T2(x,'Cette tranche','a attendu 3 ans.')}],
+[2.00000,(x,u)=>{x.fillStyle=CR;x.fillRect(0,0,W,H);x.save();gl('jambon',{z:.70+.008*u,ce:[.515,.43]});x.shadowColor='rgba(42,24,18,.3)';x.shadowBlur=60;x.shadowOffsetX=-26;x.shadowOffsetY=46;x.drawImage(G,0,0);x.restore();T2(x,'Jambon ibérique','d’Andalousie.',MA)}],
+[4.66667,(x,u)=>{photo(x,'etal',2.7,u,{z0:1.0,z1:1.05,tx:0,ty:0});T2(x,'Charcuterie.')}],
+[7.33333,(x,u)=>{photo(x,'olives',2.7,u,{z0:1.0,z1:1.05,tx:0,ty:0});T2(x,'Huile d’olive.')}],
+[10.00000,(x,u)=>{gl('lame',{mo:1,ce:[706/1400,.665],z:.8+.006*u,ti:0,am:0});x.drawImage(G,0,0);T2(x,'La vôtre','est prête.');
+  x.drawImage(T.logo.i,W/2-190,1065,380,380*T.logo.i.height/T.logo.i.width);
+  x.fillStyle=CR;x.beginPath();x.roundRect(-440+W/2,1176,880,128,14);x.fill();x.fillStyle=MA;x.font='400 50px Caprasimo';x.textAlign='center';x.fillText('Commandez sur losjimenez.com',W/2,1257);
+  txt(x,'Livraison en France métropolitaine, hors Corse',1372,42,9,{f:'Alegreya',w:700})}]
 ];
 const AN=[0,-16.1,16.1,-16.1,16.1,-16.1,16.1,-16.1,16.1];
 const L=mk(),lx=L.getContext('2d');
 function scene(i,u,x){x.save();x.globalAlpha=1;S[i][1](x,u);x.restore()}
-function draw(t){let i=S.length-1;while(S[i][0]>t+1e-6)i--;const u=t-S[i][0];const D=i&&S[i][0]>=9.9&&S[i][0]<12.6?.22:.36;
- if(!i||u>=D){scene(i,u,c);return}
- // le coup de couteau : l'image d'avant se fend et s'écarte
- const m=u/D,e=m*m*(1.6-.6*m);scene(i,u,c);lx.clearRect(0,0,W,H);scene(i-1,S[i][0]-S[i-1][0]+u,lx);const a=AN[i]*Math.PI/180,di=i%2?1:-1;
- for(const s of[-1,1]){c.save();const nx=-Math.sin(a),ny=Math.cos(a),k=e*1500,f=e*160*di*s;c.translate(nx*s*k+Math.cos(a)*f,ny*s*k+Math.sin(a)*f);c.beginPath();c.save();c.translate(W/2,H*.52);c.rotate(a);c.rect(-1600,s<0?-2200:0,3200,2200);c.restore();c.clip();c.drawImage(L,0,0);
-  c.translate(W/2,H*.52);c.rotate(a);c.fillStyle='rgba(42,24,18,.55)';c.fillRect(-1600,s<0?-5:0,3200,5);c.restore()}
- const q=cl(m/.45);if(q<1){c.save();c.translate(W/2,H*.52);c.rotate(a);const X=di*(-1100+2200*out(q*.9)),gr=c.createLinearGradient(X-di*900,0,X,0);gr.addColorStop(0,'rgba(255,248,230,0)');gr.addColorStop(1,'rgba(255,250,238,.98)');c.fillStyle=gr;c.beginPath();c.moveTo(X-di*900,0);c.lineTo(X,-7);c.lineTo(X+di*40,0);c.lineTo(X,7);c.fill();c.restore()}}
+function draw(t){let i=S.length-1;while(S[i][0]>t+1e-6)i--;scene(i,t-S[i][0],c)}
 let grain=[];
 window.init=async()=>{await Promise.all(['400 100px Caprasimo','700 40px Alegreya'].map(f=>document.fonts.load(f,'éàô’')));
  for(const n of['lame','glands','jambon','macro','chorizo','saucisson','etal','olives']){const i=await im('t/'+n+(n=='jambon'?'.png':'.jpg')),d=await im('t/'+n+'-d.png');T[n]={t:tex(i),d:tex(d),w:i.width,h:i.height}}T.logo={i:await im('t/logo.png')};
  let r=7;const rn=()=>(r=(r*16807)%2147483647)/2147483647;for(let k=0;k<4;k++){const x=document.createElement('canvas');x.width=x.height=540;const y=x.getContext('2d'),d=y.createImageData(540,540);for(let p=0;p<d.data.length;p+=4){const v=rn();d.data[p]=d.data[p+1]=d.data[p+2]=v>.5?255:0;d.data[p+3]=Math.abs(v-.5)*22}y.putImageData(d,0,0);grain.push(x)}return document.fonts.check('400 100px Caprasimo')};
-window.frame=(f,fps,q)=>{const t=f/fps;const near=S.some(s=>t-s[0]>=-1e-6&&t-s[0]<.38)||t<.5;const N=near?14:1;o.globalAlpha=1;for(let k=0;k<N;k++){draw(Math.min(t+(k/N)*.55/fps,16.33));o.globalAlpha=1/(k+1);o.drawImage(C,0,0)}
- o.globalAlpha=1;const gg=grain[f%4];for(let a=0;a<2;a++)for(let b=0;b<4;b++)o.drawImage(gg,a*540,b*540);return O.toDataURL('image/jpeg',q||.96)};
+window.frame=(f,fps,q)=>{draw(f/fps);o.drawImage(C,0,0);return O.toDataURL('image/jpeg',q||.97)};
 </script>
