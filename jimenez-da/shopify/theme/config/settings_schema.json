@@ -20,7 +20,7 @@
     "type": "textarea",
     "id": "phrase_livraison",
     "label": "Phrase dans le panier",
-    "default": "14,90 € à la maison, 3 à 5 jours après l’envoi."
+    "default": "À la maison, 3 à 5 jours après l’envoi."
    }
   ]
  }

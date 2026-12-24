@@ -50,7 +50,7 @@ Merci encore pour votre commande. Voici la suite.
 
 Vous recevrez le numéro de suivi dès le départ du colis. Comptez ensuite 3 à 5 jours.
 
-Le jambon et l'huile ne partent pas du même endroit. Si vous avez pris les deux, vous recevrez peut-être deux colis. Vous ne payez la livraison qu'une seule fois.
+Le jambon et l'huile ne partent pas du même endroit. Si vous avez pris les deux, vous recevrez peut-être deux colis.
 
 Une question ? Répondez à cet e-mail.
 
