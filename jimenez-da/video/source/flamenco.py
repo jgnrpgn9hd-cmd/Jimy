@@ -68,7 +68,7 @@ ras('A',11.5,126,.5,1);ras('A',11.5,112,.5,1,H);P.n(B_,33,11.5,.6,122)
 # 12-15 : la fin, qui claque
 compas(12,'A A A Bb Bb Bb Bb Bb A A A A'.split(),112,(9,10,11));run([81,79,77,76,77,76,74,73,74,73,70,69,70,69,67,65,64,65],12.75,v=104)
 run([64,65,68-1,69,70,73],14,q/3,108);ras('A',14.5,126,.34,4);ras('A',14.5,114,.34,1,H);P.n(B_,33,14.5,.4,124)
-P.save('f.mid',{G:(24,112,50,22),H:(25,58,92,22),B_:(32,78,64,8),L2:(24,108,74,24)})
+P.save('f.mid',{G:(24,112,50,22),H:(24,78,92,26),B_:(32,78,64,8),L2:(24,121,72,30)})
 subprocess.run(['fluidsynth','-ni','-q','-R','1','-C','0','-g','0.6','-r',str(sr),'-F','f.raw.wav',SF,'f.mid'],check=True,capture_output=True)
 M=wavfile.read('f.raw.wav')[1].astype(float)/32768;M=np.vstack([M,np.zeros((sr*15,2))])[:15*sr];M/=np.percentile(np.abs(M),99.9)
 rng=np.random.default_rng(4);D=np.zeros((sr*16,2))
@@ -80,7 +80,7 @@ def palma(t,g,claire=True):
     for pan in(-.6,.55):
         n=int(.09*sr);u=np.arange(n)/sr;f=rng.uniform(.9,1.12);w=rng.normal(size=n)
         x=bp(w,1300*f,3600*f)*np.exp(-u*85)+.8*bp(w,(2100 if claire else 750)*f,(2900 if claire else 1200)*f)*np.exp(-u*55)+.5*rng.normal(size=n)*np.exp(-u*700)
-        put(x/np.abs(x).max(),t+rng.uniform(0,.009),g*.5,pan)
+        put(x/np.abs(x).max(),t+rng.uniform(0,.009),g*.17,pan)
 def cajon(t,g,grave=True):
     n=int(.26*sr);u=np.arange(n)/sr;w=rng.normal(size=n)
     x=np.sin(2*np.pi*(78*u+1.5*(1-np.exp(-u*45))))*np.exp(-u*17)+.35*bp(w,300,1600)*np.exp(-u*70) if grave else bp(w,900,6500)*np.exp(-u*34)+.5*np.sin(2*np.pi*235*u)*np.exp(-u*40)+.35*bp(w,3000,9000)*np.exp(-u*20)
@@ -94,8 +94,8 @@ for c in range(5):
         t=t0+b*q
         if t>14.6: break
         if c==0 and b<2: continue
-        a=b in(0,3,6,8,10);palma(t,.95 if a else .5,a)
-        if t+q/2<14.45 and not(c==0 and b<3): palma(t+q/2,.62,False)
+        a=b in(0,3,6,8,10);palma(t,.95 if a else .35,a)
+        if t+q/2<14.45 and not(c==0 and b<3): palma(t+q/2,.38,False)
     if c in(1,2,4):
         for b in(0,6,7.5,10): 
             if t0+b*q<14.6: cajon(t0+b*q,1 if b!=7.5 else .6)
@@ -115,9 +115,9 @@ M=M+1.5*hf-.5*lf
 from scipy.ndimage import maximum_filter1d
 def env(x,ms): return sosfilt(butter(1,1000/ms/6.28,'low',fs=sr,output='sos'),x)
 e=np.abs(M).mean(1);fa=env(maximum_filter1d(e,96),4)+1e-4;sl=env(maximum_filter1d(e,96),110)+1e-4
-g=np.clip((fa/sl)**1.25,.28,2.2);nv=np.clip((.16/(sl+.02))**.45,.6,1.7);M=M*(g*nv)[:,None]
+g=np.clip((fa/sl)**1.25,.4,1.9);nv=np.clip((.16/(sl+.02))**.45,.6,1.7);M=M*(g*nv)[:,None]
 M/=np.percentile(np.abs(M),99.9);print('guitare/percus rms',np.sqrt((M**2).mean()).round(3),np.sqrt((D**2).mean()).round(3))
-M/=np.sqrt((M**2).mean());D/=np.sqrt((D**2).mean());X=M*.8+D*.72
+M/=np.sqrt((M**2).mean());D/=np.sqrt((D**2).mean());X=M*1.0+D*.40
 for t in(3,5,7,11.5): souffle(X,t,.07)
 f=int(.22*sr);X[-f:]*=np.linspace(1,0,f)[:,None];X=np.stack([sosfilt(butter(2,38,'high',fs=sr,output='sos'),X[:,j]) for j in(0,1)],1);X=np.tanh(X/np.percentile(np.abs(X),99.7)*1.25);X/=np.abs(X).max()*1.05
 wavfile.write('f.wav',sr,(X*32767).astype(np.int16))
