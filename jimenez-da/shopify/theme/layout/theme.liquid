@@ -13,6 +13,7 @@
 <body class="{% if request.page_type == 'product' %}avec-achat{% endif %}">
 <div id="grain" aria-hidden="true"></div>
 {% sections 'header-group' %}
+{% render 'fetes', lieu: 'haut' %}
 <main id="{% if request.page_type == 'index' %}home{% else %}vue{% endif %}">
 {{ content_for_layout }}
 </main>
