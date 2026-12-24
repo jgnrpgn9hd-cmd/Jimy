@@ -11,12 +11,6 @@
   "name": "Livraison",
   "settings": [
    {
-    "type": "number",
-    "id": "offert_des",
-    "label": "Livraison offerte dès (€)",
-    "default": 180
-   },
-   {
     "type": "textarea",
     "id": "phrase_livraison",
     "label": "Phrase dans le panier",

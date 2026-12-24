@@ -131,7 +131,7 @@
      "type": "question",
      "settings": {
       "question": "Combien coûte la livraison ?",
-      "reponse": "Le prix dépend du poids : 12,90 € pour un sachet, 14,90 € pour une bouteille, 24,90 € pour une épaule entière. Offerte dès 180 € de commande. Le jambon et l’huile ne partent pas du même endroit : si vous prenez les deux, il y a deux colis à payer."
+      "reponse": "Le prix dépend du poids : 12,90 € pour un sachet, 14,90 € pour une bouteille, 24,90 € pour une épaule entière. Le jambon et l’huile ne partent pas du même endroit : si vous prenez les deux, il y a deux colis à payer."
      }
     },
     "b18": {
