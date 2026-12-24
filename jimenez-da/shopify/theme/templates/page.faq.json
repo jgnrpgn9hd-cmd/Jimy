@@ -145,7 +145,7 @@
      "type": "question",
      "settings": {
       "question": "Où livrez-vous ?",
-      "reponse": "En France métropolitaine, pour commencer."
+      "reponse": "En France métropolitaine, hors Corse, pour commencer."
      }
     },
     "b20": {
