@@ -189,3 +189,8 @@ body:has(.tete.nuit) shopify-chat{display:none}
 @media(min-width:701px){.afs{--h:127px}}
 @media(min-width:701px) and (min-aspect-ratio:1/1){#home .af.lettres h2{font-size:min(24.5vw,36svh)!important}.af.pend img{height:84%}.af.piece .af-t{bottom:36px}}
 @media(max-width:700px),(max-aspect-ratio:1/1){#home .af.lettres h2{background-size:max(380px,70vw) auto}.af .af-r{margin-top:4vw}}
+/* fondu entre l'entree et les affiches */
+.afs.fondu{height:calc(100svh - var(--h) + (var(--n) + .3)*80svh);background:var(--nuit)}.fo{position:sticky;top:var(--h);height:calc(100svh - var(--h));min-height:460px;overflow:hidden;background:var(--nuit)}
+.fondu .af{position:absolute;inset:0;top:0;height:100%;min-height:0;opacity:var(--f,0);will-change:opacity;z-index:3}.fondu .af img,.fondu .af.piece img{animation:none}
+.fondu .af.piece img{transform:translateY(calc((1 - var(--f,0))*7%)) rotate(calc((1 - var(--f,0))*5deg))}
+.fondu .af>*,.fondu .en>*{opacity:var(--c,1)!important}

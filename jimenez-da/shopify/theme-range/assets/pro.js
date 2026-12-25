@@ -47,9 +47,25 @@
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) t = setInterval(() => { if (document.hidden) return; va((i + 1) % d.length); if (++tours >= d.length * 2) stop(); }, 4200);
   m.forEach((a, k) => { const f = () => { stop(); va(k); }; a.addEventListener("mouseenter", f); a.addEventListener("focus", f); });
 })();
+/* l'entree et les affiches se fondent l'une dans l'autre au defilement */
+(() => {
+  const en = document.getElementById("entree"), c = document.querySelector(".afs"); if (!en || !c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const s = document.createElement("div"); s.className = "fo"; const af = [...c.children]; s.append(en, ...af); c.append(s); c.classList.add("fondu"); c.style.setProperty("--n", af.length);
+  const debut = () => c.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(s).top) || 0), pas = () => (c.offsetHeight - s.offsetHeight) / (af.length + .3);
+  let prevu = false;
+  const trace = () => {
+    prevu = false; const p = (scrollY - debut()) / pas();
+    const o = af.map((e, i) => Math.max(0, Math.min(1, (p - i - .3) / .5)));
+    af.forEach((e, i) => { const k = o[i] * o[i] * (3 - 2 * o[i]); e.style.setProperty("--f", k.toFixed(3)); e.style.pointerEvents = o[i] > .5 ? "" : "none"; });
+    [en, ...af].forEach((e, i) => { const a = i ? (o[i - 1] - .5) * 2 : 1, z = i < o.length ? 1 - o[i] * 2.4 : 1; e.style.setProperty("--c", Math.max(0, Math.min(1, a, z)).toFixed(3)); });
+    en.classList.toggle("passe", o[0] > .5);
+  };
+  addEventListener("scroll", () => { if (!prevu) { prevu = true; requestAnimationFrame(trace); } }, { passive: true }); addEventListener("resize", trace); trace();
+  af.forEach((e, i) => e.addEventListener("focusin", () => { if (+e.style.getPropertyValue("--f") < .9) scrollTo(0, debut() + (i + .9) * pas()); }));
+})();
 /* en-tete sombre tant que l'entree est a l'ecran */
 (() => {
   const en = document.getElementById("entree"), t = document.querySelector(".tete"); if (!en || !t || document.getElementById("scene")) return;
-  const f = () => t.classList.toggle("nuit", en.getBoundingClientRect().bottom > t.offsetHeight + 10);
+  const f = () => t.classList.toggle("nuit", !en.classList.contains("passe") && en.getBoundingClientRect().bottom > t.offsetHeight + 10);
   addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f();
 })();
