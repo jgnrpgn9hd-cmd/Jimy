@@ -60,3 +60,20 @@ body:has(.tete.nuit) shopify-chat{display:none}
 @media(max-width:700px){.sc-f:before{background:radial-gradient(75% 34% at 50% 34%,rgba(176,92,44,.3),transparent 100%)}}
 @media(min-width:701px){.cx{padding-top:84px}.cx-p img{width:min(100%,460px)}}
 @media(max-width:700px) and (max-height:700px){.sc .sc-t h1,.sc .sc-t h2{margin-bottom:12px!important;font-size:33px!important}.rp{margin-top:0}.sc-i.portrait{height:56svh;margin-left:-22.4svh}}
+/* trois familles, trois places egales */
+.sc-i.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;top:3%;height:94%;right:var(--bord);width:min(47vw,680px)}
+.tr{position:relative;overflow:hidden;display:block}.tr img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tr-portrait{-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent)}.tr-portrait img{object-position:53% 50%}
+.tr-objet{overflow:visible}.sc-i .tr-objet img{position:absolute;top:50%;left:50%;height:auto;width:min(94svh,48vw);max-width:none;transform:translate(-50%,-50%) rotate(35deg)}
+@media(hover:hover){.tr-portrait:hover img{transform:scale(1.04)}}
+.cx-o{display:flex;gap:12px;margin:28px 0 0;flex-wrap:wrap}.cx .cx-o label span{font-size:20px;line-height:1.2;padding:11px 24px;border:1px solid var(--nuit);border-radius:2px;opacity:1;transition:background .3s,color .3s}.cx .cx-o input:checked+span{background:var(--nuit);color:var(--creme);transform:none}
+.cx legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cx-p>a{display:block;height:min(460px,54svh)}.cx-p>a img{width:100%!important;height:100%;object-fit:contain}.cx-p>a img.ph{transform:scale(.97)}
+.cx-f{display:flex;flex-wrap:wrap}
+.cx-l{min-height:270px}
+@media(max-width:700px){.sc-i.trio{left:20px;right:20px;width:auto;top:10px;height:min(50svh,430px);gap:10px}.sc-i .tr-objet img{width:min(50svh,430px)}
+.cx-o{justify-content:center;gap:8px;margin-top:20px;flex-wrap:nowrap}.cx .cx-o label span{font-size:17.5px;padding:10px 13px;white-space:nowrap}.cx-l{min-height:172px}.cx-p>a{height:min(300px,36svh)}.cx-f{gap:0 20px}}
+@media(max-width:700px) and (max-height:700px){.sc-i.trio{height:42svh}.sc-i .tr-objet img{width:42svh}}
+@media(min-width:701px){.sc-d.trio .sc-t{width:min(38vw,470px)}.sc-i.trio{width:min(45vw,640px);grid-template-columns:1.1fr 1fr 1fr}.sc-i .tr-objet img{width:min(80svh,42vw)}.cx-p>a{height:min(400px,44svh)}.cx{padding-top:64px}.cx-o{margin-top:20px}.cx-l{align-self:center}}
+@media(max-width:700px){body:has(#scene) shopify-chat{display:none}.sc-i.trio{height:min(44svh,390px);top:0}.sc-i .tr-objet img{width:min(41svh,360px)}.sc-d.trio .sc-t h1{font-size:clamp(33px,9.4vw,40px)!important}}
+@media(max-width:700px) and (max-height:700px){.sc-i.trio{height:40svh}.sc-i .tr-objet img{width:39svh}.sc-i.portrait{height:47svh;margin-left:-18.8svh}.sc-d.portrait .sc-t h2{margin-bottom:6px!important}.sc-t .rp span{font-size:16.5px}}

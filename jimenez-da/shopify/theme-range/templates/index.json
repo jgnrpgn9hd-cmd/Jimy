@@ -21,7 +21,7 @@
         "s2": {
           "type": "produit",
           "settings": {
-            "produit": "morcon-chorizo"
+            "produit": "jambon-b100"
           }
         },
         "s3": {
@@ -85,21 +85,6 @@
     "scene": {
       "type": "pro-scene",
       "blocks": {
-        "s1": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/jambon-lame-grand.jpg",
-            "alt": "Tranche de jambon ibérique posée sur la lame d’un couteau",
-            "cadre": "libre",
-            "court": "Jambon",
-            "titre": "Jambon ibérique d’Espagne",
-            "texte": "Et aussi charcuterie et huile d’olive d’Andalousie, livrées chez vous.",
-            "bouton": "Voir les jambons",
-            "rayon": "jambons",
-            "duree": 6,
-            "faits": "24 à 48 mois | d’affinage\n5 jambons | entiers ou en sachets\nAracena | montagnes d’Andalousie"
-          }
-        },
         "s2": {
           "type": "scene",
           "settings": {
@@ -108,10 +93,11 @@
             "cadre": "portrait",
             "court": "Charcuterie",
             "titre": "La charcuterie",
-            "texte": "Chorizo, saucisson, longe. Des pièces entières, à trancher chez vous.",
+            "texte": "",
             "bouton": "Voir la charcuterie",
             "rayon": "charcuterie",
-            "duree": 9
+            "duree": 12,
+            "reperes": "51 | 33 | La viande | Du porc ibérique des montagnes d’Aracena.\n55 | 52 | Le goût | Paprika et ail pour le chorizo.\n53 | 77 | La pièce | Entière et sous vide, de 450 à 800 g."
           }
         },
         "s3": {
@@ -122,10 +108,11 @@
             "cadre": "portrait",
             "court": "Huile d’olive",
             "titre": "L’huile d’olive",
-            "texte": "Olives arbequina, extraction à froid. Domaine La Matilla, à Carmona.",
+            "texte": "",
             "bouton": "Voir les huiles",
             "rayon": "huiles",
-            "duree": 7
+            "duree": 12,
+            "reperes": "47 | 40 | L’olive | Arbequina, picual ou hojiblanca.\n66 | 55 | L’extraction | À froid, pour une huile vierge extra.\n49 | 84 | Le domaine | La Matilla, à Carmona, près de Séville."
           }
         },
         "s4": {
@@ -134,15 +121,28 @@
             "produit": "jambon-b100",
             "alt": "Jambon entier 100 % ibérique, avec sa bague noire",
             "cadre": "objet",
-            "duree": 22,
-            "titre": "Un bon jambon, ça se voit",
-            "reperes": "75.5 | 20 | La bague noire | Porc 100 % ibérique, nourri aux glands.\n38 | 49 | Le gras | Il fond dans la bouche, avec un goût de noisette.\n39 | 60 | La couenne | Environ 36 mois d’affinage, jusqu’à 48.\n17 | 78 | L’origine | Les montagnes d’Aracena, à Huelva.",
-            "bouton": "Voir ce jambon"
+            "duree": 12,
+            "titre": "Le jambon",
+            "reperes": "75.5 | 20 | La bague noire | Porc 100 % ibérique, nourri aux glands.\n38 | 49 | Le gras | Il fond dans la bouche.\n39 | 60 | L’affinage | Environ 36 mois, jusqu’à 48.",
+            "bouton": "Voir les jambons",
+            "court": "Jambon",
+            "rayon": "jambons"
+          }
+        },
+        "s0": {
+          "type": "scene",
+          "settings": {
+            "produit": "jambon-jabugo",
+            "cadre": "trio",
+            "duree": 7,
+            "titre": "Jambon, charcuterie, huile d’olive",
+            "texte": "Tout vient d’Andalousie, au sud de l’Espagne. Livré chez vous.",
+            "bouton": "Voir la boutique"
           }
         }
       },
       "block_order": [
-        "s1",
+        "s0",
         "s4",
         "s2",
         "s3"
@@ -151,16 +151,57 @@
     "choix": {
       "type": "pro-choix",
       "settings": {
-        "titre": "Choisissez votre jambon",
-        "texte": "Touchez un nom.",
-        "produits": [
-          "jambon-jabugo",
-          "jambon-b100",
-          "jambon-b50",
-          "jambon-campo",
-          "jambon-cebo"
-        ]
-      }
+        "titre": "Faites votre choix"
+      },
+      "blocks": {
+        "f1": {
+          "type": "famille",
+          "settings": {
+            "nom": "Jambon",
+            "produits": [
+              "jambon-jabugo",
+              "jambon-b100",
+              "jambon-b50",
+              "jambon-campo",
+              "jambon-cebo"
+            ],
+            "cles": "Nourriture,Bague sur la patte,Affinage"
+          }
+        },
+        "f2": {
+          "type": "famille",
+          "settings": {
+            "nom": "Charcuterie",
+            "produits": [
+              "chorizo",
+              "salchichon",
+              "morcon-chorizo",
+              "lomo-bellota-100",
+              "lomito"
+            ],
+            "cles": "Vendu,Poids d’une pièce,Affinage"
+          }
+        },
+        "f3": {
+          "type": "famille",
+          "settings": {
+            "nom": "Huile d’olive",
+            "produits": [
+              "huile-arbequina",
+              "huile-verte",
+              "huile-coupage",
+              "huile-bidon",
+              "huile-coffret"
+            ],
+            "cles": "Olive,Olives,Contenance,Bouteille,À utiliser"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ]
     }
   },
   "order": [

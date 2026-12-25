@@ -20,7 +20,7 @@
         if (!calme) { const x = i && p < v.s + .3 ? (p - v.s - .3) : i < n - 1 && p > fin - .3 ? p - fin + .3 : 0; v.e.style.setProperty("--s", (1 + Math.abs(x) * .1).toFixed(4)); v.e.style.setProperty("--t", (x * -70).toFixed(1) + "px"); }
         if (v.r.length) { const k = Math.min(v.r.length - 1, Math.max(0, Math.floor((p - v.s - .22) / (v.l - .44) * v.r.length))); v.r.forEach((e, j) => { e.classList.toggle("vu", j <= k); e.classList.toggle("ici", j === k); }); v.pt.forEach((e, j) => { e.classList.toggle("vu", j <= k); e.classList.toggle("ici", j === k); }); }
       });
-      let c = 0; bt.forEach((b, i) => { if (+b.dataset.i <= pres) c = i; });
+      let c = -1; bt.forEach((b, i) => { if (+b.dataset.i <= pres) c = i; });
       bt.forEach((b, i) => i === c ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
       if (tete) tete.classList.toggle("nuit", sc.getBoundingClientRect().bottom > tete.offsetHeight + 10);
     };
