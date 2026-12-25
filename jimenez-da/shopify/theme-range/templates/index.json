@@ -51,6 +51,13 @@
         "e3"
       ]
     },
+    "envoi": {
+      "type": "pro-envoi",
+      "settings": {
+        "titre": "Comment ça arrive chez vous",
+        "texte": "<p>On prépare les colis du lundi au jeudi. Une fois parti, le vôtre met 3 à 5 jours et vous recevez un numéro de suivi. Le jambon et l’huile ne partent pas du même endroit, donc si vous prenez les deux, vous recevez deux colis.</p><p>Si quelque chose arrive abîmé, envoyez-nous une photo. On remplace ou on rembourse.</p>"
+      }
+    },
     "avis": {
       "type": "avis-accueil",
       "settings": {
@@ -61,108 +68,55 @@
       "type": "offres",
       "settings": {}
     },
-    "comptoir": {
-      "type": "pro-comptoir",
+    "affiches": {
+      "type": "pro-affiches",
       "blocks": {
-        "c1": {
-          "type": "famille",
+        "a1": {
+          "type": "affiche",
           "settings": {
-            "titre": "Les jambons",
-            "texte": "<p>Vous pouvez prendre un jambon entier, avec l’os, ou des sachets de 100 g déjà tranchés. Si c’est la première fois, commencez par un sachet.</p><p>Ce qui change le goût et le prix, c’est ce que le cochon a mangé. Des glands pour les bellota*, des céréales pour les cebo*.</p>",
-            "produits": [
-              "jambon-jabugo",
-              "jambon-b100",
-              "jambon-b50",
-              "jambon-campo",
-              "jambon-cebo"
-            ],
-            "rayon": "jambons",
+            "mot": "Jambon",
+            "texte": "Entier avec l’os, ou déjà tranché en sachets de 100 g.",
             "bouton": "Voir les jambons",
+            "rayon": "jambons",
             "produit": "jambon-b100",
+            "alt": "Un jambon ibérique entier",
             "forme": "piece"
           }
         },
-        "c2": {
-          "type": "famille",
+        "a2": {
+          "type": "affiche",
           "settings": {
-            "titre": "La charcuterie",
-            "texte": "<p>Le chorizo et le saucisson arrivent entiers et sous vide, entre 500 et 600 g la pièce. Vous les coupez chez vous, fins ou épais.</p><p>Si vous cherchez quelque chose de plus maigre, prenez la longe séchée.</p>",
-            "produits": [
-              "chorizo",
-              "salchichon",
-              "morcon-chorizo",
-              "lomito",
-              "lomo-bellota-100"
-            ],
-            "rayon": "charcuterie",
+            "mot": "Charcuterie",
+            "texte": "Chorizo, saucisson et longe. Ils arrivent entiers, vous les coupez chez vous.",
             "bouton": "Voir la charcuterie",
+            "rayon": "charcuterie",
             "image": "shopify://shop_images/accueil-charcuterie.jpg",
-            "forme": "haute"
+            "alt": "Des saucissons suspendus au séchoir",
+            "forme": "pend"
           }
         },
-        "c3": {
-          "type": "famille",
+        "a3": {
+          "type": "affiche",
           "settings": {
-            "titre": "Les huiles d’olive",
-            "texte": "<p>Elles viennent toutes du même domaine, La Matilla, à Carmona, à côté de Séville. Ce sont des huiles vierges extra, pressées à froid.</p><p>Pour cuisiner tous les jours, le bidon d’un litre suffit. Pour une salade ou du pain grillé, prenez la première récolte. Elle pique un peu la gorge, c’est normal.</p>",
-            "produits": [
-              "huile-bidon",
-              "huile-coupage",
-              "huile-verte",
-              "huile-arbequina",
-              "huile-coffret"
-            ],
-            "rayon": "huiles",
+            "mot": "Huile d’olive",
+            "texte": "Vierge extra, pressée à froid à Carmona, à côté de Séville.",
             "bouton": "Voir les huiles",
-            "fichier": "recolte.jpg",
-            "forme": "bande"
+            "rayon": "huiles",
+            "image": "shopify://shop_images/entree-olives.jpg",
+            "forme": "lettres"
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3"
+        "a1",
+        "a2",
+        "a3"
       ]
-    },
-    "vitrine": {
-      "type": "pro-vitrine",
-      "blocks": {
-        "v1": {
-          "type": "coffret",
-          "settings": {
-            "produit": "pack-apero",
-            "image": "shopify://shop_images/etal.jpg",
-            "titre": "Le pack apéro",
-            "texte": "Un chorizo, un saucisson et deux sachets de jambon tranché au couteau. Il y a de quoi faire pour une bonne tablée."
-          }
-        },
-        "v2": {
-          "type": "coffret",
-          "settings": {
-            "produit": "huile-coffret",
-            "titre": "Le coffret d’huiles",
-            "texte": "Trois petites bouteilles de 25 cl, une olive différente dans chacune. Bien pour offrir, ou pour savoir laquelle vous préférez."
-          }
-        }
-      },
-      "block_order": [
-        "v1",
-        "v2"
-      ]
-    },
-    "envoi": {
-      "type": "pro-envoi",
-      "settings": {
-        "titre": "Comment ça arrive chez vous",
-        "texte": "<p>On prépare les colis du lundi au jeudi. Une fois parti, le vôtre met 3 à 5 jours et vous recevez un numéro de suivi. Le jambon et l’huile ne partent pas du même endroit, donc si vous prenez les deux, vous recevez deux colis.</p><p>Si quelque chose arrive abîmé, envoyez-nous une photo. On remplace ou on rembourse.</p>"
-      }
     }
   },
   "order": [
     "entree",
-    "comptoir",
-    "vitrine",
+    "affiches",
     "envoi",
     "avis",
     "offres"

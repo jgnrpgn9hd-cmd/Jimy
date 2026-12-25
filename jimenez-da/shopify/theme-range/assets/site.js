@@ -34,7 +34,7 @@ function jeu() {
     b.innerHTML = `${n ? "" : `<h2>Quel jambon êtes-vous\u00a0?</h2><p class="intro">Trois petites questions, et on vous présente le vôtre.</p>`}<p class="pas"><span aria-hidden="true">${JEU.map((_, i) => `<i${i <= n ? ' class="on"' : ""}></i>`).join("")}</span>Question ${n + 1} sur 3</p><h3 tabindex="-1">${q}</h3><div class="choix">${r.map((x, i) => `<button type="button" class="lien vide" data-r="${i}">${x}</button>`).join("")}${n ? `<button type="button" class="lien nu" data-r="retour">Question d’avant</button>` : ""}</div>`;
   } else {
     const [titre, texte] = PROFILS[profil()];
-    b.innerHTML = `<p class="intro verdict">${titre}</p><h2 tabindex="-1">${esc(p.nom).replace(" %", "\u00a0%")}</h2><p class="intro">${texte}</p><div class="choix">${p.v ? `<form class="ajout" method="post" action="${LJ.ajout}"><input type="hidden" name="id" value="${p.v}"><input type="hidden" name="quantity" value="1"><button class="lien gros">Goûter un sachet de 100\u00a0g, ${eur(p.prix)}</button><p class="erreur" role="alert" hidden></p></form>` : ""}<a class="lien vide" href="${p.url}">Voir ce jambon</a><span class="suite"><button type="button" class="lien nu" data-r="envoyer">Envoyer à un ami</button><button type="button" class="lien nu" data-r="x">Recommencer</button></span></div>${p.note?.length ? `<p class="note">* ${p.note.map(esc).join(" · ")}</p>` : ""}`;
+    b.innerHTML = `<p class="intro verdict">${titre}</p><h2 tabindex="-1">${esc(p.nom).replace(" %", "\u00a0%")}</h2><p class="intro">${texte}</p><div class="choix"><a class="lien gros" href="${p.url}">Voir ce jambon</a><span class="suite"><button type="button" class="lien nu" data-r="envoyer">Envoyer à un ami</button><button type="button" class="lien nu" data-r="x">Recommencer</button></span></div>${p.note?.length ? `<p class="note">* ${p.note.map(esc).join(" · ")}</p>` : ""}`;
   }
   const im = $("#jeu-image"); im.classList.toggle("plein", n === 3);
   im.innerHTML = n === 3 ? `<img src="${esc(p.img)}" alt="${esc(p.alt || p.nom.replace("*", ""))}" width="1000" height="1000">` : imageJeu;
@@ -66,9 +66,9 @@ const oeil = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting
 function animer(racine) {
   if (calme) return;
   oeil.disconnect(); racine.querySelectorAll(".repere").forEach(r => { r.cible?.classList.add("vu"); r.remove(); });
-  racine.querySelectorAll("section:not(.entree):not(.fiche)").forEach(s => {
+  racine.querySelectorAll("section:not(.entree):not(.fiche):not(.af):not(.en)").forEach(s => {
     if (s.getBoundingClientRect().top < innerHeight * .8) return;
-    s.querySelectorAll("h2").forEach(h => { if (!h.closest("#jeu,details")) motAMot(h); });
+    s.querySelectorAll("h2").forEach(h => { if (!h.closest("#jeu,details,.af,.ev,#offres")) motAMot(h); });
     const photos = [...s.children].filter(c => c.children.length === 1 && c.firstElementChild.tagName === "IMG");
     [...s.children].forEach(c => { if (c.classList.contains("note") || c.classList.contains("scene")) return;
       const cible = photos.includes(c) ? [c] : c.matches(".glisse,.cartes") && innerWidth < 701 ? [c] : c.matches(".cartes,.duo,.infos,dl") || c.style.display === "grid" ? [...c.children] : [c];
