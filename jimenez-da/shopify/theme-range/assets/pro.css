@@ -47,3 +47,4 @@ footer.pied>img{width:min(300px,70vw)!important;height:auto;margin-left:auto;mar
 .fiche .opt,.sec dl>div,.ligne,.q details{border-color:rgba(42,24,18,.2)!important}.fiche .opt{border-top-width:1px!important}.sec dl>div,.ligne,.q details{border-top-width:1px!important}
 .fiche fieldset,.sec dl,.q{border-width:0!important}
 .rayons{font-weight:400}
+.fiche .opt,.sec dl>div,.ligne{border-bottom-width:0!important}.q details{border-bottom-width:0!important}.q summary{font-family:Alegreya,Georgia,serif}
