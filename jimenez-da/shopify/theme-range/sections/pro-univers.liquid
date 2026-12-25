@@ -1,0 +1,17 @@
+<section class="pu">{% for b in section.blocks %}{% assign im = b.settings.image %}<div class="pu-b" {{ b.shopify_attributes }}>{% if im %}<img src="{{ im | image_url: width: 1000 }}" srcset="{{ im | image_url: width: 600 }} 600w, {{ im | image_url: width: 1000 }} 1000w, {{ im | image_url: width: 1400 }} 1400w" sizes="(max-width: 700px) 100vw, 50vw" width="{{ im.width }}" height="{{ im.height }}" loading="lazy" alt="{{ b.settings.alt | escape }}">{% elsif b.settings.fichier != blank %}<img src="{{ b.settings.fichier | asset_img_url: '1400x' }}" loading="lazy" alt="{{ b.settings.alt | escape }}">{% endif %}<div class="pu-t"><h2>{{ b.settings.titre }}</h2><p>{{ b.settings.texte }}</p><a class="lien" href="{{ b.settings.rayon.url | default: routes.all_products_collection_url }}">{{ b.settings.bouton }}</a></div></div>{% endfor %}</section>
+{% schema %}
+{
+ "name": "Deux univers",
+ "blocks": [{"type": "univers", "name": "Univers", "settings": [
+  {"type": "image_picker", "id": "image", "label": "Photo"},
+  {"type": "text", "id": "fichier", "label": "Ou photo du thème"},
+  {"type": "text", "id": "alt", "label": "Description de la photo"},
+  {"type": "text", "id": "titre", "label": "Titre"},
+  {"type": "text", "id": "texte", "label": "Phrase"},
+  {"type": "text", "id": "bouton", "label": "Bouton"},
+  {"type": "collection", "id": "rayon", "label": "Rayon"}
+ ]}],
+ "max_blocks": 4,
+ "presets": [{"name": "Deux univers"}]
+}
+{% endschema %}

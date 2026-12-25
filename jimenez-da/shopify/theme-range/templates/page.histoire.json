@@ -37,6 +37,9 @@
     },
     "fin": {
       "type": "fin"
+    },
+    "jeu": {
+      "type": "jeu"
     }
   },
   "order": [
@@ -46,6 +49,7 @@
     "a-jambons",
     "a-charcuterie",
     "table",
+    "jeu",
     "fin"
   ]
 }

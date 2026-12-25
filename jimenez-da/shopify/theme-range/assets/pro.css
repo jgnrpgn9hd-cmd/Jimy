@@ -1,0 +1,49 @@
+/* style pro : grandes photos, peu de mots, titres fins, beaucoup d'air */
+:root{--papier:#FBF7EE;--creme:#F2E6CF}
+#grain{display:none}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:400;letter-spacing:-.005em}
+h1{font-size:clamp(38px,4.6vw,64px)}h2{font-size:clamp(31px,3.3vw,46px)}h3{font-size:23px}
+.lien:not(.dem){font-weight:400;border-radius:2px;letter-spacing:.01em}
+.item i{border-bottom-width:1px!important;border-bottom-style:solid!important;opacity:.25!important}
+.terre,.brique,footer,.achat,#mot{color:var(--creme)}
+/* en-tete */
+@media(min-width:701px){.tete{position:sticky;top:0;z-index:7;background:var(--papier);display:grid!important;grid-template-columns:1fr auto 1fr;gap:2px 20px!important;padding-top:16px;padding-bottom:8px;border-bottom:1px solid rgba(42,24,18,.14)}.tete>a:first-child{grid-column:2;grid-row:1}.tete img{width:210px!important}.tete nav{grid-column:1/-1;grid-row:2;justify-content:center;font-weight:400;font-size:18px!important;gap:0 32px!important}.tete .cpte{grid-column:3;grid-row:1;justify-self:end;margin-right:104px}.tete .p{grid-column:3;grid-row:1;justify-self:end;font-weight:400}}
+@media(max-width:700px){.tete{display:grid!important;grid-template-columns:1fr auto 1fr;gap:0 8px!important;border-bottom:1px solid rgba(42,24,18,.14)}.tete>a:first-child{grid-column:2;grid-row:1}.tete img{width:138px!important}.tete #ouvre{grid-column:1;grid-row:1;justify-self:start;font-weight:400}.tete .p{grid-column:3;grid-row:1;justify-self:end;margin:0;font-weight:400;font-size:17px}.tete nav a,.tete nav summary{font-family:Alegreya,serif;font-size:22px}.tete nav>*+*{border-top:1px solid rgba(42,24,18,.16)}.tete nav details a{font-weight:400}}
+/* grande photo */
+.pa{position:relative;background:#2A1812;color:var(--creme);overflow:hidden;height:clamp(460px,calc(100svh - 150px),820px)}
+.pa-i,.pa-i img{position:absolute;inset:0;width:100%;height:100%}.pa-i img{display:block;object-fit:cover;object-position:50% 48%}
+.pa-t{position:absolute;left:max(24px,4vw);right:max(24px,4vw);bottom:44px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.pa h1{color:var(--creme)}.pa p{margin:8px 0 0;font-size:21px;max-width:440px}
+.pa .lien,.pu .lien{background:var(--creme);color:#2A1812;border-color:var(--creme);white-space:nowrap}
+.pa .lien:hover,.pu .lien:hover{background:#fff}
+/* produits, centres */
+#home #selection{padding-top:88px;padding-bottom:96px;text-align:center}#home #selection .intro{margin:14px auto 0;max-width:560px}#home #selection .cp-g{margin-top:48px}
+#home #selection .note{text-align:center;margin:36px auto 0}
+.cp-i{background:var(--creme);border-radius:0}.cp-i.photo img[src*=".png"]{padding:6%}
+.cp h3{font-size:22px;margin-top:18px}.cp p{color:rgba(42,24,18,.78)}
+#home #selection .cp-b{flex-direction:column;align-items:center;gap:10px;padding-top:10px}.cp-b b{font-weight:400}
+/* deux univers */
+.pu{display:grid;grid-template-columns:1fr 1fr;gap:0}.pu-b{position:relative;aspect-ratio:4/5;max-height:900px;width:100%;overflow:hidden;background:#2A1812;color:var(--creme)}
+.pu-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pu-b:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(24,12,8,.82))}
+.pu-t{position:absolute;z-index:1;left:0;right:0;bottom:44px;text-align:center;padding:0 24px}.pu-t h2{color:var(--creme)}.pu-t p{margin:8px 0 20px;font-size:20px}
+/* atouts */
+.pt{padding:72px var(--bord)}.pt>div{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 48px;text-align:center}.pt p{margin:8px auto 0;max-width:300px;color:rgba(42,24,18,.78)}
+#home #offres{text-align:center}#home #offres .intro,#home #offres form,#home #offres .envoi{margin-left:auto;margin-right:auto}#home #offres form{max-width:460px}#home #offres label{text-align:left}
+@media(max-width:700px){.pa{height:auto}.pa-i{position:relative;aspect-ratio:1/1;max-height:54svh}.pa-i img{object-fit:contain;transform:scale(1.0)}.pa-t{position:static;flex-direction:column;align-items:stretch;text-align:center;padding:0 20px 36px;gap:22px;margin-top:-6vw}.pa p{margin-left:auto;margin-right:auto;font-size:19px}.pa .lien{text-align:center}
+#home #selection{padding-top:56px;padding-bottom:64px}#home #selection .cp-g{margin-top:30px}.cp h3{font-size:19px;margin-top:12px}.pu{grid-template-columns:1fr}.pt{padding:52px 24px}.pt>div{grid-template-columns:1fr;gap:26px}}
+/* reglages */
+@media(min-width:701px){.pa-i img{left:auto;right:0;top:50%;bottom:auto;height:165%;width:auto;aspect-ratio:1;max-width:none;transform:translateY(-49%)}.pa-t{top:0;bottom:0;right:auto;left:var(--bord);width:min(40vw,520px);flex-direction:column;align-items:flex-start;justify-content:center;gap:28px}}
+@media(max-width:700px){.pa-i{aspect-ratio:10/7}.pa-i img{object-fit:cover;object-position:50% 48%}.pa-t{margin-top:0;padding-top:8px}.pa h1{font-size:38px}}
+.pu{gap:0 24px;padding:0 var(--bord)}.pu-b{aspect-ratio:auto;max-height:none;background:none;color:#2A1812;overflow:visible}.pu-b img{position:static;display:block;height:auto;aspect-ratio:4/5}.pu-b:after{display:none}.pu-t{position:static;padding:26px 12px 0}.pu-t h2{color:#2A1812;font-size:clamp(28px,2.6vw,36px)}.pu .lien{background:#2A1812;color:var(--creme);border-color:#2A1812}.pu .lien:hover{background:#4a2f25}
+.cp-i{position:relative;width:100%}.cp-i img{position:absolute;inset:0}
+@media(max-width:700px){.pu{gap:48px;padding:0}#home #selection .cp-b{align-items:stretch}.cp-b form{width:100%}.pu-t .lien{min-width:220px;text-align:center}}
+footer :is(h2,h3,h4,b,strong,p,a){font-family:Alegreya,Georgia,serif!important}footer :is(h2,h3,h4){font-weight:400!important}
+.cp-i{flex:none}
+footer.pied>img{width:min(300px,70vw)!important;height:auto;margin-left:auto;margin-right:auto}
+.accroche{font-family:Alegreya,Georgia,serif!important;font-weight:400!important}
+#vue .sec.n.brique{background:var(--creme);color:#2A1812}
+.fiche .opt,.fiche fieldset,.sec dl>div,.sec dl,.ligne,.q,.q details{border-top-style:solid!important;border-bottom-style:solid!important}
+.fiche .opt,.sec dl>div,.ligne,.q details{border-color:rgba(42,24,18,.2)!important}.fiche .opt{border-top-width:1px!important}.sec dl>div,.ligne,.q details{border-top-width:1px!important}
+.fiche fieldset,.sec dl,.q{border-width:0!important}
+.rayons{font-weight:400}

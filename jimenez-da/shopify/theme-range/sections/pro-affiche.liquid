@@ -1,0 +1,15 @@
+<section class="pa" id="accueil"><div class="pa-i">{% assign im = section.settings.image %}{% if im %}<img src="{{ im | image_url: width: 1600 }}" srcset="{{ im | image_url: width: 800 }} 800w, {{ im | image_url: width: 1200 }} 1200w, {{ im | image_url: width: 1800 }} 1800w, {{ im | image_url: width: 2600 }} 2600w" sizes="100vw" width="{{ im.width }}" height="{{ im.height }}" fetchpriority="high" alt="{{ section.settings.alt | escape }}">{% endif %}</div><div class="pa-t"><div><h1>{{ section.settings.titre }}</h1><p>{{ section.settings.texte }}</p></div>{% if section.settings.bouton != blank %}<a class="lien" href="{{ section.settings.lien | default: routes.all_products_collection_url }}">{{ section.settings.bouton }}</a>{% endif %}</div></section>
+{% schema %}
+{
+ "name": "Grande photo",
+ "settings": [
+  {"type": "image_picker", "id": "image", "label": "Photo"},
+  {"type": "text", "id": "alt", "label": "Description de la photo"},
+  {"type": "text", "id": "titre", "label": "Titre"},
+  {"type": "text", "id": "texte", "label": "Phrase"},
+  {"type": "text", "id": "bouton", "label": "Bouton"},
+  {"type": "url", "id": "lien", "label": "Lien du bouton"}
+ ],
+ "presets": [{"name": "Grande photo"}]
+}
+{% endschema %}

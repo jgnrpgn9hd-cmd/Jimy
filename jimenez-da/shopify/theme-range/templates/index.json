@@ -1,129 +1,21 @@
 {
   "sections": {
-    "hero": {
-      "type": "hero",
-      "settings": {
-        "titre": "Jambon ibérique et huile d’olive",
-        "texte1": "D’Andalousie à votre table. Livraison en France métropolitaine, hors Corse.",
-        "bouton1": "Voir les jambons",
-        "bouton2": "Voir les huiles"
-      }
-    },
-    "histoire": {
-      "type": "histoire",
-      "settings": {
-        "titre1": "Tout commence sous un arbre",
-        "texte1": "Un olivier, pour l’huile. Un chêne, pour les glands qui donnent les meilleurs jambons.",
-        "texte2": "Ensuite, on laisse faire le sel, l’air et le temps. Tout vient d’Andalousie, dans le sud de l’Espagne.",
-        "bouton": "Lire l’histoire",
-        "lien": "/pages/histoire"
-      }
-    },
-    "carrelage": {
-      "type": "carrelage"
-    },
-    "jeu": {
-      "type": "jeu"
-    },
-    "faq": {
-      "type": "faq",
-      "settings": {
-        "titre": "On nous demande souvent",
-        "fond": "",
-        "bouton": "Toutes les questions",
-        "lien": "/pages/faq"
-      },
-      "blocks": {
-        "b1": {
-          "type": "question",
-          "settings": {
-            "question": "C’est vraiment espagnol ?",
-            "reponse": "Espagnol de chez espagnol. Les jambons et la charcuterie viennent des montagnes d’Aracena, près de Huelva. Les huiles viennent d’Andalousie, du domaine La Matilla."
-          }
-        },
-        "b2": {
-          "type": "question",
-          "settings": {
-            "question": "Je n’ai jamais coupé un jambon entier. Je fais comment ?",
-            "reponse": "Le plus simple : prenez-le en sachets, déjà tranché. Un jambon entier demande un support, un couteau long et un peu de patience."
-          }
-        },
-        "b3": {
-          "type": "question",
-          "settings": {
-            "question": "Combien coûte la livraison ?",
-            "reponse": "Le prix dépend du poids : 12,90 € pour un sachet, 14,90 € pour une bouteille, 24,90 € pour une épaule entière. Le jambon et l’huile ne partent pas du même endroit : si vous prenez les deux, il y a deux colis à payer."
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ]
-    },
     "offres": {
       "type": "offres",
       "settings": {}
     },
-    "vend": {
-      "type": "vend",
-      "blocks": {
-        "r1": {
-          "type": "rayon",
-          "settings": {
-            "rayon": "jambons",
-            "image": "shopify://shop_images/accueil-jambons.jpg",
-            "texte": "Entiers ou en sachets"
-          }
-        },
-        "r2": {
-          "type": "rayon",
-          "settings": {
-            "rayon": "epaules",
-            "image": "shopify://shop_images/accueil-epaules.jpg",
-            "texte": "Entières ou en sachets"
-          }
-        },
-        "r3": {
-          "type": "rayon",
-          "settings": {
-            "rayon": "charcuterie",
-            "image": "shopify://shop_images/accueil-charcuterie.jpg",
-            "texte": "Chorizo, saucisson, longe"
-          }
-        },
-        "r4": {
-          "type": "rayon",
-          "settings": {
-            "rayon": "huiles",
-            "image": "shopify://shop_images/accueil-oliviers.jpg",
-            "texte": "Vierge extra d’Andalousie"
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4"
-      ],
-      "settings": {
-        "titre": "Nos produits"
-      }
-    },
     "selection": {
       "type": "selection",
       "settings": {
-        "titre": "Pour commencer",
-        "texte": "Quatre valeurs sûres, quand on ne sait pas quoi choisir."
+        "titre": "Nos produits",
+        "texte": "Jambons, épaules, charcuterie et huiles d’olive vierge extra."
       },
       "blocks": {
         "s1": {
           "type": "produit",
           "settings": {
             "produit": "pack-apero",
-            "image": "shopify://shop_images/accueil-charcuterie.jpg"
+            "image": "shopify://shop_images/etal.jpg"
           }
         },
         "s2": {
@@ -158,17 +50,87 @@
       "settings": {
         "lien": "/pages/avis"
       }
+    },
+    "affiche": {
+      "type": "pro-affiche",
+      "settings": {
+        "image": "shopify://shop_images/jambon-lame-grand.jpg",
+        "alt": "Tranche de jambon ibérique posée sur la lame d’un couteau",
+        "titre": "Jambon ibérique d’Espagne",
+        "texte": "Charcuterie et huile d’olive d’Andalousie, livrées chez vous.",
+        "bouton": "Voir la boutique",
+        "lien": "/collections/all"
+      }
+    },
+    "univers": {
+      "type": "pro-univers",
+      "blocks": {
+        "u1": {
+          "type": "univers",
+          "settings": {
+            "image": "shopify://shop_images/accueil-charcuterie.jpg",
+            "alt": "Saucissons ibériques suspendus",
+            "titre": "La charcuterie",
+            "texte": "Chorizo, saucisson, longe séchée",
+            "bouton": "Voir la charcuterie",
+            "rayon": "charcuterie"
+          }
+        },
+        "u2": {
+          "type": "univers",
+          "settings": {
+            "fichier": "recolte.jpg",
+            "alt": "Olives fraîchement récoltées dans un filet",
+            "titre": "L’huile d’olive",
+            "texte": "Vierge extra, récoltée tôt",
+            "bouton": "Voir les huiles",
+            "rayon": "huiles"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2"
+      ]
+    },
+    "atouts": {
+      "type": "pro-atouts",
+      "blocks": {
+        "a1": {
+          "type": "atout",
+          "settings": {
+            "titre": "Origine Andalousie",
+            "texte": "Tout vient du sud de l’Espagne."
+          }
+        },
+        "a2": {
+          "type": "atout",
+          "settings": {
+            "titre": "Colis suivi",
+            "texte": "Vous recevez un numéro de suivi à l’envoi."
+          }
+        },
+        "a3": {
+          "type": "atout",
+          "settings": {
+            "titre": "Paiement sécurisé",
+            "texte": "Par carte ou PayPal, sans créer de compte."
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3"
+      ]
     }
   },
   "order": [
-    "hero",
-    "vend",
+    "affiche",
     "selection",
-    "histoire",
-    "jeu",
+    "univers",
+    "atouts",
     "avis",
-    "faq",
-    "offres",
-    "carrelage"
+    "offres"
   ]
 }

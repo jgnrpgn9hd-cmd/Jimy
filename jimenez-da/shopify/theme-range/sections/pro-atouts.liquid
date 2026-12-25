@@ -1,0 +1,9 @@
+<section class="pt" aria-label="Nos engagements"><div>{% for b in section.blocks %}<div {{ b.shopify_attributes }}><h3>{{ b.settings.titre }}</h3><p>{{ b.settings.texte }}</p></div>{% endfor %}</div></section>
+{% schema %}
+{
+ "name": "Trois atouts",
+ "blocks": [{"type": "atout", "name": "Atout", "settings": [{"type": "text", "id": "titre", "label": "Titre"}, {"type": "text", "id": "texte", "label": "Phrase"}]}],
+ "max_blocks": 4,
+ "presets": [{"name": "Trois atouts"}]
+}
+{% endschema %}

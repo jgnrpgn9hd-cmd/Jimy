@@ -260,3 +260,7 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:1000px){.cp-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.cp-g{grid-template-columns:1fr 1fr;gap:30px 14px;margin-top:22px}.cp h3{font-size:20px;margin-top:10px}.cp p{font-size:16.5px}.cp-b{flex-direction:column;align-items:stretch;gap:8px;padding-top:10px}.cp-b b{font-size:20px}.cp-b .lien{width:100%;padding:9px 6px}}
 .ray .note,#selection .note{position:static;margin:28px 0 0;max-width:900px}
+.cp-i img[src*=".jpg"]{object-fit:cover}
+#a-cote .note{position:static;margin:28px 0 0;max-width:900px}
+#a-cote .cp-i img[src*="huile-"]{object-fit:contain}#a-cote .cp-i:has(img[src*="huile-"]){background:#E9DCC4}
+@media(max-width:700px){.fiche .vis:not(.large):not(.huile){height:auto;aspect-ratio:1}}
