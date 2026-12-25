@@ -144,6 +144,7 @@
           "type": "rayon",
           "settings": {
             "rayon": "jambons",
+            "image": "shopify://shop_images/accueil-jambons.jpg",
             "texte": "Entiers ou en sachets"
           }
         },
@@ -151,7 +152,7 @@
           "type": "rayon",
           "settings": {
             "rayon": "epaules",
-            "image": "shopify://shop_images/v-epaule.png",
+            "image": "shopify://shop_images/accueil-epaules.jpg",
             "texte": "Entières ou en sachets"
           }
         },
@@ -159,7 +160,7 @@
           "type": "rayon",
           "settings": {
             "rayon": "charcuterie",
-            "image": "shopify://shop_images/chorizo.jpg",
+            "image": "shopify://shop_images/accueil-charcuterie.jpg",
             "texte": "Chorizo, saucisson, longe"
           }
         },
@@ -167,7 +168,7 @@
           "type": "rayon",
           "settings": {
             "rayon": "huiles",
-            "image": "shopify://shop_images/huile-verte-1.jpg",
+            "image": "shopify://shop_images/accueil-oliviers.jpg",
             "texte": "Vierge extra d’Andalousie"
           }
         }
