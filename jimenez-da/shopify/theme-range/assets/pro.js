@@ -55,9 +55,9 @@
   let prevu = false;
   const trace = () => {
     prevu = false; const p = (scrollY - debut()) / pas();
-    const o = af.map((e, i) => Math.max(0, Math.min(1, (p - i - .3) / .5)));
-    af.forEach((e, i) => { const k = o[i] * o[i] * (3 - 2 * o[i]); e.style.setProperty("--f", k.toFixed(3)); e.style.pointerEvents = o[i] > .5 ? "" : "none"; });
-    [en, ...af].forEach((e, i) => { const a = i ? (o[i - 1] - .5) * 2 : 1, z = i < o.length ? 1 - o[i] * 2.4 : 1; e.style.setProperty("--c", Math.max(0, Math.min(1, a, z)).toFixed(3)); });
+    const o = af.map((e, i) => p > i + .5 ? 1 : 0);
+    af.forEach((e, i) => { e.style.setProperty("--f", o[i]); e.style.pointerEvents = o[i] > .5 ? "" : "none"; });
+    [en, ...af].forEach((e, i) => { e.style.setProperty("--c", (i ? o[i - 1] : 1) && !o[i] ? 1 : 0); });
     en.classList.toggle("passe", o[0] > .5);
   };
   addEventListener("scroll", () => { if (!prevu) { prevu = true; requestAnimationFrame(trace); } }, { passive: true }); addEventListener("resize", trace); trace();
