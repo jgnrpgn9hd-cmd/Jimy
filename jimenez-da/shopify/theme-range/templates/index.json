@@ -93,9 +93,11 @@
             "cadre": "libre",
             "court": "Jambon",
             "titre": "Jambon ibérique d’Espagne",
-            "texte": "Charcuterie et huile d’olive d’Andalousie, livrées chez vous.",
+            "texte": "Et aussi charcuterie et huile d’olive d’Andalousie, livrées chez vous.",
             "bouton": "Voir les jambons",
-            "rayon": "jambons"
+            "rayon": "jambons",
+            "duree": 6,
+            "faits": "24 à 48 mois | d’affinage\n5 jambons | entiers ou en sachets\nAracena | montagnes d’Andalousie"
           }
         },
         "s2": {
@@ -106,9 +108,10 @@
             "cadre": "portrait",
             "court": "Charcuterie",
             "titre": "La charcuterie",
-            "texte": "Chorizo, saucisson, longe séchée.",
+            "texte": "Chorizo, saucisson, longe. Des pièces entières, à trancher chez vous.",
             "bouton": "Voir la charcuterie",
-            "rayon": "charcuterie"
+            "rayon": "charcuterie",
+            "duree": 9
           }
         },
         "s3": {
@@ -119,14 +122,28 @@
             "cadre": "portrait",
             "court": "Huile d’olive",
             "titre": "L’huile d’olive",
-            "texte": "Vierge extra, récoltée tôt.",
+            "texte": "Olives arbequina, extraction à froid. Domaine La Matilla, à Carmona.",
             "bouton": "Voir les huiles",
-            "rayon": "huiles"
+            "rayon": "huiles",
+            "duree": 7
+          }
+        },
+        "s4": {
+          "type": "scene",
+          "settings": {
+            "produit": "jambon-b100",
+            "alt": "Jambon entier 100 % ibérique, avec sa bague noire",
+            "cadre": "objet",
+            "duree": 22,
+            "titre": "Un bon jambon, ça se voit",
+            "reperes": "75.5 | 20 | La bague noire | Porc 100 % ibérique, nourri aux glands.\n38 | 49 | Le gras | Il fond dans la bouche, avec un goût de noisette.\n39 | 60 | La couenne | Environ 36 mois d’affinage, jusqu’à 48.\n17 | 78 | L’origine | Les montagnes d’Aracena, à Huelva.",
+            "bouton": "Voir ce jambon"
           }
         }
       },
       "block_order": [
         "s1",
+        "s4",
         "s2",
         "s3"
       ]

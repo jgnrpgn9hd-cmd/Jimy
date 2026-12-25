@@ -1,25 +1,32 @@
 (() => {
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, sc = document.getElementById("scene"), tete = document.querySelector(".tete");
+  const borne = x => Math.max(0, Math.min(1, x));
   if (sc) {
-    const d = [...sc.querySelectorAll(".sc-d")], bt = [...sc.querySelectorAll(".sc-n button")], n = d.length;
-    const cadre = sc.querySelector(".sc-f");
+    const cadre = sc.querySelector(".sc-f"), bt = [...sc.querySelectorAll(".sc-n button")], F = .4;
+    let s = 0;
+    const d = [...sc.querySelectorAll(".sc-d")].map(e => { const l = +e.dataset.l || .9, o = { e, s, l, r: [...e.querySelectorAll(".rp li")], pt: [...e.querySelectorAll(".pt-r")] }; s += l; return o; }), T = s, n = d.length;
     let prevu = false;
-    const pas = () => (sc.offsetHeight - cadre.offsetHeight) / Math.max(1, n - 1);
+    const pas = () => (sc.offsetHeight - cadre.offsetHeight) / T;
     const debut = () => sc.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(cadre).top) || 0);
     const trace = () => {
       prevu = false;
-      const p = Math.min(n - 1, Math.max(0, (scrollY - debut()) / pas())), pres = Math.round(p);
-      d.forEach((e, i) => {
-        const x = p - i, a = Math.abs(x), o = a < .3 ? 1 : a > .7 ? 0 : 1 - (a - .3) / .4;
-        e.style.setProperty("--o", o.toFixed(3)); e.style.setProperty("--to", Math.max(0, Math.min(1, (.46 - a) / .16)).toFixed(3)); e.classList.toggle("on", o > 0); e.style.pointerEvents = i === pres ? "" : "none";
-        if (!calme) { e.style.setProperty("--s", (1 + a * .07).toFixed(4)); e.style.setProperty("--t", (x * -70).toFixed(1) + "px"); }
+      const p = Math.min(T, Math.max(0, (scrollY - debut()) / pas()));
+      let pres = 0;
+      d.forEach((v, i) => {
+        const fin = v.s + v.l, dans = i ? p - v.s : 9, hors = i < n - 1 ? fin - p : 9;
+        if (i && p >= v.s) pres = i;
+        const o = Math.min(borne(dans / F + .5), borne(hors / F + .5)), t = Math.min(borne((dans - .03) / .17), borne((hors - .03) / .17));
+        v.e.style.setProperty("--o", o.toFixed(3)); v.e.style.setProperty("--to", t.toFixed(3)); v.e.classList.toggle("on", o > 0); v.e.style.pointerEvents = t > .4 ? "" : "none";
+        if (!calme) { const x = i && p < v.s + .3 ? (p - v.s - .3) : i < n - 1 && p > fin - .3 ? p - fin + .3 : 0; v.e.style.setProperty("--s", (1 + Math.abs(x) * .1).toFixed(4)); v.e.style.setProperty("--t", (x * -70).toFixed(1) + "px"); }
+        if (v.r.length) { const k = Math.min(v.r.length - 1, Math.max(0, Math.floor((p - v.s - .22) / (v.l - .44) * v.r.length))); v.r.forEach((e, j) => { e.classList.toggle("vu", j <= k); e.classList.toggle("ici", j === k); }); v.pt.forEach((e, j) => { e.classList.toggle("vu", j <= k); e.classList.toggle("ici", j === k); }); }
       });
-      bt.forEach((b, i) => i === pres ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+      let c = 0; bt.forEach((b, i) => { if (+b.dataset.i <= pres) c = i; });
+      bt.forEach((b, i) => i === c ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
       if (tete) tete.classList.toggle("nuit", sc.getBoundingClientRect().bottom > tete.offsetHeight + 10);
     };
     const demande = () => { if (!prevu) { prevu = true; requestAnimationFrame(trace); } };
     addEventListener("scroll", demande, { passive: true }); addEventListener("resize", demande); trace();
-    bt.forEach((b, i) => b.addEventListener("click", () => scrollTo({ top: debut() + i * pas(), behavior: calme ? "auto" : "smooth" })));
+    bt.forEach(b => b.addEventListener("click", () => { const v = d[+b.dataset.i]; scrollTo({ top: v.s ? debut() + (v.s + .3) * pas() : 0, behavior: calme ? "auto" : "smooth" }); }));
   }
   if (!calme && "IntersectionObserver" in window) {
     const vus = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add("la"); vus.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
