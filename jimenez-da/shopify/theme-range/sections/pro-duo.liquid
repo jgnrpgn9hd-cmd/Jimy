@@ -1,0 +1,14 @@
+{% for b in section.blocks %}{% assign p = b.settings.produit %}{% assign im = b.settings.image | default: p.featured_image %}<section class="du{% cycle '', ' inv' %}" {{ b.shopify_attributes }}><a class="du-i" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if im %}<img src="{{ im | image_url: width: 1000 }}" srcset="{{ im | image_url: width: 700 }} 700w, {{ im | image_url: width: 1000 }} 1000w, {{ im | image_url: width: 1600 }} 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="{{ im.width }}" height="{{ im.height }}" loading="lazy" alt="">{% endif %}</a><div class="du-t"><h2>{{ b.settings.titre | default: p.title }}</h2><ul>{% assign ls = b.settings.contenu | newline_to_br | split: '<br />' %}{% for l in ls %}{% assign c = l | strip | split: '|' %}<li><b>{{ c[0] | strip }}</b><span>{{ c[1] | strip }}</span></li>{% endfor %}</ul><div class="du-b"><b>{{ p.price | money_without_currency | remove: ',00' }} €</b>{% if p.available %}{% form 'product', p, class: 'ajout' %}<input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}"><button class="lien" aria-label="Ajouter au panier : {{ p.title | escape }}">Ajouter au panier</button>{% endform %}{% endif %}</div></div></section>{% endfor %}
+{% schema %}
+{
+ "name": "Deux coffrets",
+ "blocks": [{"type": "coffret", "name": "Coffret", "settings": [
+  {"type": "product", "id": "produit", "label": "Produit"},
+  {"type": "image_picker", "id": "image", "label": "Photo (facultatif)"},
+  {"type": "text", "id": "titre", "label": "Titre"},
+  {"type": "textarea", "id": "contenu", "label": "Contenu", "info": "Une ligne par élément : nom | détail"}
+ ]}],
+ "max_blocks": 4,
+ "presets": [{"name": "Deux coffrets"}]
+}
+{% endschema %}

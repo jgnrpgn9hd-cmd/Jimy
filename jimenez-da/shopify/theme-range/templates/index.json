@@ -4,47 +4,6 @@
       "type": "offres",
       "settings": {}
     },
-    "selection": {
-      "type": "selection",
-      "settings": {
-        "titre": "Pour l’apéro",
-        "texte": "À trancher, à verser, à partager."
-      },
-      "blocks": {
-        "s1": {
-          "type": "produit",
-          "settings": {
-            "produit": "pack-apero",
-            "image": "shopify://shop_images/etal.jpg"
-          }
-        },
-        "s2": {
-          "type": "produit",
-          "settings": {
-            "produit": "jambon-b100"
-          }
-        },
-        "s3": {
-          "type": "produit",
-          "settings": {
-            "produit": "chorizo",
-            "image": "shopify://shop_images/chorizo-entier.jpg"
-          }
-        },
-        "s4": {
-          "type": "produit",
-          "settings": {
-            "produit": "huile-verte"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ]
-    },
     "avis": {
       "type": "avis-accueil",
       "settings": {
@@ -128,21 +87,9 @@
             "court": "Jambon",
             "rayon": "jambons"
           }
-        },
-        "s0": {
-          "type": "scene",
-          "settings": {
-            "produit": "jambon-jabugo",
-            "cadre": "trio",
-            "duree": 7,
-            "titre": "Jambon, charcuterie, huile d’olive",
-            "texte": "Tout vient d’Andalousie, au sud de l’Espagne. Livré chez vous.",
-            "bouton": "Voir la boutique"
-          }
         }
       },
       "block_order": [
-        "s0",
         "s4",
         "s2",
         "s3"
@@ -202,12 +149,93 @@
         "f2",
         "f3"
       ]
+    },
+    "entree": {
+      "type": "pro-entree",
+      "settings": {
+        "accroche": "Il ne manque que le pain.",
+        "texte": "D’Andalousie, livrés chez vous."
+      },
+      "blocks": {
+        "e1": {
+          "type": "famille",
+          "settings": {
+            "mot": "Jambon",
+            "image": "shopify://shop_images/jambon-lame-grand.jpg",
+            "alt": "Tranche de jambon ibérique posée sur la lame d’un couteau",
+            "fond": "#2A1812",
+            "cadre": "carre",
+            "bouton": "Voir les jambons",
+            "rayon": "jambons",
+            "annonce": "Du jambon."
+          }
+        },
+        "e2": {
+          "type": "famille",
+          "settings": {
+            "mot": "Charcuterie",
+            "image": "shopify://shop_images/entree-charcuterie.jpg",
+            "image_tel": "shopify://shop_images/chorizo-entier.jpg",
+            "alt": "Chorizo ibérique coupé en tranches",
+            "fond": "#1B110D",
+            "cadre": "table",
+            "bouton": "Voir la charcuterie",
+            "rayon": "charcuterie",
+            "annonce": "De la charcuterie."
+          }
+        },
+        "e3": {
+          "type": "famille",
+          "settings": {
+            "mot": "Huile d’olive",
+            "image": "shopify://shop_images/entree-olives.jpg",
+            "alt": "Olives vertes et noires",
+            "fond": "#1B1712",
+            "cadre": "plein",
+            "bouton": "Voir les huiles",
+            "rayon": "huiles",
+            "annonce": "De l’huile d’olive."
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    },
+    "duo": {
+      "type": "pro-duo",
+      "blocks": {
+        "d1": {
+          "type": "coffret",
+          "settings": {
+            "produit": "pack-apero",
+            "image": "shopify://shop_images/etal.jpg",
+            "titre": "Le pack apéro",
+            "contenu": "Un chorizo ibérique | 500 à 600 g\nUn saucisson ibérique | 500 à 600 g\nDeux sachets de jambon | 100 g chacun, tranché au couteau"
+          }
+        },
+        "d2": {
+          "type": "coffret",
+          "settings": {
+            "produit": "huile-coffret",
+            "titre": "Le coffret d’huiles",
+            "contenu": "Trois huiles d’olive vierge extra | 25 cl chacune\nHojiblanca, arbosana, picual | Une variété d’olive par bouteille"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2"
+      ]
     }
   },
   "order": [
+    "entree",
     "scene",
     "choix",
-    "selection",
+    "duo",
     "atouts",
     "avis",
     "offres"
