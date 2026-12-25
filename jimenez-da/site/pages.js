@@ -4,7 +4,7 @@ const PAGES = {
     ["Combien ça coûte ?", "14,90 € à la maison. Offerte dès 180 € de commande."],
     ["Où livrez-vous ?", "En France métropolitaine, pour commencer."],
     ["En combien de temps ?", "On prépare votre colis sous 2 jours ouvrés. Comptez ensuite 3 à 5 jours. Vous recevez un numéro de suivi quand il part."],
-    ["Quand partent les colis ?", "Du lundi au jeudi, pour éviter qu’un jambon passe le week-end dans un entrepôt."],
+    ["Quand partent les colis ?", "Du lundi au samedi."],
     ["Et les pièces vendues au kilo ?", "Chaque pièce a son propre poids. On la pèse, on vous donne le prix exact, et vous payez seulement après avoir dit oui."],
     ["À l’arrivée", "Ouvrez le colis tout de suite, et suivez la consigne de conservation de l’étiquette. Si quelque chose est abîmé, prenez une photo et écrivez-nous."]]],
   retours: ["Retours", "Un souci avec votre commande ? On s’en occupe.", [
@@ -37,7 +37,7 @@ const FAQ = [
     ["Pourquoi l’huile pique un peu ?", "Parce que les olives sont cueillies tôt. C’est bon signe : l’huile est fraîche et pleine de goût."]]],
   ["Commande et livraison", [
     ["Combien coûte la livraison ?", `${eu(LIVRAISON.modes.domicile.p)} à la maison. Offerte dès ${LIVRAISON.offertDes}\u00a0€ de commande.`, 1],
-    ["Quand vais-je recevoir mon colis ?", "On le prépare sous 2 jours ouvrés. Comptez ensuite 3 à 5 jours. Les colis partent du lundi au jeudi."],
+    ["Quand vais-je recevoir mon colis ?", "On le prépare sous 2 jours ouvrés. Comptez ensuite 3 à 5 jours. Les colis partent du lundi au samedi."],
     ["Où livrez-vous ?", "En France métropolitaine, pour commencer."],
     ["Pourquoi certains prix sont au kilo ?", "Parce que chaque pièce a son propre poids. On la pèse, on vous donne le prix exact, et vous payez seulement après avoir dit oui.", 1],
     ["Mon colis est abîmé. Je fais quoi ?", "Prenez une photo et écrivez-nous avec votre numéro de commande. On remplace ou on rembourse."]]]

@@ -55,7 +55,7 @@
       "type": "pro-envoi",
       "settings": {
         "titre": "Comment ça arrive chez vous",
-        "texte": "<p>On prépare les colis du lundi au jeudi. Une fois parti, le vôtre met 3 à 5 jours et vous recevez un numéro de suivi. Le jambon et l’huile ne partent pas du même endroit, donc si vous prenez les deux, vous recevez deux colis.</p><p>Si quelque chose arrive abîmé, envoyez-nous une photo. On remplace ou on rembourse.</p>"
+        "texte": "<p>On prépare les colis du lundi au samedi. Une fois parti, le vôtre met 3 à 5 jours et vous recevez un numéro de suivi. Le jambon et l’huile ne partent pas du même endroit, donc si vous prenez les deux, vous recevez deux colis.</p><p>Si quelque chose arrive abîmé, envoyez-nous une photo. On remplace ou on rembourse.</p>"
       }
     },
     "avis": {
