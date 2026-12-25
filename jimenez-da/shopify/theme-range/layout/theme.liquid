@@ -9,6 +9,7 @@
 {{ 'polices.css' | asset_url | stylesheet_tag }}
 {{ 'style.css' | asset_url | stylesheet_tag }}
 {{ 'pro.css' | asset_url | stylesheet_tag }}
+{{ 'pro-fondu.css' | asset_url | stylesheet_tag }}
 {{ content_for_header }}
 </head>
 <body class="{% if request.page_type == 'product' %}avec-achat{% elsif template.suffix == 'apero' %}avec-achat tunnel{% endif %}">
@@ -24,5 +25,6 @@
 <script>window.LJ={ajout:{{ routes.cart_add_url | json }},panier:{{ routes.cart_url | json }},monnaie:"@ €"}</script>
 <script src="{{ 'volume.js' | asset_url }}"></script>
 <script src="{{ 'site.js' | asset_url }}"></script>
+<script src="{{ 'pro.js' | asset_url }}"></script>
 </body>
 </html>

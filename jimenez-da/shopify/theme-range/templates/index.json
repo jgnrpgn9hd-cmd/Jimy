@@ -7,8 +7,8 @@
     "selection": {
       "type": "selection",
       "settings": {
-        "titre": "Nos produits",
-        "texte": "Jambons, épaules, charcuterie et huiles d’olive vierge extra."
+        "titre": "Pour l’apéro",
+        "texte": "À trancher, à verser, à partager."
       },
       "blocks": {
         "s1": {
@@ -21,7 +21,7 @@
         "s2": {
           "type": "produit",
           "settings": {
-            "produit": "jambon-campo"
+            "produit": "morcon-chorizo"
           }
         },
         "s3": {
@@ -50,48 +50,6 @@
       "settings": {
         "lien": "/pages/avis"
       }
-    },
-    "affiche": {
-      "type": "pro-affiche",
-      "settings": {
-        "image": "shopify://shop_images/jambon-lame-grand.jpg",
-        "alt": "Tranche de jambon ibérique posée sur la lame d’un couteau",
-        "titre": "Jambon ibérique d’Espagne",
-        "texte": "Charcuterie et huile d’olive d’Andalousie, livrées chez vous.",
-        "bouton": "Voir la boutique",
-        "lien": "/collections/all"
-      }
-    },
-    "univers": {
-      "type": "pro-univers",
-      "blocks": {
-        "u1": {
-          "type": "univers",
-          "settings": {
-            "image": "shopify://shop_images/accueil-charcuterie.jpg",
-            "alt": "Saucissons ibériques suspendus",
-            "titre": "La charcuterie",
-            "texte": "Chorizo, saucisson, longe séchée",
-            "bouton": "Voir la charcuterie",
-            "rayon": "charcuterie"
-          }
-        },
-        "u2": {
-          "type": "univers",
-          "settings": {
-            "fichier": "recolte.jpg",
-            "alt": "Olives fraîchement récoltées dans un filet",
-            "titre": "L’huile d’olive",
-            "texte": "Vierge extra, récoltée tôt",
-            "bouton": "Voir les huiles",
-            "rayon": "huiles"
-          }
-        }
-      },
-      "block_order": [
-        "u1",
-        "u2"
-      ]
     },
     "atouts": {
       "type": "pro-atouts",
@@ -123,12 +81,75 @@
         "a2",
         "a3"
       ]
+    },
+    "scene": {
+      "type": "pro-scene",
+      "blocks": {
+        "s1": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/jambon-lame-grand.jpg",
+            "alt": "Tranche de jambon ibérique posée sur la lame d’un couteau",
+            "cadre": "libre",
+            "court": "Jambon",
+            "titre": "Jambon ibérique d’Espagne",
+            "texte": "Charcuterie et huile d’olive d’Andalousie, livrées chez vous.",
+            "bouton": "Voir les jambons",
+            "rayon": "jambons"
+          }
+        },
+        "s2": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/accueil-charcuterie.jpg",
+            "alt": "Saucissons ibériques suspendus",
+            "cadre": "portrait",
+            "court": "Charcuterie",
+            "titre": "La charcuterie",
+            "texte": "Chorizo, saucisson, longe séchée.",
+            "bouton": "Voir la charcuterie",
+            "rayon": "charcuterie"
+          }
+        },
+        "s3": {
+          "type": "scene",
+          "settings": {
+            "fichier": "recolte.jpg",
+            "alt": "Olives fraîchement récoltées dans un filet",
+            "cadre": "portrait",
+            "court": "Huile d’olive",
+            "titre": "L’huile d’olive",
+            "texte": "Vierge extra, récoltée tôt.",
+            "bouton": "Voir les huiles",
+            "rayon": "huiles"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "choix": {
+      "type": "pro-choix",
+      "settings": {
+        "titre": "Choisissez votre jambon",
+        "texte": "Touchez un nom.",
+        "produits": [
+          "jambon-jabugo",
+          "jambon-b100",
+          "jambon-b50",
+          "jambon-campo",
+          "jambon-cebo"
+        ]
+      }
     }
   },
   "order": [
-    "affiche",
+    "scene",
+    "choix",
     "selection",
-    "univers",
     "atouts",
     "avis",
     "offres"

@@ -1,0 +1,14 @@
+{%- assign nn = '' -%}
+<section class="cx" id="choix-jambon"><h2>{{ section.settings.titre }}</h2><div class="cx-g"><fieldset><legend>{{ section.settings.texte }}</legend>{% for p in section.settings.produits %}<label><input type="radio" name="jambon" value="{{ forloop.index }}"{% if forloop.first %} checked{% endif %}><span>{{ p.metafields.jimenez.court | default: p.title }}</span></label>{%- for n in p.metafields.jimenez.notes.value -%}{%- unless nn contains n -%}{%- if nn != '' -%}{%- assign nn = nn | append: ' · ' -%}{%- endif -%}{%- assign nn = nn | append: n -%}{%- endunless -%}{%- endfor -%}{% endfor %}</fieldset><div class="cx-v">{% for p in section.settings.produits %}<div class="cx-p" data-p="{{ forloop.index }}"><a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.featured_image %}<img src="{{ p.featured_image | image_url: width: 1000 }}" width="1000" height="1000" loading="lazy" alt="">{% endif %}</a><div class="cx-b"><p>{{ p.metafields.jimenez.sous }}</p><b>Dès {{ p.price | money_without_currency | remove: ',00' }} €</b><a class="lien" href="{{ p.url }}" aria-label="Choisir : {{ p.title | escape }}">Choisir celui-ci</a></div></div>{% endfor %}</div></div>{% if nn != '' %}<p class="note">* {{ nn }}</p>{% endif %}
+<style>{% for p in section.settings.produits %}.cx:has(input[value="{{ forloop.index }}"]:checked) [data-p="{{ forloop.index }}"]{opacity:1;visibility:visible;transition-delay:0s}.cx:has(input[value="{{ forloop.index }}"]:checked) [data-p="{{ forloop.index }}"] img{transform:none}{% endfor %}</style></section>
+{% schema %}
+{
+ "name": "Choix du jambon",
+ "settings": [
+  {"type": "text", "id": "titre", "label": "Titre", "default": "Choisissez votre jambon"},
+  {"type": "text", "id": "texte", "label": "Phrase", "default": "Touchez un nom."},
+  {"type": "product_list", "id": "produits", "label": "Produits", "limit": 6}
+ ],
+ "presets": [{"name": "Choix du jambon"}]
+}
+{% endschema %}
