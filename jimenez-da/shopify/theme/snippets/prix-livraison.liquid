@@ -1,7 +1,7 @@
-{%- comment -%} Prix de la livraison du panier : un colis par fournisseur (huiles d'un côté, le reste de l'autre), au poids. Mêmes paliers que Réglages > Expédition : les changer ensemble. {%- endcomment -%}
-{%- assign g_huile = 0 -%}{%- assign g_autre = 0 -%}{%- assign colis = 0 -%}{%- assign total = 0 -%}
+{%- comment -%} Prix de la livraison du panier : un colis par fournisseur (huiles d'un côté, le reste de l'autre), au poids. Les paliers sont dans port.liquid. {%- endcomment -%}
+{%- assign g_huile = 0 -%}{%- assign g_autre = 0 -%}{%- assign colis = 0 -%}
 {%- for i in cart.items -%}{%- assign g = i.grams | times: i.quantity -%}{%- if i.product.type contains 'Huile' -%}{%- assign g_huile = g_huile | plus: g -%}{%- else -%}{%- assign g_autre = g_autre | plus: g -%}{%- endif -%}{%- endfor -%}
-{%- assign paliers = '1000:1290,1500:1490,2000:1700,3000:2150,5000:2350,7500:2490,15000:2890,20000:3950,999999999:4850' | split: ',' -%}
-{%- assign deux = g_huile | append: ',' | append: g_autre | split: ',' -%}
-{%- for t in deux -%}{%- assign poids = t | plus: 0 -%}{%- if poids > 0 -%}{%- assign colis = colis | plus: 1 -%}{%- for p in paliers -%}{%- assign x = p | split: ':' -%}{%- assign max = x[0] | plus: 0 -%}{%- if poids <= max -%}{%- assign prix = x[1] | plus: 0 -%}{%- assign total = total | plus: prix -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}
-{%- if total > 0 -%}<div><span>Livraison{% if colis > 1 %}, {{ colis }} colis{% endif %}</span><b>{{ total | money_without_currency }} €</b></div>{%- if colis > 1 -%}<p>Le jambon et l’huile ne partent pas du même endroit : il y a deux colis.</p>{%- endif -%}<p>Livraison en France métropolitaine, hors Corse.</p>{%- endif -%}
+{%- if g_huile > 0 -%}{%- assign colis = colis | plus: 1 -%}{%- endif -%}{%- if g_autre > 0 -%}{%- assign colis = colis | plus: 1 -%}{%- endif -%}
+{%- capture ph -%}{%- render 'port', g: g_huile -%}{%- endcapture -%}{%- capture pa -%}{%- render 'port', g: g_autre -%}{%- endcapture -%}
+{%- assign total = ph | plus: pa -%}
+{%- if total > 0 -%}{%- assign tout = cart.total_price | plus: total -%}<div><span>Livraison{% if colis > 1 %}, {{ colis }} colis{% endif %}</span><b>{{ total | money_without_currency }} €</b></div><div class="tot-fin"><span>Total, livré chez vous</span><b>{{ tout | money_without_currency }} €</b></div>{%- if colis > 1 -%}<p>Le jambon et l’huile ne partent pas du même endroit : il y a deux colis.</p>{%- endif -%}<p>Livraison en France métropolitaine, hors Corse.</p>{%- endif -%}

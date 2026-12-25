@@ -10,7 +10,7 @@
 {{ 'style.css' | asset_url | stylesheet_tag }}
 {{ content_for_header }}
 </head>
-<body class="{% if request.page_type == 'product' %}avec-achat{% endif %}">
+<body class="{% if request.page_type == 'product' %}avec-achat{% elsif template.suffix == 'apero' %}avec-achat tunnel{% endif %}">
 <div id="grain" aria-hidden="true"></div>
 {% sections 'header-group' %}
 {% render 'fetes', lieu: 'haut' %}
@@ -18,7 +18,7 @@
 {{ content_for_layout }}
 </main>
 {% sections 'footer-group' %}
-{% unless request.page_type == 'cart' or request.page_type == 'policy' or template.suffix == 'contact' or template.suffix == 'retractation' %}{% section 'fenetre-offres' %}{% endunless %}
+{% unless request.page_type == 'cart' or template.suffix == 'apero' or request.page_type == 'policy' or template.suffix == 'contact' or template.suffix == 'retractation' %}{% section 'fenetre-offres' %}{% endunless %}
 <div id="mot" role="status" hidden><span></span><a class="lien" href="{{ routes.cart_url }}">Voir le panier</a></div>
 <script>window.LJ={ajout:{{ routes.cart_add_url | json }},panier:{{ routes.cart_url | json }},monnaie:"@ €"}</script>
 <script src="{{ 'volume.js' | asset_url }}"></script>

@@ -1,0 +1,43 @@
+{%- assign s = section.settings -%}{%- assign mini = 0 -%}
+{%- for b in section.blocks -%}{%- assign v = b.settings.produit.selected_or_first_available_variant -%}{%- if v -%}{%- assign t = v.price -%}{%- if mini == 0 or t < mini -%}{%- assign mini = t -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+<section class="tun terre"><div class="tun-img">{% if s.image %}<img src="{{ s.image | image_url: width: 1000 }}" srcset="{{ s.image | image_url: width: 600 }} 600w, {{ s.image | image_url: width: 1000 }} 1000w" sizes="(max-width: 700px) 100vw, 50vw" width="{{ s.image.width }}" height="{{ s.image.height }}" fetchpriority="high" alt="{{ s.image.alt | default: 'Saucissons ibériques suspendus' | escape }}">{% endif %}</div><div class="tun-t"><h1>{{ s.titre }}</h1><p>{{ s.texte }}</p><a class="lien gros" href="#choix">{{ s.bouton }}</a>{% if mini > 0 %}<p class="tun-p">Dès {{ mini | money_without_currency }} €</p>{% endif %}</div></section>
+<section class="sec" id="choix"><h2>{{ s.titre_choix }}</h2><p class="intro">{{ s.texte_choix }}</p><div class="tun-g">{% for b in section.blocks %}{% assign p = b.settings.produit %}{% assign v = p.selected_or_first_available_variant %}{% assign im = b.settings.image | default: p.featured_image %}{% if v %}<div class="tun-c" {{ b.shopify_attributes }}>{% if im %}<img src="{{ im | image_url: width: 800 }}" srcset="{{ im | image_url: width: 500 }} 500w, {{ im | image_url: width: 800 }} 800w" sizes="(max-width: 700px) 92vw, 380px" width="{{ im.width }}" height="{{ im.height }}" loading="lazy" alt="{{ p.title | escape }}">{% endif %}<div class="tun-d"><h3>{{ b.settings.titre }}</h3><p>{{ b.settings.texte }}</p><p class="tun-prix"><b>{{ v.price | money_without_currency }} €</b></p>{% form 'product', p, style: 'margin:auto 0 0;max-width:none' %}<input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="quantity" value="1"><button class="lien gros"{% unless v.available %} disabled{% endunless %}>{% if v.available %}{{ b.settings.bouton }}{% else %}Bientôt de retour{% endif %}</button>{% endform %}</div></div>{% endif %}{% endfor %}</div></section>
+<div class="achat" id="tun-b"><b>{% if mini > 0 %}Dès {{ mini | money_without_currency }} €{% endif %}</b><a class="lien" href="#choix">{{ s.bouton }}</a></div>
+<section class="sec terre"><h2>{{ s.titre_etapes }}</h2><div class="infos"><div><h3>1. {{ s.e1 }}</h3><p>{{ s.t1 }}</p></div><div><h3>2. {{ s.e2 }}</h3><p>{{ s.t2 }}</p></div><div><h3>3. {{ s.e3 }}</h3><p>{{ s.t3 }}</p></div></div></section>
+<style>.tun{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.tun-img{order:2;min-height:560px;position:relative;overflow:hidden}.tun-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tun-t{align-self:center;padding:64px 48px 64px var(--bord)}.tun-t h1{font-size:clamp(38px,5vw,70px)}.tun-t>p{font-size:22px;margin:20px 0 28px;max-width:460px}.tun-t>.tun-p{margin:16px 0 0;font-size:19px}.tun-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}.tun-c{display:flex;flex-direction:column;border:2px solid var(--terre);border-radius:8px;overflow:hidden}.tun-c>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.tun-d{display:flex;flex-direction:column;flex:1;padding:20px 20px 22px}.tun-d p{margin:8px 0 0}.tun-d .tun-prix{margin:16px 0 20px}.tun-prix b{font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:32px;margin-right:4px}.tun-c .lien{width:100%}#choix{scroll-margin-top:0}.tunnel .tete nav,.tunnel #ouvre,.tunnel .tete .cpte{display:none!important}.tunnel .tete .p{margin-left:auto}#tun-b.loin{transform:translateY(110%);visibility:hidden}#tun-b{transition:transform .25s,visibility .25s}@media(max-width:900px){.tun-g{grid-template-columns:1fr}}@media(max-width:700px){.tun{grid-template-columns:1fr}.tun-img{order:0;min-height:0;height:46svh}.tun-img img{object-position:50% 30%}.tun-t{padding:24px 20px 32px}.tun-t h1{font-size:clamp(34px,9.6vw,42px)}.tun-t>p{font-size:19px;margin:12px 0 20px}.tun-t>.tun-p{font-size:18px;margin:12px 0 0}#choix{scroll-margin-top:50px}.tun-g{margin-top:22px}}</style>
+<script>{const b=document.getElementById('tun-b'),vus=new Set();if(b&&'IntersectionObserver' in window){b.classList.add('loin');const o=new IntersectionObserver(l=>{l.forEach(x=>x.isIntersecting?vus.add(x.target):vus.delete(x.target));b.classList.toggle('loin',vus.size>0)});document.querySelectorAll('.tun,#choix').forEach(x=>o.observe(x))}}</script>
+{% schema %}
+{
+ "name": "Tunnel de vente",
+ "settings": [
+  {"type": "image_picker", "id": "image", "label": "Photo"},
+  {"type": "text", "id": "titre", "label": "Grand titre", "default": "L’apéro espagnol, livré chez vous"},
+  {"type": "textarea", "id": "texte", "label": "Texte", "default": "Jambon, chorizo et saucisson ibériques, venus des montagnes d’Aracena, en Andalousie."},
+  {"type": "text", "id": "bouton", "label": "Bouton", "default": "Choisir mon apéro"},
+  {"type": "text", "id": "titre_choix", "label": "Titre des choix", "default": "Lequel vous fait envie ?"},
+  {"type": "textarea", "id": "texte_choix", "label": "Texte des choix", "default": "Trois choix simples, prêts à partager."},
+  {"type": "text", "id": "titre_etapes", "label": "Titre des étapes", "default": "Et ensuite ?"},
+  {"type": "text", "id": "e1", "label": "Étape 1", "default": "Vous commandez"},
+  {"type": "textarea", "id": "t1", "label": "Texte 1", "default": "En deux minutes, sans créer de compte. Le paiement est sécurisé."},
+  {"type": "text", "id": "e2", "label": "Étape 2", "default": "On prépare"},
+  {"type": "textarea", "id": "t2", "label": "Texte 2", "default": "Sous 2 jours ouvrés. Les colis partent du lundi au jeudi, avec un numéro de suivi."},
+  {"type": "text", "id": "e3", "label": "Étape 3", "default": "Vous dégustez"},
+  {"type": "textarea", "id": "t3", "label": "Texte 3", "default": "Le colis arrive à la maison 3 à 5 jours après l’envoi. Sortez tout 20 minutes avant."}
+ ],
+ "blocks": [
+  {
+   "type": "choix",
+   "name": "Choix",
+   "settings": [
+    {"type": "product", "id": "produit", "label": "Produit"},
+    {"type": "image_picker", "id": "image", "label": "Photo"},
+    {"type": "text", "id": "titre", "label": "Titre"},
+    {"type": "textarea", "id": "texte", "label": "Ce qu’il y a dedans"},
+    {"type": "text", "id": "bouton", "label": "Bouton", "default": "Je le prends"}
+   ]
+  }
+ ],
+ "max_blocks": 6,
+ "presets": [{"name": "Tunnel de vente"}]
+}
+{% endschema %}

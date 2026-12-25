@@ -1,0 +1,3 @@
+{%- comment -%} Prix d'un colis selon son poids en grammes (g), en centimes. Mêmes paliers que Réglages > Expédition : les changer ensemble. {%- endcomment -%}
+{%- assign paliers = '1000:1290,1500:1490,2000:1700,3000:2150,5000:2350,7500:2490,15000:2890,20000:3950,999999999:4850' | split: ',' -%}
+{%- if g > 0 -%}{%- for p in paliers -%}{%- assign x = p | split: ':' -%}{%- assign max = x[0] | plus: 0 -%}{%- if g <= max -%}{{ x[1] }}{%- break -%}{%- endif -%}{%- endfor -%}{%- else -%}0{%- endif -%}
