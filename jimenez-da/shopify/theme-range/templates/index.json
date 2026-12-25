@@ -166,8 +166,7 @@
             "fond": "#2A1812",
             "cadre": "carre",
             "bouton": "Voir les jambons",
-            "rayon": "jambons",
-            "annonce": "Du jambon."
+            "rayon": "jambons"
           }
         },
         "e2": {
@@ -180,8 +179,7 @@
             "fond": "#1B110D",
             "cadre": "table",
             "bouton": "Voir la charcuterie",
-            "rayon": "charcuterie",
-            "annonce": "De la charcuterie."
+            "rayon": "charcuterie"
           }
         },
         "e3": {
@@ -193,8 +191,7 @@
             "fond": "#1B1712",
             "cadre": "plein",
             "bouton": "Voir les huiles",
-            "rayon": "huiles",
-            "annonce": "De l’huile d’olive."
+            "rayon": "huiles"
           }
         }
       },

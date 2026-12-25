@@ -21,7 +21,7 @@
   endif
   if v.title contains 'au kilo'
     echo v.price | money_without_currency
-    echo ' €/kg'
+    echo ' €/kg'
   elsif v.title contains 'À la pièce' and v.unit_price_measurement
     echo v.price | money_without_currency | remove: ',00'
     echo ' € la pièce<small style="display:block;font-weight:400;font-size:16px;text-align:right">soit '
@@ -29,9 +29,9 @@
     echo ' €/kg</small>'
   elsif sachet == false and v.unit_price_measurement and huile == false
     echo v.unit_price | money_without_currency
-    echo ' €/kg'
+    echo ' €/kg'
   else
     echo v.price | money_without_currency
-    echo ' €'
+    echo ' €'
   endif
 -%}
