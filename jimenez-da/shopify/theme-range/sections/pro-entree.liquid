@@ -1,13 +1,11 @@
 <section class="en" id="entree" style="background:{{ section.blocks.first.settings.fond }}"><div class="en-v">{% for b in section.blocks %}<div class="en-d {{ b.settings.cadre }}{% if forloop.first %} on{% endif %}" data-fond="{{ b.settings.fond }}" {{ b.shopify_attributes }}><picture>{% if b.settings.image_tel %}<source media="(max-width: 700px)" srcset="{{ b.settings.image_tel | image_url: width: 1400 }}">{% endif %}{% if b.settings.image %}<img src="{{ b.settings.image | image_url: width: 1600 }}" srcset="{{ b.settings.image | image_url: width: 1000 }} 1000w, {{ b.settings.image | image_url: width: 1600 }} 1600w, {{ b.settings.image | image_url: width: 2600 }} 2600w" sizes="(max-width: 700px) 120vw, 100vw" width="{{ b.settings.image.width }}" height="{{ b.settings.image.height }}" {% if forloop.first %}fetchpriority="high"{% endif %} alt="{{ b.settings.alt | escape }}">{% endif %}</picture></div>{% endfor %}</div>
-<div class="en-t"><div class="en-h"><h1>{{ section.settings.accroche }}</h1><div class="en-m" aria-hidden="true">{% for b in section.blocks %}<span>{{ b.settings.annonce }}</span>{% endfor %}</div></div><p>{{ section.settings.texte }}</p><div class="en-n">{% for b in section.blocks %}<a href="{{ b.settings.rayon.url }}"{% if forloop.first %} class="on"{% endif %}>{{ b.settings.mot }}</a>{% endfor %}</div><div class="en-b">{% for b in section.blocks %}<a class="lien{% if forloop.first %} on{% endif %}" href="{{ b.settings.rayon.url }}">{{ b.settings.bouton }}</a>{% endfor %}</div></div>
-<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("entree")&&!Shopify.designMode){var en=document.getElementById("entree");en.classList.add("intro");en.querySelector(".en-m span").classList.add("on")}}catch(e){}</script></section>
+<div class="en-t"><h1>{% for b in section.blocks %}<a href="{{ b.settings.rayon.url }}" data-i="{{ forloop.index0 }}"{% if forloop.first %} class="on"{% endif %}>{{ b.settings.mot }}</a>{% unless forloop.last %}<span class="vh">, </span>{% endunless %}{% endfor %}</h1><p class="en-a">{{ section.settings.accroche }}</p><p>{{ section.settings.texte }}</p><div class="en-b">{% for b in section.blocks %}<a class="lien{% if forloop.first %} on{% endif %}" href="{{ b.settings.rayon.url }}">{{ b.settings.bouton }}</a>{% endfor %}</div></div></section>
 {% schema %}
 {
  "name": "Entrée plein écran",
  "settings": [{"type": "text", "id": "accroche", "label": "Accroche"}, {"type": "text", "id": "texte", "label": "Phrase"}],
  "blocks": [{"type": "famille", "name": "Famille", "settings": [
-  {"type": "text", "id": "annonce", "label": "Annonce, avant l'accroche"},
-  {"type": "text", "id": "mot", "label": "Nom du rayon"},
+  {"type": "text", "id": "mot", "label": "Mot"},
   {"type": "image_picker", "id": "image", "label": "Photo"},
   {"type": "image_picker", "id": "image_tel", "label": "Photo pour téléphone (facultatif)"},
   {"type": "text", "id": "alt", "label": "Description de la photo"},
