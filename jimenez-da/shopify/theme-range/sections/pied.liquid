@@ -1,7 +1,7 @@
 <footer class="pied"><div class="mur" aria-hidden="true"></div><div class="haut"><div class="ecrire"><p class="gros">{{ section.settings.titre }}</p><a class="lien" href="{{ section.settings.lien | default: '/pages/contact' }}">{{ section.settings.bouton }}</a></div><nav aria-label="Pied de page"><div><b>La boutique</b>{% for l in linklists[section.settings.boutique].links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</div><div><b>La maison</b>{% for l in linklists[section.settings.maison].links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</div><div><b>Aide</b>{% for l in linklists[section.settings.aide].links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</div></nav></div><img src="{{ 'logo-clair.svg' | asset_url }}" width="1196" height="171" alt="Los Jimenez" loading="lazy"><div class="bas"><span>© {{ 'now' | date: '%Y' }} Los Jimenez</span>{% for l in linklists[section.settings.legal].links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}<button type="button" id="cookies" hidden>Gérer mes cookies</button>{% for p in shop.policies %}{% unless p.url contains "privacy" %}<a href="{{ p.url }}">{{ p.title }}</a>{% endunless %}{% endfor %}</div></footer>
 {% schema %}
 {"name":"Pied de page","settings":[
-{"type":"text","id":"titre","label":"Titre","default":"Une question sur un jambon ?"},
+{"type":"text","id":"titre","label":"Titre","default":"Une question ?"},
 {"type":"text","id":"bouton","label":"Bouton","default":"Nous écrire"},
 {"type":"url","id":"lien","label":"Lien du bouton"},
 {"type":"link_list","id":"boutique","label":"Colonne La boutique"},
