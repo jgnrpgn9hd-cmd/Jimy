@@ -3,11 +3,11 @@
   "tunnel": {
    "type": "tunnel",
    "settings": {
-    "image": "shopify://shop_images/accueil-charcuterie.jpg"
+    "image": "shopify://shop_images/jambon-couteau.jpg"
    },
    "blocks": {
-    "c1": {"type": "choix", "settings": {"produit": "chorizo", "image": "shopify://shop_images/chorizo.jpg", "titre": "Pour goûter", "texte": "Un chorizo ibérique entier, 500 à 600 g. À trancher épais.", "bouton": "Je prends le chorizo"}},
-    "c2": {"type": "choix", "settings": {"produit": "pack-apero", "image": "shopify://shop_images/v-salchichon.jpg", "titre": "Pour l’apéro complet", "texte": "Un chorizo, un saucisson et 2 sachets de jambon ibérique déjà tranché.", "bouton": "Je prends le pack apéro"}},
+    "c1": {"type": "choix", "settings": {"produit": "chorizo", "image": "shopify://shop_images/chorizo-entier.jpg", "titre": "Pour goûter", "texte": "Un chorizo ibérique entier, 500 à 600 g. À trancher épais.", "bouton": "Je prends le chorizo"}},
+    "c2": {"type": "choix", "settings": {"produit": "pack-apero", "image": "shopify://shop_images/accueil-charcuterie.jpg", "titre": "Pour l’apéro complet", "texte": "Un chorizo, un saucisson et 2 sachets de jambon ibérique déjà tranché.", "bouton": "Je prends le pack apéro"}},
     "c3": {"type": "choix", "settings": {"produit": "pack-jambon", "image": "shopify://shop_images/accueil-jambons.jpg", "titre": "Pour les fous de jambon", "texte": "Nos cinq jambons ibériques, un sachet de 100 g de chaque, coupés au couteau.", "bouton": "Je prends les 5 jambons"}}
    },
    "block_order": ["c1", "c2", "c3"]
