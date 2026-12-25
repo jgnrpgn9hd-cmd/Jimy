@@ -155,3 +155,4 @@ body:has(.tete.nuit) shopify-chat{display:none}
 .en .en-pr{font-size:max(.28em,17px)}
 @media(max-width:700px){body:has(#entree) shopify-chat{display:none}}
 .srv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px}.srv h2{grid-column:1/6}.srv p{grid-column:7/13;margin:0;font-size:21px;line-height:1.5}@media(max-width:700px){.srv{display:block}.srv p{margin-top:12px;font-size:19.5px}}
+.vt .vt-b form{margin:0}.vt .vt-b{margin-top:4px}.vt .vt-b .lien{margin:0}
