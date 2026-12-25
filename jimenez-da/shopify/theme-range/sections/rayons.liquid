@@ -1,0 +1,7 @@
+<section class="sec" style="min-height:60vh"><h1>La boutique</h1><div style="margin-top:28px">{% for c in collections %}{% if c.products_count > 0 %}<div class="item"><div><h3><a href="{{ c.url }}">{{ c.title }}</a></h3></div></div>{% endif %}{% endfor %}</div></section>
+{% schema %}
+{
+ "name": "Rayons",
+ "settings": []
+}
+{% endschema %}

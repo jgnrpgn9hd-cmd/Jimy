@@ -1,0 +1,10 @@
+{
+ "sections": {
+  "avis": {
+   "type": "avis"
+  }
+ },
+ "order": [
+  "avis"
+ ]
+}

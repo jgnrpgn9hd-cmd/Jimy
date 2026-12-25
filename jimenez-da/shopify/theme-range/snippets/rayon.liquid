@@ -1,0 +1,4 @@
+{%- assign l = c.products -%}
+<section class="sec{% if h == 'h1' %} n{% endif %} ray" id="r-{{ c.handle }}"><{{ h }}>{{ c.title }}</{{ h }}>{% if c.description != blank %}<p class="intro">{{ c.description | strip_html }}</p>{% endif %}<div class="cp-g">{% for p in l %}{% if c.handle == 'huiles' %}{% render 'carte-produit', p: p, forme: 'haute' %}{% else %}{% render 'carte-produit', p: p %}{% endif %}{% endfor %}</div>
+{%- assign nn = '' -%}{%- for p in l -%}{%- for n in p.metafields.jimenez.notes.value -%}{%- unless nn contains n -%}{%- if nn != '' -%}{%- assign nn = nn | append: ' · ' -%}{%- endif -%}{%- assign nn = nn | append: n -%}{%- endunless -%}{%- endfor -%}{%- endfor -%}
+{% if nn != '' %}<p class="note">* {{ nn }}</p>{% endif %}</section>

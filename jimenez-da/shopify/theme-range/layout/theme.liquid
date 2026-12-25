@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2E6CF">
+{% render 'partage', page_title: page_title, page_description: page_description, page_image: page_image, canonical_url: canonical_url %}
+<link rel="icon" type="image/png" href="{{ 'icone.png' | asset_url }}">
+{{ 'polices.css' | asset_url | stylesheet_tag }}
+{{ 'style.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body class="{% if request.page_type == 'product' %}avec-achat{% elsif template.suffix == 'apero' %}avec-achat tunnel{% endif %}">
+<div id="grain" aria-hidden="true"></div>
+{% sections 'header-group' %}
+{% render 'fetes', lieu: 'haut' %}
+<main id="{% if request.page_type == 'index' or template.suffix == 'histoire' %}home{% else %}vue{% endif %}">
+{{ content_for_layout }}
+</main>
+{% sections 'footer-group' %}
+{% unless request.page_type == 'cart' or template.suffix == 'apero' or request.page_type == 'policy' or template.suffix == 'contact' or template.suffix == 'retractation' %}{% section 'fenetre-offres' %}{% endunless %}
+<div id="mot" role="status" hidden><span></span><a class="lien" href="{{ routes.cart_url }}">Voir le panier</a></div>
+<script>window.LJ={ajout:{{ routes.cart_add_url | json }},panier:{{ routes.cart_url | json }},monnaie:"@ €"}</script>
+<script src="{{ 'volume.js' | asset_url }}"></script>
+<script src="{{ 'site.js' | asset_url }}"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+[
+ {
+  "name": "theme_info",
+  "theme_name": "Los Jimenez",
+  "theme_version": "1.0.0",
+  "theme_author": "Los Jimenez",
+  "theme_documentation_url": "https://help.shopify.com",
+  "theme_support_url": "https://help.shopify.com"
+ },
+ {
+  "name": "Livraison",
+  "settings": [
+   {
+    "type": "textarea",
+    "id": "phrase_livraison",
+    "label": "Phrase dans le panier",
+    "default": "À la maison, 3 à 5 jours après l’envoi."
+   }
+  ]
+ }
+]

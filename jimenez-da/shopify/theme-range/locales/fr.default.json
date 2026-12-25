@@ -1,0 +1,12 @@
+{
+  "general": {
+    "nom": "Los Jimenez"
+  },
+  "shopify": {
+    "checkout": {
+      "marketing": {
+        "accept_whatsapp_marketing_checkbox_label": "Recevoir les offres de Los Jimenez sur WhatsApp"
+      }
+    }
+  }
+}

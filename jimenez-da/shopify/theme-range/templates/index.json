@@ -1,0 +1,174 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "titre": "Jambon ibérique et huile d’olive",
+        "texte1": "D’Andalousie à votre table. Livraison en France métropolitaine, hors Corse.",
+        "bouton1": "Voir les jambons",
+        "bouton2": "Voir les huiles"
+      }
+    },
+    "histoire": {
+      "type": "histoire",
+      "settings": {
+        "titre1": "Tout commence sous un arbre",
+        "texte1": "Un olivier, pour l’huile. Un chêne, pour les glands qui donnent les meilleurs jambons.",
+        "texte2": "Ensuite, on laisse faire le sel, l’air et le temps. Tout vient d’Andalousie, dans le sud de l’Espagne.",
+        "bouton": "Lire l’histoire",
+        "lien": "/pages/histoire"
+      }
+    },
+    "carrelage": {
+      "type": "carrelage"
+    },
+    "jeu": {
+      "type": "jeu"
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "titre": "On nous demande souvent",
+        "fond": "",
+        "bouton": "Toutes les questions",
+        "lien": "/pages/faq"
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "C’est vraiment espagnol ?",
+            "reponse": "Espagnol de chez espagnol. Les jambons et la charcuterie viennent des montagnes d’Aracena, près de Huelva. Les huiles viennent d’Andalousie, du domaine La Matilla."
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Je n’ai jamais coupé un jambon entier. Je fais comment ?",
+            "reponse": "Le plus simple : prenez-le en sachets, déjà tranché. Un jambon entier demande un support, un couteau long et un peu de patience."
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Combien coûte la livraison ?",
+            "reponse": "Le prix dépend du poids : 12,90 € pour un sachet, 14,90 € pour une bouteille, 24,90 € pour une épaule entière. Le jambon et l’huile ne partent pas du même endroit : si vous prenez les deux, il y a deux colis à payer."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "offres": {
+      "type": "offres",
+      "settings": {}
+    },
+    "vend": {
+      "type": "vend",
+      "blocks": {
+        "r1": {
+          "type": "rayon",
+          "settings": {
+            "rayon": "jambons",
+            "image": "shopify://shop_images/accueil-jambons.jpg",
+            "texte": "Entiers ou en sachets"
+          }
+        },
+        "r2": {
+          "type": "rayon",
+          "settings": {
+            "rayon": "epaules",
+            "image": "shopify://shop_images/accueil-epaules.jpg",
+            "texte": "Entières ou en sachets"
+          }
+        },
+        "r3": {
+          "type": "rayon",
+          "settings": {
+            "rayon": "charcuterie",
+            "image": "shopify://shop_images/accueil-charcuterie.jpg",
+            "texte": "Chorizo, saucisson, longe"
+          }
+        },
+        "r4": {
+          "type": "rayon",
+          "settings": {
+            "rayon": "huiles",
+            "image": "shopify://shop_images/accueil-oliviers.jpg",
+            "texte": "Vierge extra d’Andalousie"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "titre": "Nos produits"
+      }
+    },
+    "selection": {
+      "type": "selection",
+      "settings": {
+        "titre": "Pour commencer",
+        "texte": "Quatre valeurs sûres, quand on ne sait pas quoi choisir."
+      },
+      "blocks": {
+        "s1": {
+          "type": "produit",
+          "settings": {
+            "produit": "pack-apero",
+            "image": "shopify://shop_images/accueil-charcuterie.jpg"
+          }
+        },
+        "s2": {
+          "type": "produit",
+          "settings": {
+            "produit": "jambon-campo"
+          }
+        },
+        "s3": {
+          "type": "produit",
+          "settings": {
+            "produit": "chorizo",
+            "image": "shopify://shop_images/chorizo-entier.jpg"
+          }
+        },
+        "s4": {
+          "type": "produit",
+          "settings": {
+            "produit": "huile-verte"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "avis": {
+      "type": "avis-accueil",
+      "settings": {
+        "lien": "/pages/avis"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "vend",
+    "selection",
+    "histoire",
+    "jeu",
+    "avis",
+    "faq",
+    "offres",
+    "carrelage"
+  ]
+}

@@ -1,0 +1,14 @@
+<dialog id="fenetre" aria-labelledby="fenetre-titre" data-attente="{{ section.settings.attente }}"><button type="button" class="ferme" aria-label="Fermer">×</button>
+{% form 'contact', id: 'form-fenetre' %}{% if form.posted_successfully? %}<h2 id="fenetre-titre">C’est noté, merci !</h2><p>On vous enverra un SMS quand ça vaut le coup.</p>{% else %}<h2 id="fenetre-titre">{{ section.settings.titre }}</h2><p>{{ section.settings.texte }}</p>{{ form.errors | default_errors }}<input type="hidden" name="contact[Sujet]" value="INSCRIPTION SMS"><input type="hidden" name="contact[email]" value="{{ shop.email | downcase }}"><input type="hidden" name="contact[body]" value="{{ section.settings.accord | escape }}"><label class="ch">Votre téléphone<input type="tel" name="contact[Téléphone]" id="fenetre-tel" required autocomplete="tel" inputmode="tel" pattern="[+0-9 .\(\)\-]{10,20}" title="Un numéro à 10 chiffres"></label><label class="accord"><input type="checkbox" required><span>{{ section.settings.accord }} <a href="/pages/vie-privee"><b>Vie privée</b></a></span></label><button class="lien gros">{{ section.settings.bouton }}</button><button type="button" class="non">Non merci</button>{% endif %}{% endform %}</dialog>
+{% schema %}
+{
+ "name": "Fenêtre des offres",
+ "settings": [
+  {"type": "range", "id": "attente", "label": "Apparaît après (secondes)", "min": 5, "max": 60, "step": 5, "default": 20},
+  {"type": "text", "id": "titre", "label": "Titre", "default": "On vous prévient ?"},
+  {"type": "textarea", "id": "texte", "label": "Texte", "default": "Un jambon en promo, une nouvelle huile : on vous envoie un SMS, et c’est tout."},
+  {"type": "textarea", "id": "accord", "label": "Accord (obligatoire)", "default": "J’accepte de recevoir les offres Los Jimenez par SMS. Je réponds STOP pour arrêter."},
+  {"type": "text", "id": "bouton", "label": "Bouton", "default": "Prévenez-moi"}
+ ]
+}
+{% endschema %}

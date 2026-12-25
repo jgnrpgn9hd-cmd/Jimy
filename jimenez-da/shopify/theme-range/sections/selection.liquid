@@ -1,0 +1,13 @@
+<section class="sec n" id="selection"><h2>{{ section.settings.titre }}</h2>{% if section.settings.texte != blank %}<p class="intro">{{ section.settings.texte }}</p>{% endif %}<div class="cp-g">{%- assign nn = '' -%}{% for b in section.blocks %}{% assign p = b.settings.produit %}{% if p %}{% render 'carte-produit', p: p, im: b.settings.image, forme: 'photo' %}{%- for n in p.metafields.jimenez.notes.value -%}{%- unless nn contains n -%}{%- if nn != '' -%}{%- assign nn = nn | append: ' · ' -%}{%- endif -%}{%- assign nn = nn | append: n -%}{%- endunless -%}{%- endfor -%}{% endif %}{% endfor %}</div>{% if nn != '' %}<p class="note">* {{ nn }}</p>{% endif %}</section>
+{% schema %}
+{
+ "name": "Nos préférés",
+ "settings": [
+  {"type": "text", "id": "titre", "label": "Titre", "default": "Pour commencer"},
+  {"type": "textarea", "id": "texte", "label": "Texte"}
+ ],
+ "blocks": [{"type": "produit", "name": "Produit", "settings": [{"type": "product", "id": "produit", "label": "Produit"}, {"type": "image_picker", "id": "image", "label": "Photo (facultatif)"}]}],
+ "max_blocks": 8,
+ "presets": [{"name": "Nos préférés"}]
+}
+{% endschema %}

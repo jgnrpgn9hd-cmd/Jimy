@@ -1,0 +1,20 @@
+<section id="a-huiles" style="padding: 88px max(24px, calc((100% - 1200px) / 2))"><h2 style="font-family: Caprasimo, Georgia, serif; font-weight: 400; margin: 0; line-height: 1.08; font-size: clamp(36px, 4vw, 54px); margin-bottom: 36px">{{ section.settings.titre1 }}</h2><div class="glisse" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 32px 24px">{% for p in section.settings.produits %}<div style="display: flex; flex-direction: column"><div style="height: 380px; overflow: hidden"><img src="{{ p.featured_image | image_url: width: 900 }}" alt="{{ p.featured_image.alt | escape }}" loading="lazy" style="{% if p.metafields.jimenez.photo == 'large' %}display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 60%{% else %}display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; transform: scale(1.5) translateY(-4%){% endif %}"></div><h3 style="font-family: Caprasimo, Georgia, serif; font-weight: 400; margin: 0; line-height: 1.08; font-size: 25px; margin-top: 18px"><a href="{{ p.url }}">{{ p.title }}</a></h3><p style="margin: 6px 0 0; font-size: 18px">{{ p.metafields.jimenez.sous }}</p><div style="font-size: 18px; font-weight: 700; margin: 8px 0 14px">{{ p.price | money_without_currency }} €</div>{% render 'ajout-rapide', p: p %}</div>{% endfor %}</div></section>
+{% schema %}
+{
+ "name": "Les huiles",
+ "settings": [
+  {
+   "type": "text",
+   "id": "titre1",
+   "label": "Titre",
+   "default": "Voilà ce qu’elles deviennent"
+  },
+  {
+   "type": "product_list",
+   "id": "produits",
+   "label": "Produits",
+   "limit": 6
+  }
+ ]
+}
+{% endschema %}

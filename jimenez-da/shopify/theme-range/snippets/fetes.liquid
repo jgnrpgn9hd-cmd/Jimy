@@ -1,0 +1,5 @@
+{%- comment -%} Date de préparation : disparaît tout seul le 4 janvier 2027. {%- endcomment -%}
+{%- assign jour = 'now' | date: '%Y%m%d' | plus: 0 -%}
+{%- if jour < 20270104 -%}
+<p class="{% if lieu == 'haut' %}fetes{% else %}fetes-ici{% endif %}" role="note">Commandes préparées à partir du <b>lundi 4 janvier</b>.</p>
+{%- endif -%}

@@ -1,0 +1,37 @@
+{%- liquid
+  assign v = p.selected_or_first_available_variant
+  if sachet
+    for x in p.variants
+      if x.title contains 'couteau'
+        assign v = x
+        break
+      endif
+    endfor
+  else
+    for x in p.variants
+      if x.title contains 'avec l’os'
+        assign v = x
+        break
+      endif
+    endfor
+  endif
+  assign huile = false
+  if p.type contains 'Huile'
+    assign huile = true
+  endif
+  if v.title contains 'au kilo'
+    echo v.price | money_without_currency
+    echo ' €/kg'
+  elsif v.title contains 'À la pièce' and v.unit_price_measurement
+    echo v.price | money_without_currency | remove: ',00'
+    echo ' € la pièce<small style="display:block;font-weight:400;font-size:16px;text-align:right">soit '
+    echo v.unit_price | money_without_currency | remove: ',00'
+    echo ' €/kg</small>'
+  elsif sachet == false and v.unit_price_measurement and huile == false
+    echo v.unit_price | money_without_currency
+    echo ' €/kg'
+  else
+    echo v.price | money_without_currency
+    echo ' €'
+  endif
+-%}

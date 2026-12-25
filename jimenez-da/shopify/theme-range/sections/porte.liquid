@@ -1,0 +1,7 @@
+<section class="sec terre" style="min-height:100svh;display:grid;place-content:center;text-align:center"><img src="{{ 'logo-clair.svg' | asset_url }}" alt="Los Jimenez" style="width:min(420px,80vw);margin:auto"><p class="accroche" style="color:inherit;margin-top:28px">On ouvre bientôt.</p>{% form 'storefront_password' %}{{ form.errors | default_errors }}<label class="ch">Mot de passe<input type="password" name="password"></label><button class="lien" style="margin-top:16px">Entrer</button>{% endform %}</section>
+{% schema %}
+{
+ "name": "Boutique fermée",
+ "settings": []
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+<section id="recolte" style="background: #F2E6CF; color: #2A1812; display: flex; flex-wrap: wrap-reverse; align-items: stretch"><div class="bloc" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: 80px max(24px, 5vw) 80px max(24px, calc((100vw - 1200px) / 2)); position: relative; display: flex; flex-direction: column; justify-content: center"><h2 style="font-family: Caprasimo, Georgia, serif; font-weight: 400; margin: 0; line-height: 1.08; font-size: clamp(36px, 4vw, 54px)">{{ section.settings.titre1 }}</h2><p style="font-size: 22px; margin: 20px 0 0; max-width: 500px">{{ section.settings.texte1 }}</p><p style="font-size: 22px; margin: 20px 0 0; max-width: 500px">{{ section.settings.texte2 }}</p></div><div class="photo" style="flex: 1 1 340px; min-width: 0; min-height: 620px; position: relative"><img src="{% if section.settings.image %}{{ section.settings.image | image_url: width: 1600 }}{% else %}{{ 'recolte.jpg' | asset_img_url: '1400x' }}{% endif %}"{% unless section.settings.image %} srcset="{{ 'recolte.jpg' | asset_img_url: '600x' }} 600w, {{ 'recolte.jpg' | asset_img_url: '900x' }} 900w, {{ 'recolte.jpg' | asset_img_url: '1400x' }} 1400w" sizes="(max-width: 700px) 100vw, 50vw"{% endunless %} alt="Olives récoltées dans un filet" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%" loading="lazy"></div></section>
+{% schema %}
+{
+ "name": "Histoire : la récolte",
+ "settings": [
+  {
+   "type": "image_picker",
+   "id": "image",
+   "label": "Photo"
+  },
+  {
+   "type": "text",
+   "id": "titre1",
+   "label": "Titre",
+   "default": "Alors on les cueille tôt"
+  },
+  {
+   "type": "textarea",
+   "id": "texte1",
+   "label": "Texte",
+   "default": "On étend les filets au pied des arbres et les olives tombent dedans. Puis on les presse à froid."
+  },
+  {
+   "type": "textarea",
+   "id": "texte2",
+   "label": "Texte",
+   "default": "L’huile sent l’herbe coupée et la pomme verte. Elle pique un peu au fond de la gorge : c’est bon signe."
+  }
+ ]
+}
+{% endschema %}

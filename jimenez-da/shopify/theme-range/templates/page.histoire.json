@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "histoire": {
+      "type": "histoire",
+      "settings": {
+        "titre1": "Tout commence sous un arbre",
+        "texte1": "Le premier est un olivier. Il pousse en Andalousie, dans le sud de l’Espagne. À l’automne, ses olives sont encore vertes et fermes."
+      }
+    },
+    "recolte": {
+      "type": "recolte"
+    },
+    "chene": {
+      "type": "chene"
+    },
+    "a-jambons": {
+      "type": "a-jambons",
+      "settings": {
+        "produits": [
+          "jambon-jabugo",
+          "jambon-b100",
+          "jambon-campo"
+        ]
+      }
+    },
+    "a-charcuterie": {
+      "type": "a-charcuterie",
+      "settings": {
+        "produits": [
+          "chorizo",
+          "salchichon"
+        ]
+      }
+    },
+    "table": {
+      "type": "table"
+    },
+    "fin": {
+      "type": "fin"
+    }
+  },
+  "order": [
+    "histoire",
+    "recolte",
+    "chene",
+    "a-jambons",
+    "a-charcuterie",
+    "table",
+    "fin"
+  ]
+}

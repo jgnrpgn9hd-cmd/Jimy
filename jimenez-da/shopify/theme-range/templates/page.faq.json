@@ -1,0 +1,196 @@
+{
+ "sections": {
+  "carrelage": {
+   "type": "carrelage"
+  },
+  "faq": {
+   "type": "faq",
+   "settings": {
+    "titre": "FAQ",
+    "niveau": "h1",
+    "intro": "Toutes les questions qu’on se pose devant un jambon. Même celles qu’on n’ose pas poser au boucher.",
+    "note": "* bellota : gland · cebo de campo : engraissé en plein air · cebo : engraissé aux céréales"
+   },
+   "blocks": {
+    "b0": {
+     "type": "theme",
+     "settings": {
+      "titre": "Bien choisir"
+     }
+    },
+    "b1": {
+     "type": "question",
+     "settings": {
+      "question": "Quelle différence entre un jambon et une épaule ?",
+      "reponse": "Le jambon est la patte arrière, plus grande et plus longuement affinée. L’épaule est la patte avant : plus petite, plus intense, moins chère."
+     }
+    },
+    "b2": {
+     "type": "question",
+     "settings": {
+      "question": "Bellota*, cebo*, cebo de campo* : ça veut dire quoi ?",
+      "reponse": "C’est ce que le cochon a mangé. Bellota* : des glands et de l’herbe, sous les chênes. Cebo de campo* : des céréales et de l’herbe, avec un accès au plein air. Cebo* : des céréales, à la ferme."
+     }
+    },
+    "b3": {
+     "type": "question",
+     "settings": {
+      "question": "À quoi sert la couleur de la bague sur la patte ?",
+      "reponse": "À ne pas se tromper. Noire : 100 % ibérique, nourri aux glands. Rouge : ibérique croisé, nourri aux glands. Verte : avec accès au plein air. Blanche : nourri aux céréales."
+     }
+    },
+    "b4": {
+     "type": "question",
+     "settings": {
+      "question": "Je n’ai jamais goûté. Je commence par quoi ?",
+      "reponse": "Par un sachet de 100 g. Le cebo de campo* est équilibré et facile à aimer. Et si vous voulez comprendre pourquoi on en parle autant, prenez un bellota*."
+     }
+    },
+    "b5": {
+     "type": "question",
+     "settings": {
+      "question": "Couteau ou machine ?",
+      "reponse": "Au couteau, les tranches sont irrégulières et le goût change à chaque bouchée. À la machine, elles sont très fines et toutes pareilles."
+     }
+    },
+    "b6": {
+     "type": "theme",
+     "settings": {
+      "titre": "D’où ça vient"
+     }
+    },
+    "b7": {
+     "type": "question",
+     "settings": {
+      "question": "C’est vraiment espagnol ?",
+      "reponse": "Espagnol de chez espagnol. Les jambons et la charcuterie viennent des montagnes d’Aracena, près de Huelva. Les huiles viennent d’Andalousie, du domaine La Matilla."
+     }
+    },
+    "b8": {
+     "type": "question",
+     "settings": {
+      "question": "Combien de temps un jambon est-il affiné ?",
+      "reponse": "D’environ 24 mois à plus de 36 mois selon le jambon, et au moins 12 mois pour une épaule. La durée est écrite sur chaque fiche."
+     }
+    },
+    "b9": {
+     "type": "question",
+     "settings": {
+      "question": "Où trouver les ingrédients et les allergènes ?",
+      "reponse": "Sur la fiche de chaque produit, et sur son étiquette. En cas d’allergie, écrivez-nous avant de commander."
+     }
+    },
+    "b10": {
+     "type": "theme",
+     "settings": {
+      "titre": "À la maison"
+     }
+    },
+    "b11": {
+     "type": "question",
+     "settings": {
+      "question": "Je n’ai jamais coupé un jambon entier. Je fais comment ?",
+      "reponse": "Le plus simple : prenez-le en sachets, déjà tranché. Un jambon entier demande un support, un couteau long et un peu de patience."
+     }
+    },
+    "b12": {
+     "type": "question",
+     "settings": {
+      "question": "Quand faut-il sortir le jambon ?",
+      "reponse": "Vingt minutes avant de manger. Froid, il perd son goût."
+     }
+    },
+    "b13": {
+     "type": "question",
+     "settings": {
+      "question": "Il y a des points blancs sur mon jambon. C’est normal ?",
+      "reponse": "Oui. Ce sont le plus souvent de petits cristaux qui se forment pendant l’affinage. Ils se mangent."
+     }
+    },
+    "b14": {
+     "type": "question",
+     "settings": {
+      "question": "Comment garder un jambon entamé ?",
+      "reponse": "Au frais et au sec, la coupe bien couverte. Tranchez seulement ce que vous mangez, et suivez la consigne de l’étiquette."
+     }
+    },
+    "b15": {
+     "type": "question",
+     "settings": {
+      "question": "Pourquoi l’huile pique un peu ?",
+      "reponse": "Parce que les olives sont cueillies tôt. C’est bon signe : l’huile est fraîche et pleine de goût."
+     }
+    },
+    "b16": {
+     "type": "theme",
+     "settings": {
+      "titre": "Commande et livraison"
+     }
+    },
+    "b17": {
+     "type": "question",
+     "settings": {
+      "question": "Combien coûte la livraison ?",
+      "reponse": "Le prix dépend du poids : 12,90 € pour un sachet, 14,90 € pour une bouteille, 24,90 € pour une épaule entière. Le jambon et l’huile ne partent pas du même endroit : si vous prenez les deux, il y a deux colis à payer."
+     }
+    },
+    "b18": {
+     "type": "question",
+     "settings": {
+      "question": "Quand vais-je recevoir mon colis ?",
+      "reponse": "On le prépare sous 2 jours ouvrés. Comptez ensuite 3 à 5 jours. Les colis partent du lundi au jeudi."
+     }
+    },
+    "b19": {
+     "type": "question",
+     "settings": {
+      "question": "Où livrez-vous ?",
+      "reponse": "En France métropolitaine, hors Corse, pour commencer."
+     }
+    },
+    "b20": {
+     "type": "question",
+     "settings": {
+      "question": "Pourquoi certains prix sont au kilo ?",
+      "reponse": "Parce que chaque pièce a son propre poids. Vous choisissez une tranche de poids, et vous payez le prix du poids le plus bas de la tranche. Pour une pièce désossée, écrivez-nous : on vous donne le prix exact."
+     }
+    },
+    "b21": {
+     "type": "question",
+     "settings": {
+      "question": "Mon colis est abîmé. Je fais quoi ?",
+      "reponse": "Prenez une photo et écrivez-nous avec votre numéro de commande. On remplace ou on rembourse."
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16",
+    "b17",
+    "b18",
+    "b19",
+    "b20",
+    "b21"
+   ]
+  }
+ },
+ "order": [
+  "carrelage",
+  "faq"
+ ]
+}
