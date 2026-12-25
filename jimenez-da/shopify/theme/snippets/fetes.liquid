@@ -1,8 +1,5 @@
-{%- comment -%} Message des fêtes : disparaît tout seul le 4 janvier 2027 (heure de Paris). {%- endcomment -%}
+{%- comment -%} Date de préparation : disparaît tout seul le 4 janvier 2027. {%- endcomment -%}
 {%- assign jour = 'now' | date: '%Y%m%d' | plus: 0 -%}
-{%- assign montrer_fetes = false -%}
-{%- if montrer_fetes and jour < 20270104 -%}
-{%- if lieu == 'haut' -%}<p class="fetes" role="note"><b>La boutique reste ouverte pendant les fêtes.</b> Commandes préparées à partir du lundi 4 janvier.</p>
-{%- else -%}<p class="fetes-ici" role="note"><b>Commandez dès maintenant.</b> On prépare votre colis à partir du lundi 4 janvier, après les fêtes.</p>
-{%- endif -%}
+{%- if jour < 20270104 -%}
+<p class="{% if lieu == 'haut' %}fetes{% else %}fetes-ici{% endif %}" role="note">Commandes préparées à partir du <b>lundi 4 janvier</b>.</p>
 {%- endif -%}
