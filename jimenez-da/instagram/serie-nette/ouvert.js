@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const fs=require('fs');const [,,A,O]=process.argv;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1440,height:1800}});
+await p.setContent(`<style>${fs.readFileSync(A+'/polices.css','utf8')}*{margin:0}body{width:1440px;height:1800px;background:#2A1812;color:#F2E6CF;position:relative;overflow:hidden}span{position:absolute;left:110px;top:640px;font:100px/1 Caprasimo;white-space:nowrap}img{position:absolute;height:76px;left:50%;transform:translateX(-50%);bottom:88px}</style><span>Ouvert</span><img src="data:image/svg+xml;base64,${fs.readFileSync(A+'/logo-clair.svg').toString('base64')}">`);
+await p.evaluate(async()=>{await document.fonts.load('100px Caprasimo');const s=document.querySelector('span');s.style.fontSize=100*1220/s.offsetWidth+'px'});await p.waitForTimeout(300);await p.screenshot({path:O});await b.close()})()
