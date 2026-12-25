@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const fs=require('fs');const [,,F,L,O]=process.argv;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1350}});
+await p.setContent(`<style>*{margin:0}body{width:1080px;height:1350px;position:relative;overflow:hidden}img,div{position:absolute}</style><img style="width:1080px;top:-440px" src="data:image/jpeg;base64,${fs.readFileSync(F).toString('base64')}"><div style="right:0;bottom:0;width:860px;height:290px;background:radial-gradient(ellipse at 88% 100%,rgba(14,18,30,.86),rgba(14,18,30,.6) 42%,transparent 72%)"></div><img style="height:46px;right:56px;bottom:52px" src="data:image/svg+xml;base64,${fs.readFileSync(L).toString('base64')}">`);
+await p.waitForTimeout(400);await p.screenshot({path:O});await b.close()})()
