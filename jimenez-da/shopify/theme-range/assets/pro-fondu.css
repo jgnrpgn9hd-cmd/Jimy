@@ -195,3 +195,7 @@ body:has(.tete.nuit) shopify-chat{display:none}
 .fondu .af.piece img{transform:translateY(calc((1 - var(--f,0))*7%)) rotate(calc((1 - var(--f,0))*5deg))}
 .fondu .af>*,.fondu .en>*{opacity:var(--c,1)!important}
 .fondu .af{transition:opacity .7s ease}.fondu .af>*,.fondu .en>*{transition:opacity calc(.3s + var(--c,1)*.35s) ease calc(var(--c,1)*.3s)}.fondu .af.piece img{transition:opacity calc(.3s + var(--c,1)*.35s) ease calc(var(--c,1)*.3s),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+/* les saucissons sans fond : ils pendent du haut de l'ecran et sortent par le bas */
+.af.pend img{top:-3px;height:100%;right:9vw}
+@media(max-width:700px),(max-aspect-ratio:1/1){.af.pend img{right:auto;left:0;transform:none;width:100%;height:auto;-webkit-mask:linear-gradient(#000 78%,transparent 97%);mask:linear-gradient(#000 78%,transparent 97%)}
+.af.pend h2{top:calc(min(100% - 190px,125vw) - 13vw)}.af.pend:after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(270px,34%);background:linear-gradient(transparent,var(--nuit) 42%);z-index:1}}

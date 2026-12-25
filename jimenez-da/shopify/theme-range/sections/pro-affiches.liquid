@@ -1,6 +1,6 @@
 <div class="afs">{% for b in section.blocks %}{%- assign s = b.settings -%}
 <section class="af {{ s.forme }}" {{ b.shopify_attributes }}><h2{% if s.forme == 'lettres' and s.image %} style="background-image:url({{ s.image | image_url: width: 1071 }})"{% endif %}>{{ s.mot | replace: ' ', '<br>' }}</h2>
-{% if s.forme != 'lettres' %}{%- assign im = s.image -%}{%- if im == blank -%}{%- assign im = s.produit.featured_image -%}{%- endif -%}{% if im %}<img src="{{ im | image_url: width: 1000 }}" width="{{ im.width }}" height="{{ im.height }}" loading="lazy" alt="{{ s.alt | escape }}">{% endif %}{% endif %}
+{% if s.forme != 'lettres' %}{%- assign im = s.image -%}{%- if im == blank -%}{%- assign im = s.produit.featured_image -%}{%- endif -%}{% if im %}<img src="{{ im | image_url: width: 1123 }}" width="{{ im.width }}" height="{{ im.height }}" loading="lazy" alt="{{ s.alt | escape }}">{% endif %}{% endif %}
 {% if s.forme == "lettres" %}<img class="af-r" src="{{ "recolte.jpg" | asset_url }}" loading="lazy" alt="Olives dans le filet, pendant la récolte">{% endif %}<div class="af-t"><p>{{ s.texte }}</p><a class="lien" href="{{ s.rayon.url }}">{{ s.bouton }}</a></div></section>{% endfor %}</div>
 {% schema %}
 {

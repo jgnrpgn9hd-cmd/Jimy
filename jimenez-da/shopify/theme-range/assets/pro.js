@@ -58,7 +58,7 @@
     const o = af.map((e, i) => p > i + .5 ? 1 : 0);
     af.forEach((e, i) => { e.style.setProperty("--f", o[i]); e.style.pointerEvents = o[i] > .5 ? "" : "none"; });
     [en, ...af].forEach((e, i) => { e.style.setProperty("--c", (i ? o[i - 1] : 1) && !o[i] ? 1 : 0); });
-    en.classList.toggle("passe", o[0] > .5);
+    en.classList.toggle("passe", o[o.length - 1] > .5); dispatchEvent(new Event("affiche"));
   };
   addEventListener("scroll", () => { if (!prevu) { prevu = true; requestAnimationFrame(trace); } }, { passive: true }); addEventListener("resize", trace); trace();
   af.forEach((e, i) => e.addEventListener("focusin", () => { if (+e.style.getPropertyValue("--f") < .9) scrollTo(0, debut() + (i + .9) * pas()); }));
@@ -67,5 +67,5 @@
 (() => {
   const en = document.getElementById("entree"), t = document.querySelector(".tete"); if (!en || !t || document.getElementById("scene")) return;
   const f = () => t.classList.toggle("nuit", !en.classList.contains("passe") && en.getBoundingClientRect().bottom > t.offsetHeight + 10);
-  addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f();
+  addEventListener("scroll", f, { passive: true }); addEventListener("affiche", f); addEventListener("resize", f); f();
 })();
