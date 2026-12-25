@@ -1,155 +1,5 @@
 {
   "sections": {
-    "offres": {
-      "type": "offres",
-      "settings": {}
-    },
-    "avis": {
-      "type": "avis-accueil",
-      "settings": {
-        "lien": "/pages/avis"
-      }
-    },
-    "atouts": {
-      "type": "pro-atouts",
-      "blocks": {
-        "a1": {
-          "type": "atout",
-          "settings": {
-            "titre": "Origine Andalousie",
-            "texte": "Tout vient du sud de l’Espagne."
-          }
-        },
-        "a2": {
-          "type": "atout",
-          "settings": {
-            "titre": "Colis suivi",
-            "texte": "Vous recevez un numéro de suivi à l’envoi."
-          }
-        },
-        "a3": {
-          "type": "atout",
-          "settings": {
-            "titre": "Paiement sécurisé",
-            "texte": "Par carte ou PayPal, sans créer de compte."
-          }
-        }
-      },
-      "block_order": [
-        "a1",
-        "a2",
-        "a3"
-      ]
-    },
-    "scene": {
-      "type": "pro-scene",
-      "blocks": {
-        "s2": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/accueil-charcuterie.jpg",
-            "alt": "Saucissons ibériques suspendus",
-            "cadre": "portrait",
-            "court": "Charcuterie",
-            "titre": "La charcuterie",
-            "texte": "",
-            "bouton": "Voir la charcuterie",
-            "rayon": "charcuterie",
-            "duree": 12,
-            "reperes": "51 | 33 | La viande | Du porc ibérique des montagnes d’Aracena.\n55 | 52 | Le goût | Paprika et ail pour le chorizo.\n53 | 77 | La pièce | Entière et sous vide, de 450 à 800 g."
-          }
-        },
-        "s3": {
-          "type": "scene",
-          "settings": {
-            "fichier": "recolte.jpg",
-            "alt": "Olives fraîchement récoltées dans un filet",
-            "cadre": "portrait",
-            "court": "Huile d’olive",
-            "titre": "L’huile d’olive",
-            "texte": "",
-            "bouton": "Voir les huiles",
-            "rayon": "huiles",
-            "duree": 12,
-            "reperes": "47 | 40 | L’olive | Arbequina, picual ou hojiblanca.\n66 | 55 | L’extraction | À froid, pour une huile vierge extra.\n49 | 84 | Le domaine | La Matilla, à Carmona, près de Séville."
-          }
-        },
-        "s4": {
-          "type": "scene",
-          "settings": {
-            "produit": "jambon-b100",
-            "alt": "Jambon entier 100 % ibérique, avec sa bague noire",
-            "cadre": "objet",
-            "duree": 12,
-            "titre": "Le jambon",
-            "reperes": "75.5 | 20 | La bague noire | Porc 100 % ibérique, nourri aux glands.\n38 | 49 | Le gras | Il fond dans la bouche.\n39 | 60 | L’affinage | Environ 36 mois, jusqu’à 48.",
-            "bouton": "Voir les jambons",
-            "court": "Jambon",
-            "rayon": "jambons"
-          }
-        }
-      },
-      "block_order": [
-        "s4",
-        "s2",
-        "s3"
-      ]
-    },
-    "choix": {
-      "type": "pro-choix",
-      "settings": {
-        "titre": "Faites votre choix"
-      },
-      "blocks": {
-        "f1": {
-          "type": "famille",
-          "settings": {
-            "nom": "Jambon",
-            "produits": [
-              "jambon-jabugo",
-              "jambon-b100",
-              "jambon-b50",
-              "jambon-campo",
-              "jambon-cebo"
-            ],
-            "cles": "Nourriture,Bague sur la patte,Affinage"
-          }
-        },
-        "f2": {
-          "type": "famille",
-          "settings": {
-            "nom": "Charcuterie",
-            "produits": [
-              "chorizo",
-              "salchichon",
-              "morcon-chorizo",
-              "lomo-bellota-100",
-              "lomito"
-            ],
-            "cles": "Vendu,Poids d’une pièce,Affinage"
-          }
-        },
-        "f3": {
-          "type": "famille",
-          "settings": {
-            "nom": "Huile d’olive",
-            "produits": [
-              "huile-arbequina",
-              "huile-verte",
-              "huile-coupage",
-              "huile-bidon",
-              "huile-coffret"
-            ],
-            "cles": "Olive,Olives,Contenance,Bouteille,À utiliser"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3"
-      ]
-    },
     "entree": {
       "type": "pro-entree",
       "settings": {
@@ -201,39 +51,119 @@
         "e3"
       ]
     },
-    "duo": {
-      "type": "pro-duo",
+    "avis": {
+      "type": "avis-accueil",
+      "settings": {
+        "lien": "/pages/avis"
+      }
+    },
+    "offres": {
+      "type": "offres",
+      "settings": {}
+    },
+    "comptoir": {
+      "type": "pro-comptoir",
       "blocks": {
-        "d1": {
+        "c1": {
+          "type": "famille",
+          "settings": {
+            "titre": "Les jambons",
+            "texte": "<p>Vous pouvez prendre un jambon entier, avec l’os, ou des sachets de 100 g déjà tranchés. Si c’est la première fois, commencez par un sachet.</p><p>Ce qui change le goût et le prix, c’est ce que le cochon a mangé. Des glands pour les bellota*, des céréales pour les cebo*.</p>",
+            "produits": [
+              "jambon-jabugo",
+              "jambon-b100",
+              "jambon-b50",
+              "jambon-campo",
+              "jambon-cebo"
+            ],
+            "rayon": "jambons",
+            "bouton": "Voir les jambons",
+            "produit": "jambon-b100",
+            "forme": "piece"
+          }
+        },
+        "c2": {
+          "type": "famille",
+          "settings": {
+            "titre": "La charcuterie",
+            "texte": "<p>Le chorizo et le saucisson arrivent entiers et sous vide, entre 500 et 600 g la pièce. Vous les coupez chez vous, fins ou épais.</p><p>Si vous cherchez quelque chose de plus maigre, prenez la longe séchée.</p>",
+            "produits": [
+              "chorizo",
+              "salchichon",
+              "morcon-chorizo",
+              "lomito",
+              "lomo-bellota-100"
+            ],
+            "rayon": "charcuterie",
+            "bouton": "Voir la charcuterie",
+            "image": "shopify://shop_images/accueil-charcuterie.jpg",
+            "forme": "haute"
+          }
+        },
+        "c3": {
+          "type": "famille",
+          "settings": {
+            "titre": "Les huiles d’olive",
+            "texte": "<p>Elles viennent toutes du même domaine, La Matilla, à Carmona, à côté de Séville. Ce sont des huiles vierges extra, pressées à froid.</p><p>Pour cuisiner tous les jours, le bidon d’un litre suffit. Pour une salade ou du pain grillé, prenez la première récolte. Elle pique un peu la gorge, c’est normal.</p>",
+            "produits": [
+              "huile-bidon",
+              "huile-coupage",
+              "huile-verte",
+              "huile-arbequina",
+              "huile-coffret"
+            ],
+            "rayon": "huiles",
+            "bouton": "Voir les huiles",
+            "fichier": "recolte.jpg",
+            "forme": "bande"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "vitrine": {
+      "type": "pro-vitrine",
+      "blocks": {
+        "v1": {
           "type": "coffret",
           "settings": {
             "produit": "pack-apero",
             "image": "shopify://shop_images/etal.jpg",
             "titre": "Le pack apéro",
-            "contenu": "Un chorizo ibérique | 500 à 600 g\nUn saucisson ibérique | 500 à 600 g\nDeux sachets de jambon | 100 g chacun, tranché au couteau"
+            "texte": "Un chorizo, un saucisson et deux sachets de jambon tranché au couteau. Il y a de quoi faire pour une bonne tablée."
           }
         },
-        "d2": {
+        "v2": {
           "type": "coffret",
           "settings": {
             "produit": "huile-coffret",
             "titre": "Le coffret d’huiles",
-            "contenu": "Trois huiles d’olive vierge extra | 25 cl chacune\nHojiblanca, arbosana, picual | Une variété d’olive par bouteille"
+            "texte": "Trois petites bouteilles de 25 cl, une olive différente dans chacune. Bien pour offrir, ou pour savoir laquelle vous préférez."
           }
         }
       },
       "block_order": [
-        "d1",
-        "d2"
+        "v1",
+        "v2"
       ]
+    },
+    "envoi": {
+      "type": "pro-envoi",
+      "settings": {
+        "titre": "Comment ça arrive chez vous",
+        "texte": "<p>On prépare les colis du lundi au jeudi. Une fois parti, le vôtre met 3 à 5 jours et vous recevez un numéro de suivi. Le jambon et l’huile ne partent pas du même endroit, donc si vous prenez les deux, vous recevez deux colis.</p><p>Si quelque chose arrive abîmé, envoyez-nous une photo. On remplace ou on rembourse.</p>"
+      }
     }
   },
   "order": [
     "entree",
-    "scene",
-    "choix",
-    "duo",
-    "atouts",
+    "comptoir",
+    "vitrine",
+    "envoi",
     "avis",
     "offres"
   ]

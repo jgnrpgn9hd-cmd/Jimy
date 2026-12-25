@@ -1,0 +1,9 @@
+<section class="vt">{% for b in section.blocks %}{%- assign p = b.settings.produit -%}{%- assign im = b.settings.image | default: p.featured_image -%}<div {{ b.shopify_attributes }}><a class="vt-i" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if im %}<img src="{{ im | image_url: width: 1100 }}" srcset="{{ im | image_url: width: 700 }} 700w, {{ im | image_url: width: 1100 }} 1100w, {{ im | image_url: width: 1700 }} 1700w" sizes="(max-width: 700px) 100vw, 55vw" width="{{ im.width }}" height="{{ im.height }}" loading="lazy" alt="">{% endif %}</a><h3>{{ b.settings.titre }}</h3><p>{{ b.settings.texte }}</p><div class="vt-b"><b>{{ p.price | money_without_currency | remove: ',00' }}&nbsp;€</b>{% form 'product', p, class: 'ajout' %}<input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}"><button class="lien" aria-label="Ajouter au panier : {{ p.title | escape }}">Ajouter au panier</button>{% endform %}</div></div>{% endfor %}</section>
+{% schema %}
+{
+ "name": "Vitrine",
+ "settings": [],
+ "blocks": [{"type": "coffret", "name": "Coffret", "settings": [{"type": "product", "id": "produit", "label": "Produit"}, {"type": "image_picker", "id": "image", "label": "Photo (facultatif)"}, {"type": "text", "id": "titre", "label": "Titre"}, {"type": "textarea", "id": "texte", "label": "Texte"}]}],
+ "presets": [{"name": "Vitrine"}]
+}
+{% endschema %}

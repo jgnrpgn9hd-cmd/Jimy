@@ -47,3 +47,9 @@
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) t = setInterval(() => { if (document.hidden) return; va((i + 1) % d.length); if (++tours >= d.length * 2) stop(); }, 4200);
   m.forEach((a, k) => { const f = () => { stop(); va(k); }; a.addEventListener("mouseenter", f); a.addEventListener("focus", f); });
 })();
+/* en-tete sombre tant que l'entree est a l'ecran */
+(() => {
+  const en = document.getElementById("entree"), t = document.querySelector(".tete"); if (!en || !t || document.getElementById("scene")) return;
+  const f = () => t.classList.toggle("nuit", en.getBoundingClientRect().bottom > t.offsetHeight + 10);
+  addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f();
+})();

@@ -1,0 +1,8 @@
+<section class="ev"><h2>{{ section.settings.titre }}</h2><div>{{ section.settings.texte }}</div></section>
+{% schema %}
+{
+ "name": "L'envoi",
+ "settings": [{"type": "text", "id": "titre", "label": "Titre"}, {"type": "richtext", "id": "texte", "label": "Texte"}],
+ "presets": [{"name": "L'envoi"}]
+}
+{% endschema %}

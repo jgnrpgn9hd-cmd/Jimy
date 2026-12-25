@@ -1,0 +1,25 @@
+{%- assign notes = '' -%}
+{% for b in section.blocks %}{%- assign s = b.settings -%}{%- assign im = s.image -%}{%- if im == blank and s.produit != blank -%}{%- assign im = s.produit.featured_image -%}{%- endif -%}
+<section class="ct {{ s.forme }}" {{ b.shopify_attributes }}><div class="ct-i"><a href="{{ s.rayon.url }}" tabindex="-1" aria-hidden="true">{% if im %}<img src="{{ im | image_url: width: 1200 }}" srcset="{{ im | image_url: width: 700 }} 700w, {{ im | image_url: width: 1200 }} 1200w, {{ im | image_url: width: 2000 }} 2000w" sizes="(max-width: 700px) 100vw, {% if s.forme == "bande" %}100vw{% else %}55vw{% endif %}" width="{{ im.width }}" height="{{ im.height }}" loading="lazy" alt="">{% elsif s.fichier != blank %}<img src="{{ s.fichier | asset_img_url: '1600x' }}" loading="lazy" alt="">{% endif %}</a></div>
+<div class="ct-t"><h2>{{ s.titre }}</h2><div class="ct-p">{{ s.texte }}</div></div>
+<div class="ct-l"><ul>{% for p in s.produits %}<li><a href="{{ p.url }}"><span>{{ p.metafields.jimenez.court | default: p.metafields.jimenez.nom | default: p.title }}</span><b>{% if p.price_varies %}dès {% endif %}{{ p.price | money_without_currency | remove: ',00' }}&nbsp;€</b></a></li>{% for n in p.metafields.jimenez.notes.value %}{% unless notes contains n %}{% if notes != '' %}{% assign notes = notes | append: ' · ' %}{% endif %}{% assign notes = notes | append: n %}{% endunless %}{% endfor %}{% endfor %}</ul><a class="lien" href="{{ s.rayon.url }}">{{ s.bouton }}</a></div></section>
+{% endfor %}
+{% if notes != '' %}<p class="note ct-n">* {{ notes }}</p>{% endif %}
+{% schema %}
+{
+ "name": "Le comptoir",
+ "settings": [],
+ "blocks": [{"type": "famille", "name": "Famille", "settings": [
+  {"type": "text", "id": "titre", "label": "Titre"},
+  {"type": "richtext", "id": "texte", "label": "Texte"},
+  {"type": "product_list", "id": "produits", "label": "Produits", "limit": 8},
+  {"type": "collection", "id": "rayon", "label": "Rayon"},
+  {"type": "text", "id": "bouton", "label": "Bouton"},
+  {"type": "image_picker", "id": "image", "label": "Photo"},
+  {"type": "product", "id": "produit", "label": "Ou la photo d'un produit"},
+  {"type": "text", "id": "fichier", "label": "Ou une photo du thème"},
+  {"type": "select", "id": "forme", "label": "Placement", "options": [{"value": "piece", "label": "Pièce entière"}, {"value": "haute", "label": "Photo haute"}, {"value": "bande", "label": "Photo large"}], "default": "piece"}
+ ]}],
+ "presets": [{"name": "Le comptoir"}]
+}
+{% endschema %}
