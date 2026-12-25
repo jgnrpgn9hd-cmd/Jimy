@@ -1,0 +1,4 @@
+{%- comment -%} Ce qui rassure avant de payer. Tout est tenu dans les pages Livraison et Retours. {%- endcomment -%}
+<ul class="conf"><li><b>Colis suivi</b>Chez vous 3 à 5 jours après l’envoi.</li><li><b>Abîmé à l’arrivée ?</b>On remplace ou on rembourse.</li><li><b>Paiement sécurisé</b>Sans créer de compte.</li></ul>
+<div class="moyens" aria-label="Moyens de paiement">{% for t in shop.enabled_payment_types %}{{ t | payment_type_svg_tag }}{% endfor %}</div>
+<p class="conf-q">Une question avant de commander ? <a href="/pages/contact{% if produit %}?produit={{ produit.title | url_encode }}{% endif %}"><b>Écrivez-nous</b></a></p>

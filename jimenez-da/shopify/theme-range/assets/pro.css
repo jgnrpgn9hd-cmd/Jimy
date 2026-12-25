@@ -48,3 +48,13 @@ footer.pied>img{width:min(300px,70vw)!important;height:auto;margin-left:auto;mar
 .fiche fieldset,.sec dl,.q{border-width:0!important}
 .rayons{font-weight:400}
 .fiche .opt,.sec dl>div,.ligne{border-bottom-width:0!important}.q details{border-bottom-width:0!important}.q summary{font-family:Alegreya,Georgia,serif}
+/* confiance, jusqu'au paiement */
+.conf{list-style:none;margin:28px 0 0;padding:0}.conf li{padding:12px 0;border-top:1px solid rgba(42,24,18,.2);font-size:18px;display:flex;gap:4px 12px;flex-wrap:wrap}.conf b{flex:0 0 172px}
+.moyens{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.moyens svg{width:42px;height:auto;display:block}.conf-q{margin:18px 0 0;font-size:18px}
+.fiche .txt .note{position:static;margin-top:24px}
+.pan,.tot,.mc-l{border-top:1px solid rgba(42,24,18,.2)!important}.mc-i,.pan .vignette{border-radius:0!important}
+#a-cote .cp-i img[src*="huile-"]{object-fit:cover!important}
+.paye{display:none}
+@media(max-width:700px){.paye{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#2A1812;color:var(--creme);align-items:center;justify-content:space-between;gap:16px;padding:8px 20px calc(8px + env(safe-area-inset-bottom));transition:transform .3s}.paye.cache{transform:translateY(110%);visibility:hidden}.paye b{font-size:22px;line-height:1.1}.paye small{display:block;font-size:15px;font-weight:400}.paye .lien{background:var(--creme);color:#2A1812;border-color:var(--creme);font-size:19px;min-height:48px;padding:9px 20px;white-space:nowrap}
+.conf b{flex-basis:158px}.conf li{font-size:17.5px}body.avec-achat shopify-chat,body:has(.paye) shopify-chat{display:none!important}}
+.moyens{justify-content:flex-start!important;padding:0!important}.conf-q b{white-space:nowrap}.fetes-ici{border-width:1px!important;border-radius:0!important}

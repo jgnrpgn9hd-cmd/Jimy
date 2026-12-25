@@ -131,7 +131,8 @@ jeu(); prix(); animer(home || vue); enVolume(); enCarreaux(home || vue);
     const plusTard = n => ecrire(localStorage, "lj-offres", Date.now() + n * J);
     if (!lire(sessionStorage, "lj-arrivee")) ecrire(sessionStorage, "lj-arrivee", Date.now());
     const occupe = () => { const c = document.querySelector("#shopify-pc__banner"), a = document.activeElement; return document.hidden || document.querySelector(".tete.ouvert,.jeu.encours") || (c && c.getBoundingClientRect().height > 0) || (a && a.matches("input:not([type=radio]),textarea,select")); };
-    const ouvrir = () => { if (occupe()) return setTimeout(ouvrir, 2000); f.showModal(); };
+    const achete = () => /cart|apero/.test(location.pathname) || /[1-9]/.test((document.querySelector(".tete .p") || {}).textContent || "");
+    const ouvrir = () => { if (achete()) return; if (occupe()) return setTimeout(ouvrir, 2000); f.showModal(); };
     if (lire(sessionStorage, "lj-envoi")) { try { sessionStorage.removeItem("lj-envoi"); } catch {} if (/contact_posted=true/.test(location.search) || f.querySelector(".errors")) f.showModal(); }
     else if (!(+lire(localStorage, "lj-offres") > Date.now())) setTimeout(ouvrir, Math.max(1500, attente - (Date.now() - (+lire(sessionStorage, "lj-arrivee") || Date.now()))));
     f.addEventListener("close", () => { if (!(+lire(localStorage, "lj-offres") > Date.now())) plusTard(30); });
