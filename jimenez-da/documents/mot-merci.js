@@ -1,0 +1,8 @@
+// node mot-merci.js : 4 cartes A6 sur une feuille A4, fond blanc pour economiser l'encre
+const {chromium}=require('playwright'),fs=require('fs'),A=__dirname+'/../shopify/theme-range/assets/';
+const L='data:image/svg+xml;base64,'+fs.readFileSync(A+'logo.svg').toString('base64');
+const c=`<div class=c><img src="${L}"><h1>Merci !</h1><p>Ouvrez, goûtez,<br>et ne partagez qu’avec les gens<br>que vous aimez vraiment bien.</p><small>Ça vous a plu ? Dites-le-nous.<br>Un souci ? Dites-le-nous aussi.<br><b>contact@losjimenez.com</b></small><i>losjimenez.com &nbsp;·&nbsp; Instagram : los_jimenez_com</i></div>`;
+const h=`<style>${fs.readFileSync(A+'polices.css','utf8')}@page{size:A4;margin:0}*{margin:0;box-sizing:border-box}body{width:210mm;height:297mm;display:grid;grid-template:148.5mm 148.5mm/105mm 105mm;color:#2A1812;font-family:Alegreya;position:relative}
+.c{padding:19mm 9mm 0;text-align:center;position:relative}img{width:44mm}h1{font:400 34pt/1 Caprasimo;color:#8F2B1B;margin:14mm 0 7mm}p{font-size:14.5pt;line-height:1.4}small{display:block;font-size:11pt;line-height:1.45;margin-top:10mm}i{font-style:normal;font-size:9pt;position:absolute;left:0;right:0;bottom:12mm}
+.v,.z{position:absolute;border:0 dashed #bbb}.v{left:105mm;top:0;bottom:0;border-left-width:.2mm}.z{top:148.5mm;left:0;right:0;border-top-width:.2mm}</style>${c.repeat(4)}<div class=v></div><div class=z></div>`;
+(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.setContent(h);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.pdf({path:__dirname+'/mot-merci.pdf',preferCSSPageSize:true,printBackground:true});await b.close()})()
