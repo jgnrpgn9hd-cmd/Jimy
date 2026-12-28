@@ -1,0 +1,12 @@
+{
+  "layout": "vaure",
+  "sections": {
+    "main": {
+      "type": "vaure-home",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

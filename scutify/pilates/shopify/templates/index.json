@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "vaure_accueil": {
+      "type": "vaure-pilates-accueil",
+      "settings": {}
+    }
+  },
+  "order": [
+    "vaure_accueil"
+  ]
+}

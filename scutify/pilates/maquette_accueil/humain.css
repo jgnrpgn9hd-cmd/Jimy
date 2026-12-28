@@ -1,0 +1,27 @@
+/* moins « modèle » : textes de cartes en phrase normale, pas en petites capitales espacées */
+.pc .d{font-family:var(--sans,'Jost',sans-serif);text-transform:none;letter-spacing:0;font-size:14px;color:#5B6F73}
+.pc .pr{font-family:var(--sans,'Jost',sans-serif);text-transform:none;letter-spacing:0;font-size:15px}
+.pc .gt{display:none}
+/* vitrine : plus sobre */
+.rw-big.fr{display:none}
+.rw-pn{background:#1B5664;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:rgba(255,255,255,.1)}
+.rw-pn .kg,.rw-r button{font-family:var(--sans,'Jost',sans-serif);letter-spacing:0;font-size:13px}
+.rw-pn .lab{font-family:var(--sans,'Jost',sans-serif);text-transform:none;letter-spacing:0;font-size:13px}
+@keyframes rwF{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.rw-it.on img{animation-duration:9s}
+.rw-big.rwa span,.rw-pn.rwa>*{animation-duration:.5s}
+.rw-big.rwa span{animation-name:rwT2}
+@keyframes rwT2{from{opacity:0}to{opacity:1}}
+.bd{font-family:var(--sans,'Jost',sans-serif);text-transform:none;letter-spacing:0;font-size:14px}
+.bd .w{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 44px}
+.hero .vr{display:none!important}
+.rw-pn .lab{color:rgba(243,247,247,.82)}
+.gui .c .im{margin-top:auto}.gui .c .im img{aspect-ratio:1}
+.aide-t{margin:-14px 0 26px;font-size:14px;line-height:1.55;color:#5B6F73}
+/* histoire : la citation sur la photo du cours collectif */
+.hi .cit{position:relative;margin:0 calc(50% - 50vw) 110px;min-height:min(640px,72vw);display:grid;place-items:center;overflow:hidden;padding:80px 0}
+.hi .cit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 35%}
+.hi .cit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,34,.30) 0%,rgba(9,28,34,.72) 100%)}
+.hi .cit blockquote{position:relative;z-index:1;color:#fff;margin:0 auto;padding:0 24px}
+.hi .cit blockquote cite{color:rgba(255,255,255,.78)}
+@media(max-width:900px){.hi .cit{margin-bottom:64px;min-height:520px}.hi .cit img{object-position:42% 40%}}

@@ -1,0 +1,14 @@
+VAURE — logo final (n° 1, choisi le 06/12/2026)
+
+V A U R dessinés au même trait fin que le E, lettres reliées et faciles à lire.
+Deux détails qui se répondent : la barre du A est décollée des jambes, et le E n'est fait que de 3 traits
+(celui du milieu plus court). Clin d'œil : Respire, Gaine, Aligne, et le centre du corps.
+
+- vaure-logo-chocolat.svg/.png : logo principal sur fond clair.
+- vaure-logo-blanc.svg/.png : sur fond sombre ou sur photo.
+- vaure-logo-noir.svg, vaure-logo-aqua.svg : impression une couleur / usages déco.
+- vaure-logo-sur-blanc/aqua/chocolat.png : images prêtes avec fond.
+- vaure-icone-instagram.png (1080 x 1080) : photo de profil.
+- vaure-icone-*.svg : le E seul, pour les petits espaces (étiquette, tapis, broderie).
+- vaure-favicon.svg / vaure-favicon-512.png : icône d'onglet du navigateur.
+Les SVG sont les fichiers à donner à un imprimeur ou au fournisseur.

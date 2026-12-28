@@ -1,0 +1,53 @@
+{% render 'vbo-base' %}
+<header class="hd" id="hd">
+  <div class="w">
+    <nav aria-label="Menu principal">
+      <div class="menu"><button type="button" id="bmega">Accessoires</button></div>
+      <a href="#pourqui">Pour qui</a>
+      <a href="/pages/pourquoi-vaure">Notre histoire</a>
+      <a href="{{ routes.blogs_url }}">Journal</a>
+      <div class="mega" id="mega"><div class="w">
+        <div class="intro"><h3>Les <em>accessoires.</em></h3><p>{{ section.settings.texte }}</p><a class="lien" href="{{ routes.all_products_collection_url }}">Tout voir</a></div>
+        {% render 'vbo-cartes', mode: 'mega', collection: section.settings.collection %}
+      </div></div>
+    </nav>
+    <a class="logo" href="{{ routes.root_url }}" aria-label="VAURE, accueil">{% render 'vbo-logo' %}</a>
+    <div class="ic">
+      <a href="{{ routes.search_url }}" aria-label="Rechercher" id="brch" aria-expanded="false" aria-controls="rch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <a href="{{ routes.account_url }}" aria-label="Mon compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a href="{{ routes.cart_url }}" aria-label="Panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="nb">{{ cart.item_count }}</span></a>
+      <a class="cta" href="#collection">Voir la collection</a>
+      <button class="burg" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </div>
+  <div class="rch" id="rch" role="dialog" aria-label="Rechercher un accessoire"><div class="w">
+    <form action="{{ routes.search_url }}" method="get" role="search" id="rchf"><input type="hidden" name="type" value="product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" name="q" id="rchq" placeholder="Cercle, bandes, brique…" autocomplete="off" aria-label="Rechercher un accessoire"><button type="button" class="x" id="rchx" aria-label="Fermer la recherche">×</button></form>
+    <div class="sug"><span>Suggestions</span><button type="button">Cercle</button><button type="button">Bandes</button><button type="button">Brique</button><button type="button">Ballon</button><button type="button">Débuter</button></div>
+    <div class="res" id="rchr"><a class="ri" href="{{ routes.search_url }}?type=product&amp;q=cercle" data-k="anneau magic circle debuter"><div class="ph"><img src="{{ 'vaure-photo-piece-cercle.webp' | asset_url }}" alt="" loading="lazy"></div><span><b>Le cercle</b><small>38 cm, deux poignées</small><small>Prix à venir</small></span></a><a class="ri" href="{{ routes.search_url }}?type=product&amp;q=bandes" data-k="elastique resistance debuter"><div class="ph"><img src="{{ 'vaure-photo-piece-bandes.webp' | asset_url }}" alt="" loading="lazy"></div><span><b>Les 3 bandes</b><small>Légère, moyenne, forte</small><small>Prix à venir</small></span></a><a class="ri" href="{{ routes.search_url }}?type=product&amp;q=brique" data-k="bloc yoga debuter"><div class="ph"><img src="{{ 'vaure-photo-piece-brique.webp' | asset_url }}" alt="" loading="lazy"></div><span><b>La brique</b><small>22,8 × 15,2 × 7,2 cm, 180 g</small><small>Prix à venir</small></span></a><a class="ri" href="{{ routes.search_url }}?type=product&amp;q=ballon" data-k="balle debuter"><div class="ph"><img src="{{ 'vaure-photo-piece-ballon.webp' | asset_url }}" alt="" loading="lazy"></div><span><b>Le petit ballon</b><small>25 cm, tube de gonflage inclus</small><small>Prix à venir</small></span></a></div>
+    <p class="vide" id="rchv" hidden>Aucun accessoire ne correspond. Écrivez-nous, quelqu'un de l'équipe vous répond.</p>
+  </div></div>
+</header>
+
+{% schema %}
+{
+  "name": "VAURE en-tête",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Chaque accessoire se vend seul."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection du menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE en-tête"
+    }
+  ]
+}
+{% endschema %}

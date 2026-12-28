@@ -1,0 +1,18 @@
+VAURE — le logo officiel (décembre 2026)
+
+Le logo : V A U R en capitales espacées (police Inter Tight, épaisseur 500), et le E remplacé par trois traits.
+Le trait du milieu est plus court. Les lettres sont en contours : pas besoin d'avoir la police installée.
+
+Quel fichier pour quoi :
+- vaure-logo-chocolat.svg / .png : logo principal, sur fond clair (site, étiquettes, documents).
+- vaure-logo-creme.svg / .png : logo sur fond sombre (photos, fond chocolat).
+- vaure-logo-noir.svg / vaure-logo-blanc.svg : impression en une seule couleur (tampon, gravure, broderie).
+- vaure-logo-sur-creme.png / sur-chocolat.png / sur-sable.png : images prêtes avec fond (présentations, réseaux).
+- vaure-icone-instagram.png : photo de profil Instagram / TikTok (1080 x 1080).
+- vaure-icone-*.svg : l'icône seule (le E en trois traits), pour les petits espaces.
+- vaure-favicon.svg / vaure-favicon-512.png : petite icône de l'onglet du navigateur.
+- planche_logo_VAURE.png : tous les usages et les couleurs sur une seule page.
+
+Couleurs : chocolat #1E1712 · crème #F8F4EE · sable #EAD9C4 · bronze #B08657 (petits détails seulement).
+Règles : laisser de l'espace autour du logo (au moins la hauteur d'une lettre) ; ne pas le déformer, l'incliner ni changer l'espacement.
+Les SVG sont les fichiers à donner à un imprimeur ou à un fabricant (logo sur le tapis, l'emballage, etc.).

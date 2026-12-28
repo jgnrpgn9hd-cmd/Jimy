@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "vaure-pilates-article", "settings": {} }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,101 @@
+/* phrase centrée, petites photos glissées dans le texte */
+.phr{padding:120px 0 110px}
+.phr .ph1{max-width:21em;margin:0 auto;text-align:center;font-family:var(--serif);font-size:clamp(30px,3.4vw,50px);line-height:1.14;letter-spacing:-.012em;color:#6A8286}
+.phr .ph1 .f{color:var(--choco)}
+.phr .pil{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.12em;width:1.9em;height:.92em;border-radius:99px;background:var(--pale);overflow:hidden;margin:0 .06em}
+.phr .pil img{height:82%;width:auto;max-width:86%;object-fit:contain}
+@media (max-width:700px){.phr{padding:80px 0 70px}.phr .ph1{font-size:29px}}
+
+/* questions sur fond sombre, qui se prolonge dans le pied de page */
+.home .fq{background:linear-gradient(180deg,#1E5A69 0%,var(--choco) 100%);color:#fff;border:0;padding:120px 0 100px}
+.home .fq h2,.home .fq summary{color:#fff}
+.home .fq .in p{color:rgba(255,255,255,.72)}
+.home .fq .in a{color:#fff}
+.home .fq details,.home .fq details:first-child{border:1px solid rgba(255,255,255,.18)!important;border-radius:18px;background:rgba(255,255,255,.05);margin-bottom:10px;padding:0 24px;transition:background .3s}
+.home .fq details[open]{background:rgba(255,255,255,.1)}
+.home .fq details p{color:rgba(255,255,255,.78)}
+.home .fq summary:after{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);font-size:18px;line-height:1}
+.home .fq details[open] summary:after{content:"−"}
+.home .ft{border-radius:0;margin-top:0}
+
+/* le nom en très grand, coupé par les bords */
+.ft .geant{margin:70px 0 0 calc(50% - 50vw);width:100vw;display:flex;justify-content:center;overflow:hidden;color:#fff;pointer-events:none}
+.ft .geant svg{width:106vw;flex:0 0 106vw;height:auto;opacity:.92}
+.ft{overflow:hidden}
+.ft .geant svg+svg{display:none}
+@media (max-width:700px){.home .fq{padding:80px 0 70px}.home .fq details,.home .fq details:first-child{padding:0 18px}.home .fq summary{line-height:1.25}.ft .geant{margin-top:46px}}
+
+/* rangée de mesures, filets fins */
+.phr .mes{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1120px;margin:90px auto 0}
+.phr .mes div{border-top:1px solid var(--ligne);padding-top:20px}
+.phr .mes b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,58px);line-height:1;color:var(--choco);letter-spacing:-.02em}
+.phr .mes span{display:block;margin-top:14px;font-size:14px;color:var(--doux)}
+@media (max-width:700px){.phr .mes{grid-template-columns:1fr 1fr;gap:30px 18px;margin-top:60px}}
+
+/* trois gestes : grande photo, carte en verre posée dessus */
+.home .sg{display:flex;align-items:center;justify-content:flex-end;position:relative;min-height:880px;padding:90px max(20px,calc((100vw - 1320px)/2 + 40px));overflow:hidden;background:#0E2F37}
+.home .sg .ph{position:absolute;left:0;top:0;bottom:0;width:60%;transform:none!important;opacity:1!important}
+.home .sg .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.home .sg .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,47,55,0) 55%,#0E2F37 100%)}
+.home .sg .tx{position:relative;width:min(560px,100%);padding:52px 48px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.home .sg p{margin:20px 0 34px}
+@media (max-width:900px){
+  .home .sg{display:block;min-height:0;padding:0 0 60px}
+  .home .sg .ph{position:relative;inset:auto;width:auto;aspect-ratio:4/5}
+  .home .sg .ph:after{background:linear-gradient(180deg,rgba(14,47,55,0) 55%,#0E2F37 100%)}
+  .home .sg .tx{width:auto;margin:-150px 16px 0;padding:34px 24px;background:rgba(14,47,55,.55)}
+}
+
+/* avantages : cartes claires en dégradé */
+.home .xp{background:var(--fond)}
+.home .xp ol{border:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.home .xp li{border:1px solid var(--ligne);border-radius:22px;padding:28px 26px 30px;background:linear-gradient(180deg,#FFFFFF 0%,#E9F3F4 100%)}
+.home .xp li b{font-size:24px;margin-bottom:10px}
+@media (max-width:900px){.home .xp ol{grid-template-columns:1fr}}
+
+/* le chiffre : carte en dégradé bleu */
+.home .ch .w{background:linear-gradient(120deg,#3F8287 0%,#256471 45%,#174E5C 100%);color:#fff;overflow:hidden}
+.home .ch .n,.home .ch p{color:#fff}
+.home .ch small{color:rgba(255,255,255,.8)}
+
+/* page FAQ : questions lisibles, en cartes claires */
+div.fq .acc{border:0}
+div.fq .acc details{border:1px solid var(--ligne);border-radius:18px;padding:0 24px;margin-bottom:10px;background:linear-gradient(180deg,#FFFFFF 0%,#F0F7F7 100%);transition:background .3s}
+div.fq .acc details[open]{background:#EAF3F4}
+div.fq .acc summary{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.005em;text-transform:none;color:var(--choco);padding:20px 0;gap:20px;align-items:center}
+div.fq .acc summary:after{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1px solid var(--ligne);font-family:var(--sans);font-size:18px;line-height:1}
+div.fq .acc details[open] summary:after{transform:none;content:"−"}
+div.fq .acc .ct{color:var(--doux)}
+div.fq>h2{margin-top:54px;margin-bottom:18px}
+@media (max-width:700px){div.fq .acc details{padding:0 18px}div.fq .acc summary{font-size:20px}}
+
+/* fiche : les vraies mesures visibles d'un coup d'œil */
+.spx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:6px 0 26px}
+.spx div{border-top:1px solid var(--ligne);padding:14px 0 4px}
+.spx dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
+.spx dd{margin:6px 0 0;font-family:var(--serif);font-size:30px;line-height:1.05;letter-spacing:-.01em;color:var(--choco)}
+@media (max-width:700px){.spx dd{font-size:25px}}
+
+/* accueil : toute la collection, en rangée qui défile quand la gamme grandit */
+.car{margin-top:100px}
+.car-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}
+.car-h h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.8vw,42px);line-height:1;color:var(--choco);letter-spacing:-.01em}
+.car-n{display:flex;gap:10px;align-items:center}
+.car-n button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ligne);background:#fff;color:var(--choco);display:grid;place-items:center;cursor:pointer;transition:border-color .3s}
+.car-n button:hover:not(:disabled){border-color:var(--choco)}
+.car-n button:disabled{opacity:.35;cursor:default}
+.car.plein .car-n button{display:none}
+.car-n .lien{margin-left:12px;white-space:nowrap}
+.car-r{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 0 6px}
+.car-r::-webkit-scrollbar{display:none}
+.car-r .pc{scroll-snap-align:start}
+@media (max-width:900px){.car-r{grid-auto-columns:calc((100% - 16px)/2.2)}}
+@media (max-width:600px){.car{margin-top:70px}.car-r{grid-auto-columns:72%}.car-n .lien{margin-left:4px}.car-n button{width:38px;height:38px}.car-h h3{font-size:28px}}
+
+/* étiquette en verre posée sur une photo */
+.ess .ph{position:relative}
+.ess .chip{position:absolute;left:18px;bottom:18px;padding:11px 18px;border-radius:99px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:#fff;background:rgba(23,78,92,.62);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+/* survol des cartes : un autre coloris */
+.pc .im{position:relative}
+.pc .im img.alt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1);transform:scale(1.03)}
+@media(hover:hover){.pc:hover .im img.alt{opacity:1;transform:scale(1)}}

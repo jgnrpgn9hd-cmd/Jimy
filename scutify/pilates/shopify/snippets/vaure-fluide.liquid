@@ -1,0 +1,72 @@
+{%- comment -%}
+  VAURE fluide (09/12, Jairo : « tout le site n'est pas assez fluide, donne-lui de la vie »).
+  1. Défilement doux (Lenis, hébergé dans le thème) sur ordinateur uniquement, jamais avec « réduire les animations ».
+  2. Liens d'ancre (#vp-boutique…) qui glissent jusqu'à la section.
+  3. Les pièces du kit bougent à des vitesses différentes au défilement (profondeur).
+  4. Apparition douce de chaque page.
+{%- endcomment -%}
+<script src="{{ 'vaure-lenis.min.js' | asset_url }}" defer></script>
+<style>
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+  .lenis.lenis-stopped{overflow:hidden}
+  @keyframes vfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  html:not(.vf-r) #MainContent{animation:vfIn .7s cubic-bezier(.2,.7,.2,1) both}
+  html:root:root body .vkc img{translate:0 var(--py,0px)}
+  html:root:root body .vkc{transition:transform .2s linear}
+  @media (prefers-reduced-motion:reduce){#MainContent{animation:none!important}html:root:root body .vkc img{translate:none!important}}
+</style>
+<script>
+  (function () {
+    var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) { document.documentElement.classList.add('vf-r'); return; }
+    var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var lenis = null;
+
+    function headerH() { var h = document.querySelector('#header-component, header'); return h ? h.getBoundingClientRect().height : 0; }
+    function go(target) {
+      var y = target.getBoundingClientRect().top + scrollY - headerH() - 12;
+      if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: 'smooth' });
+    }
+    /* ancres de la même page, y compris « /#vp-boutique » depuis l'accueil */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a) return;
+      var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.pathname !== location.pathname || !u.hash || u.hash.length < 2) return;
+      var t = document.getElementById(decodeURIComponent(u.hash.slice(1))); if (!t) return;
+      e.preventDefault(); go(t); history.replaceState(null, '', u.hash);
+    });
+
+    function start() {
+      if (fine && window.Lenis && !lenis) {
+        lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true,
+          prevent: function (n) { return n.closest && n.closest('.menu-drawer, dialog, .cart-drawer, .search-modal, [data-lenis-prevent]'); } });
+        (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+        /* menu, panier ou recherche ouverts : la page ne défile plus derrière */
+        var check = function () {
+          var locked = getComputedStyle(document.body).overflow === 'hidden' || getComputedStyle(document.documentElement).overflow === 'hidden' && !document.documentElement.classList.contains('lenis-stopped');
+          if (locked) lenis.stop(); else lenis.start();
+        };
+        new MutationObserver(check).observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] });
+        window.vaureLenis = lenis;
+      }
+      /* profondeur : chaque pièce du kit a sa vitesse */
+      var kits = [].slice.call(document.querySelectorAll('.vkc'));
+      if (!kits.length) return;
+      var sp = [-30, 22, -14, 10, -20, 26, -18, 34];
+      var tick = false;
+      function upd() {
+        tick = false;
+        kits.forEach(function (k) {
+          var r = k.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+          var p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+          [].forEach.call(k.querySelectorAll('img'), function (im, i) { im.style.setProperty('--py', (p * sp[i % sp.length]).toFixed(1) + 'px'); });
+        });
+      }
+      addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+      upd();
+    }
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  })();
+</script>

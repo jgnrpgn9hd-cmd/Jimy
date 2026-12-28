@@ -1,0 +1,47 @@
+<section class="hero">
+  {%- if section.settings.video != blank -%}{{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '2000x' }}{%- else -%}<img class="po" src="{{ 'vaure-studio-poster.jpg' | asset_url }}" alt="" fetchpriority="high">{%- endif -%}
+  <div class="w">
+    <h1 class="rv">{{ section.settings.titre }}</h1>
+    <p class="rv">{{ section.settings.texte }}</p>
+    <div class="bt rv"><a class="btn cl" href="{{ routes.all_products_collection_url }}">Voir les accessoires</a><a class="btn ln" href="/pages/pourquoi-vaure">Notre histoire</a></div>
+  </div>
+  <div class="vr" aria-live="off" data-fixe="1">
+  <div class="l1 mn"><span>VAURE, la collection</span><span class="pi">À l'unité</span></div>
+  <div class="nm2 mn" data-nm>Le cercle</div>
+  <div class="big" aria-hidden="true"><span class="od" data-od></span><span class="unt" data-un>cm</span></div>
+  <span class="vh" data-lu>Le cercle : 38 cm, deux poignées.</span>
+  <div class="et mn"><span class="on">Cercle</span><span>Bandes</span><span>Brique</span><span>Ballon</span></div>
+  <div class="br"><b></b></div>
+  <div class="l3 mn"><span class="dt" data-dt>Deux poignées</span><a href="{{ routes.all_products_collection_url }}" data-a>Voir la fiche</a></div>
+</div>
+</section>
+
+{% schema %}
+{
+  "name": "VAURE ouverture",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Vous avez le tapis. <em>Voici le reste.</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Les accessoires d'un cours de Pilates au sol, choisis un par un. Vous les payez une fois, ils restent chez vous."
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Vidéo de fond"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VAURE ouverture"
+    }
+  ]
+}
+{% endschema %}

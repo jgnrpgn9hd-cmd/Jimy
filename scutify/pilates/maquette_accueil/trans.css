@@ -1,0 +1,36 @@
+/* fiche : avis vides */
+.av0{font:300 16px/1.6 'Jost',sans-serif;color:var(--lx-doux,#6F6053);margin:8px 0 22px}
+
+/* transitions de page */
+body{animation:vhIn .6s ease both}
+body.vh-out{opacity:0;transition:opacity .28s ease}
+@keyframes vhIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body{animation:none}body.vh-out{transition:none}}
+
+.vh-bt:active,.btn:active,.ac-pill:active{transform:scale(.97)}
+.btn,.ac-pill{transition:transform .25s,background-color .3s,color .3s}
+@media (max-width:900px){
+ .mm.on .pn nav a{animation:vhMm .55s cubic-bezier(.2,.7,.2,1) both}
+ .mm.on .pn nav a:nth-child(2){animation-delay:.06s}.mm.on .pn nav a:nth-child(3){animation-delay:.12s}.mm.on .pn nav a:nth-child(4){animation-delay:.18s}
+}
+@keyframes vhMm{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+/* deux polices seulement : Instrument Serif (titres) et Jost (texte, menus, boutons) */
+:root{--mono:'Jost',sans-serif}
+.hd nav a,.ic .t,.ft .fth,.ft .bas,.btn,.lien,.fil,.lab,.acc summary,.mm .pt a,.fm label{letter-spacing:.12em}
+.hd nav a,.ic .t{font-weight:400;font-size:12px}
+button,input,select,textarea,.x{font-family:'Jost',sans-serif}
+/* pas de rouge : les messages d'erreur restent en chocolat */
+.err,.av .err,p.err{color:#174E5C!important;border-color:#5E9EA3!important}
+
+/* une seule règle partout : coins doux, boutons en pilule (comme les références) */
+.btn,.vh-bt,.ac-pill,.nl button,.fm .btn,.cmd-f .btn{border-radius:999px!important}
+main .im,main .ph img,main .ph,.cgrid .pv .im,.gal .mn img,.gal .big,.kit .im,.cmd-r,.pa .it img{border-radius:16px}
+.ft{border-radius:28px 28px 0 0}
+.ga .mn,.ga .mn img,.ga .th button,.ga .th img,.kit-im,.kit-im img,.kl img,.v3-si,.pc .im{border-radius:16px;overflow:hidden}
+.tl button,.qt,.sw button{border-radius:999px!important}
+.fm input,.fm textarea,.fm select,.cmd-f input,.cmd-f select{border-radius:12px}
+.acc,.v3-fq-l{border-radius:0}
+
+/* écran très haut (aperçu dans une app iPhone) : les blocs en hauteur d'écran restent bornés */
+.hero{max-height:1000px}.e404{min-height:min(70vh,700px)}

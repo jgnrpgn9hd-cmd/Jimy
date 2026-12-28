@@ -1,0 +1,132 @@
+/* a5 : accueil resserré. Fond blanc, photos bord à bord, gros titres, noir pour le prix et le pied */
+.home{background:#fff}
+.hero.lx-h.a5-h{height:var(--hh,100svh);min-height:640px;max-height:1100px;padding:0;margin:0;background:#2b2b2b;overflow:hidden}
+.a5-hi{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover!important;object-position:50% 40%;transform:scale(1.06);transition:transform 2.8s cubic-bezier(.16,1,.3,1)}
+.hero.lx-h.a5-h.go .a5-hi{transform:none}
+.a5-h:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,12,.62) 0,rgba(10,11,12,.12) 48%,rgba(10,11,12,0) 70%),linear-gradient(to bottom,rgba(10,11,12,.28),rgba(10,11,12,0) 18%);pointer-events:none}
+.a5-ht{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fff;padding:0 clamp(20px,4vw,64px) clamp(36px,6vh,72px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.hero.lx-h.a5-h h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(64px,10vw,168px);line-height:.9;letter-spacing:-.02em;color:#fff;margin:0}
+.a5-hb{max-width:300px;padding-bottom:12px}
+.a5-hb p{font:300 16px/1.6 'Jost',sans-serif;color:rgba(255,255,255,.9);margin:0 0 24px}
+.a5-btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 32px;border-radius:999px;background:#fff;color:#0A0B0C;border:0;font:400 12px/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.a5-btn:hover{background:#BFDCDF}
+.a5-btn.n{background:#0A0B0C;color:#fff}
+.a5-btn.n:hover,.a5-btn.ok{background:#174E5C;color:#fff}
+.a5-lk{font:400 14px/1 'Jost',sans-serif;color:#0A0B0C;padding-bottom:6px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;text-decoration:none;transition:background-size .6s cubic-bezier(.16,1,.3,1)}
+.a5-lk:hover{background-size:0 1px;background-position:100% 100%}
+/* phrase */
+.a5-mot{padding:clamp(110px,14vw,220px) 0}
+.a5-mot p{font:400 clamp(32px,3.6vw,58px)/1.14 'Instrument Serif',serif;color:#0A0B0C;max-width:21em;margin:0 auto;text-align:center;letter-spacing:-.005em}
+/* le tapis */
+.a5-tp{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(40px,6vw,110px);padding:0 clamp(20px,4vw,64px) clamp(110px,14vw,200px)}
+.a5-tpi{aspect-ratio:1/1;border-radius:28px;background:radial-gradient(120% 90% at 50% 40%,#fff 0,#EEF3F4 72%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.a5-tpi img{width:78%;height:auto!important;object-fit:contain!important;mix-blend-mode:multiply;filter:brightness(1.035);transition:opacity .4s}
+.a5-tpt h2{font:400 clamp(64px,7.5vw,128px)/.9 'Instrument Serif',serif;color:#0A0B0C;margin:0 0 28px;letter-spacing:-.02em}
+.a5-tpt>p{font:300 17px/1.65 'Jost',sans-serif;color:#5E6E72;margin:0 0 40px;max-width:24em}
+.a5-tpt dl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0 0 26px}
+.a5-tpt dl div{border-top:1px solid #0A0B0C;padding-top:14px}
+.a5-tpt dt{font:400 13px/1.3 'Jost',sans-serif;color:#5E6E72;margin:0 0 6px}
+.a5-tpt dd{font:400 30px/1.1 'Instrument Serif',serif;color:#0A0B0C;margin:0}
+.a5-tpt .a4-sws{margin:0 0 34px}
+.a5-ct{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-bottom:22px}
+.a5-tpt small{display:block;font:300 13.5px/1.6 'Jost',sans-serif;color:#5E6E72}
+/* photo + texte bord à bord */
+.a5-pq{display:grid;grid-template-columns:1fr 1fr;min-height:min(92vh,900px);margin:clamp(110px,14vw,200px) 0;background:#EEF3F4}
+.a5-pqi{position:relative;overflow:hidden}
+.a5-pqi img{position:absolute;inset:-6% 0;width:100%;height:112%!important;object-fit:cover!important;object-position:50% 30%}
+.a5-pqt{align-self:center;padding:clamp(56px,7vw,120px)}
+.a5-pqt h2{font:400 clamp(40px,4.4vw,72px)/1 'Instrument Serif',serif;color:#0A0B0C;margin:0 0 30px;letter-spacing:-.01em;max-width:11em}
+.a5-pqt p{font:300 17px/1.7 'Jost',sans-serif;color:#5E6E72;margin:0 0 18px;max-width:26em}
+.a5-pqt .a5-lk{display:inline-block;margin-top:22px}
+/* le prix d'une séance et les offres prennent l'air de la page */
+.home .a4-cmp{margin-top:0}
+.home .a4-off{padding-top:0}
+/* questions */
+.a5-fq{padding:clamp(110px,14vw,200px) 0 clamp(80px,9vw,140px)}
+.a5-fq .lx-w{display:grid;grid-template-columns:1fr 1.4fr;gap:20px clamp(40px,6vw,110px);align-items:start}
+.a5-fq h2{font:400 clamp(48px,5.4vw,88px)/.95 'Instrument Serif',serif;color:#0A0B0C;margin:0;letter-spacing:-.015em}
+.a5-fl{grid-row:span 2}
+.a5-fl details{border-top:1px solid rgba(10,11,12,.14)}
+.a5-fl details:last-child{border-bottom:1px solid rgba(10,11,12,.14)}
+.a5-fl summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:26px 0;font:400 19px/1.35 'Jost',sans-serif;color:#0A0B0C}
+.a5-fl summary::-webkit-details-marker{display:none}
+.a5-fl summary:after{content:"+";font-weight:300;font-size:24px;line-height:1;transition:transform .4s}
+.a5-fl details[open] summary:after{transform:rotate(45deg)}
+.a5-fl p{font:300 16px/1.7 'Jost',sans-serif;color:#5E6E72;margin:0 0 26px;max-width:38em}
+.a5-fq .a5-lk{justify-self:start;align-self:end}
+.a5-rs{grid-column:1/-1;list-style:none;margin:clamp(70px,8vw,120px) 0 0;padding:28px 0 0;border-top:1px solid #0A0B0C;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.a5-rs li{font:400 14px/1.4 'Jost',sans-serif;color:#0A0B0C}
+@media (max-width:900px){
+ .hero.lx-h.a5-h{min-height:560px}
+ .a5-hi{object-position:30% 100%}
+ .a5-ht{flex-direction:column;align-items:flex-start;gap:22px;padding:0 20px 40px}
+ .hero.lx-h.a5-h h1{font-size:clamp(58px,17vw,84px)}
+ .hero.lx-h.a5-h .lx-l{display:block}
+ .a5-hb{padding:0}
+ .a5-mot{padding:96px 0}
+ .a5-mot p{font-size:30px;text-align:left}
+ .a5-tp{grid-template-columns:1fr;padding:0 0 96px;gap:30px}
+ .a5-tpi{border-radius:0}
+ .a5-tpt{padding:0 20px}
+ .a5-tpt h2{font-size:72px}
+ .a5-pq{grid-template-columns:1fr;min-height:0;margin:96px 0}
+ .a5-pqi{aspect-ratio:4/5}
+ .a5-pqt{padding:56px 20px 64px}
+ .a5-pqt h2{font-size:42px}
+ .a5-fq{padding:96px 0 70px}
+ .a5-fq .lx-w{grid-template-columns:1fr}
+ .a5-fl{grid-row:auto}
+ .a5-fl summary{font-size:17px;padding:22px 0}
+ .a5-rs{grid-template-columns:1fr 1fr}
+}
+.home .a4-off .a3-h2,.home .a4-cmp h2{font:400 clamp(44px,5vw,80px)/1 'Instrument Serif',serif!important;letter-spacing:-.015em}
+.home .a4-off .a3-h2{color:#0A0B0C}
+/* ---- expérience : tout répond au défilement ---- */
+.hero.lx-h.a5-h{clip-path:inset(calc(var(--hp,0)*14px) calc(var(--hp,0)*14px) 0 round calc(var(--hp,0)*28px))}
+.a5-h.vu .a5-hi{transform:scale(calc(1 + var(--hp,0)*.12));transition:none}
+.a5-h .a5-ht{transform:translateY(calc(var(--hp,0)*-90px));opacity:calc(1 - var(--hp,0)*1.4)}
+.a5-hb p,.a5-hb .a5-btn{opacity:0;transform:translateY(14px);transition:opacity 1s ease .8s,transform 1.2s cubic-bezier(.16,1,.3,1) .8s,background .3s}
+.hero.lx-h.a5-h.go .a5-hb p,.hero.lx-h.a5-h.go .a5-hb .a5-btn{opacity:1;transform:none}
+.a5-hb .a5-btn{transition-delay:.95s,.95s,0s}
+.a5-sc{position:absolute;left:50%;bottom:22px;z-index:3;width:1px;height:46px;background:rgba(255,255,255,.3);overflow:hidden}
+.a5-sc:after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:a5sc 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes a5sc{to{top:100%}}
+.a5-mot p .w5{opacity:var(--o,.16);transition:opacity .25s linear}
+.a5-tpi{transition:background 1s ease;background:radial-gradient(120% 90% at 50% 40%,#fff 0,var(--tint,#EEF3F4) 72%)}
+.a5-tpi img{transform:translate(var(--mx,0),var(--my,0)) rotate(var(--mr,0deg));transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .35s}
+.a5-tpi img.chg{opacity:0}
+.a5-pqi{clip-path:inset(var(--cr,12%) 0 0 0);transition:clip-path 1.6s cubic-bezier(.16,1,.3,1)}
+.a5-pqi.in{--cr:0%}
+/* rail des accessoires : épinglé, glisse sur le côté au défilement */
+.a5-rail{position:relative;height:var(--rh,300vh);margin:0 0 clamp(80px,10vw,160px)}
+.a5-rs-in{position:sticky;top:0;height:100vh;height:100svh;max-height:1000px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.a5-rail-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 clamp(20px,4vw,64px);margin-bottom:clamp(30px,4vw,56px)}
+.a5-rail-hd h2{font:400 clamp(44px,5vw,80px)/1 'Instrument Serif',serif;color:#0A0B0C;margin:0;letter-spacing:-.015em}
+.a5-rail-hd p{font:300 15px/1.5 'Jost',sans-serif;color:#5E6E72;margin:0 0 10px}
+.a5-track{display:flex;gap:clamp(14px,1.6vw,24px);padding:0 clamp(20px,4vw,64px);will-change:transform;transform:translate3d(calc(var(--rx,0)*-1px),0,0)}
+.a5-c{flex:0 0 clamp(250px,24vw,360px);text-decoration:none;color:#0A0B0C}
+.a5-ci{display:block;aspect-ratio:4/5;border-radius:24px;background:#EEF3F4;overflow:hidden;position:relative}
+.a5-ci img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:contain!important;padding:16%;mix-blend-mode:multiply;filter:brightness(1.035);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.a5-c:hover .a5-ci img{transform:scale(1.06) rotate(-2deg)}
+.a5-ci img[src*="-barre-"]{padding:0 4%}
+.a5-cn{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font:400 15px/1.3 'Jost',sans-serif}
+.a5-cn b{font-weight:400}.a5-cn i{font-style:normal;color:#5E6E72;white-space:nowrap}
+.a5-bar5{height:1px;background:rgba(10,11,12,.12);margin:clamp(30px,4vw,50px) clamp(20px,4vw,64px) 0;position:relative}
+.a5-bar5 i{position:absolute;left:0;top:0;height:1px;width:calc(var(--rp,0)*100%);background:#0A0B0C}
+@media (max-width:900px){
+ .hero.lx-h.a5-h{clip-path:none}
+ .a5-sc{display:none}
+ .a5-rail{height:auto}
+ .a5-rs-in{position:static;height:auto;max-height:none;padding:0}
+ .a5-rail-hd{flex-direction:column;align-items:flex-start;padding:0 20px}
+ .a5-rail-hd h2{font-size:46px}
+ .a5-track{transform:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:0 20px 10px;scrollbar-width:none}
+ .a5-track::-webkit-scrollbar{display:none}
+ .a5-c{flex-basis:72vw;scroll-snap-align:start}
+ .a5-bar5{margin:24px 20px 0}
+}
+@media (prefers-reduced-motion:reduce){
+ .hero.lx-h.a5-h{clip-path:none}.a5-h .a5-ht{transform:none;opacity:1}.a5-hb p,.a5-hb .a5-btn{opacity:1;transform:none}
+ .a5-mot p .w5{opacity:1}.a5-pqi{clip-path:none}.a5-sc:after{animation:none}
+ .a5-rail{height:auto}.a5-rs-in{position:static;height:auto}.a5-track{transform:none;overflow-x:auto}
+}
