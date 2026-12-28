@@ -2126,3 +2126,6 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Nouveaux détourés opaques (rembg) pour tous les coloris : anneau, poids, bracelets, barre, tapis, tapis épais, rouleau, kit marron, coffret.
 - Que des faits du site. Licence des photos d'ambiance toujours à confirmer. Rien publié sur Instagram.
 - Retouches : coloris (pièces plus grandes, titres sur une ligne), fiches geste 2 (pièce plus basse, ne touche plus l'étiquette prix), reels remontés.
+
+## Prompt du site
+- `scutify/pilates/PROMPT_SITE.md` : le brief complet du site (DA, règles, accueil, catalogue et prix, pages).
