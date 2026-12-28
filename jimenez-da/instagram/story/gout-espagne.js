@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:80}});
+await p.setContent('<style>*{margin:0}img{width:326px;display:block}</style><img src="data:image/svg+xml;base64,'+fs.readFileSync(__dirname+'/../../shopify/theme-range/assets/logo-clair.svg').toString('base64')+'">');await p.waitForTimeout(200);await p.locator('img').screenshot({path:process.argv[2],omitBackground:true});await b.close()})()
