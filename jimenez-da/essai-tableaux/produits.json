@@ -1,0 +1,530 @@
+{
+"jambon-cebo": {
+"r": "jambons",
+"n": "Jambon cebo ibérique",
+"t": "L’ibérique de tous les jours. Plus doux, plus simple, parfait pour les grandes tablées.",
+"d": 1,
+"v": [
+[
+"Sachet de 100 g, coupé au couteau",
+12.0,
+200
+],
+[
+"Sachet de 100 g, coupé à la machine",
+11.0,
+200
+],
+[
+"Entier, avec l’os, 7,5 à 8 kg",
+247.5,
+9000
+],
+[
+"Entier, avec l’os, 8 à 8,5 kg",
+264.0,
+9500
+],
+[
+"Entier, avec l’os, 8,5 à 9 kg",
+280.5,
+10000
+]
+]
+},
+"jambon-campo": {
+"r": "jambons",
+"n": "Jambon cebo de campo ibérique",
+"t": "Un cochon qui a vu le jour. Il vit avec un accès au plein air et mange des céréales et de l’herbe.",
+"d": 1,
+"v": [
+[
+"Sachet de 100 g, coupé au couteau",
+13.0,
+200
+],
+[
+"Sachet de 100 g, coupé à la machine",
+12.0,
+200
+],
+[
+"Entier, avec l’os, 7,5 à 8 kg",
+262.5,
+9000
+],
+[
+"Entier, avec l’os, 8 à 8,5 kg",
+280.0,
+9500
+],
+[
+"Entier, avec l’os, 8,5 à 9 kg",
+297.5,
+10000
+]
+]
+},
+"jambon-b50": {
+"r": "jambons",
+"n": "Jambon bellota 50 % ibérique",
+"t": "Le même repas de glands, avec un cochon croisé. Le goût du gland, un peu plus doux pour le budget.",
+"d": 1,
+"v": [
+[
+"Sachet de 100 g, coupé au couteau",
+15.0,
+200
+],
+[
+"Sachet de 100 g, coupé à la machine",
+13.0,
+200
+],
+[
+"Entier, avec l’os, 7,5 à 8 kg",
+352.5,
+9000
+],
+[
+"Entier, avec l’os, 8 à 8,5 kg",
+376.0,
+9500
+],
+[
+"Entier, avec l’os, 8,5 à 9 kg",
+399.5,
+10000
+]
+]
+},
+"jambon-b100": {
+"r": "jambons",
+"n": "Jambon bellota 100 % ibérique",
+"t": "Le cochon a mangé des glands sous les chênes. Le gras fond dans la bouche, avec un goût de noisette.",
+"d": 1,
+"v": [
+[
+"Sachet de 100 g, coupé au couteau",
+16.0,
+200
+],
+[
+"Sachet de 100 g, coupé à la machine",
+14.0,
+200
+],
+[
+"Entier, avec l’os, 7 à 7,5 kg",
+371.0,
+8500
+],
+[
+"Entier, avec l’os, 7,5 à 8 kg",
+397.5,
+9000
+],
+[
+"Entier, avec l’os, 8 à 8,5 kg",
+424.0,
+9500
+]
+]
+},
+"jambon-jabugo": {
+"r": "jambons",
+"n": "Jambon bellota 100 % ibérique AOP Jabugo",
+"t": "Le sommet du comptoir. Le même cochon que le bellota 100 % ibérique, avec l’appellation protégée de Jabugo, dans les montagnes de Huelva.",
+"d": 1,
+"v": [
+[
+"Sachet de 100 g, coupé au couteau",
+18.0,
+200
+],
+[
+"Sachet de 100 g, coupé à la machine",
+17.0,
+200
+],
+[
+"Entier, avec l’os, 7 à 7,5 kg",
+399.0,
+8500
+],
+[
+"Entier, avec l’os, 7,5 à 8 kg",
+427.5,
+9000
+],
+[
+"Entier, avec l’os, 8 à 8,5 kg",
+456.0,
+9500
+]
+]
+},
+"epaule-cebo": {
+"r": "epaules",
+"n": "Épaule cebo ibérique",
+"t": "L’ibérique de tous les jours. Plus doux, plus simple, parfait pour les grandes tablées. L’épaule est plus petite que le jambon, et son goût est plus intense.",
+"d": 1,
+"v": [
+[
+"Sachet de 100 g, coupé au couteau",
+12.0,
+200
+],
+[
+"Sachet de 100 g, coupé à la machine",
+11.0,
+200
+],
+[
+"Entière, avec l’os, 4,5 à 5 kg",
+130.5,
+6000
+],
+[
+"Entière, avec l’os, 5 à 5,5 kg",
+145.0,
+6500
+],
+[
+"Entière, avec l’os, 5,5 à 6 kg",
+159.5,
+7000
+]
+]
+},
+"epaule-campo": {
+"r": "epaules",
+"n": "Épaule cebo de campo ibérique",
+"t": "Un cochon qui a vu le jour. Il vit avec un accès au plein air et mange des céréales et de l’herbe. L’épaule est plus petite que le jambon, et son goût est plus intense.",
+"d": 1,
+"v": [
+[
+"Sachet de 100 g, coupé au couteau",
+13.0,
+200
+],
+[
+"Sachet de 100 g, coupé à la machine",
+12.0,
+200
+],
+[
+"Entière, avec l’os, 4,5 à 5 kg",
+139.5,
+6000
+],
+[
+"Entière, avec l’os, 5 à 5,5 kg",
+155.0,
+6500
+],
+[
+"Entière, avec l’os, 5,5 à 6 kg",
+170.5,
+7000
+]
+]
+},
+"epaule-b50": {
+"r": "epaules",
+"n": "Épaule bellota 50 % ibérique",
+"t": "Le même repas de glands, avec un cochon croisé. Le goût du gland, un peu plus doux pour le budget. L’épaule est plus petite que le jambon, et son goût est plus intense.",
+"d": 1,
+"v": [
+[
+"Entière, avec l’os, 5 à 5,5 kg",
+175.0,
+6500
+],
+[
+"Entière, avec l’os, 5,5 à 6 kg",
+192.5,
+7000
+],
+[
+"Entière, avec l’os, 6 à 6,5 kg",
+210.0,
+7500
+]
+]
+},
+"epaule-b100": {
+"r": "epaules",
+"n": "Épaule bellota 100 % ibérique",
+"t": "Le cochon a mangé des glands sous les chênes. Le gras fond dans la bouche, avec un goût de noisette. L’épaule est plus petite que le jambon, et son goût est plus intense.",
+"d": 1,
+"v": [
+[
+"Sachet de 100 g, coupé au couteau",
+16.0,
+200
+],
+[
+"Sachet de 100 g, coupé à la machine",
+14.0,
+200
+],
+[
+"Entière, avec l’os, 4 à 4,5 kg",
+144.0,
+5500
+],
+[
+"Entière, avec l’os, 4,5 à 5 kg",
+162.0,
+6000
+],
+[
+"Entière, avec l’os, 5 à 5,5 kg",
+180.0,
+6500
+]
+]
+},
+"epaule-jabugo": {
+"r": "epaules",
+"n": "Épaule bellota 100 % ibérique AOP Jabugo",
+"t": "Le sommet du comptoir. Le même cochon que le bellota 100 % ibérique, avec l’appellation protégée de Jabugo, dans les montagnes de Huelva. L’épaule est plus petite que le jambon, et son goût est plus intense.",
+"d": 1,
+"v": [
+[
+"Entière, avec l’os, 4,5 à 5 kg",
+171.0,
+6000
+],
+[
+"Entière, avec l’os, 5 à 5,5 kg",
+190.0,
+6500
+],
+[
+"Entière, avec l’os, 5,5 à 6 kg",
+209.0,
+7000
+]
+]
+},
+"chorizo": {
+"r": "charcuterie",
+"n": "Chorizo ibérique",
+"t": "Rouge de pimentón, c’est lui qui donne la couleur et le parfum. Celui que tout le monde connaît, en mieux.",
+"d": 0,
+"v": [
+[
+"À la pièce, 500 à 600 g",
+21.0,
+800
+]
+]
+},
+"salchichon": {
+"r": "charcuterie",
+"n": "Salchichón ibérique",
+"t": "Le cousin du chorizo, sans pimentón. Plus doux et poivré.",
+"d": 0,
+"v": [
+[
+"À la pièce, 500 à 600 g",
+21.0,
+800
+]
+]
+},
+"morcon-chorizo": {
+"r": "charcuterie",
+"n": "Morcón de chorizo ibérique",
+"t": "Le chorizo dans sa version large. Comme il est plus gros, il reste plus moelleux.",
+"d": 1,
+"v": [
+[
+"À la pièce, 700 à 800 g",
+21.0,
+1000
+]
+]
+},
+"morcon-lomo": {
+"r": "charcuterie",
+"n": "Morcón de lomo ibérique",
+"t": "De gros morceaux de longe dans un gros boyau. À la coupe, on voit bien la viande.",
+"d": 1,
+"v": [
+[
+"À la pièce, 700 à 800 g",
+27.0,
+1000
+]
+]
+},
+"lomo-campo": {
+"r": "charcuterie",
+"n": "Caña de lomo de cebo de campo ibérique",
+"t": "La longe d’un cochon élevé avec accès au plein air. Plus douce, facile à aimer.",
+"d": 0,
+"v": [
+[
+"À la pièce, 500 à 600 g",
+40.0,
+800
+]
+]
+},
+"lomo-bellota": {
+"r": "charcuterie",
+"n": "Caña de lomo de bellota ibérique",
+"t": "La longe d’un cochon nourri aux glands, séchée entière. Maigre, fondante, avec un goût net.",
+"d": 0,
+"v": [
+[
+"À la pièce, 500 à 600 g",
+44.0,
+800
+]
+]
+},
+"lomo-bellota-100": {
+"r": "charcuterie",
+"n": "Caña de lomo de bellota 100 % ibérique",
+"t": "Le plus beau morceau du dos, séché entier. Presque pas de gras autour, mais de fines veines à l’intérieur.",
+"d": 0,
+"v": [
+[
+"À la pièce, 500 à 600 g",
+62.0,
+800
+]
+]
+},
+"lomito": {
+"r": "charcuterie",
+"n": "Lomito ibérique",
+"t": "Une petite pièce persillée et tendre. Pour ceux qui trouvent la longe trop maigre.",
+"d": 1,
+"v": [
+[
+"À la pièce, environ 450 g",
+48.0,
+600
+]
+]
+},
+"lomito-bellota": {
+"r": "charcuterie",
+"n": "Lomito de bellota ibérique",
+"t": "Une petite pièce, très persillée. Elle fond plus vite que la longe et reste longtemps en bouche.",
+"d": 0,
+"v": [
+[
+"À la pièce, environ 450 g",
+59.0,
+600
+]
+]
+},
+"huile-arbequina": {
+"r": "huiles",
+"n": "Arbequina, première récolte",
+"t": "Suave et fruitée, avec un piquant en fin de bouche. Elle arrive dans une bouteille en céramique blanche, avec un bouchon en bois et une attache en cuir.",
+"d": 0,
+"v": [
+[
+"La bouteille",
+22.0,
+1200
+]
+]
+},
+"huile-verte": {
+"r": "huiles",
+"n": "Arbequina, bouteille verte",
+"t": "Fruitée, avec un goût d’herbe fraîche. Celle qu’on verse sans compter.",
+"d": 0,
+"v": [
+[
+"Bouteille de 50 cl",
+14.0,
+1200
+]
+]
+},
+"huile-coupage": {
+"r": "huiles",
+"n": "Coupage",
+"t": "Deux olives dans la même bouteille : la douceur de l’arbequina, le caractère de la picual. Un goût d’herbe verte et d’amande, un peu amer et un peu piquant.",
+"d": 0,
+"v": [
+[
+"Bouteille de 50 cl",
+12.0,
+1200
+]
+]
+},
+"huile-bidon": {
+"r": "huiles",
+"n": "Arbequina, bidon 1 L",
+"t": "Le même olivier, en grand format. Douce, avec un petit goût d’amande.",
+"d": 0,
+"v": [
+[
+"Bidon de 1 L",
+12.0,
+1200
+]
+]
+},
+"huile-coffret": {
+"r": "huiles",
+"n": "Coffret dégustation",
+"t": "Trois bouteilles, trois olives. On coupe du pain, on goûte, et chacun choisit sa préférée.",
+"d": 0,
+"v": [
+[
+"Coffret de 3 bouteilles de 25 cl",
+40.0,
+2000
+]
+]
+},
+"pack-apero": {
+"r": "packs",
+"n": "Pack apéro",
+"t": "Un chorizo, un saucisson et deux sachets de jambon cebo ibérique, déjà tranché au couteau. Il ne manque que le pain.",
+"d": 0,
+"v": [
+[
+"Chorizo, saucisson et 2 sachets de jambon",
+66.0,
+2000
+]
+]
+},
+"pack-jambon": {
+"r": "packs",
+"n": "Pack jambon, 5 sachets",
+"t": "Cinq sachets de 100 g, déjà tranchés au couteau. Chaque sachet se garde fermé jusqu’au jour où vous l’ouvrez.",
+"d": 0,
+"v": [
+[
+"Les cinq jambons, un sachet de chaque",
+74.0,
+1000
+],
+[
+"5 sachets de cebo ibérique",
+60.0,
+1000
+],
+[
+"5 sachets de bellota 100 % ibérique",
+80.0,
+1000
+]
+]
+}
+}

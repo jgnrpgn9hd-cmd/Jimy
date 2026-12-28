@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),O=process.argv[2];(async()=>{const b=await chromium.launch();await Promise.all([['d',1440,900],['m',390,844]].map(async([n,w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+__dirname+'/los-jimenez-essai.html');await p.waitForTimeout(600);
+const s=await p.evaluate(()=>{const S=document.querySelector('.scene');return[S.offsetHeight-innerHeight,document.body.scrollHeight-innerHeight,document.documentElement.scrollWidth]});console.log(n,s);
+const y=[...Array(8)].map((_,i)=>s[0]*i/7);y.push(s[0]*1.5/7,s[0]*2.55/7,s[0]+h*1.3,s[0]+h*2.1,s[1]);
+for(let i=0;i<y.length;i++){await p.evaluate(v=>scrollTo(0,v),y[i]);await p.waitForTimeout(250);await p.screenshot({path:`${O}/e-${n}${String(i).padStart(2,'0')}.jpg`,type:'jpeg',quality:88})}}));await b.close()})()
