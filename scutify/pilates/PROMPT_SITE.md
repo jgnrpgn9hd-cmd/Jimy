@@ -14,7 +14,7 @@ RÈGLES DE CONTENU
 Que des faits vrais. Pas de faux avis, pas de fausses promos, pas de compte à rebours, pas de nombre de clientes inventé, pas de logos presse, pas de promesse médicale ou de silhouette. Pas de fonctionnalité factice présentée comme réelle. N'invente aucun produit, aucune caractéristique, aucun prix.
 
 PAGE D'ACCUEIL (dans cet ordre)
-1. Vidéo plein écran d'un studio vide. Titre : « Le Pilates, dans votre salon. »
+1. Grandes photos plein écran qui défilent, titre posé dessus : « Le Pilates, dans votre salon. »
 2. « 25 à 35 €. La séance. » C'est le prix d'un cours de Pilates en studio. Chaque semaine. « À l'heure du cours. Devant tout le monde. » Même les soirs où vous n'en avez pas envie.
 3. « 95 % ne bougent pas assez. » En France, chez les adultes. L'OMS conseille 150 minutes d'activité par semaine, un peu plus de 20 minutes par jour (source citée, page Sources).
 4. « Et si le studio venait chez vous ? » Le matériel d'un cours : 49 €. Une fois. Et il est à vous. Bouton : Découvrir le coffret.
