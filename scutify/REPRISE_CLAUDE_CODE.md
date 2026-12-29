@@ -2129,3 +2129,11 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 
 ## Prompt du site
 - `scutify/pilates/PROMPT_SITE.md` : le brief complet du site (DA, règles, accueil, catalogue et prix, pages).
+
+## Site plus simple (retour d'une experte en conversion, 29.12.2026, accord de Jairo pour la mise en ligne)
+- Nouveau script `pilates/maquette_accueil/ux.py`, lancé à la fin de gen.py (aussi seul : `python3 ux.py`).
+- Accueil : la séquence en défilement imposé (ov4, « Faites défiler ») est remplacée par une page classique : grande photo, « Le Pilates, chez vous. », deux boutons (Voir le coffret, 49 € / Toute la collection) ; bandeau de réassurance (livraison suivie, 30 jours, paiement sécurisé, une vraie personne répond) ; « Pour commencer » (coffret, cercle, tapis épais, anneau, avec prix) ; « Le calcul, simplement » (25 à 35 € / 49 € / 0 €) ; bloc Léo avec photo ; « Choisir par besoin » (4 univers en photos) ; FAQ courte.
+- Animations réduites : éléments .rv visibles d'emblée, ouvertures de pages et de la collection sans hauteur de défilement imposée.
+- Fiches produit : titre plus petit, photo plus courte sur mobile, prix et bouton d'achat visibles dès l'arrivée (coffret), description placée après le bouton ; bloc d'avis masqué tant qu'aucun avis réel n'existe ; kit : « Les neuf pièces achetées une à une : 534 €. Avec le kit, 177 € de moins. »
+- Une seule formule partout : « Moins cher que deux séances en studio ».
+- Bandeau de réassurance aussi sur la collection et les pages charges, sol, essentiels, coffrets.

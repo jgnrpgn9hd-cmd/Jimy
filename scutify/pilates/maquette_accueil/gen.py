@@ -2472,3 +2472,6 @@ for _f in _d15.glob('*.html'):
     _x=_x.replace('<img src="../shopify/assets/vaure-piece-bracelets-thelait.webp" alt="" loading="lazy"></div></a>','<img src="../shopify/assets/vaure-piece-anneau-5lb-noir.webp" alt="" loading="lazy"></div></a>')
     if _x!=_o: _f.write_text(_x)
 print('belles photos ok')
+
+# --- retour d’Énora : parcours simplifié (ux.py) ---
+import ux as _ux; _ux.run()
