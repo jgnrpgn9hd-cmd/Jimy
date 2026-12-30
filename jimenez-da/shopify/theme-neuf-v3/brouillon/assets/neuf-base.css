@@ -65,8 +65,11 @@ body{padding-top:66px}html{scroll-padding-top:80px}
 .pn a.nbt{color:var(--n-creme)}
 @media(max-width:900px){.nt nav{grid-column:auto;grid-row:auto}}
 .avis-d{margin:0;padding:14px var(--n-m);background:var(--n-marron);color:var(--n-creme);text-align:center;font:19px/1.4 Alegreya,Georgia,serif}.avis-d b{white-space:nowrap}
-/* boutons : des etiquettes d'epicerie. Coins droits, filet interieur, police des titres. */
-.nbt,.hk .nbt,.ac .nbt,.ca .nbt,.pn .nbt,#fenetre .nbt{border-radius:3px;font-family:Caprasimo,Georgia,serif;letter-spacing:.005em;box-shadow:inset 0 0 0 4px var(--n-marron),inset 0 0 0 5px #f2e6cf8c}
-.nbt.cr,.hk .nbt.cr{box-shadow:inset 0 0 0 4px var(--n-creme),inset 0 0 0 5px #2a181280}
-@media(hover:hover){.nbt:hover{box-shadow:inset 0 0 0 4px var(--n-marron),inset 0 0 0 6px var(--n-creme)}.nbt.cr:hover,.hk .nbt.cr:hover{box-shadow:inset 0 0 0 4px var(--n-creme),inset 0 0 0 6px var(--n-marron)}}
+/* boutons. Voir un rayon : rectangle plein. Petits choix : trait fin. Acheter : papier decoupe, un seul par ecran. */
+.nbt{border-radius:0}
+html .ca .nbt,html .ls .nbt,html .pn-s .nbt,html .pn-v .nbt,html .fin .nbt,#table .tco .nbt{background:none;border:1.5px solid var(--n-marron);color:var(--n-marron)}
+html .hk .y .nbt,html .ac .nbt,html .col-h .nbt,html .pn-b .nbt,#table .ta .nbt{background:none center/100% 100% no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%232A1812' d='M3 5L48 2L103 4L160 1L222 4L297 2L299 24L296 41L298 57L240 58L188 56L121 59L62 57L2 58L4 38L1 21Z'/%3E%3C/svg%3E");color:var(--n-creme);font-weight:700}
+html .hk .y .nbt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%23F2E6CF' d='M3 5L48 2L103 4L160 1L222 4L297 2L299 24L296 41L298 57L240 58L188 56L121 59L62 57L2 58L4 38L1 21Z'/%3E%3C/svg%3E");color:var(--n-marron)}
+html .pn-v .nbt{color:var(--n-marron)!important}
+@media(hover:hover){html .ca .nbt:hover,html .ls .nbt:hover,html .pn-s .nbt:hover,html .pn-v .nbt:hover,html .fin .nbt:hover,#table .tco .nbt:hover{background:var(--n-marron);color:var(--n-creme)}html .pn-v .nbt:hover{color:var(--n-creme)!important}}
 #tiroir .li img,.pn-page .li img,.pn-s{border-radius:3px}.li-q a{border-radius:3px}#fenetre,#fenetre input[type=tel]{border-radius:4px}.npi{border-radius:4px}
