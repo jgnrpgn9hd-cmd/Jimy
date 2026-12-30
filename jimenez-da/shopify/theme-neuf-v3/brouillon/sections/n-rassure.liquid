@@ -1,0 +1,4 @@
+<section class="ras"><ul>{% for b in section.blocks %}<li {{ b.shopify_attributes }}><b>{{ b.settings.titre }}</b><span>{{ b.settings.texte }}{% if b.settings.lien != blank %} <a href="{{ b.settings.lien }}">{{ b.settings.mot }}</a>{% endif %}</span></li>{% endfor %}</ul><ul class="ras-d">{% render 'fetes-ligne' %}</ul></section>
+{% schema %}
+{"name":"Confiance","settings":[],"max_blocks":4,"blocks":[{"type":"point","name":"Point","settings":[{"type":"text","id":"titre","label":"Titre"},{"type":"text","id":"texte","label":"Phrase"},{"type":"text","id":"mot","label":"Texte du lien"},{"type":"url","id":"lien","label":"Lien"}]}],"presets":[{"name":"Confiance"}]}
+{% endschema %}

@@ -1,0 +1,9 @@
+<section class="scene"><div class="cadre">{% for b in section.blocks %}{% assign x = b.settings %}<article class="t {{ x.forme }}{% if x.clair %} sombre{% endif %}"{% if x.clair %} data-n{% endif %} style="background:{{ x.fond }};color:{% if x.clair %}var(--n-creme){% else %}var(--n-marron){% endif %}" {{ b.shopify_attributes }}>{% render 'im-neuf', im: x.image, tel: x.tel %}<div class="x"><h2>{{ x.titre }} <i>{{ x.suite }}</i></h2><p>{{ x.texte }}</p><a class="nbt{% if x.clair %} cr{% endif %}" href="{{ x.lien }}">{{ x.bouton }}</a></div></article>{% endfor %}</div></section>
+{% schema %}
+{"name":"Tableaux qui se fondent","settings":[],"max_blocks":6,
+"blocks":[{"type":"tableau","name":"Tableau","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},{"type":"image_picker","id":"tel","label":"Photo du téléphone (facultatif)"},
+{"type":"select","id":"forme","label":"Cadrage","options":[{"value":"plein","label":"Plein écran"},{"value":"lame","label":"Entière, à droite"},{"value":"droite","label":"Fondue à droite"},{"value":"moitie","label":"Une moitié"}],"default":"plein"},
+{"type":"color","id":"fond","label":"Fond","default":"#2A1812"},{"type":"checkbox","id":"clair","label":"Texte clair","default":true},
+{"type":"text","id":"titre","label":"Titre"},{"type":"text","id":"suite","label":"Suite du titre"},{"type":"textarea","id":"texte","label":"Phrase"},{"type":"text","id":"bouton","label":"Bouton"},{"type":"url","id":"lien","label":"Lien"}]}]}
+{% endschema %}

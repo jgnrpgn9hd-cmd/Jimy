@@ -1,0 +1,86 @@
+// Nouveau site : menu, panier, accueil, fiche produit, fenetre des offres.
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], R = document.documentElement;
+const calme = matchMedia("(prefers-reduced-motion:reduce)").matches, lim = x => Math.max(0, Math.min(1, x));
+// pas de « % » ni de « ? » seul en debut de ligne
+$$("h1,h2,h3").forEach(h => h.childNodes.forEach(n => { if (n.nodeType === 3) n.data = n.data.replace(/ ([%?!:])/g, "\u00a0$1"); }));
+// menu du telephone
+const tete = $(".nt"), bm = $(".nt-b");
+const menu = o => { tete.classList.toggle("o", o); bm.setAttribute("aria-expanded", o); bm.textContent = o ? "Fermer" : "Menu"; };
+if (bm) bm.onclick = () => menu(!tete.classList.contains("o"));
+document.addEventListener("click", e => { if (tete && tete.classList.contains("o") && (!e.target.closest(".nt") || e.target.closest(".nt nav a"))) menu(false); });
+// en-tete claire sur la photo, barre d'achat du haut
+const accueil = document.body.classList.contains("acc"), ac = $(".ac"), colh = $(".col-h");
+const entete = () => { if (accueil) R.classList.toggle("nuit", scrollY < $(".une-h").offsetHeight - 90); if (ac && colh) colh.classList.toggle("on", ac.getBoundingClientRect().bottom < 80); };
+addEventListener("scroll", entete, { passive: true }); entete();
+
+// ---- panier ----
+const T = $("#tiroir");
+let avant = null;
+const ouvre = o => { if (!T) return; if (o) { avant = document.activeElement; menu(false); } R.classList.toggle("pa", o); if (o) T.focus({ preventScroll: true }); else if (avant) { avant.focus({ preventScroll: true }); avant = null; } };
+const pose = html => { const d = new DOMParser().parseFromString(html, "text/html").querySelector("#tiroir"); if (!d) return; const y = (T.querySelector(".pn-d") || {}).scrollTop || 0; T.innerHTML = d.innerHTML; const z = T.querySelector(".pn-d"); if (z) z.scrollTop = y; const p = $("#panier-page"); if (p) p.innerHTML = d.innerHTML; };
+const compte = async () => { const c = await (await fetch("/cart.js", { headers: { Accept: "application/json" } })).json(); $("#compte").textContent = c.item_count; };
+const erreur = (ou, t) => { const e = ou && ou.querySelector(".n-err"); if (e) e.textContent = t; };
+document.addEventListener("submit", async e => {
+  const f = e.target; if (!/\/cart\/add/.test(f.action) || !T) return;
+  e.preventDefault(); const b = e.submitter, d = new FormData(f); d.delete("forme"); d.append("sections", "tiroir"); d.append("sections_url", "/");
+  if (b) b.disabled = true; erreur(f, "");
+  try {
+    const r = await fetch("/cart/add.js", { method: "POST", headers: { Accept: "application/json" }, body: d }), j = await r.json();
+    if (!r.ok) { const m = typeof j.description === "string" ? j.description : "Ce produit n’est plus disponible."; erreur(f, m); if (T.contains(f)) erreur(T, m); return; }
+    pose(j.sections.tiroir); await compte(); if (!$("#panier-page")) ouvre(true);
+  } catch { f.submit(); } finally { if (b) b.disabled = false; }
+});
+document.addEventListener("click", async e => {
+  if (e.target.closest("[data-ferme]")) return ouvre(false);
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.target.closest("[data-panier]") && T && !$("#panier-page")) { e.preventDefault(); return ouvre(true); }
+  const a = e.target.closest("[data-ligne]"); if (!a) return;
+  e.preventDefault(); const zone = a.closest(".pn"); if (zone.dataset.occupe) return; zone.dataset.occupe = 1;
+  try {
+    const r = await fetch("/cart/change.js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ line: +a.dataset.ligne, quantity: +a.dataset.q, sections: "tiroir", sections_url: "/" }) }), j = await r.json();
+    if (!r.ok) { erreur(zone, typeof j.description === "string" ? j.description : "Impossible de changer la quantité."); return; }
+    pose(j.sections.tiroir); $("#compte").textContent = j.item_count; if (R.classList.contains("pa")) T.focus({ preventScroll: true });
+  } catch { location.href = a.href; } finally { delete zone.dataset.occupe; }
+});
+addEventListener("keydown", e => {
+  if (e.key === "Escape") { ouvre(false); if (tete) menu(false); }
+  if (e.key === "Tab" && R.classList.contains("pa")) { const l = [...T.querySelectorAll("a[href],button:not([disabled])")], i = l.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === l.length - 1) { e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0].focus(); } }
+});
+addEventListener("pageshow", async e => { if (!e.persisted || !T) return; try { pose(await (await fetch("/?section_id=tiroir")).text()); await compte(); } catch {} });
+
+// ---- fiche produit ----
+const F = $("#achat");
+if (F) F.addEventListener("change", e => {
+  if (e.target.name === "forme") { const g = F.querySelector(e.target.value === "s" ? ".gs" : ".ge"), r = g && g.querySelector("input"); if (r) r.checked = true; }
+  const v = F.querySelector("[name=id]:checked"); if (!v) return;
+  $$("[data-px]").forEach(x => x.textContent = v.dataset.prix); const u = $("[data-pu]"); if (u) u.textContent = v.dataset.u; erreur(F, "");
+  const l = new URL(location); l.searchParams.set("variant", v.value); history.replaceState(history.state, "", l);
+});
+
+// ---- petites choses des autres pages ----
+{ const p = new URLSearchParams(location.search).get("produit"), m = $('textarea[name="contact[body]"]'); if (p && m && !m.value) m.value = "Bonjour, je voudrais le poids et le prix de : " + p.slice(0, 120) + "."; }
+document.addEventListener("change", e => { if (e.target.name === "contact[Olives]") e.target.closest(".olives").querySelectorAll("label").forEach((l, i) => l.classList.toggle("on", i < +e.target.value)); });
+{ const b = $("#cookies"), voir = () => { if (b && window.privacyBanner) b.hidden = false; }; addEventListener("load", () => { voir(); setTimeout(voir, 2500); }); if (b) b.addEventListener("click", () => window.privacyBanner.showPreferences()); }
+{ // fenetre des offres : une seule fois, jamais pendant un achat
+  const f = $("#fenetre"), J = 864e5, lire = (s, k) => { try { return s.getItem(k); } catch { return null; } }, ecrire = (s, k, v) => { try { s.setItem(k, v); } catch {} };
+  if (f) {
+    const attente = +f.dataset.attente * 1000, formu = f.querySelector("form"), tel = f.querySelector("#fenetre-tel"), plusTard = n => ecrire(localStorage, "lj-offres", Date.now() + n * J);
+    if (!lire(sessionStorage, "lj-arrivee")) ecrire(sessionStorage, "lj-arrivee", Date.now());
+    const occupe = () => { const c = $("#shopify-pc__banner"), a = document.activeElement; return document.hidden || R.classList.contains("table-o") || $(".nt.o") || (c && c.getBoundingClientRect().height > 0) || (a && a.matches("input:not([type=radio]),textarea,select")); };
+    const achete = () => /cart|apero/.test(location.pathname) || +$("#compte").textContent > 0;
+    const ouvrir = () => { if (achete()) return; if (occupe()) return setTimeout(ouvrir, 2000); f.showModal(); };
+    if (lire(sessionStorage, "lj-envoi")) { try { sessionStorage.removeItem("lj-envoi"); } catch {} if (/contact_posted=true/.test(location.search) || f.querySelector(".errors")) f.showModal(); }
+    else if (!(+lire(localStorage, "lj-offres") > Date.now())) setTimeout(ouvrir, Math.max(1500, attente - (Date.now() - (+lire(sessionStorage, "lj-arrivee") || Date.now()))));
+    f.addEventListener("close", () => { if (!(+lire(localStorage, "lj-offres") > Date.now())) plusTard(30); });
+    f.addEventListener("click", e => { if (e.target === f || e.target.closest(".ferme,.non")) { plusTard(30); f.close(); } });
+    if (formu && tel) formu.addEventListener("submit", () => {
+      const n = tel.value.replace(/[^+\d]/g, "").replace(/^00/, "+").replace(/^0/, "+33");
+      tel.value = n; const c = formu.querySelector('[name="contact[body]"]'); c.value = "Numéro : " + n + ". Accord donné le " + new Date().toLocaleString("fr-FR") + " : « " + c.value + " »";
+      ecrire(sessionStorage, "lj-envoi", 1); plusTard(365); f.close();
+    });
+  }
+}
+}
+// telephone : le rayon ouvert est visible dans la barre
+{ const n = document.querySelector(".ong"), a = n && n.querySelector("[aria-current]"); if (a) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }

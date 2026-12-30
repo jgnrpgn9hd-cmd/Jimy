@@ -1,0 +1,8 @@
+{%- assign s = section.settings -%}
+<section class="calme"><h2>{{ s.titre }} <i>{{ s.suite }}</i></h2><p>{{ s.texte }}</p><div class="tr">{% for b in section.blocks %}<a class="ar" href="{{ b.settings.rayon.url }}" {{ b.shopify_attributes }}><span class="v">{% if b.settings.image %}<img src="{{ b.settings.image | image_url: width: 800 }}" width="{{ b.settings.image.width }}" height="{{ b.settings.image.height }}" loading="lazy" alt="">{% endif %}</span><h3>{{ b.settings.titre }}</h3><small>{{ b.settings.texte }}</small><span class="nbt">Voir</span></a>{% endfor %}</div></section>
+{% schema %}
+{"name":"Trois familles","settings":[
+{"type":"text","id":"titre","label":"Titre","default":"Trois familles."},{"type":"text","id":"suite","label":"Suite du titre","default":"Une seule table."},
+{"type":"textarea","id":"texte","label":"Phrase"}],
+"max_blocks":3,"blocks":[{"type":"famille","name":"Famille","settings":[{"type":"image_picker","id":"image","label":"Photo sans fond"},{"type":"text","id":"titre","label":"Nom"},{"type":"text","id":"texte","label":"Phrase"},{"type":"collection","id":"rayon","label":"Rayon"}]}]}
+{% endschema %}

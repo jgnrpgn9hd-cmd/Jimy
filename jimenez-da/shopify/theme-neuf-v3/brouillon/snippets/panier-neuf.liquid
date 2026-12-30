@@ -1,0 +1,23 @@
+{%- comment -%} Contenu du panier : le meme dans le tiroir et sur la page /cart. Un colis par fournisseur, prix au poids (port.liquid). {%- endcomment -%}
+<div class="pn-h"><h2>Votre panier</h2><button type="button" data-ferme>Fermer</button></div>
+{%- if cart.item_count == 0 -%}
+<p>Il est vide pour l’instant.</p><div class="pn-v"><a class="nbt" href="{{ collections['jambons'].url }}">Jambon</a><a class="nbt" href="{{ collections['charcuterie'].url }}">Charcuterie</a><a class="nbt" href="{{ collections['huiles'].url }}">Huile</a></div>
+{%- else -%}
+{%- assign gh = 0 -%}{%- assign ga = 0 -%}{%- assign dedans = ',' -%}
+<p class="n-err" role="alert"></p>
+<div class="pn-d">
+{%- for i in cart.items -%}
+{%- assign g = i.grams | times: i.quantity -%}{%- if i.product.type contains 'Huile' -%}{%- assign gh = gh | plus: g -%}{%- else -%}{%- assign ga = ga | plus: g -%}{%- endif -%}
+{%- assign dedans = dedans | append: i.product.handle | append: ',' -%}
+{%- if i.product.handle == 'pack-apero' -%}{%- assign dedans = dedans | append: 'chorizo,salchichon,jambon-cebo,' -%}{%- elsif i.product.handle == 'pack-jambon' -%}{%- assign dedans = dedans | append: 'jambon-cebo,' -%}{%- endif -%}
+{%- assign moins = i.quantity | minus: 1 -%}{%- assign plus = i.quantity | plus: 1 -%}
+<div class="li">{% if i.image %}<img{% if i.product.metafields.jimenez.photo.value contains 'objet' %} class="d"{% endif %} src="{{ i.image | image_url: width: 252 }}" width="84" height="84" alt="">{% else %}<span></span>{% endif %}<div><a href="{{ i.url }}"><b>{{ i.product.title }}</b></a>{% unless i.product.has_only_default_variant %}<small>{{ i.variant.title }}</small>{% endunless %}<div class="li-q"><a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ moins }}" data-ligne="{{ forloop.index }}" data-q="{{ moins }}" rel="nofollow" aria-label="Un de moins : {{ i.product.title | escape }}">−</a><span>{{ i.quantity }}</span><a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ plus }}" data-ligne="{{ forloop.index }}" data-q="{{ plus }}" rel="nofollow" aria-label="Un de plus : {{ i.product.title | escape }}">+</a></div></div><b>{{ i.final_line_price | money_without_currency }}&nbsp;€</b></div>
+{%- endfor -%}
+{%- if ga > 0 -%}{%- assign idees = 'chorizo,jambon-cebo,salchichon' | split: ',' -%}{%- else -%}{%- assign idees = 'huile-coupage,huile-verte' | split: ',' -%}{%- endif -%}
+{%- for k in idees -%}{%- assign cle = ',' | append: k | append: ',' -%}{%- unless dedans contains cle -%}{%- assign p = all_products[k] -%}{%- if p.id and p.available -%}{%- assign v = p.first_available_variant -%}
+<div class="pn-s"><b>Tant que le colis est ouvert</b><div class="li"><img{% if p.metafields.jimenez.photo.value contains 'objet' %} class="d"{% endif %} src="{{ p.featured_image | image_url: width: 252 }}" width="84" height="84" alt=""><div><b>{{ p.title }}</b><small>{{ v.title | remove: 'À la pièce, ' }}<br>{{ v.price | money_without_currency }}&nbsp;€</small></div><form action="{{ routes.cart_add_url }}" method="post"><input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="quantity" value="1"><button class="nbt" aria-label="Ajouter : {{ p.title | escape }}">Ajouter</button></form></div></div>
+{%- break -%}{%- endif -%}{%- endunless -%}{%- endfor -%}
+{%- capture ph -%}{%- render 'port', g: gh -%}{%- endcapture -%}{%- capture pa -%}{%- render 'port', g: ga -%}{%- endcapture -%}{%- assign port = ph | plus: pa -%}
+<div class="pn-t"><p>Livraison en plus : {{ port | money_without_currency }}&nbsp;€.</p>{% if gh > 0 and ga > 0 %}<p>L’huile et le jambon ne partent pas du même endroit : vous recevez deux colis.</p>{% endif %}{% render 'fetes', lieu: 'ici' %}<p>Livraison en France, hors Corse.</p></div></div>
+<div class="pn-b"><div><span>Vos produits</span><span>{{ cart.total_price | money_without_currency }}&nbsp;€</span></div><form action="{{ routes.cart_url }}" method="post"><button class="nbt" name="checkout" value="1">Commander</button></form><p>Paiement sécurisé, sans créer de compte.</p><div class="pn-m" aria-label="Moyens de paiement">{% for t in shop.enabled_payment_types %}{{ t | payment_type_svg_tag }}{% endfor %}</div></div>
+{%- endif -%}

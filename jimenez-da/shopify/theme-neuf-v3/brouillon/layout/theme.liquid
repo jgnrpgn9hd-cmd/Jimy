@@ -1,0 +1,28 @@
+<!doctype html>
+{%- assign neuf = false -%}{%- if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'product' or request.page_type == 'cart' -%}{%- assign neuf = true -%}{%- endif -%}
+<html lang="{{ request.locale.iso_code }}"{% if request.page_type == 'index' %} class="nuit"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2E6CF">
+{% render 'partage', page_title: page_title, page_description: page_description, page_image: page_image, canonical_url: canonical_url %}
+<link rel="icon" type="image/png" href="{{ 'icone.png' | asset_url }}">
+{{ 'polices.css' | asset_url | stylesheet_tag }}
+{% unless neuf %}{{ 'style.css' | asset_url | stylesheet_tag }}
+{{ 'pro.css' | asset_url | stylesheet_tag }}
+{{ 'pro-fondu.css' | asset_url | stylesheet_tag }}{% endunless %}
+{{ 'neuf-base.css' | asset_url | stylesheet_tag }}
+{% if neuf %}{{ 'neuf.css' | asset_url | stylesheet_tag }}{% endif %}
+{{ content_for_header }}
+</head>
+<body class="{% if request.page_type == 'index' %}acc{% elsif request.page_type == 'product' %}fiche-n{% elsif template.suffix == 'apero' %}avec-achat tunnel{% endif %}">
+{% sections 'header-group' %}
+<main id="{% if template.suffix == 'histoire' %}home{% else %}vue{% endif %}">
+{% render 'fetes-page' %}{{ content_for_layout }}
+</main>
+{% sections 'footer-group' %}
+{% section 'tiroir' %}
+{% unless request.page_type == 'cart' or template.suffix == 'apero' or request.page_type == 'policy' or template.suffix == 'contact' or template.suffix == 'retractation' %}{% section 'fenetre-offres' %}{% endunless %}
+<script src="{{ 'neuf.js' | asset_url }}" defer></script>{% if template.suffix == 'histoire' %}<script src="{{ 'jeu.js' | asset_url }}" defer></script>{% endif %}
+</body>
+</html>

@@ -1,0 +1,19 @@
+{%- assign s = section.settings -%}
+<section class="une-h">{% for b in section.blocks %}<div class="dia{% if forloop.first %} on{% endif %}{% if b.settings.forme == 'lame' %} lame{% endif %}" style="background:{{ b.settings.fond }}" {{ b.shopify_attributes }}>{% if forloop.first %}{% render 'im-neuf', im: b.settings.image, tel: b.settings.tel, pos: b.settings.pos, prio: true %}{% else %}{% render 'im-neuf', im: b.settings.image, tel: b.settings.tel, pos: b.settings.pos %}{% endif %}</div>{% endfor %}
+<div class="hk{% if s.bouton != blank %} seul{% endif %}"><div>{% if section.blocks.size > 1 %}<div class="pt" role="group" aria-label="Choisir la photo">{% for b in section.blocks %}<button type="button" aria-label="Photo {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>{% endfor %}</div>{% endif %}<h1>{{ s.titre }} <i>{{ s.suite }}</i></h1><p>{{ s.texte }}</p></div>{% if s.bouton != blank %}<div class="y"><a class="nbt cr" href="{{ s.r1.url }}" data-va="0">{{ s.bouton }}</a><small>{{ s.note }}</small></div>{% else %}<div class="trio"><a class="nbt cr" href="{{ s.r1.url }}">{{ s.b1 }}</a><a class="nbt cr" href="{{ s.r2.url }}">{{ s.b2 }}</a><a class="nbt cr" href="{{ s.r3.url }}">{{ s.b3 }}</a></div>{% endif %}</div></section>
+{% schema %}
+{"name":"Entrée plein écran","settings":[
+{"type":"text","id":"titre","label":"Accroche","default":"Prenez le pain."},
+{"type":"text","id":"suite","label":"Suite de l’accroche","default":"On apporte le reste."},
+{"type":"textarea","id":"texte","label":"Phrase","default":"Jambon, charcuterie et huile d’olive d’Andalousie, livrés chez vous."},
+{"type":"text","id":"bouton","label":"Grand bouton (ouvre la table)","info":"Vide : les trois boutons ci-dessous."},{"type":"text","id":"note","label":"Phrase sous le grand bouton"},
+{"type":"text","id":"b1","label":"Bouton 1","default":"Jambon"},{"type":"collection","id":"r1","label":"Rayon 1"},
+{"type":"text","id":"b2","label":"Bouton 2","default":"Charcuterie"},{"type":"collection","id":"r2","label":"Rayon 2"},
+{"type":"text","id":"b3","label":"Bouton 3","default":"Huile"},{"type":"collection","id":"r3","label":"Rayon 3"}],
+"max_blocks":5,"blocks":[{"type":"photo","name":"Photo","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},
+{"type":"image_picker","id":"tel","label":"Photo du téléphone (facultatif)"},
+{"type":"select","id":"forme","label":"Cadrage","options":[{"value":"plein","label":"Plein écran"},{"value":"lame","label":"Entière, à droite"}],"default":"plein"},
+{"type":"text","id":"pos","label":"Position (ex. 50% 30%)"},
+{"type":"color","id":"fond","label":"Fond","default":"#2A1812"}]}]}
+{% endschema %}

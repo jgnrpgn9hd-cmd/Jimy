@@ -1,0 +1,28 @@
+{%- comment -%} Le tunnel : trois choix, puis la table complete. Un bloc « Etape » est suivi de ses blocs « Choix ». Prix, poids et disponibilite viennent des produits. {%- endcomment -%}
+{{ 'table.css' | asset_url | stylesheet_tag }}
+<dialog id="table" aria-label="Mettre la table"><div class="th"><button type="button" class="l" data-retour>Retour</button><img src="{{ 'logo.svg' | asset_url }}" width="834" height="128" alt="Los Jimenez"><button type="button" class="l" data-quitte>Fermer</button></div><div class="tc" id="table-c"></div><div class="ta" id="table-b"></div></dialog>
+{%- capture paliers -%}{%- render 'paliers' -%}{%- endcapture -%}{%- assign jour = 'now' | date: '%Y%m%d' | plus: 0 -%}
+<script type="application/json" id="table-d">{"port":{{ paliers | strip | json }},"fetes":{% if jour < 20270104 %}true{% else %}false{% endif %},"panier":{{ routes.cart_url | json }},"etapes":[
+{%- assign ouverte = false -%}{%- for b in section.blocks -%}{%- assign x = b.settings -%}
+{%- if b.type == 'etape' -%}{%- if ouverte -%}]},{%- endif -%}{%- assign ouverte = true -%}{%- assign premier = true -%}
+{"k":{{ x.cle | json }},"nom":{{ x.nom | escape | json }},"titre":{{ x.titre | escape | json }},"suite":{{ x.suite | escape | json }},"texte":{{ x.texte | escape | json }},"note":{{ x.note | escape | json }},"sans":{{ x.sans | escape | json }},"tout":{{ x.tout | escape | json }},"url":{{ x.rayon.url | json }},"photo":{{ x.photo | image_url: width: 1400 | json }},"mini":{{ x.photo | image_url: width: 240 | json }},"choix":[
+{%- elsif ouverte and x.produit -%}{%- assign v = x.produit.first_available_variant -%}
+{%- if x.format != blank -%}{%- assign v = nil -%}{%- for w in x.produit.variants -%}{%- if w.available and w.title contains x.format -%}{%- assign v = w -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- if v and v.available -%}{%- assign u = v.title -%}{%- if x.contenu > 0 -%}{%- assign par = v.price | times: 1000 | divided_by: x.contenu | money_without_currency -%}{%- if x.mesure == 'ml' -%}{%- assign u = x.contenu | divided_by: 10 | append: ' cl, soit ' | append: par | append: ' €/L' -%}{%- else -%}{%- assign u = par | append: ' €/kg' -%}{%- if x.environ -%}{%- assign u = u | prepend: 'soit ' -%}{%- endif -%}{%- endif -%}{%- endif -%}
+{%- unless premier -%},{%- endunless -%}{%- assign premier = false -%}
+{"id":{{ v.id }},"n":{{ x.nom | default: x.produit.title | escape | json }},"t":{{ x.texte | escape | json }},"p":{{ v.price }},"g":{{ v.weight | round }},"d":{{ v.title | escape | json }},"u":{{ u | escape | json }},"huile":{% if x.produit.type contains 'Huile' %}true{% else %}false{% endif %},"conseil":{{ x.conseil | json }}{% if x.image %},"img":{{ x.image | image_url: width: 1400 | json }},"mini":{{ x.image | image_url: width: 240 | json }}{% endif %}}
+{%- endif -%}{%- endif -%}{%- endfor -%}{%- if ouverte -%}]}{%- endif -%}]}</script>
+<script src="{{ 'table.js' | asset_url }}" defer></script>
+{% schema %}
+{"name":"La table (tunnel)","settings":[],"max_blocks":24,"blocks":[
+{"type":"etape","name":"Étape","settings":[
+{"type":"select","id":"cle","label":"Famille","options":[{"value":"jambon","label":"Jambon"},{"value":"charcuterie","label":"Charcuterie"},{"value":"huile","label":"Huile"}],"default":"jambon"},
+{"type":"text","id":"nom","label":"Nom"},{"type":"text","id":"titre","label":"Titre"},{"type":"text","id":"suite","label":"Suite du titre"},{"type":"textarea","id":"texte","label":"Phrase"},
+{"type":"text","id":"note","label":"Traduction des mots avec *"},{"type":"image_picker","id":"photo","label":"Grande photo"},
+{"type":"text","id":"sans","label":"Bouton pour passer"},{"type":"text","id":"tout","label":"Lien vers le rayon"},{"type":"collection","id":"rayon","label":"Rayon"}]},
+{"type":"choix","name":"Choix","settings":[
+{"type":"product","id":"produit","label":"Produit"},{"type":"text","id":"format","label":"Format","info":"Un mot du format à vendre, par exemple : couteau. Vide : le premier disponible."},
+{"type":"text","id":"nom","label":"Nom affiché"},{"type":"text","id":"texte","label":"Phrase"},{"type":"image_picker","id":"image","label":"Photo"},
+{"type":"number","id":"contenu","label":"Contenu, pour le prix au kilo ou au litre"},{"type":"select","id":"mesure","label":"Mesure","options":[{"value":"g","label":"grammes"},{"value":"ml","label":"millilitres"}],"default":"g"},
+{"type":"checkbox","id":"environ","label":"Poids variable (écrit « soit »)","default":false},{"type":"checkbox","id":"conseil","label":"Notre conseil","default":false}]}]}
+{% endschema %}
