@@ -36,7 +36,7 @@
         "f1": {
           "type": "famille",
           "settings": {
-            "image": "shopify://shop_images/table-jambon.jpg",
+            "image": "shopify://shop_images/site-jambon-tranches.jpg",
             "titre": "Le jambon",
             "texte": "Entier, ou tranché en sachets",
             "rayon": "jambons",
@@ -56,7 +56,7 @@
         "f3": {
           "type": "famille",
           "settings": {
-            "image": "shopify://shop_images/table-huile.jpg",
+            "image": "shopify://shop_images/famille-huile.jpg",
             "titre": "L’huile d’olive",
             "texte": "Vierge extra, pressée à froid",
             "rayon": "huiles",
@@ -70,64 +70,21 @@
         "f3"
       ],
       "settings": {
-        "titre": "Trois familles.",
-        "suite": "Une seule table.",
-        "texte": "On ne vend pas de tout. On vend ce qui se mange avec du pain, et qui vient d’Andalousie."
+        "titre": "",
+        "suite": "",
+        "texte": ""
       }
     },
     "tableaux": {
       "type": "n-tableaux",
       "blocks": {
-        "t1": {
-          "type": "tableau",
-          "settings": {
-            "image": "shopify://shop_images/jambon-lame-grand.jpg",
-            "forme": "lame",
-            "fond": "#2B1A13",
-            "clair": true,
-            "titre": "Le jambon.",
-            "suite": "Coupé fin.",
-            "texte": "Le gras brille, la tranche plie. C’est le bon moment.",
-            "bouton": "Voir les jambons",
-            "lien": "shopify://collections/jambons"
-          }
-        },
-        "t2": {
-          "type": "tableau",
-          "settings": {
-            "image": "shopify://shop_images/table-chorizo.jpg",
-            "forme": "moitie",
-            "fond": "#F2E6CF",
-            "clair": false,
-            "titre": "Le chorizo.",
-            "suite": "Coupé moins fin.",
-            "texte": "Il arrive entier. La première tranche, c’est pour celui qui coupe.",
-            "bouton": "Voir la charcuterie",
-            "lien": "shopify://collections/charcuterie"
-          }
-        },
-        "t3": {
-          "type": "tableau",
-          "settings": {
-            "image": "shopify://shop_images/entree-huile.jpg",
-            "tel": "shopify://shop_images/entree-olives.jpg",
-            "forme": "droite",
-            "fond": "#161c14",
-            "clair": true,
-            "titre": "L’huile.",
-            "suite": "Sur tout le reste.",
-            "texte": "Pressée à froid à Carmona, à côté de Séville.",
-            "bouton": "Voir les huiles",
-            "lien": "shopify://collections/huiles"
-          }
-        },
         "t4": {
           "type": "tableau",
           "settings": {
             "image": "shopify://shop_images/site-olivier.jpg",
-            "forme": "plein",
-            "fond": "#24466f",
-            "clair": true,
+            "forme": "moitie",
+            "fond": "#F2E6CF",
+            "clair": false,
             "titre": "Tout vient",
             "suite": "d’Andalousie.",
             "texte": "Les jambons et la charcuterie d’Aracena, l’huile de Carmona.",
@@ -137,9 +94,6 @@
         }
       },
       "block_order": [
-        "t1",
-        "t2",
-        "t3",
         "t4"
       ],
       "settings": {}
@@ -157,36 +111,11 @@
     },
     "fin": {
       "type": "n-fin",
-      "blocks": {
-        "b1": {
-          "type": "bouton",
-          "settings": {
-            "texte": "Jambon",
-            "rayon": "jambons"
-          }
-        },
-        "b2": {
-          "type": "bouton",
-          "settings": {
-            "texte": "Charcuterie",
-            "rayon": "charcuterie"
-          }
-        },
-        "b3": {
-          "type": "bouton",
-          "settings": {
-            "texte": "Huile d’olive",
-            "rayon": "huiles"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
-        "phrase": "Le jambon, le saucisson, l’huile. À vous le pain."
+        "phrase": "Il ne manque que le pain.",
+        "bouton": "Je mets la table"
       }
     },
     "confiance": {
@@ -196,29 +125,29 @@
           "type": "point",
           "settings": {
             "titre": "Colis suivi",
-            "texte": "Vous recevez un numéro de suivi quand il part."
+            "texte": "jusque chez vous"
           }
         },
         "c2": {
           "type": "point",
           "settings": {
             "titre": "Abîmé à l’arrivée ?",
-            "texte": "On remplace ou on rembourse."
+            "texte": "Remplacé ou remboursé"
           }
         },
         "c3": {
           "type": "point",
           "settings": {
             "titre": "Paiement sécurisé",
-            "texte": "Carte, PayPal ou Apple Pay, sans créer de compte."
+            "texte": "sans créer de compte"
           }
         },
         "c4": {
           "type": "point",
           "settings": {
             "titre": "Une question ?",
-            "texte": "Avant ou après la commande,",
-            "mot": "écrivez-nous.",
+            "texte": "",
+            "mot": "Écrivez-nous",
             "lien": "shopify://pages/contact"
           }
         }
@@ -243,7 +172,7 @@
             "suite": "le jambon.",
             "texte": "En sachets de 100 g, coupé au couteau.",
             "note": "bellota : gland · cebo : engraissé aux céréales",
-            "photo": "shopify://shop_images/table-jambon.jpg",
+            "photo": "shopify://shop_images/site-jambon-tranches.jpg",
             "sans": "Pas de jambon",
             "tout": "Tous les jambons",
             "rayon": "jambons"
@@ -343,7 +272,7 @@
             "titre": "Et l’huile,",
             "suite": "sur tout le reste.",
             "texte": "Pressée à froid à Carmona, à côté de Séville. Elle part de là-bas, dans son propre colis.",
-            "photo": "shopify://shop_images/table-huile.jpg",
+            "photo": "shopify://shop_images/famille-huile.jpg",
             "sans": "Pas d’huile",
             "tout": "Toutes les huiles",
             "rayon": "huiles"
@@ -401,8 +330,8 @@
   },
   "order": [
     "entree",
-    "confiance",
     "familles",
+    "confiance",
     "duo",
     "tableaux",
     "table",

@@ -123,3 +123,14 @@
 #table .chx img,#table .ta .s,#table .qt button{border-radius:3px}
 #table .chx em{background:none;color:inherit;padding:0;border-radius:0;font-weight:700;font-size:17px;margin-bottom:5px}
 @media(max-width:820px){#table .chx em{font-size:15px}}
+
+/* version fine */
+#table{font-size:18px}#table i{opacity:1}#table h2{font-size:clamp(30px,2.9vw,42px);line-height:1.1;margin:4px 0 8px}#table h3{font-size:21px}#table .d>small,#table .l{font-size:17px}
+#table .th{height:68px}#table .th img{width:150px}
+#table .chx button,#table .g,#table .phs img,#table .tco,#table .chx img,#table .ta .s,#table .qt button{border-radius:0}
+#table .chx{gap:0;border-top:1px solid #2a181230}#table .chx button{background:none;border-bottom:1px solid #2a181230;padding:16px 14px;min-height:88px}#table .avec .chx button{padding:12px 14px 12px 0}#table .chx [aria-pressed=true],#table .avec .chx [aria-pressed=true]{background:var(--n-marron);padding-left:14px}
+#table .chx p{font-size:17px}#table .chx .p{font-size:23px}#table .chx em{font-size:15px}
+@media(hover:hover){#table .chx button:hover{box-shadow:none;background:var(--n-clair)}#table .chx [aria-pressed=true]:hover{background:var(--n-marron)}}
+#table .ta{background:none;border-top:1px solid #2a181230}#table .ta .s{width:46px;height:56px;background:none;border:1px solid #2a181255;font:400 18px/1 Alegreya,Georgia,serif}#table .ta .s[aria-current]{box-shadow:0 0 0 1px var(--n-marron);border-color:var(--n-marron)}#table .tt b{font-size:25px}#table .tt small{font-size:15px}#table .nbt{min-height:58px;font-size:20px}
+#table .tfi h2{font-size:clamp(28px,3vw,44px)}#table .phs{grid-auto-columns:minmax(0,190px);gap:12px}#table .qt button{background:none;border:1px solid #2a181255;width:44px;height:44px}#table .tco{background:none;border:1px solid #2a181230}#table .som .to{font-size:25px}#table .okk{font-size:16px}
+@media(max-width:820px){#table h2,#table .tfi h2{font-size:28px}#table .th{height:56px}#table .th img{width:126px}#table .chx{gap:0}#table .chx button{padding:12px 10px;min-height:76px}#table .chx h3{font-size:19px}#table .chx p{font-size:16px}#table .chx .p{font-size:20px}#table .ta .s{width:40px;height:48px}#table .tt.gch+.nbt{font-size:21px;min-height:58px}#table .som .to{font-size:24px}}

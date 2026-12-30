@@ -7,8 +7,8 @@
           "type": "rayon",
           "settings": {
             "rayon": "jambons",
-            "titre": "Votre jambon.",
-            "suite": "De tous les jours, ou des grands jours.",
+            "titre": "Les jambons",
+            "suite": "",
             "texte": "Déjà tranché en sachets de 100 g, ou entier avec l’os.",
             "image": "shopify://shop_images/site-jambon-tranches.jpg"
           }
@@ -17,18 +17,18 @@
           "type": "rayon",
           "settings": {
             "rayon": "epaules",
-            "titre": "L’épaule.",
-            "suite": "Plus petite, plus intense.",
-            "texte": "Comme le jambon, dans un format plus facile à finir.",
-            "image": "shopify://shop_images/rayon-epaules.jpg"
+            "titre": "Les épaules",
+            "suite": "",
+            "texte": "Plus petite que le jambon, plus intense, plus facile à finir.",
+            "image": "shopify://shop_images/rayon-epaules-naturel.jpg"
           }
         },
         "r3": {
           "type": "rayon",
           "settings": {
             "rayon": "charcuterie",
-            "titre": "La charcuterie.",
-            "suite": "Entière.",
+            "titre": "La charcuterie",
+            "suite": "",
             "texte": "Vous coupez ce que vous mangez, le reste vous attend.",
             "image": "shopify://shop_images/site-chorizo-couteau.jpg",
             "sans": [
@@ -42,8 +42,8 @@
           "type": "rayon",
           "settings": {
             "rayon": "huiles",
-            "titre": "Une huile",
-            "suite": "pour chaque jour.",
+            "titre": "Les huiles d’olive",
+            "suite": "",
             "texte": "Toutes vierges extra. Seul le goût change.",
             "image": "shopify://shop_images/entree-olives.jpg"
           }
@@ -52,8 +52,8 @@
           "type": "rayon",
           "settings": {
             "rayon": "packs",
-            "titre": "Un pack.",
-            "suite": "Et c’est réglé.",
+            "titre": "Les packs",
+            "suite": "",
             "texte": "Le choix est fait, il reste à dresser la table."
           }
         }
@@ -66,8 +66,8 @@
         "r5"
       ],
       "settings": {
-        "titre": "La boutique.",
-        "suite": "Il ne manque que le pain."
+        "titre": "La boutique",
+        "suite": ""
       }
     },
     "confiance": {
@@ -77,29 +77,29 @@
           "type": "point",
           "settings": {
             "titre": "Colis suivi",
-            "texte": "Vous recevez un numéro de suivi quand il part."
+            "texte": "jusque chez vous"
           }
         },
         "c2": {
           "type": "point",
           "settings": {
             "titre": "Abîmé à l’arrivée ?",
-            "texte": "On remplace ou on rembourse."
+            "texte": "Remplacé ou remboursé"
           }
         },
         "c3": {
           "type": "point",
           "settings": {
             "titre": "Paiement sécurisé",
-            "texte": "Carte, PayPal ou Apple Pay, sans créer de compte."
+            "texte": "sans créer de compte"
           }
         },
         "c4": {
           "type": "point",
           "settings": {
             "titre": "Une question ?",
-            "texte": "Avant ou après la commande,",
-            "mot": "écrivez-nous.",
+            "texte": "",
+            "mot": "Écrivez-nous",
             "lien": "shopify://pages/contact"
           }
         }

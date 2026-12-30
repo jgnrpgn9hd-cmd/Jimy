@@ -67,9 +67,18 @@ body{padding-top:66px}html{scroll-padding-top:80px}
 .avis-d{margin:0;padding:14px var(--n-m);background:var(--n-marron);color:var(--n-creme);text-align:center;font:19px/1.4 Alegreya,Georgia,serif}.avis-d b{white-space:nowrap}
 /* boutons. Voir un rayon : rectangle plein. Petits choix : trait fin. Acheter : papier decoupe, un seul par ecran. */
 .nbt{border-radius:0}
-html .ca .nbt,html .ls .nbt,html .pn-s .nbt,html .pn-v .nbt,html .fin .nbt,#table .tco .nbt{background:none;border:1.5px solid var(--n-marron);color:var(--n-marron)}
-html .hk .y .nbt,html .ac .nbt,html .col-h .nbt,html .pn-b .nbt,#table .ta .nbt{background:none center/100% 100% no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%232A1812' d='M3 5L48 2L103 4L160 1L222 4L297 2L299 24L296 41L298 57L240 58L188 56L121 59L62 57L2 58L4 38L1 21Z'/%3E%3C/svg%3E");color:var(--n-creme);font-weight:700}
+html .ca .nbt,html .ls .nbt,html .pn-s .nbt,html .pn-v .nbt,html .fin .trio .nbt,#table .tco .nbt{background:none;border:1.5px solid var(--n-marron);color:var(--n-marron)}
+html .hk .y .nbt,html .ac .nbt,html .col-h .nbt,html .pn-b .nbt,html .nbt.va,#table .ta .nbt{background:none center/100% 100% no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%232A1812' d='M3 5L48 2L103 4L160 1L222 4L297 2L299 24L296 41L298 57L240 58L188 56L121 59L62 57L2 58L4 38L1 21Z'/%3E%3C/svg%3E");color:var(--n-creme);font-weight:700}
 html .hk .y .nbt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%23F2E6CF' d='M3 5L48 2L103 4L160 1L222 4L297 2L299 24L296 41L298 57L240 58L188 56L121 59L62 57L2 58L4 38L1 21Z'/%3E%3C/svg%3E");color:var(--n-marron)}
 html .pn-v .nbt{color:var(--n-marron)!important}
-@media(hover:hover){html .ca .nbt:hover,html .ls .nbt:hover,html .pn-s .nbt:hover,html .pn-v .nbt:hover,html .fin .nbt:hover,#table .tco .nbt:hover{background:var(--n-marron);color:var(--n-creme)}html .pn-v .nbt:hover{color:var(--n-creme)!important}}
+@media(hover:hover){html .ca .nbt:hover,html .ls .nbt:hover,html .pn-s .nbt:hover,html .pn-v .nbt:hover,html .fin .trio .nbt:hover,#table .tco .nbt:hover{background:var(--n-marron);color:var(--n-creme)}html .pn-v .nbt:hover{color:var(--n-creme)!important}}
 #tiroir .li img,.pn-page .li img,.pn-s{border-radius:3px}.li-q a{border-radius:3px}#fenetre,#fenetre input[type=tel]{border-radius:4px}.npi{border-radius:4px}
+
+/* version fine : tout plus leger, en-tete et pied discrets */
+.nt{height:72px;font-size:17px}body{padding-top:72px}.nt-l img{width:158px}.nuit .nt:not(.o) .cl{width:168px}.nbt{min-height:48px;padding:0 26px;font-size:18px}
+html .ca .nbt,html .ls .nbt,html .pn-s .nbt,html .pn-v .nbt,html .fin .trio .nbt,#table .tco .nbt{border-width:1px}
+.npi{margin:0;border-radius:0;padding:56px var(--n-m) 26px;font-size:17px}.npi>img{width:190px}.npi-c{margin-top:34px}.npi-l{margin-top:40px;font-size:15px}
+.pn{font-size:18px}.pn .pn-h h2{font-size:28px}.pn .pn-page h2,.pn-page.pn .pn-h h2{font-size:clamp(30px,3.2vw,44px)}.li small{font-size:16px}.pn-b>div{font-size:21px}.pn-b .nbt{min-height:58px;font-size:20px}.pn-s{background:none;border:1px solid #2a181233;border-radius:0}
+@media(max-width:900px){.nt{height:60px}body{padding-top:60px}.nt nav{top:60px;max-height:calc(100dvh - 60px)}.nt nav a:not(.tel){font-size:23px}.nt-l img,.nuit .nt:not(.o) .cl{width:128px}.npi{padding:44px 20px 26px;margin:0}}
+@media(max-width:820px){.tunnel .npi{margin-bottom:90px}}
+body.acc{padding-top:0}
