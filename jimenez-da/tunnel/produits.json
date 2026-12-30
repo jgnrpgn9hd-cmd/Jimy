@@ -1,0 +1,14 @@
+{"etapes":[
+{"k":"jambon","nom":"Le jambon","titre":"D’abord,","suite":"le jambon.","texte":"En sachets de 100 g, coupé au couteau.","photo":"jambon.jpg","sans":"Pas de jambon","choix":[
+ {"id":"jambon-cebo","n":"Cebo* ibérique","t":"L’ibérique de tous les jours. Doux et simple.","p":1200,"g":200,"u":"120,00 €/kg"},
+ {"id":"jambon-b100","n":"Bellota* 100 % ibérique","t":"Nourri aux glands. Le gras fond, avec un goût de noisette.","p":1600,"g":200,"u":"160,00 €/kg","conseil":1},
+ {"id":"jambon-jabugo","n":"Bellota* 100 % AOP Jabugo","t":"Le sommet du comptoir.","p":1800,"g":200,"u":"180,00 €/kg"}],"unite":"sachet de 100 g"},
+{"k":"charcuterie","nom":"La charcuterie","titre":"Ensuite,","suite":"de quoi couper.","texte":"Une pièce entière. La première tranche, c’est pour celui qui coupe.","photo":"pend.jpg","sans":"Pas de charcuterie","choix":[
+ {"id":"chorizo","n":"Chorizo ibérique","t":"Rouge de pimentón*. Celui que tout le monde attend.","p":2100,"g":800,"u":"soit 42,00 €/kg","img":"chorizo.jpg","conseil":1},
+ {"id":"salchichon","n":"Salchichón* ibérique","t":"Le cousin du chorizo, plus doux et poivré.","p":2100,"g":800,"u":"soit 42,00 €/kg","img":"salchichon.jpg"},
+ {"id":"lomo-campo","n":"Caña de lomo* ibérique","t":"La longe séchée entière. Maigre et tendre.","p":4000,"g":800,"u":"soit 80,00 €/kg","img":"lomo.jpg"}],"unite":"pièce de 500 à 600 g"},
+{"k":"huile","nom":"L’huile d’olive","titre":"Et l’huile,","suite":"sur tout le reste.","texte":"Pressée à froid à Carmona. Elle part de là-bas, dans son propre colis : 14,90 € de livraison.","photo":"h-recolte.jpg","sans":"Pas d’huile","huile":1,"choix":[
+ {"id":"huile-verte","n":"Arbequina, bouteille verte","t":"Fruitée, avec un goût d’herbe fraîche.","p":1400,"g":1200,"u":"50 cl, soit 28,00 €/L","img":"h-verte.jpg","conseil":1},
+ {"id":"huile-coupage","n":"Coupage","t":"Deux olives : une douce, une qui a du caractère.","p":1200,"g":1200,"u":"50 cl, soit 24,00 €/L","img":"h-coupage.jpg"},
+ {"id":"huile-arbequina","n":"Arbequina, première récolte","t":"Dans sa bouteille en céramique, avec son sac.","p":2200,"g":1200,"u":"La bouteille","img":"h-recolte.jpg"}],"unite":"bouteille"}],
+"port":[[1000,1290],[1500,1490],[2000,1700],[3000,2150],[5000,2350],[7500,2490],[15000,2890],[20000,3950],[999999999,4850]]}
