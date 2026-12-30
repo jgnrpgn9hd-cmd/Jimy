@@ -1,0 +1,13 @@
+/* page calme : plus rien ne bouge au defilement */
+.une-h{height:88vh;height:88svh}
+.cadre{position:static;height:auto;overflow:visible}.t{position:relative;visibility:visible;opacity:1;min-height:clamp(500px,76vh,780px)}
+.fin{height:auto}.fin>div{position:static;height:auto;padding:clamp(80px,10vw,150px) 24px}.fin h2{font-size:clamp(38px,5.4vw,78px)}
+.ar small{display:block}.ar .nbt{margin-top:18px;min-width:170px}
+/* boutons plus visibles */
+.hk .nbt{min-height:62px;padding:0 34px;font-size:21px}.ca .nbt{align-self:stretch;min-height:54px;font-size:20px}.ac .nbt{min-height:66px;font-size:23px}
+/* confiance */
+.ras{background:var(--n-clair);padding:34px var(--n-m)}.ras ul{list-style:none;margin:0 auto;padding:0;max-width:1360px}.ras>ul:first-child{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.ras li b,.ras li span{display:block}.ras>ul:first-child b{font:400 23px/1.2 Caprasimo,Georgia,serif;margin-bottom:4px}.ras span{font-size:19px;line-height:1.35}.ras span a{font-weight:700;white-space:nowrap}.ras .ras-d{margin-top:22px;text-align:center}.ras .ras-d b{display:inline;white-space:nowrap}
+.co{background:var(--n-clair);border-radius:18px;padding:20px 22px;font-size:19px;gap:8px}
+@media(max-width:1000px){.ras>ul:first-child{grid-template-columns:1fr 1fr;gap:22px 18px}}
+@media(max-width:820px){.hk .nbt{min-height:56px;padding:0 17px;font-size:19px}.ac .nbt{min-height:58px;font-size:21px}.gr.p9 .nbt{min-height:48px;font-size:18px}.ras{padding:26px 20px}.ras>ul:first-child b{font-size:20px}.ras span{font-size:17px}
+.t.lame{min-height:calc(100vw + 250px)}.t.moitie{min-height:calc(88vw + 290px)}.t.droite,.t.plein{min-height:125vw}.t.lame picture,.t.lame picture img{height:100vw}.t.lame picture{width:100%;top:0}.t.moitie picture{height:88vw}.t.lame .x,.t.moitie .x{padding-bottom:56px}}
