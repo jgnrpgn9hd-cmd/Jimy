@@ -39,7 +39,8 @@
             "image": "shopify://shop_images/table-jambon.jpg",
             "titre": "Le jambon",
             "texte": "Entier, ou tranché en sachets",
-            "rayon": "jambons"
+            "rayon": "jambons",
+            "bouton": "Tous les jambons"
           }
         },
         "f2": {
@@ -48,7 +49,8 @@
             "image": "shopify://shop_images/table-charcuterie.jpg",
             "titre": "La charcuterie",
             "texte": "Chorizo, saucisson et longe",
-            "rayon": "charcuterie"
+            "rayon": "charcuterie",
+            "bouton": "Toute la charcuterie"
           }
         },
         "f3": {
@@ -57,7 +59,8 @@
             "image": "shopify://shop_images/table-huile.jpg",
             "titre": "L’huile d’olive",
             "texte": "Vierge extra, pressée à froid",
-            "rayon": "huiles"
+            "rayon": "huiles",
+            "bouton": "Toutes les huiles"
           }
         }
       },

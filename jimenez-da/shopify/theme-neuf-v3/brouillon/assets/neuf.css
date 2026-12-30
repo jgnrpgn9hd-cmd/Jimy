@@ -130,3 +130,8 @@ form:has([value=s]:checked) .ge,form:has([value=e]:checked) .gs{display:none}
 .un ol{grid-auto-rows:1fr}.un li a{height:100%;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:820px){.ls{grid-template-columns:1fr;gap:10px;margin-top:10px}.ls a{padding:20px}.un .im.ph-e{aspect-ratio:1}.gr.p9 .ed{order:1}}
 @media(max-width:820px){.t.moitie{min-height:calc(88vw + 340px)}}
+/* meme famille que les boutons : coins droits partout */
+.ar .v,.ca,.ed,.ls a,.un .im,.un li a,.co{border-radius:4px}.fm label{border-radius:3px}
+.ong{gap:6px 26px}.ong a,.ong a[aria-current]{background:none;color:inherit;border-radius:0;padding:12px 0;font-size:20px}.ong a{opacity:.62}.ong a[aria-current]{opacity:1;font-family:Caprasimo,Georgia,serif}
+@media(max-width:820px){.ong{gap:22px}}
+@media(max-width:820px){.fin .trio{flex-direction:column;align-items:stretch;max-width:300px;margin-left:auto;margin-right:auto}.pn-v{display:grid}}

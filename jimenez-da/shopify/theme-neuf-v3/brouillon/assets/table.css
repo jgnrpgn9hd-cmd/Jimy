@@ -118,3 +118,9 @@
 #table .okk{grid-template-columns:1fr;gap:4px;font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){#table *{animation:none!important;transition:none!important}}
+/* coins droits, comme les boutons */
+#table .chx button,#table .g,#table .phs img,#table .tco{border-radius:4px}
+#table .chx img,#table .ta .s,#table .qt button{border-radius:3px}
+#table .chx em{background:none;color:inherit;padding:0;border-radius:0;font-weight:700;font-size:17px;margin-bottom:5px}
+@media(max-width:820px){#table .chx em{font-size:15px}}
+#table .nbt{font-family:Caprasimo,Georgia,serif;font-size:21px}@media(max-width:820px){#table .ta .nbt{font-size:18px}#table .tt.gch+.nbt{font-size:21px}}

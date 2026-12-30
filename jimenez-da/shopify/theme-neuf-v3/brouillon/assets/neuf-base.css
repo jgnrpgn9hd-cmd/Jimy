@@ -65,3 +65,8 @@ body{padding-top:66px}html{scroll-padding-top:80px}
 .pn a.nbt{color:var(--n-creme)}
 @media(max-width:900px){.nt nav{grid-column:auto;grid-row:auto}}
 .avis-d{margin:0;padding:14px var(--n-m);background:var(--n-marron);color:var(--n-creme);text-align:center;font:19px/1.4 Alegreya,Georgia,serif}.avis-d b{white-space:nowrap}
+/* boutons : des etiquettes d'epicerie. Coins droits, filet interieur, police des titres. */
+.nbt,.hk .nbt,.ac .nbt,.ca .nbt,.pn .nbt,#fenetre .nbt{border-radius:3px;font-family:Caprasimo,Georgia,serif;letter-spacing:.005em;box-shadow:inset 0 0 0 4px var(--n-marron),inset 0 0 0 5px #f2e6cf8c}
+.nbt.cr,.hk .nbt.cr{box-shadow:inset 0 0 0 4px var(--n-creme),inset 0 0 0 5px #2a181280}
+@media(hover:hover){.nbt:hover{box-shadow:inset 0 0 0 4px var(--n-marron),inset 0 0 0 6px var(--n-creme)}.nbt.cr:hover,.hk .nbt.cr:hover{box-shadow:inset 0 0 0 4px var(--n-creme),inset 0 0 0 6px var(--n-marron)}}
+#tiroir .li img,.pn-page .li img,.pn-s{border-radius:3px}.li-q a{border-radius:3px}#fenetre,#fenetre input[type=tel]{border-radius:4px}.npi{border-radius:4px}
