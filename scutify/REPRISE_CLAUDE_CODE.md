@@ -2137,3 +2137,4 @@ Retour : les cartes « Studio / Tapis / Centre / Soir » avec « Le lieu / Le ge
 - Fiches produit : titre plus petit, photo plus courte sur mobile, prix et bouton d'achat visibles dès l'arrivée (coffret), description placée après le bouton ; bloc d'avis masqué tant qu'aucun avis réel n'existe ; kit : « Les neuf pièces achetées une à une : 534 €. Avec le kit, 177 € de moins. »
 - Une seule formule partout : « Moins cher que deux séances en studio ».
 - Bandeau de réassurance aussi sur la collection et les pages charges, sol, essentiels, coffrets.
+- Mise en ligne (30.12.2026) : thème « VAURE simple » (215044718929), copie de « VAURE coffret 49 » + 23 fichiers du commit 8a5ed6d, sommes md5 identiques au dépôt, sandbox rebasée, PUBLIÉ. « VAURE coffret 49 » reste dans la boutique, non publié (retour arrière possible).
