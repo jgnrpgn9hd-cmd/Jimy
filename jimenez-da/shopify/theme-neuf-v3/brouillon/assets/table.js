@@ -15,7 +15,7 @@ C.innerHTML=`<section class="et${av?" avec":""}"><div class="g">${ims.map(f=>`<i
 const fin=anime=>{const c=calc(),L=E.filter(e=>choix(e.k));if(!L.length)return va(0);
 B.innerHTML=`<div><span class="tt gch" aria-live="polite"><b>${sou(c.s)}</b><small>hors livraison</small></span><button type="button" class="nbt" data-paye>Commander</button></div>`;
 const j=choix("jambon"),pl=c.a?PORT.find(p=>c.a<=p[0])[0]:0,place=j?Math.floor((pl-c.a)/j.g):0,vide=E.findIndex(e=>!choix(e.k));
-C.innerHTML=`<section class="tfi"><h2 tabindex="-1">La table est mise. <i>Il ne manque que le pain.</i></h2><div class="phs n${L.length}${anime?"":" calm"}">${L.map(e=>`<img src="${photo(e)}" alt="${nu(choix(e.k).n)}">`).join("")}</div><div class="pag"><p class="n-err" role="alert"></p>${L.map(e=>{const x=choix(e.k),q=S[e.k].q,n=nu(x.n);return`<div class="tli"><div><b>${n}</b><small>${x.d}</small></div><div class="qt"><button type="button" data-m="${e.k}" aria-label="Un de moins : ${n}">−</button><span>${q}</span><button type="button" data-p="${e.k}" aria-label="Un de plus : ${n}">+</button></div><b>${sou(x.p*q)}</b></div>`}).join("")}
+C.innerHTML=`<section class="tfi"><h2 tabindex="-1">La table est mise.</h2><div class="pag"><p class="n-err" role="alert"></p>${L.map(e=>{const x=choix(e.k),q=S[e.k].q,n=nu(x.n);return`<div class="tli"><img src="${mini(e)}" alt=""><div><b>${n}</b><small>${x.d}</small></div><div class="qt"><button type="button" data-m="${e.k}" aria-label="Un de moins : ${n}">−</button><span>${q}</span><button type="button" data-p="${e.k}" aria-label="Un de plus : ${n}">+</button></div><b>${sou(x.p*q)}</b></div>`}).join("")}
 ${place>0&&place<10?`<div class="tco"><span>Il reste de la place : <b>${place} sachet${place>1?"s":""} de plus</b>, sans payer plus de livraison.</span><button type="button" class="nbt" data-p="jambon">Ajouter un sachet</button></div>`:vide>=0?`<div class="tco"><span>${E[vide].k==="huile"?"Et un filet d’huile dessus ?":"Il manque quelque chose à table ?"}</span><button type="button" class="nbt" data-va="${vide}">Voir ${E[vide].nom.replace(/^L/,"l")}</button></div>`:""}
 <div class="som"><div class="to"><span>Vos produits</span><span>${sou(c.s)}</span></div><p>Livraison en plus : ${sou(c.l)}${c.n>1?", en deux colis, car l’huile ne part pas du même endroit":""}. ${DATA.fetes?"Commandes préparées à partir du <b>lundi 4 janvier</b>. ":""}En France, hors Corse.</p></div><ul class="okk"><li>Paiement sécurisé, sans créer de compte</li><li>Colis suivi jusque chez vous</li><li>Abîmé&nbsp;? On remplace ou on rembourse</li></ul></div></section>`};
 const ouvre=()=>{if(!D.open)D.showModal();R.classList.add("table-o")};
@@ -33,7 +33,7 @@ ecr("table-mis",note);const n=document.getElementById("compte");if(n)n.textConte
 const pareil=Object.keys(note).every(id=>j.items.some(i=>String(i.variant_id)===id&&i.quantity===note[id]));if(!pareil)return err("Un de ces produits n’est plus disponible dans cette quantité.");
 location.href=j.total_price===calc().s?"/checkout":DATA.panier}catch{err("La connexion a coupé. Touchez « Commander » pour réessayer.")}};
 document.addEventListener("click",ev=>{const t=q=>ev.target.closest(q);let b;
-if(b=t("[data-va]")){ev.preventDefault();clearTimeout(att);return va(+b.dataset.va)}
+if(b=t("[data-va]")){ev.preventDefault();clearTimeout(att);return va(!D.open&&!+b.dataset.va&&calc().s?E.length:+b.dataset.va)}
 if(!D.contains(ev.target))return;
 if(b=t("[data-id]")){const e=E[pas],id=+b.dataset.id,av=S[e.k];S[e.k]={id,q:av&&av.id===id?av.q:1};garde();neuf=e.k;C.querySelectorAll("[data-id]").forEach(x=>x.setAttribute("aria-pressed",x===b));const f=photo(e);C.querySelectorAll(".g img").forEach(x=>x.classList.toggle("on",x.dataset.f===f));bas();clearTimeout(att);const la=pas;att=setTimeout(()=>{if(pas===la&&D.open)va(pas+1)},850);return}
 clearTimeout(att);
@@ -47,5 +47,7 @@ if(t("[data-quitte]")){ferme();range()}});
 D.addEventListener("cancel",e=>{e.preventDefault();ferme();range()});
 addEventListener("popstate",e=>{e.state&&e.state.table!=null?va(e.state.table,false):ferme()});
 addEventListener("pageshow",e=>{if(e.persisted){const b=D.querySelector("[data-paye]");if(b)b.disabled=false}});
+// La commande est passee (le panier est vide) : la table repart de zero.
+const vieux=()=>{if(Object.keys(lit("table-mis")).length)fetch("/cart.js",{headers:{Accept:"application/json"}}).then(r=>r.json()).then(j=>{if(!j.item_count){for(const k in S)delete S[k];garde();ecr("table-mis",{});if(D.open)va(0,false)}}).catch(()=>{})};vieux();
 const depart=location.hash.slice(1),i=depart==="table"?E.length:E.findIndex(e=>e.k===depart);if(depart&&i>=0){history.replaceState({table:i},"");va(i,false)}
 }}

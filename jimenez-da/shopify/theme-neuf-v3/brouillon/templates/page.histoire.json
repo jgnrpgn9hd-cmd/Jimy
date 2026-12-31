@@ -1,0 +1,48 @@
+{
+ "sections": {
+  "histoire": {
+   "type": "histoire",
+   "settings": {
+    "titre1": "Tout commence sous un arbre",
+    "texte1": "Le premier est un olivier. Il pousse en Andalousie, dans le sud de l’Espagne. À l’automne, ses olives sont encore vertes et fermes."
+   }
+  },
+  "recolte": {
+   "type": "recolte",
+   "settings": {}
+  },
+  "chene": {
+   "type": "chene",
+   "settings": {}
+  },
+  "a-jambons": {
+   "type": "a-jambons",
+   "settings": {
+    "produits": []
+   }
+  },
+  "a-charcuterie": {
+   "type": "a-charcuterie",
+   "settings": {
+    "produits": []
+   }
+  },
+  "table": {
+   "type": "table",
+   "settings": {}
+  },
+  "jeu": {
+   "type": "jeu",
+   "settings": {}
+  }
+ },
+ "order": [
+  "histoire",
+  "recolte",
+  "chene",
+  "a-jambons",
+  "a-charcuterie",
+  "table",
+  "jeu"
+ ]
+}
