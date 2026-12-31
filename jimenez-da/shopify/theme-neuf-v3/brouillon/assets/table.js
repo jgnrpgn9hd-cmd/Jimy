@@ -9,7 +9,7 @@ const choix=k=>S[k]&&E.find(e=>e.k===k).choix.find(c=>c.id===S[k].id),prix=g=>g?
 const calc=()=>{let s=0,a=0,h=0;for(const e of E){const c=choix(e.k);if(!c)continue;const q=S[e.k].q;s+=c.p*q;c.huile?h+=c.g*q:a+=c.g*q}return{s,a,h,l:prix(a)+prix(h),n:(a>0)+(h>0)}};
 const photo=e=>(choix(e.k)||{}).img||e.photo,mini=e=>(choix(e.k)||{}).mini||e.mini;
 const bas=()=>{const c=calc(),der=pas===E.length-1,ok=!!choix(E[pas].k);
-B.innerHTML=`<div>${E.map((e,i)=>`<button type="button" class="s${neuf===e.k?" v":""}" data-va="${i}" aria-label="${e.nom}"${i===pas?' aria-current="step"':""}>${choix(e.k)?`<img src="${mini(e)}" alt="">`:i+1}</button>`).join("")}<span class="tt" aria-live="polite">${c.s?`<b>${sou(c.s)}</b><small>hors livraison</small>`:""}</span>${ok||(der&&c.s)?`<button type="button" class="nbt" data-suite>${der?"Ma table":"Continuer"}</button>`:""}</div>`;neuf=""};
+B.innerHTML=`<div>${E.map((e,i)=>`<button type="button" class="s${neuf===e.k?" v":""}" data-va="${i}" aria-label="${e.nom}"${i===pas?' aria-current="step"':""}>${choix(e.k)?`<img src="${mini(e)}" alt="">`:i+1}</button>`).join("")}<span class="tt" aria-live="polite">${c.s?`<b>${sou(c.s)}</b><small>hors livraison</small>`:""}</span>${ok||(der&&c.s)?`<button type="button" class="nbt" data-suite>${der?"Ma commande":"Continuer"}</button>`:""}</div>`;neuf=""};
 const etape=()=>{const e=E[pas],c=choix(e.k),ims=[...new Set([e.photo,...e.choix.map(x=>x.img).filter(Boolean)])],av=e.choix.some(x=>x.img);
 C.innerHTML=`<section class="et${av?" avec":""}"><div class="g">${ims.map(f=>`<img src="${f}" data-f="${f}" alt=""${f===photo(e)?' class="on"':""}>`).join("")}</div><div class="d"><small>${pas+1} sur ${E.length}</small><h2 tabindex="-1">${e.titre} <i>${e.suite}</i></h2><p>${e.texte}</p><div class="chx">${e.choix.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="${!!c&&c.id===x.id}">${av?`<img src="${x.mini||e.mini}" alt="">`:""}<span>${x.conseil?"<em>Notre conseil</em>":""}<h3>${x.n.replace(/ %/g,"\u00a0%")}</h3><p>${x.t}</p></span><span class="p">${sou(x.p)}<small>${x.u}</small></span></button>`).join("")}</div>${e.note?`<p class="no">* ${e.note}</p>`:""}<div class="deux"><button type="button" class="l" data-sans>${e.sans}</button>${e.tout&&e.url?`<a class="l" href="${e.url}">${e.tout}</a>`:""}</div></div></section>`;bas()};
 const fin=anime=>{const c=calc(),L=E.filter(e=>choix(e.k));if(!L.length)return va(0);
@@ -19,7 +19,7 @@ C.innerHTML=`<section class="tfi"><h2 tabindex="-1">La table est mise.</h2><div 
 ${place>0&&place<10?`<div class="tco"><span>Il reste de la place : <b>${place} sachet${place>1?"s":""} de plus</b>, sans payer plus de livraison.</span><button type="button" class="nbt" data-p="jambon">Ajouter un sachet</button></div>`:vide>=0?`<div class="tco"><span>${E[vide].k==="huile"?"Et un filet d’huile dessus ?":"Il manque quelque chose à table ?"}</span><button type="button" class="nbt" data-va="${vide}">Voir ${E[vide].nom.replace(/^L/,"l")}</button></div>`:""}
 <div class="som"><div class="to"><span>Vos produits</span><span>${sou(c.s)}</span></div><p>Livraison en plus : ${sou(c.l)}${c.n>1?", en deux colis, car l’huile ne part pas du même endroit":""}. ${DATA.fetes?"Commandes préparées à partir du <b>lundi 4 janvier</b>. ":""}En France, hors Corse.</p></div><ul class="okk"><li>Paiement sécurisé, sans créer de compte</li><li>Colis suivi jusque chez vous</li><li>Abîmé&nbsp;? On remplace ou on rembourse</li></ul></div></section>`};
 const ouvre=()=>{if(!D.open)D.showModal();R.classList.add("table-o")};
-const va=(i,h=true)=>{pas=i;ouvre();if(h)history.pushState({table:i},"","#"+(i<E.length?E[i].k:"table"));i<E.length?etape():fin(true);C.scrollTop=0;const t=C.querySelector("h2");if(t)t.focus({preventScroll:true})};
+const va=(i,h=true)=>{pas=i;ouvre();if(h)history.pushState({table:i},"","#"+(i<E.length?E[i].k:"table"));i<E.length?etape():fin(true);C.scrollTop=0;D.classList.remove("souris");const t=C.querySelector("h2");if(t)t.focus({preventScroll:true})};
 const ferme=()=>{clearTimeout(att);R.classList.remove("table-o");if(D.open)D.close()},range=()=>{if(location.hash)history.pushState(null,"",location.pathname+location.search)};
 const refais=()=>{const y=C.scrollTop;garde();fin(false);C.scrollTop=y};
 // Commander : le panier de Shopify recoit ces produits. S'il contenait deja autre chose, on passe par la page panier pour tout montrer.
@@ -44,6 +44,8 @@ if(b=t("[data-m]")){const k=b.dataset.m;if(--S[k].q<1)delete S[k];return refais(
 if(b=t("[data-paye]"))return paye(b);
 if(t("[data-retour]")){if(pas>0)va(pas-1);else{ferme();range()}return}
 if(t("[data-quitte]")){ferme();range()}});
+// Le survol ne s'allume que si la souris bouge vraiment : sinon la ligne sous le curseur semble deja choisie.
+let sx,sy;D.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&sx!=null&&(e.clientX!==sx||e.clientY!==sy))D.classList.add("souris");sx=e.clientX;sy=e.clientY});
 D.addEventListener("cancel",e=>{e.preventDefault();ferme();range()});
 addEventListener("popstate",e=>{e.state&&e.state.table!=null?va(e.state.table,false):ferme()});
 addEventListener("pageshow",e=>{if(e.persisted){const b=D.querySelector("[data-paye]");if(b)b.disabled=false}});
