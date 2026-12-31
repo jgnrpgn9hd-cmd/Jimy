@@ -102,3 +102,6 @@ body:has(#shopify-pc__banner) shopify-chat{display:none!important}
 .ch input,.ch textarea,.ch select{border-width:1px!important;border-radius:0!important;background:var(--n-clair)!important}
 #vue .lien.gros,#vue .lien,#home .lien{border-radius:0;font-weight:400;border-width:1px}
 .avis-d{background:none;color:var(--n-marron);border-bottom:1px solid #2a181230;font-size:17px;padding:10px var(--n-m)}
+#a-jambons>div:nth-child(2){display:none!important}#home #a-jambons{background:var(--n-creme)}
+#vue .tun-c{border:0;border-radius:0}#vue .tun-d{padding:14px 0 0}#vue .tun-prix b{font-size:25px}#vue .tun-d h3{font-size:22px}
+@media(max-width:700px){#vue .tun-c>img{aspect-ratio:1.25}}
