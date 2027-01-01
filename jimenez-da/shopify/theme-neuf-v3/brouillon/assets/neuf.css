@@ -207,3 +207,4 @@ body.acc{padding-top:var(--tete)}
 @media(prefers-reduced-motion:reduce){.bal,.pe-l a:hover .bal,.ca:hover .pd img,.fi .ph.pend img{animation:none}}
 .ca h2,.ca h3,.ca h2 a,.ca h3 a{font-size:clamp(18px,1.45vw,21px)!important;line-height:1.25!important}
 @media(max-width:900px) and (min-height:691px){.k-jambon .bal img{height:min(54svh,112vw)}.k-saucisson .bal img{height:min(42svh,87vw)}}
+.pe{grid-template-columns:minmax(0,1fr)}
