@@ -1,5 +1,5 @@
 /* Nouveau site : en-tete, pied, panier, fenetre des offres. Charge sur toutes les pages. */
-:root{--n-creme:#FAF6ED;--n-marron:#2A1812;--n-brique:#8F2B1B;--n-clair:#F3ECDD;--n-m:clamp(16px,3.4vw,52px)}
+:root{--n-creme:#F7F0E1;--n-marron:#2A1812;--n-brique:#8F2B1B;--n-clair:#FCF8EF;--n-m:clamp(16px,3.4vw,52px)}
 @view-transition{navigation:auto}
 html{scroll-padding-top:100px}
 body{padding-top:84px}body.acc{padding-top:0}
@@ -69,7 +69,7 @@ body{padding-top:66px}html{scroll-padding-top:80px}
 .nbt{border-radius:0}
 html .ca .nbt,html .ls .nbt,html .pn-s .nbt,html .pn-v .nbt,html .fin .trio .nbt,#table .tco .nbt{background:none;border:1.5px solid var(--n-marron);color:var(--n-marron)}
 html .hk .y .nbt,html .ac .nbt,html .col-h .nbt,html .pn-b .nbt,html .nbt.va,#table .ta .nbt{background:none center/100% 100% no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%232A1812' d='M3 5L48 2L103 4L160 1L222 4L297 2L299 24L296 41L298 57L240 58L188 56L121 59L62 57L2 58L4 38L1 21Z'/%3E%3C/svg%3E");color:var(--n-creme);font-weight:700}
-html .hk .y .nbt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FAF6ED' d='M3 5L48 2L103 4L160 1L222 4L297 2L299 24L296 41L298 57L240 58L188 56L121 59L62 57L2 58L4 38L1 21Z'/%3E%3C/svg%3E");color:var(--n-marron)}
+html .hk .y .nbt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath fill='%23F7F0E1' d='M3 5L48 2L103 4L160 1L222 4L297 2L299 24L296 41L298 57L240 58L188 56L121 59L62 57L2 58L4 38L1 21Z'/%3E%3C/svg%3E");color:var(--n-marron)}
 html .pn-v .nbt{color:var(--n-marron)!important}
 @media(hover:hover){html .ca .nbt:hover,html .ls .nbt:hover,html .pn-s .nbt:hover,html .pn-v .nbt:hover,html .fin .trio .nbt:hover,#table .tco .nbt:hover{background:var(--n-marron);color:var(--n-creme)}html .pn-v .nbt:hover{color:var(--n-creme)!important}}
 #tiroir .li img,.pn-page .li img,.pn-s{border-radius:3px}.li-q a{border-radius:3px}#fenetre,#fenetre input[type=tel]{border-radius:4px}.npi{border-radius:4px}

@@ -1,0 +1,6 @@
+{%- comment -%} Grandes photos bord a bord, legende dessous {%- endcomment -%}
+<section class="tu">{% for b in section.blocks %}{% assign x = b.settings %}<a href="{{ x.lien }}" {{ b.shopify_attributes }}><span class="im">{% render 'im-neuf', im: x.image, pos: x.pos, sizes: '(max-width:900px) 100vw, 50vw' %}</span><span class="lg"><b>{{ x.titre }}</b><small>{{ x.texte }}</small></span></a>{% endfor %}</section>
+{% schema %}
+{"name":"Grandes photos","settings":[],"max_blocks":4,"blocks":[{"type":"photo","name":"Photo","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"pos","label":"Position (ex. 50% 30%)"},{"type":"text","id":"titre","label":"Nom"},{"type":"text","id":"texte","label":"Phrase"},{"type":"url","id":"lien","label":"Lien"}]}]}
+{% endschema %}

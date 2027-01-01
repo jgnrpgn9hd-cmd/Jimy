@@ -6,7 +6,7 @@ const s=async(f,full)=>{await p.addStyleTag({content:css}).catch(()=>{});if(full
 const go=async u=>{const r=await p.goto(U+u+Q);console.log(n,u,r.status(),'deborde',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),'erreur liquid',await p.evaluate(()=>/Liquid error|translation missing/i.test(document.body.innerText)))};
 await go('/');await s('accueil',true);
 if(!await p.$('#table')){console.log('pas de table');process.exit()}
-await p.click('.une-h [data-va]');await s('jambon');console.log(await p.$$eval('.chx button',l=>l.map(x=>x.innerText.replace(/\n+/g,' | '))));
+await p.click('.pe [data-va]');await s('jambon');console.log(await p.$$eval('.chx button',l=>l.map(x=>x.innerText.replace(/\n+/g,' | '))));
 for(let k=0;k<3;k++){await p.click('.chx button:has(em)');await p.waitForTimeout(1300);if(k<2){await s('etape'+(k+2));console.log(await p.$$eval('.chx button',l=>l.map(x=>x.innerText.replace(/\n+/g,' | '))))}}
 await s('fin');console.log(n,await p.textContent('.som'));await p.evaluate(()=>document.querySelector('#table-c').scrollTo(0,9e3));await s('fin-bas');
 console.log(n,'total livre visible ?',/total livr/i.test(await p.evaluate(()=>document.body.innerText)));

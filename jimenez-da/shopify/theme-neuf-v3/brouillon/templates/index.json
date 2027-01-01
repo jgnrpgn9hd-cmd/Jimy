@@ -6,13 +6,13 @@
     "t1": {
      "type": "tableau",
      "settings": {
-      "image": "shopify://shop_images/site-chorizo-couteau.jpg",
-      "forme": "plein",
+      "image": "shopify://shop_images/jambon-lame-grand.jpg",
+      "forme": "lame",
       "fond": "#2A1812",
       "clair": true,
-      "titre": "Pas envie",
-      "suite": "de couper ?",
-      "texte": "Nos jambons existent aussi déjà tranchés, en sachets de 100 g.",
+      "titre": "Déjà tranché,",
+      "suite": "si vous préférez.",
+      "texte": "Nos jambons existent aussi en sachets de 100 g, coupés au couteau.",
       "bouton": "Voir le jambon tranché",
       "lien": "/collections/jambons?view=tranche"
      }
@@ -309,14 +309,45 @@
     "bouton": "Notre histoire",
     "lien": "shopify://pages/histoire"
    }
+  },
+  "tuiles": {
+   "type": "n-tuiles",
+   "blocks": {
+    "u1": {
+     "type": "photo",
+     "settings": {
+      "image": "shopify://shop_images/site-chorizo-couteau.jpg",
+      "pos": "50% 25%",
+      "titre": "Chorizo et saucisson",
+      "texte": "Entiers, à couper chez vous",
+      "lien": "/collections/charcuterie?view=saucisson"
+     }
+    },
+    "u2": {
+     "type": "photo",
+     "settings": {
+      "image": "shopify://shop_images/famille-huile.jpg",
+      "pos": "50% 50%",
+      "titre": "Huile d’olive",
+      "texte": "Vierge extra, pressée à froid",
+      "lien": "/collections/huiles"
+     }
+    }
+   },
+   "block_order": [
+    "u1",
+    "u2"
+   ],
+   "settings": {}
   }
  },
  "order": [
   "pend",
-  "confiance",
   "tableaux",
+  "tuiles",
   "lieux",
-  "table",
-  "fin"
+  "fin",
+  "confiance",
+  "table"
  ]
 }
