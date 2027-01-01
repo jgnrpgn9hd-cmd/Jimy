@@ -17,7 +17,11 @@ for i,n in enumerate(P,1):
     cv2.grabCut(a,g,None,np.zeros((1,65)),np.zeros((1,65)),4,cv2.GC_INIT_WITH_MASK)
     f=np.uint8((g==1)|(g==3))*255;f=cv2.morphologyEx(cv2.morphologyEx(f,cv2.MORPH_OPEN,k(7)),cv2.MORPH_CLOSE,k(9))
     f=np.uint8(cv2.GaussianBlur(f,(0,0),7*s)>127)*255
-    f=cv2.GaussianBlur(f,(0,0),3.6*s).astype(np.float32)[...,None]/255
+    flou=cv2.GaussianBlur(cv2.erode(f,k(9),borderValue=255),(0,0),8*s)
+    f=cv2.GaussianBlur(f,(0,0),3.6*s)
+    if n=='jambon': # l'arriere de la planche est flou : son bord doit l'etre aussi
+        c=int(640*s);q=np.clip((c-np.arange(h))/(120*s),0,1)[:,None];f=np.uint8(f*(1-q)+flou*q)
+    f=f.astype(np.float32)[...,None]/255
     x=(a/255.).astype(np.float32);y=x@np.array([.114,.587,.299],np.float32)
     # fond : meme photo, en brun sombre, la lumiere et les reflets restent
     t=np.clip(y,0,1)[...,None]**1.7;bg=t*np.array([.16,.25,.36],np.float32)+np.array([.03,.045,.075],np.float32)
