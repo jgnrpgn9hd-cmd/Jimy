@@ -106,5 +106,5 @@ body:has(#shopify-pc__banner) shopify-chat{display:none!important}
 #vue .tun-c{border:0;border-radius:0}#vue .tun-d{padding:14px 0 0}#vue .tun-prix b{font-size:25px}#vue .tun-d h3{font-size:22px}
 @media(max-width:700px){#vue .tun-c>img{aspect-ratio:1.25}}
 html:root,html:root body{--papier:#F7F0E1;--creme:#F7F0E1}
-section[style*="#F2E6CF"]{background:#F7F0E1!important}
+section[style^="background: #F2E6CF"],section[style^="background:#F2E6CF"]{background:#F7F0E1!important}
 .entree,.terre,.brique,#chene,#a-charcuterie,#mot,.achat,footer,#fin{--fb:#F7F0E1!important}
