@@ -47,3 +47,5 @@ main h1{font-size:clamp(38px,10.6vw,50px)!important;line-height:1.03!important}m
 @media(max-width:900px){.fi .ph{position:relative}.gr:has(.pd) .ca:nth-child(n) .pd{margin-right:calc(-1*var(--g))}.gr:has(.pd) .ca:nth-child(n) .pd img{left:calc(-.5*var(--g))}.gr:has(.pd) .ca:nth-child(even of .ca) .pd,.gr:has(.pd) .ca:last-child .pd{margin-right:0}.gr:has(.pd) .ca:nth-child(even of .ca) .pd img,.gr:has(.pd) .ca:last-child .pd img{left:0}
 .lx{padding-top:70px}#vue .fin>div{padding:44px 20px 56px}}
 @media(min-width:901px){.lx{padding:clamp(84px,8vw,130px) var(--n-m) 30px}#vue .fin>div{padding:clamp(50px,5vw,80px) 24px clamp(70px,7vw,110px)}}
+@media(max-width:900px){.fi .ph{top:0}}
+.dt{padding-bottom:clamp(56px,6vw,96px)}
