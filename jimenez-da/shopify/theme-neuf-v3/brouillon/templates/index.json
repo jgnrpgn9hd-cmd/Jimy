@@ -1,113 +1,27 @@
 {
  "sections": {
-  "entree": {
-   "type": "n-entree",
-   "blocks": {
-    "p1": {
-     "type": "photo",
-     "settings": {
-      "image": "shopify://shop_images/site-chorizo-couteau.jpg",
-      "forme": "plein",
-      "pos": "50% 30%",
-      "fond": "#2A1812"
-     }
-    }
-   },
-   "block_order": [
-    "p1"
-   ],
-   "settings": {
-    "titre": "Il n’en restera pas.",
-    "suite": "",
-    "texte": "Jambon, charcuterie et huile d’olive d’Andalousie, livrés chez vous.",
-    "bouton": "Je mets la table",
-    "note": "Trois choix, et c’est commandé.",
-    "b1": "Jambon",
-    "r1": "jambons",
-    "b2": "Charcuterie",
-    "r2": "charcuterie",
-    "b3": "Huile",
-    "r3": "huiles"
-   }
-  },
-  "familles": {
-   "type": "n-familles",
-   "blocks": {
-    "f1": {
-     "type": "famille",
-     "settings": {
-      "image": "shopify://shop_images/site-jambon-tranches.jpg",
-      "titre": "Le jambon",
-      "texte": "Entier, ou tranché en sachets",
-      "bouton": "Tous les jambons",
-      "rayon": "jambons"
-     }
-    },
-    "f2": {
-     "type": "famille",
-     "settings": {
-      "image": "shopify://shop_images/table-charcuterie.jpg",
-      "titre": "La charcuterie",
-      "texte": "Chorizo, saucisson et longe",
-      "bouton": "Toute la charcuterie",
-      "rayon": "charcuterie"
-     }
-    },
-    "f3": {
-     "type": "famille",
-     "settings": {
-      "image": "shopify://shop_images/famille-huile.jpg",
-      "titre": "L’huile d’olive",
-      "texte": "Vierge extra, pressée à froid",
-      "bouton": "Toutes les huiles",
-      "rayon": "huiles"
-     }
-    }
-   },
-   "block_order": [
-    "f1",
-    "f2",
-    "f3"
-   ],
-   "settings": {
-    "titre": "",
-    "suite": "",
-    "texte": ""
-   }
-  },
   "tableaux": {
    "type": "n-tableaux",
    "blocks": {
-    "t4": {
+    "t1": {
      "type": "tableau",
      "settings": {
-      "image": "shopify://shop_images/site-olivier.jpg",
-      "forme": "moitie",
-      "fond": "#F2E6CF",
-      "clair": false,
-      "titre": "Tout vient",
-      "suite": "d’Andalousie.",
-      "texte": "Les jambons et la charcuterie d’Aracena, l’huile de Carmona.",
-      "bouton": "Notre histoire",
-      "lien": "shopify://pages/histoire"
+      "image": "shopify://shop_images/site-chorizo-couteau.jpg",
+      "forme": "plein",
+      "fond": "#2A1812",
+      "clair": true,
+      "titre": "Pas envie",
+      "suite": "de couper ?",
+      "texte": "Nos jambons existent aussi déjà tranchés, en sachets de 100 g.",
+      "bouton": "Voir le jambon tranché",
+      "lien": "/collections/jambons?view=tranche"
      }
     }
    },
    "block_order": [
-    "t4"
+    "t1"
    ],
    "settings": {}
-  },
-  "duo": {
-   "type": "n-duo",
-   "settings": {
-    "image": "shopify://shop_images/rayon-epaules-naturel.jpg",
-    "titre": "Pas envie",
-    "suite": "de couper ?",
-    "texte": "Nos jambons et nos épaules existent aussi déjà tranchés, en sachets de 100 g.",
-    "bouton": "Voir le jambon tranché",
-    "lien": "/collections/jambons?view=tranche"
-   }
   },
   "fin": {
    "type": "n-fin",
@@ -324,14 +238,84 @@
     "h3"
    ],
    "settings": {}
+  },
+  "pend": {
+   "type": "n-pend",
+   "blocks": {
+    "o1": {
+     "type": "objet",
+     "settings": {
+      "image": "shopify://shop_images/pend-jambon-jabugo.webp",
+      "nom": "Jambon",
+      "rayon": "jambons",
+      "forme": "jambon"
+     }
+    },
+    "o2": {
+     "type": "objet",
+     "settings": {
+      "image": "shopify://shop_images/pend-saucisson.webp",
+      "nom": "Charcuterie",
+      "rayon": "charcuterie",
+      "forme": "saucisson"
+     }
+    },
+    "o3": {
+     "type": "objet",
+     "settings": {
+      "image": "shopify://shop_images/pend-olivier.webp",
+      "nom": "Huile d’olive",
+      "rayon": "huiles",
+      "forme": "branche"
+     }
+    }
+   },
+   "block_order": [
+    "o1",
+    "o2",
+    "o3"
+   ],
+   "settings": {
+    "titre": "Il n’en restera pas.",
+    "texte": "Jambon, charcuterie et huile d’olive d’Andalousie, livrés chez vous.",
+    "bouton": "Je mets la table",
+    "note": "Trois choix, et c’est commandé."
+   }
+  },
+  "lieux": {
+   "type": "n-lieux",
+   "blocks": {
+    "l1": {
+     "type": "lieu",
+     "settings": {
+      "lieu": "Aracena",
+      "quoi": "les jambons et la charcuterie"
+     }
+    },
+    "l2": {
+     "type": "lieu",
+     "settings": {
+      "lieu": "Carmona",
+      "quoi": "l’huile d’olive"
+     }
+    }
+   },
+   "block_order": [
+    "l1",
+    "l2"
+   ],
+   "settings": {
+    "titre": "Tout vient d’Andalousie, de deux villages.",
+    "bouton": "Notre histoire",
+    "lien": "shopify://pages/histoire"
+   }
   }
  },
  "order": [
-  "entree",
-  "familles",
+  "pend",
   "confiance",
-  "duo",
   "tableaux",
+  "lieux",
   "table",
   "fin"
  ]

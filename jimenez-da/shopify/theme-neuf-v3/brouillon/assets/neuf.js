@@ -11,7 +11,7 @@ if (bm) bm.onclick = () => menu(!tete.classList.contains("o"));
 document.addEventListener("click", e => { if (tete && tete.classList.contains("o") && (!e.target.closest(".nt") || e.target.closest(".nt nav a"))) menu(false); });
 // en-tete claire sur la photo, barre d'achat du haut
 const accueil = document.body.classList.contains("acc"), ac = $(".ac"), colh = $(".col-h");
-const entete = () => { if (accueil) R.classList.toggle("nuit", scrollY < $(".une-h").offsetHeight - 90); if (ac && colh) colh.classList.toggle("on", ac.getBoundingClientRect().bottom < 80); };
+const entete = () => { const une = accueil && $(".une-h"); if (accueil) R.classList.toggle("nuit", !!une && scrollY < une.offsetHeight - 90); if (ac && colh) colh.classList.toggle("on", ac.getBoundingClientRect().bottom < 80); };
 addEventListener("scroll", entete, { passive: true }); entete();
 
 // ---- panier ----

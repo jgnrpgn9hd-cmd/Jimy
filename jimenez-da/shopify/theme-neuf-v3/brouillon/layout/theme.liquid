@@ -1,6 +1,6 @@
 <!doctype html>
 {%- assign neuf = false -%}{%- if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'product' or request.page_type == 'cart' -%}{%- assign neuf = true -%}{%- endif -%}
-<html lang="{{ request.locale.iso_code }}"{% if request.page_type == 'index' %} class="nuit"{% endif %}>
+<html lang="{{ request.locale.iso_code }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -1,0 +1,7 @@
+{%- comment -%} D'ou ca vient : deux villages, ecrits en grand {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="lx"><p>{{ s.titre }}</p><dl>{% for b in section.blocks %}<div {{ b.shopify_attributes }}><dt>{{ b.settings.lieu }}</dt><dd>{{ b.settings.quoi }}</dd></div>{% endfor %}</dl>{% if s.bouton != blank %}<a class="nbt" href="{{ s.lien }}">{{ s.bouton }}</a>{% endif %}</section>
+{% schema %}
+{"name":"D’où ça vient","settings":[{"type":"text","id":"titre","label":"Phrase"},{"type":"text","id":"bouton","label":"Bouton"},{"type":"url","id":"lien","label":"Lien"}],
+"max_blocks":4,"blocks":[{"type":"lieu","name":"Village","settings":[{"type":"text","id":"lieu","label":"Nom du village"},{"type":"text","id":"quoi","label":"Ce qui en vient"}]}]}
+{% endschema %}

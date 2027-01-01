@@ -1,0 +1,14 @@
+{%- comment -%} Entree : les trois familles pendent a la barre, comme au plafond d'une charcuterie {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="pe"><ul class="pe-l">{% for b in section.blocks %}{% assign x = b.settings %}<li class="k-{{ x.forme }}" {{ b.shopify_attributes }}><a href="{{ x.rayon.url }}">{% if x.image %}<span class="bal"><img src="{{ x.image | image_url: width: 900 }}" width="{{ x.image.width }}" height="{{ x.image.height }}" alt="" fetchpriority="high"></span>{% endif %}<b>{{ x.nom }}</b></a></li>{% endfor %}</ul>
+<div class="pe-t"><h1>{{ s.titre }}</h1><p>{{ s.texte }}</p><a class="nbt va" href="{{ routes.all_products_collection_url }}" data-va="0">{{ s.bouton }}</a><small>{{ s.note }}</small></div></section>
+{% schema %}
+{"name":"Entrée, tout pend","settings":[
+{"type":"text","id":"titre","label":"Accroche","default":"Il n’en restera pas."},
+{"type":"textarea","id":"texte","label":"Phrase","default":"Jambon, charcuterie et huile d’olive d’Andalousie, livrés chez vous."},
+{"type":"text","id":"bouton","label":"Bouton (ouvre la table)","default":"Je mets la table"},
+{"type":"text","id":"note","label":"Phrase sous le bouton"}],
+"max_blocks":3,"blocks":[{"type":"objet","name":"Ce qui pend","settings":[
+{"type":"image_picker","id":"image","label":"Photo sans fond"},{"type":"text","id":"nom","label":"Nom"},{"type":"collection","id":"rayon","label":"Rayon"},
+{"type":"select","id":"forme","label":"Forme","options":[{"value":"jambon","label":"Jambon"},{"value":"saucisson","label":"Saucisson"},{"value":"branche","label":"Branche"}],"default":"jambon"}]}]}
+{% endschema %}
