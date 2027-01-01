@@ -54,7 +54,7 @@ const F = $("#achat");
 if (F) F.addEventListener("change", e => {
   if (e.target.name === "forme") { const g = F.querySelector(e.target.value === "s" ? ".gs" : ".ge"), r = g && g.querySelector("input"); if (r) r.checked = true; }
   const v = F.querySelector("[name=id]:checked"); if (!v) return;
-  $$("[data-px]").forEach(x => x.textContent = v.dataset.prix); const u = $("[data-pu]"); if (u) u.textContent = v.dataset.u; erreur(F, "");
+  $$("[data-px]").forEach(x => x.textContent = v.dataset.prix); const u = $("[data-pu]"); if (u) u.textContent = v.dataset.u; const fo = $("small[data-fo]"); if (fo) fo.textContent = v.dataset.fo; erreur(F, "");
   const l = new URL(location); l.searchParams.set("variant", v.value); history.replaceState(history.state, "", l);
 });
 

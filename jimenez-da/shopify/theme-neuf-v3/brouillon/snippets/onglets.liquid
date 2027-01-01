@@ -1,0 +1,2 @@
+{%- comment -%} Les rayons, et le jambon deja tranche {%- endcomment -%}
+{%- assign rs = 'jambons,epaules,charcuterie,huiles,packs' | split: ',' -%}<nav class="ong" aria-label="Rayons">{% for h in rs %}{% assign c = collections[h] %}<a href="{{ c.url }}"{% if h == collection.handle and template.suffix != 'tranche' %} aria-current="page"{% endif %}>{{ c.title }}</a>{% if h == 'jambons' %}<a href="{{ c.url }}?view=tranche"{% if template.suffix == 'tranche' %} aria-current="page"{% endif %}>Jambon tranché</a>{% endif %}{% endfor %}</nav>

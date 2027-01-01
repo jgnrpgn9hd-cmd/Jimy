@@ -1,0 +1,7 @@
+<header class="nt"><a class="nt-l" href="{{ routes.root_url }}" aria-label="Los Jimenez, accueil"><img class="so" src="{{ 'logo.svg' | asset_url }}" width="834" height="128" alt="Los Jimenez"><img class="cl" src="{{ 'logo-clair.svg' | asset_url }}" width="1196" height="171" alt=""></a><button type="button" class="nt-b" aria-expanded="false" aria-controls="n-menu">Menu</button><nav id="n-menu" aria-label="Menu">{% for l in linklists[section.settings.menu].links %}<a href="{{ l.url }}"{% if l.current %} aria-current="page"{% endif %}>{{ l.title }}</a>{% if l.url contains '/collections/jambons' %}<a class="trn" href="{{ l.url }}?view=tranche">Jambon tranché</a>{% endif %}{% endfor %}{% assign premier = true %}{% for l in linklists[section.settings.maison].links %}{% unless l.url contains '#' %}<a class="tel{% if premier %} sep{% endif %}" href="{{ l.url }}">{{ l.title }}</a>{% assign premier = false %}{% endunless %}{% endfor %}{% for l in linklists[section.settings.aide].links %}<a class="tel" href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</nav><div class="nt-d">{% if shop.customer_accounts_enabled %}<a class="cpt" href="{{ routes.account_url }}">Compte</a>{% endif %}<a href="{{ routes.cart_url }}" data-panier>Panier&nbsp;(<span id="compte">{{ cart.item_count }}</span>)</a></div></header>
+{% schema %}
+{"name":"En-tête (nouveau)","settings":[
+{"type":"link_list","id":"menu","label":"Menu"},
+{"type":"link_list","id":"maison","label":"Téléphone : la maison"},
+{"type":"link_list","id":"aide","label":"Téléphone : aide"}]}
+{% endschema %}
