@@ -1,0 +1,64 @@
+{
+ "sections": {
+  "saucisson": {
+   "type": "n-saucisson",
+   "settings": {
+    "titre": "Chorizo et saucisson",
+    "texte": "Ils arrivent entiers, vous les coupez chez vous.",
+    "produits": [
+     "chorizo",
+     "salchichon"
+    ],
+    "sans": [
+     "morcon-chorizo"
+    ]
+   }
+  },
+  "confiance": {
+   "type": "n-rassure",
+   "blocks": {
+    "c1": {
+     "type": "point",
+     "settings": {
+      "titre": "Colis suivi",
+      "texte": "jusque chez vous"
+     }
+    },
+    "c2": {
+     "type": "point",
+     "settings": {
+      "titre": "Abîmé à l’arrivée ?",
+      "texte": "Remplacé ou remboursé"
+     }
+    },
+    "c3": {
+     "type": "point",
+     "settings": {
+      "titre": "Paiement sécurisé",
+      "texte": "sans créer de compte"
+     }
+    },
+    "c4": {
+     "type": "point",
+     "settings": {
+      "titre": "Une question ?",
+      "texte": "",
+      "mot": "Écrivez-nous",
+      "lien": "shopify://pages/contact"
+     }
+    }
+   },
+   "block_order": [
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "settings": {}
+  }
+ },
+ "order": [
+  "saucisson",
+  "confiance"
+ ]
+}

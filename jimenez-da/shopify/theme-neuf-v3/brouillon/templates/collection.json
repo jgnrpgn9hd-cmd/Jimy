@@ -45,7 +45,8 @@
       "titre": "Les huiles d’olive",
       "suite": "",
       "texte": "Toutes vierges extra. Seul le goût change.",
-      "image": "shopify://shop_images/entree-olives.jpg"
+      "image": "shopify://shop_images/entree-olives.jpg",
+      "premier": "huile-coffret"
      }
     }
    },
