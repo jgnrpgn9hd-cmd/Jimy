@@ -1,4 +1,4 @@
-{%- comment -%} D'ou ca vient : deux villages, ecrits en grand {%- endcomment -%}
+{%- comment -%} D'ou ca vient : les lieux, ecrits en grand {%- endcomment -%}
 {%- assign s = section.settings -%}
 <section class="lx"><p>{{ s.titre }}</p><dl>{% for b in section.blocks %}<div {{ b.shopify_attributes }}><dt>{{ b.settings.lieu }}</dt><dd>{{ b.settings.quoi }}</dd></div>{% endfor %}</dl>{% if s.bouton != blank %}<a class="nbt" href="{{ s.lien }}">{{ s.bouton }}</a>{% endif %}</section>
 {% schema %}
