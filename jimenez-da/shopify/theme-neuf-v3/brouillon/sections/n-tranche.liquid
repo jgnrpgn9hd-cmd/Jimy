@@ -3,7 +3,7 @@
 <div class="un"><div class="im ph-e">{% render 'im-neuf', im: section.settings.image, sizes: '(max-width:820px) 94vw, 48vw' %}</div><ol>
 {%- assign notes = '' -%}{%- assign rs = 'jambons,epaules' | split: ',' -%}{%- for h in rs -%}{%- for p in collections[h].products -%}{%- assign s = nil -%}{%- for v in p.variants -%}{%- if v.available and v.title contains 'Sachet de' -%}{%- assign s = v -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- if s -%}
 <li><a href="{{ s.url }}"><h2>{{ p.metafields.jimenez.nom | default: p.title }}</h2><span class="fo">Sachet de 100&nbsp;g</span></a></li>{%- for x in p.metafields.jimenez.notes.value -%}{%- unless notes contains x -%}{%- if notes != '' -%}{%- assign notes = notes | append: ' · ' -%}{%- endif -%}{%- assign notes = notes | append: x -%}{%- endunless -%}{%- endfor -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
-{%- assign p = all_products['pack-jambon'] -%}{%- if p.available -%}<li><a href="{{ p.url }}"><h2>{{ p.title | split: ',' | first }}</h2><span class="fo">5 sachets de 100&nbsp;g</span></a></li>{%- endif -%}</ol></div>
+</ol></div>
 {%- if notes != '' -%}<p class="nts">* {{ notes }}</p>{%- endif -%}</section>
 {% schema %}
 {"name":"Jambon tranché (nouveau)","settings":[{"type":"text","id":"titre","label":"Titre"},{"type":"textarea","id":"texte","label":"Phrase"},{"type":"image_picker","id":"image","label":"Photo"}]}

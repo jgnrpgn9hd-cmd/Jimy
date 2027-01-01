@@ -1,340 +1,338 @@
 {
-  "sections": {
-    "entree": {
-      "type": "n-entree",
-      "blocks": {
-        "p1": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/site-chorizo-couteau.jpg",
-            "forme": "plein",
-            "pos": "50% 30%",
-            "fond": "#2A1812"
-          }
-        }
-      },
-      "block_order": [
-        "p1"
-      ],
-      "settings": {
-        "titre": "Il n’en restera pas.",
-        "suite": "",
-        "texte": "Jambon, charcuterie et huile d’olive d’Andalousie, livrés chez vous.",
-        "b1": "Jambon",
-        "r1": "jambons",
-        "b2": "Charcuterie",
-        "r2": "charcuterie",
-        "b3": "Huile",
-        "r3": "huiles",
-        "bouton": "Je mets la table",
-        "note": "Trois choix, et c’est commandé."
-      }
-    },
-    "familles": {
-      "type": "n-familles",
-      "blocks": {
-        "f1": {
-          "type": "famille",
-          "settings": {
-            "image": "shopify://shop_images/site-jambon-tranches.jpg",
-            "titre": "Le jambon",
-            "texte": "Entier, ou tranché en sachets",
-            "rayon": "jambons",
-            "bouton": "Tous les jambons"
-          }
-        },
-        "f2": {
-          "type": "famille",
-          "settings": {
-            "image": "shopify://shop_images/table-charcuterie.jpg",
-            "titre": "La charcuterie",
-            "texte": "Chorizo, saucisson et longe",
-            "rayon": "charcuterie",
-            "bouton": "Toute la charcuterie"
-          }
-        },
-        "f3": {
-          "type": "famille",
-          "settings": {
-            "image": "shopify://shop_images/famille-huile.jpg",
-            "titre": "L’huile d’olive",
-            "texte": "Vierge extra, pressée à froid",
-            "rayon": "huiles",
-            "bouton": "Toutes les huiles"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3"
-      ],
-      "settings": {
-        "titre": "",
-        "suite": "",
-        "texte": ""
-      }
-    },
-    "tableaux": {
-      "type": "n-tableaux",
-      "blocks": {
-        "t4": {
-          "type": "tableau",
-          "settings": {
-            "image": "shopify://shop_images/site-olivier.jpg",
-            "forme": "moitie",
-            "fond": "#F2E6CF",
-            "clair": false,
-            "titre": "Tout vient",
-            "suite": "d’Andalousie.",
-            "texte": "Les jambons et la charcuterie d’Aracena, l’huile de Carmona.",
-            "bouton": "Notre histoire",
-            "lien": "shopify://pages/histoire"
-          }
-        }
-      },
-      "block_order": [
-        "t4"
-      ],
-      "settings": {}
-    },
-    "duo": {
-      "type": "n-duo",
-      "settings": {
-        "image": "shopify://shop_images/site-chorizo-planche.jpg",
-        "titre": "Pas envie",
-        "suite": "de choisir ?",
-        "texte": "Le pack apéro : un chorizo, un saucisson et deux sachets de jambon déjà tranché.",
-        "bouton": "Voir le pack apéro",
-        "lien": "shopify://products/pack-apero"
-      }
-    },
-    "fin": {
-      "type": "n-fin",
-      "blocks": {},
-      "block_order": [],
-      "settings": {
-        "phrase": "Il ne manque que le pain.",
-        "bouton": "Je mets la table"
-      }
-    },
-    "confiance": {
-      "type": "n-rassure",
-      "blocks": {
-        "c1": {
-          "type": "point",
-          "settings": {
-            "titre": "Colis suivi",
-            "texte": "jusque chez vous"
-          }
-        },
-        "c2": {
-          "type": "point",
-          "settings": {
-            "titre": "Abîmé à l’arrivée ?",
-            "texte": "Remplacé ou remboursé"
-          }
-        },
-        "c3": {
-          "type": "point",
-          "settings": {
-            "titre": "Paiement sécurisé",
-            "texte": "sans créer de compte"
-          }
-        },
-        "c4": {
-          "type": "point",
-          "settings": {
-            "titre": "Une question ?",
-            "texte": "",
-            "mot": "Écrivez-nous",
-            "lien": "shopify://pages/contact"
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4"
-      ],
-      "settings": {}
-    },
-    "table": {
-      "type": "n-table",
-      "blocks": {
-        "e1": {
-          "type": "etape",
-          "settings": {
-            "cle": "jambon",
-            "nom": "Le jambon",
-            "titre": "D’abord,",
-            "suite": "le jambon.",
-            "texte": "En sachets de 100 g, coupé au couteau.",
-            "note": "bellota : gland · cebo : engraissé aux céréales",
-            "photo": "shopify://shop_images/site-jambon-tranches.jpg",
-            "sans": "Pas de jambon",
-            "tout": "Tous les jambons",
-            "rayon": "jambons"
-          }
-        },
-        "j1": {
-          "type": "choix",
-          "settings": {
-            "produit": "jambon-cebo",
-            "format": "couteau",
-            "nom": "Cebo* ibérique",
-            "texte": "L’ibérique de tous les jours. Doux et simple.",
-            "contenu": 100,
-            "mesure": "g"
-          }
-        },
-        "j2": {
-          "type": "choix",
-          "settings": {
-            "produit": "jambon-b100",
-            "format": "couteau",
-            "nom": "Bellota* 100 % ibérique",
-            "texte": "Nourri aux glands. Le gras fond, avec un goût de noisette.",
-            "contenu": 100,
-            "mesure": "g",
-            "conseil": true
-          }
-        },
-        "j3": {
-          "type": "choix",
-          "settings": {
-            "produit": "jambon-jabugo",
-            "format": "couteau",
-            "nom": "Bellota* 100 % AOP Jabugo",
-            "texte": "Le sommet du comptoir.",
-            "contenu": 100,
-            "mesure": "g"
-          }
-        },
-        "e2": {
-          "type": "etape",
-          "settings": {
-            "cle": "charcuterie",
-            "nom": "La charcuterie",
-            "titre": "Ensuite,",
-            "suite": "de quoi couper.",
-            "texte": "Une pièce entière. La première tranche, c’est pour celui qui coupe.",
-            "note": "pimentón : paprika espagnol · salchichón : saucisson sec · caña de lomo : longe séchée",
-            "photo": "shopify://shop_images/table-charcuterie.jpg",
-            "sans": "Pas de charcuterie",
-            "tout": "Toute la charcuterie",
-            "rayon": "charcuterie"
-          }
-        },
-        "k1": {
-          "type": "choix",
-          "settings": {
-            "produit": "chorizo",
-            "nom": "Chorizo ibérique",
-            "texte": "Rouge de pimentón*. Celui que tout le monde attend.",
-            "image": "shopify://shop_images/table-chorizo.jpg",
-            "contenu": 500,
-            "mesure": "g",
-            "environ": true,
-            "conseil": true
-          }
-        },
-        "k2": {
-          "type": "choix",
-          "settings": {
-            "produit": "salchichon",
-            "nom": "Salchichón* ibérique",
-            "texte": "Le cousin du chorizo, plus doux et poivré.",
-            "image": "shopify://shop_images/table-salchichon.jpg",
-            "contenu": 500,
-            "mesure": "g",
-            "environ": true
-          }
-        },
-        "k3": {
-          "type": "choix",
-          "settings": {
-            "produit": "lomo-campo",
-            "nom": "Caña de lomo* ibérique",
-            "texte": "La longe séchée entière. Maigre et tendre.",
-            "image": "shopify://shop_images/table-lomo.jpg",
-            "contenu": 500,
-            "mesure": "g",
-            "environ": true
-          }
-        },
-        "e3": {
-          "type": "etape",
-          "settings": {
-            "cle": "huile",
-            "nom": "L’huile d’olive",
-            "titre": "Et l’huile,",
-            "suite": "sur tout le reste.",
-            "texte": "Pressée à froid à Carmona, à côté de Séville. Elle part de là-bas, dans son propre colis.",
-            "photo": "shopify://shop_images/famille-huile.jpg",
-            "sans": "Pas d’huile",
-            "tout": "Toutes les huiles",
-            "rayon": "huiles"
-          }
-        },
-        "h1": {
-          "type": "choix",
-          "settings": {
-            "produit": "huile-verte",
-            "nom": "Arbequina, bouteille verte",
-            "texte": "Fruitée, avec un goût d’herbe fraîche.",
-            "image": "shopify://shop_images/table-huile-verte.jpg",
-            "contenu": 500,
-            "mesure": "ml",
-            "conseil": true
-          }
-        },
-        "h2": {
-          "type": "choix",
-          "settings": {
-            "produit": "huile-coupage",
-            "nom": "Coupage",
-            "texte": "Deux olives : une douce, une qui a du caractère.",
-            "image": "shopify://shop_images/table-huile-coupage.jpg",
-            "contenu": 500,
-            "mesure": "ml"
-          }
-        },
-        "h3": {
-          "type": "choix",
-          "settings": {
-            "produit": "huile-arbequina",
-            "nom": "Arbequina, première récolte",
-            "texte": "Dans sa bouteille en céramique, avec son sac.",
-            "image": "shopify://shop_images/table-huile.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "e1",
-        "j1",
-        "j2",
-        "j3",
-        "e2",
-        "k1",
-        "k2",
-        "k3",
-        "e3",
-        "h1",
-        "h2",
-        "h3"
-      ],
-      "settings": {}
+ "sections": {
+  "entree": {
+   "type": "n-entree",
+   "blocks": {
+    "p1": {
+     "type": "photo",
+     "settings": {
+      "image": "shopify://shop_images/site-chorizo-couteau.jpg",
+      "forme": "plein",
+      "pos": "50% 30%",
+      "fond": "#2A1812"
+     }
     }
+   },
+   "block_order": [
+    "p1"
+   ],
+   "settings": {
+    "titre": "Il n’en restera pas.",
+    "suite": "",
+    "texte": "Jambon, charcuterie et huile d’olive d’Andalousie, livrés chez vous.",
+    "bouton": "Je mets la table",
+    "note": "Trois choix, et c’est commandé.",
+    "b1": "Jambon",
+    "r1": "jambons",
+    "b2": "Charcuterie",
+    "r2": "charcuterie",
+    "b3": "Huile",
+    "r3": "huiles"
+   }
   },
-  "order": [
-    "entree",
-    "familles",
-    "confiance",
-    "duo",
-    "tableaux",
-    "table",
-    "fin"
-  ]
+  "familles": {
+   "type": "n-familles",
+   "blocks": {
+    "f1": {
+     "type": "famille",
+     "settings": {
+      "image": "shopify://shop_images/site-jambon-tranches.jpg",
+      "titre": "Le jambon",
+      "texte": "Entier, ou tranché en sachets",
+      "bouton": "Tous les jambons",
+      "rayon": "jambons"
+     }
+    },
+    "f2": {
+     "type": "famille",
+     "settings": {
+      "image": "shopify://shop_images/table-charcuterie.jpg",
+      "titre": "La charcuterie",
+      "texte": "Chorizo, saucisson et longe",
+      "bouton": "Toute la charcuterie",
+      "rayon": "charcuterie"
+     }
+    },
+    "f3": {
+     "type": "famille",
+     "settings": {
+      "image": "shopify://shop_images/famille-huile.jpg",
+      "titre": "L’huile d’olive",
+      "texte": "Vierge extra, pressée à froid",
+      "bouton": "Toutes les huiles",
+      "rayon": "huiles"
+     }
+    }
+   },
+   "block_order": [
+    "f1",
+    "f2",
+    "f3"
+   ],
+   "settings": {
+    "titre": "",
+    "suite": "",
+    "texte": ""
+   }
+  },
+  "tableaux": {
+   "type": "n-tableaux",
+   "blocks": {
+    "t4": {
+     "type": "tableau",
+     "settings": {
+      "image": "shopify://shop_images/site-olivier.jpg",
+      "forme": "moitie",
+      "fond": "#F2E6CF",
+      "clair": false,
+      "titre": "Tout vient",
+      "suite": "d’Andalousie.",
+      "texte": "Les jambons et la charcuterie d’Aracena, l’huile de Carmona.",
+      "bouton": "Notre histoire",
+      "lien": "shopify://pages/histoire"
+     }
+    }
+   },
+   "block_order": [
+    "t4"
+   ],
+   "settings": {}
+  },
+  "duo": {
+   "type": "n-duo",
+   "settings": {
+    "image": "shopify://shop_images/rayon-epaules-naturel.jpg",
+    "titre": "Pas envie",
+    "suite": "de couper ?",
+    "texte": "Nos jambons et nos épaules existent aussi déjà tranchés, en sachets de 100 g.",
+    "bouton": "Voir le jambon tranché",
+    "lien": "/collections/jambons?view=tranche"
+   }
+  },
+  "fin": {
+   "type": "n-fin",
+   "settings": {
+    "phrase": "Il ne manque que le pain.",
+    "bouton": "Je mets la table"
+   }
+  },
+  "confiance": {
+   "type": "n-rassure",
+   "blocks": {
+    "c1": {
+     "type": "point",
+     "settings": {
+      "titre": "Colis suivi",
+      "texte": "jusque chez vous"
+     }
+    },
+    "c2": {
+     "type": "point",
+     "settings": {
+      "titre": "Abîmé à l’arrivée ?",
+      "texte": "Remplacé ou remboursé"
+     }
+    },
+    "c3": {
+     "type": "point",
+     "settings": {
+      "titre": "Paiement sécurisé",
+      "texte": "sans créer de compte"
+     }
+    },
+    "c4": {
+     "type": "point",
+     "settings": {
+      "titre": "Une question ?",
+      "texte": "",
+      "mot": "Écrivez-nous",
+      "lien": "shopify://pages/contact"
+     }
+    }
+   },
+   "block_order": [
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "settings": {}
+  },
+  "table": {
+   "type": "n-table",
+   "blocks": {
+    "e1": {
+     "type": "etape",
+     "settings": {
+      "cle": "jambon",
+      "nom": "Le jambon",
+      "titre": "D’abord,",
+      "suite": "le jambon.",
+      "texte": "En sachets de 100 g, coupé au couteau.",
+      "note": "bellota : gland · cebo : engraissé aux céréales",
+      "photo": "shopify://shop_images/site-jambon-tranches.jpg",
+      "sans": "Pas de jambon",
+      "tout": "Tous les jambons",
+      "rayon": "jambons"
+     }
+    },
+    "j1": {
+     "type": "choix",
+     "settings": {
+      "produit": "jambon-cebo",
+      "format": "couteau",
+      "nom": "Cebo* ibérique",
+      "texte": "L’ibérique de tous les jours. Doux et simple.",
+      "contenu": 100,
+      "mesure": "g"
+     }
+    },
+    "j2": {
+     "type": "choix",
+     "settings": {
+      "produit": "jambon-b100",
+      "format": "couteau",
+      "nom": "Bellota* 100 % ibérique",
+      "texte": "Nourri aux glands. Le gras fond, avec un goût de noisette.",
+      "contenu": 100,
+      "mesure": "g",
+      "conseil": true
+     }
+    },
+    "j3": {
+     "type": "choix",
+     "settings": {
+      "produit": "jambon-jabugo",
+      "format": "couteau",
+      "nom": "Bellota* 100 % AOP Jabugo",
+      "texte": "Le sommet du comptoir.",
+      "contenu": 100,
+      "mesure": "g"
+     }
+    },
+    "e2": {
+     "type": "etape",
+     "settings": {
+      "cle": "charcuterie",
+      "nom": "La charcuterie",
+      "titre": "Ensuite,",
+      "suite": "de quoi couper.",
+      "texte": "Une pièce entière. La première tranche, c’est pour celui qui coupe.",
+      "note": "pimentón : paprika espagnol · salchichón : saucisson sec · caña de lomo : longe séchée",
+      "photo": "shopify://shop_images/table-charcuterie.jpg",
+      "sans": "Pas de charcuterie",
+      "tout": "Toute la charcuterie",
+      "rayon": "charcuterie"
+     }
+    },
+    "k1": {
+     "type": "choix",
+     "settings": {
+      "produit": "chorizo",
+      "nom": "Chorizo ibérique",
+      "texte": "Rouge de pimentón*. Celui que tout le monde attend.",
+      "image": "shopify://shop_images/table-chorizo.jpg",
+      "contenu": 500,
+      "mesure": "g",
+      "environ": true,
+      "conseil": true
+     }
+    },
+    "k2": {
+     "type": "choix",
+     "settings": {
+      "produit": "salchichon",
+      "nom": "Salchichón* ibérique",
+      "texte": "Le cousin du chorizo, plus doux et poivré.",
+      "image": "shopify://shop_images/table-salchichon.jpg",
+      "contenu": 500,
+      "mesure": "g",
+      "environ": true
+     }
+    },
+    "k3": {
+     "type": "choix",
+     "settings": {
+      "produit": "lomo-campo",
+      "nom": "Caña de lomo* ibérique",
+      "texte": "La longe séchée entière. Maigre et tendre.",
+      "image": "shopify://shop_images/table-lomo.jpg",
+      "contenu": 500,
+      "mesure": "g",
+      "environ": true
+     }
+    },
+    "e3": {
+     "type": "etape",
+     "settings": {
+      "cle": "huile",
+      "nom": "L’huile d’olive",
+      "titre": "Et l’huile,",
+      "suite": "sur tout le reste.",
+      "texte": "Pressée à froid à Carmona, à côté de Séville. Elle part de là-bas, dans son propre colis.",
+      "photo": "shopify://shop_images/famille-huile.jpg",
+      "sans": "Pas d’huile",
+      "tout": "Toutes les huiles",
+      "rayon": "huiles"
+     }
+    },
+    "h1": {
+     "type": "choix",
+     "settings": {
+      "produit": "huile-verte",
+      "nom": "Arbequina, bouteille verte",
+      "texte": "Fruitée, avec un goût d’herbe fraîche.",
+      "image": "shopify://shop_images/table-huile-verte.jpg",
+      "contenu": 500,
+      "mesure": "ml",
+      "conseil": true
+     }
+    },
+    "h2": {
+     "type": "choix",
+     "settings": {
+      "produit": "huile-coupage",
+      "nom": "Coupage",
+      "texte": "Deux olives : une douce, une qui a du caractère.",
+      "image": "shopify://shop_images/table-huile-coupage.jpg",
+      "contenu": 500,
+      "mesure": "ml"
+     }
+    },
+    "h3": {
+     "type": "choix",
+     "settings": {
+      "produit": "huile-arbequina",
+      "nom": "Arbequina, première récolte",
+      "texte": "Dans sa bouteille en céramique, avec son sac.",
+      "image": "shopify://shop_images/table-huile.jpg"
+     }
+    }
+   },
+   "block_order": [
+    "e1",
+    "j1",
+    "j2",
+    "j3",
+    "e2",
+    "k1",
+    "k2",
+    "k3",
+    "e3",
+    "h1",
+    "h2",
+    "h3"
+   ],
+   "settings": {}
+  }
+ },
+ "order": [
+  "entree",
+  "familles",
+  "confiance",
+  "duo",
+  "tableaux",
+  "table",
+  "fin"
+ ]
 }

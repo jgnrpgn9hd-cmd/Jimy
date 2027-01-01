@@ -1,0 +1,17 @@
+{
+ "type": "header",
+ "name": "En-tête",
+ "sections": {
+  "tete": {
+   "type": "en-tete-neuf",
+   "settings": {
+    "menu": "los-jimenez-rayons",
+    "maison": "los-jimenez-maison",
+    "aide": "los-jimenez-aide"
+   }
+  }
+ },
+ "order": [
+  "tete"
+ ]
+}

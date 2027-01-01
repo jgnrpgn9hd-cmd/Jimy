@@ -1,0 +1,19 @@
+{
+ "type": "footer",
+ "name": "Pied de page",
+ "sections": {
+  "pied": {
+   "type": "pied-neuf",
+   "settings": {
+    "boutique": "los-jimenez-rayons",
+    "maison": "los-jimenez-maison",
+    "aide": "los-jimenez-aide",
+    "legal": "los-jimenez-legal",
+    "instagram": "https://www.instagram.com/los_jimenez_com"
+   }
+  }
+ },
+ "order": [
+  "pied"
+ ]
+}

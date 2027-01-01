@@ -11,7 +11,7 @@
      "settings": {
       "produit": "chorizo",
       "image": "shopify://shop_images/chorizo-entier.jpg",
-      "titre": "Pour goûter",
+      "titre": "Le chorizo",
       "texte": "Un chorizo ibérique entier, 500 à 600 g. À trancher épais.",
       "bouton": "Je prends le chorizo"
      }
@@ -19,21 +19,20 @@
     "c2": {
      "type": "choix",
      "settings": {
-      "produit": "pack-apero",
-      "image": "shopify://shop_images/accueil-charcuterie.jpg",
-      "titre": "Pour l’apéro complet",
-      "texte": "Un chorizo, un saucisson et 2 sachets de jambon ibérique déjà tranché.",
-      "bouton": "Je prends le pack apéro"
+      "produit": "salchichon",
+      "titre": "Le saucisson",
+      "texte": "Un salchichón ibérique entier, 500 à 600 g. Plus doux, poivré.",
+      "bouton": "Je prends le saucisson"
      }
     },
     "c3": {
      "type": "choix",
      "settings": {
-      "produit": "pack-jambon",
+      "produit": "jambon-b100",
       "image": "shopify://shop_images/site-jambon-tranches.jpg",
-      "titre": "Pour les fous de jambon",
-      "texte": "Nos cinq jambons ibériques, un sachet de 100 g de chaque, coupés au couteau.",
-      "bouton": "Je prends les 5 jambons"
+      "titre": "Le jambon",
+      "texte": "Un sachet de 100 g de bellota 100 % ibérique, déjà coupé au couteau.",
+      "bouton": "Je prends le jambon"
      }
     }
    },
