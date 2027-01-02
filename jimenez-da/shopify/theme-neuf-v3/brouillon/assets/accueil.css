@@ -72,5 +72,5 @@ body:has(#home .pls){padding-top:calc(72px + var(--b))}
 @media(min-width:901px){.ouv-p{isolation:auto}.ouv::after{z-index:1;pointer-events:none}.ov b{opacity:1;z-index:2}}
 /* accueil et histoire : un geste, une page */
 body:has(.pls) .pl{position:relative;top:0;filter:none!important}body:has(.pls) .pl-i{transform:none}body:has(.pls) .pls{padding:0}
-@media(min-height:541px){html:has(.pls){scroll-snap-type:y mandatory;scroll-padding-top:calc(72px + var(--b,10px))}body:has(.pls) :is(.pl,.fin){min-height:0;scroll-snap-align:start;scroll-snap-stop:always}.ouv{min-height:0;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:200px}body:has(.pls) .npi{scroll-snap-align:end;scroll-margin-bottom:var(--b)}}
-@media(max-width:900px){html:has(.pls){scroll-padding-top:calc(60px + var(--b,8px))}}@media(max-width:900px) and (min-height:541px){body:has(.pls) .ras,body #quel-jambon{scroll-snap-align:start}}
+@media(min-height:541px){html.pas{scroll-snap-type:y mandatory}html:has(.pls){scroll-padding-top:calc(72px + var(--b,10px))}body:has(.pls) :is(.pl,.fin){min-height:0;scroll-snap-align:start;scroll-snap-stop:always}.ouv{min-height:0;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:200px}}
+@media(max-width:900px){html:has(.pls){scroll-padding-top:calc(60px + var(--b,8px))}}
