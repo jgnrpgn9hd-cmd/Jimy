@@ -111,7 +111,7 @@ const libre=()=>!mq.matches||document.querySelector("dialog[open]")||getComputed
 const cible=(de,s)=>{const a=arrets(),y=s>0?a.find(y=>y>de+8):a.filter(y=>y<de-8).pop();const d=a[P.length-1];return y==null||(de>d+8&&(s>0||y<d||de>(a[P.length]||0)+8))?null:y};
 const va=y=>scrollTo({top:y,behavior:calme.matches?"auto":"smooth"});
 // les arrets ne valent que sur les grandes photos ; plus bas, on defile librement
-const regle=()=>document.documentElement.classList.toggle("pas",scrollY<=haut(P[P.length-1])+8);addEventListener("scroll",regle,{passive:true});addEventListener("resize",regle);regle();
+const regle=()=>document.documentElement.classList.toggle("page-a-page",scrollY<=haut(P[P.length-1])+8);addEventListener("scroll",regle,{passive:true});addEventListener("resize",regle);regle();
 let verrou=0,der=0,force=0,servi=false;
 addEventListener("wheel",e=>{if(e.ctrlKey||libre()||Math.abs(e.deltaY)<Math.abs(e.deltaX)||e.target.closest("dialog,.pn"))return;const t=e.timeStamp,d=Math.abs(e.deltaY),y=cible(scrollY,Math.sign(e.deltaY)),suite=t-der<90&&d<=force+12;der=t;force=d;
 if(t<verrou){e.preventDefault();return}if(y==null)return;e.preventDefault();if(!suite)servi=false;if(servi||d<4)return;servi=true;verrou=t+750;va(y)},{passive:false});
