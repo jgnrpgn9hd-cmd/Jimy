@@ -218,36 +218,6 @@
    ],
    "settings": {}
   },
-  "lieux": {
-   "type": "n-lieux",
-   "blocks": {
-    "l1": {
-     "type": "lieu",
-     "settings": {
-      "lieu": "Aracena",
-      "quoi": "les jambons et la charcuterie"
-     }
-    },
-    "l2": {
-     "type": "lieu",
-     "settings": {
-      "lieu": "Carmona",
-      "quoi": "l’huile d’olive"
-     }
-    }
-   },
-   "block_order": [
-    "l1",
-    "l2"
-   ],
-   "settings": {
-    "titre": "Tout vient d’Andalousie.",
-    "bouton": "Notre histoire",
-    "lien": "shopify://pages/histoire",
-    "image": "shopify://shop_images/site-olivier.jpg",
-    "alt": "Une branche d’olivier sous le ciel bleu"
-   }
-  },
   "ouverture": {
    "type": "n-ouverture",
    "blocks": {
@@ -336,86 +306,11 @@
     "b3"
    ],
    "settings": {}
-  },
-  "mots": {
-   "type": "n-mots",
-   "settings": {
-    "texte": "Le pain est grillé. Les verres sont sortis. Quelqu’un demande ce qu’il y a à manger. Vous posez la planche. Plus personne ne parle."
-   }
-  },
-  "pres": {
-   "type": "n-pres",
-   "blocks": {
-    "c1": {
-     "type": "carte",
-     "settings": {
-      "image": "shopify://shop_images/site-glands.jpg",
-      "alt": "Des glands et des feuilles de chêne",
-      "titre": "Le gland.",
-      "texte": "C’est ce que mange le cochon, sous les chênes. En espagnol, ça se dit bellota*.",
-      "lien": "/products/jambon-b100"
-     }
-    },
-    "c2": {
-     "type": "carte",
-     "settings": {
-      "image": "shopify://shop_images/rayon-epaules-naturel.jpg",
-      "alt": "Tranches fines dressées dans une assiette",
-      "titre": "Le gras.",
-      "texte": "Ne le retirez pas. C’est lui qui fond, et c’est là qu’est le goût.",
-      "lien": "/collections/jambons?view=tranche"
-     }
-    },
-    "c3": {
-     "type": "carte",
-     "settings": {
-      "image": "shopify://shop_images/etal.jpg",
-      "alt": "Saucissons et chorizos rangés les uns contre les autres",
-      "titre": "La fleur.",
-      "texte": "Ce voile blanc sur la peau d’un saucisson, c’est normal. Il la protège pendant le séchage.",
-      "lien": "/collections/charcuterie"
-     }
-    },
-    "c4": {
-     "type": "carte",
-     "settings": {
-      "image": "shopify://shop_images/chorizo-entier.jpg",
-      "alt": "Un chorizo entamé sur une planche",
-      "titre": "Le rouge.",
-      "texte": "Il vient du pimentón*. Il reste un peu sur les doigts, et c’est très bien.",
-      "lien": "/products/chorizo"
-     }
-    },
-    "c5": {
-     "type": "carte",
-     "settings": {
-      "image": "shopify://shop_images/trio.jpg",
-      "alt": "Trois bouteilles d’huile d’olive",
-      "titre": "Le vert.",
-      "texte": "Trois bouteilles, trois olives. Goûtez-les avec du pain, l’une après l’autre.",
-      "lien": "/products/huile-coffret"
-     }
-    }
-   },
-   "block_order": [
-    "c1",
-    "c2",
-    "c3",
-    "c4",
-    "c5"
-   ],
-   "settings": {
-    "titre": "De plus près.",
-    "note": "* bellota : gland · pimentón : paprika espagnol"
-   }
   }
  },
  "order": [
   "ouverture",
-  "mots",
   "plein",
-  "pres",
-  "lieux",
   "fin",
   "confiance",
   "table"
