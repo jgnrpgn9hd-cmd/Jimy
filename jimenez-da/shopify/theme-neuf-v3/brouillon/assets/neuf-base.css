@@ -110,4 +110,4 @@ section[style^="background: #F2E6CF"],section[style^="background:#F2E6CF"]{backg
 .entree,.terre,.brique,#chene,#a-charcuterie,#mot,.achat,footer,#fin{--fb:#F7F0E1!important}
 @media(min-width:901px){.nt nav .trn{display:none}}.nt{border-bottom:1px solid var(--n-marron)}@media(min-width:901px){.nt nav,.nt-d{font-size:16px}}
 /* en-tete : fine et translucide */
-.nt{border-bottom:1px solid #2a18121f}:root:not(.nuit) .nt:not(.o){background:#f7f0e1db;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+html .nt.nt{border-bottom-color:#2a18121f}html.nuit .acc .nt.nt:not(.o){border-bottom-color:transparent}:root:not(.nuit) .nt:not(.o){background:#f7f0e1f2;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
