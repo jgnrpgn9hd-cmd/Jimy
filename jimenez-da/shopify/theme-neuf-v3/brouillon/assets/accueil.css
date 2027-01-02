@@ -26,3 +26,5 @@ html .pl .nbt.nbt{background-color:transparent!important;color:var(--n-creme)!im
 /* fondu : 5 s chacune */
 @keyframes tour{0%,28%{opacity:1}35%,93%{opacity:0;visibility:hidden}94%{visibility:visible}100%{opacity:1}}@keyframes lent{0%{transform:scale(1.02)}35%{transform:scale(1.1)}93%{transform:scale(1)}100%{transform:scale(1.02)}}
 @media(prefers-reduced-motion:reduce){.ov,.ov img{animation:none!important;transition:none}.pl{position:relative}}
+.ov1 img{height:138%;top:-38%;bottom:auto}.ov::after{background:linear-gradient(#1a0d0999,#1a0d0926 20%,#1a0d091a 40%,#1a0d0999 66%,#1a0d09d1)}
+@media(max-width:900px){.ov1 img{height:124%;top:-34%}.ov::after{background:linear-gradient(#1a0d0999,#1a0d0900 20% 44%,#1a0d09d9 76%,#1a0d09f2)}.pl-lame .pl-i img{left:-13%}}
