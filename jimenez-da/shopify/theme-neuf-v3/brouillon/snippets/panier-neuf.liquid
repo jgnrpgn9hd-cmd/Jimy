@@ -1,7 +1,7 @@
 {%- comment -%} Contenu du panier : le meme dans le tiroir et sur la page /cart. Un colis par fournisseur, prix au poids (port.liquid). {%- endcomment -%}
 <div class="pn-h"><h2>Votre panier</h2><button type="button" data-ferme>Fermer</button></div>
 {%- if cart.item_count == 0 -%}
-<p>Il est vide pour l’instant.</p><div class="pn-v"><a class="nbt" href="{{ collections['jambons'].url }}">Jambon</a><a class="nbt" href="{{ collections['charcuterie'].url }}">Charcuterie</a><a class="nbt" href="{{ collections['huiles'].url }}">Huile</a></div>
+<p>Il est vide pour l’instant.</p><div class="pn-v pn-3"><a href="{{ collections['jambons'].url }}"><span>{% render 'im-grand', im: images['site-jambon-tranches.jpg'], alt: '', sizes: '240px' %}</span>Jambon</a><a href="{{ collections['charcuterie'].url }}"><span>{% render 'im-grand', im: images['chorizo-entier.jpg'], alt: '', sizes: '240px' %}</span>Charcuterie</a><a href="{{ collections['huiles'].url }}"><span>{% render 'im-grand', im: images['entree-huile.jpg'], alt: '', sizes: '240px' %}</span>Huile</a></div>
 {%- else -%}
 {%- assign gh = 0 -%}{%- assign ga = 0 -%}{%- assign dedans = ',' -%}
 <p class="n-err" role="alert"></p>

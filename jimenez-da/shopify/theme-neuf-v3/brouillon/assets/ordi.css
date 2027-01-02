@@ -82,3 +82,18 @@ main h1{font-size:clamp(38px,10.6vw,50px)!important;line-height:1.03!important}m
 .li img,.pn .li img,.pn-s img{border-radius:12px!important}.pn-s{border-radius:18px!important}.li-q a,.li-q button,.li-q{border-radius:10px!important}
 #quel-jambon{margin:var(--b);border-radius:var(--r);overflow:hidden}#quel-jambon button,#quel-jambon .nbt{border-radius:var(--rp)!important}
 .npi{border-radius:var(--r) var(--r) 0 0}input,textarea,select{border-radius:var(--rp)!important}input[type=radio],input[type=checkbox]{border-radius:revert!important}
+/* pages d'aide : photo arrondie a cote, formulaires et questions en cartes douces */
+.cot-f{position:relative;border-radius:var(--r);overflow:hidden;isolation:isolate;background:#2A1812}.cot-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(min-width:901px){.cot-p{display:grid;grid-template-columns:minmax(0,1fr) 44%}.cot-f{order:2;position:sticky;top:calc(72px + var(--b));height:calc(100vh - 92px);height:calc(100svh - 92px);margin:var(--b) var(--b) var(--b) 0}#vue .cot-c>*:first-child .sec{padding-top:clamp(40px,6vw,90px)}}
+@media(max-width:900px){.cot-f{height:52vw;max-height:300px;margin:var(--b)}#vue .cot-c .sec{padding-top:24px}}
+.cot-faq .cot-f img{object-position:50% 40%}#vue .cot-avis .sec:has(h1){padding-bottom:0}#vue .cot-avis .sec:has(form){padding-top:22px}
+#vue .ch input,#vue .ch textarea,#vue .ch select,#fenetre .ch input,#panier-page input{border:1px solid #2a181238!important;border-radius:var(--rp)!important;padding:14px 16px}#vue .ch :is(input,textarea,select):focus{border-color:#2A1812!important;outline:2px solid #2a181226;outline-offset:1px}
+html #vue .lien.gros,html #home .lien.gros,html #fenetre .lien{border-radius:var(--rp)!important}
+#vue .q,#vue .q:last-of-type{border:0;background:var(--n-clair);border-radius:16px;padding:0 20px;margin:0 0 8px;max-width:none}#vue .q[open]{background:#fffdf8}#vue .q summary{padding:17px 0}#vue .q p{margin:0 0 20px}
+#vue .texte ul{list-style:none;margin:16px 0;padding:6px 20px;background:var(--n-clair);border-radius:16px}#vue .texte li{padding:11px 0;border-bottom:1px solid #2a18121c}#vue .texte li:last-child{border:0}
+/* huiles : le coffret detoure sur un fond doux, la photo d'olives a la taille des autres */
+.ca .im,.cot .im{background:var(--n-clair)}@media(max-width:820px){.gr.hu .ed{align-self:start;aspect-ratio:.8}}
+/* pied : carte arrondie */
+footer.pied{margin:0 var(--b) var(--b);border-radius:var(--r)!important}
+/* panier vide : trois photos au lieu de trois boutons */
+.pn-v.pn-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px}.pn-3 a{color:inherit;text-decoration:none;font-size:19px;text-align:center}.pn-3 span{display:block;position:relative;aspect-ratio:.8;border-radius:16px;overflow:hidden;isolation:isolate;margin-bottom:8px}.pn-3 img,.pn .pn-3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.pn-3 a:hover img{transform:scale(1.05)}

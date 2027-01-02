@@ -19,7 +19,7 @@
 <body class="{% if request.page_type == 'index' %}acc{% elsif request.page_type == 'product' %}fiche-n{% elsif template.suffix == 'apero' %}avec-achat tunnel{% endif %}">
 {% sections 'header-group' %}
 <main id="{% if template.suffix == 'histoire' %}home{% else %}vue{% endif %}">
-{% render 'fetes-page' %}{{ content_for_layout }}
+{% render 'fetes-page' %}{% capture cote %}{% render 'cote-page' %}{% endcapture %}{{ cote }}{{ content_for_layout }}{% if cote contains 'cot-p' %}</div></div>{% endif %}
 </main>
 {% sections 'footer-group' %}
 {% section 'tiroir' %}

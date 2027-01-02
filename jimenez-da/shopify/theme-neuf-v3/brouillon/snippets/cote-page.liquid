@@ -1,0 +1,9 @@
+{%- comment -%} Pages d'aide : une grande photo arrondie a cote du texte. Les deux blocs ouverts ici sont fermes dans layout/theme.liquid {%- endcomment -%}
+{%- assign f = '' -%}{%- if template.name == 'page' -%}{%- case page.handle -%}
+{%- when 'faq' -%}{%- assign f = 'jambon-lame-grand.jpg' -%}{%- assign a = 'Une tranche de jambon sur la lame d’un couteau' -%}
+{%- when 'livraison' -%}{%- assign f = 'etal.jpg' -%}{%- assign a = 'Saucissons et chorizos rangés les uns contre les autres' -%}
+{%- when 'contact' -%}{%- assign f = 'site-olivier.jpg' -%}{%- assign a = 'Une branche d’olivier sous le ciel bleu' -%}
+{%- when 'avis' -%}{%- assign f = 'site-planche.jpg' -%}{%- assign a = 'Deux planches : chorizo et saucisson, jambon en tranches' -%}
+{%- when 'retours', 'retractation' -%}{%- assign f = 'site-glands.jpg' -%}{%- assign a = 'Des glands et des feuilles de chêne' -%}
+{%- endcase -%}{%- endif -%}
+{%- if f != '' -%}<div class="cot-p cot-{{ page.handle }}"><div class="cot-f">{% render 'im-grand', im: images[f], alt: a, sizes: '(max-width:900px) 100vw, 46vw', vite: true %}</div><div class="cot-c">{%- endif -%}
