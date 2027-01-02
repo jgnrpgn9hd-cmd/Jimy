@@ -1,7 +1,7 @@
 {%- assign bl = nil -%}{%- for b in section.blocks -%}{%- if b.settings.rayon.handle == collection.handle -%}{%- assign bl = b -%}{%- endif -%}{%- endfor -%}
 {%- assign tout = false -%}{%- if collection.handle == 'all' or collection.handle == 'frontpage' or collection.handle == blank -%}{%- assign tout = true -%}{%- endif -%}
 <section class="ray"{% if bl %} {{ bl.shopify_attributes }}{% endif %}>
-{%- if tout -%}<h1>{{ section.settings.titre }} <i>{{ section.settings.suite }}</i></h1>{%- elsif bl -%}<h1>{{ bl.settings.titre }} <i>{{ bl.settings.suite }}</i></h1><p>{{ bl.settings.texte }}</p>{%- else -%}<h1>{{ collection.title }}</h1>{%- if collection.description != blank -%}<p>{{ collection.description | strip_html }}</p>{%- endif -%}{%- endif -%}
+{%- if tout -%}<h1>{{ section.settings.titre }} <i>{{ section.settings.suite }}</i></h1>{%- elsif bl -%}{%- assign bd = bl.settings.bandeau -%}<div class="rb rb-{{ collection.handle }}">{% if bd %}{% render 'im-grand', im: bd, alt: '', vite: true %}{% endif %}<div><h1>{{ bl.settings.titre }} <i>{{ bl.settings.suite }}</i></h1><p>{{ bl.settings.texte }}</p></div></div>{%- else -%}<h1>{{ collection.title }}</h1>{%- if collection.description != blank -%}<p>{{ collection.description | strip_html }}</p>{%- endif -%}{%- endif -%}
 {% render 'onglets' %}
 {%- if tout -%}{%- for b in section.blocks -%}{%- assign c = b.settings.rayon -%}{%- if c -%}<h2 class="gt" id="r-{{ c.handle }}">{{ c.title }}</h2>{%- if c.handle == 'huiles' -%}{%- render 'grille-neuve', c: c, ed: b.settings.image, sans: b.settings.sans, av: b.settings.premier, n: 3 -%}{%- else -%}{%- render 'grille-neuve', c: c, sans: b.settings.sans, av: b.settings.premier, n: 3 -%}{%- endif -%}{%- endif -%}{%- endfor -%}
 {%- else -%}{%- render 'grille-neuve', c: collection, ed: bl.settings.image, sans: bl.settings.sans, av: bl.settings.premier, n: 2 -%}{%- endif -%}
@@ -15,5 +15,5 @@
 {"type":"text","id":"titre","label":"Titre"},
 {"type":"text","id":"suite","label":"Suite du titre (plus claire)"},
 {"type":"textarea","id":"texte","label":"Phrase"},
-{"type":"image_picker","id":"image","label":"Grande photo au milieu"},{"type":"product","id":"premier","label":"Produit montré en premier"},{"type":"product_list","id":"sans","label":"Produits montrés en liste, sans photo"}]}]}
+{"type":"image_picker","id":"bandeau","label":"Grande photo en tête"},{"type":"image_picker","id":"image","label":"Grande photo au milieu"},{"type":"product","id":"premier","label":"Produit montré en premier"},{"type":"product_list","id":"sans","label":"Produits montrés en liste, sans photo"}]}]}
 {% endschema %}

@@ -10,7 +10,8 @@
       "titre": "Les jambons",
       "suite": "",
       "texte": "Déjà tranché en sachets de 100 g, ou entier avec l’os.",
-      "image": "shopify://shop_images/site-jambon-tranches.jpg"
+      "image": "shopify://shop_images/site-jambon-tranches.jpg",
+      "bandeau": "shopify://shop_images/jambon-lame-grand.jpg"
      }
     },
     "r2": {
@@ -35,7 +36,8 @@
        "lomito",
        "morcon-lomo",
        "morcon-chorizo"
-      ]
+      ],
+      "bandeau": "shopify://shop_images/site-chorizo-couteau.jpg"
      }
     },
     "r4": {
@@ -46,7 +48,8 @@
       "suite": "",
       "texte": "Toutes vierges extra. Seul le goût change.",
       "image": "shopify://shop_images/entree-olives.jpg",
-      "premier": "huile-coffret"
+      "premier": "huile-coffret",
+      "bandeau": "shopify://shop_images/entree-huile.jpg"
      }
     }
    },
