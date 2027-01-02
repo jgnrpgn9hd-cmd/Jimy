@@ -69,3 +69,4 @@ body:has(#home .pls){padding-top:0}
 body:has(#home .pls){padding-top:calc(72px + var(--b))}
 @media(max-width:900px){.pl{top:calc(60px + var(--b));height:calc(100svh - 60px - 2*var(--b));min-height:0}.lx.lxi,.fin.fini{height:calc(100svh - 76px);min-height:0}body:has(#home .pls){padding-top:calc(60px + var(--b))}.ouv-t{bottom:30px;padding:0 24px}.pl-t{bottom:20px}}
 .ouv::before,.ouv::after{inset:var(--b)!important;width:auto!important;border-radius:var(--r)}
+@media(min-width:901px){.ouv-p{isolation:auto}.ouv::after{z-index:1;pointer-events:none}.ov b{opacity:1;z-index:2}}
