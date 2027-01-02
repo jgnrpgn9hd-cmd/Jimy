@@ -114,7 +114,7 @@ const va=y=>scrollTo({top:y,behavior:calme.matches?"auto":"smooth"});
 const regle=()=>document.documentElement.classList.toggle("page-a-page",scrollY<=haut(P[P.length-1])+8);addEventListener("scroll",regle,{passive:true});addEventListener("resize",regle);regle();
 let verrou=0,der=0,force=0,servi=false;
 addEventListener("wheel",e=>{if(e.ctrlKey||libre()||Math.abs(e.deltaY)<Math.abs(e.deltaX)||e.target.closest("dialog,.pn"))return;const t=e.timeStamp,d=Math.abs(e.deltaY),y=cible(scrollY,Math.sign(e.deltaY)),suite=t-der<90&&d<=force+12;der=t;force=d;
-if(t<verrou){e.preventDefault();return}if(y==null)return;e.preventDefault();if(!suite)servi=false;if(servi||d<4)return;servi=true;verrou=t+750;va(y)},{passive:false});
+if(t<verrou){e.preventDefault();return}if(y==null)return;e.preventDefault();if(!suite)servi=false;if(servi||d<4)return;servi=true;verrou=t+750;pousse(y)},{passive:false});
 let y0=0,d0=0,un=false,t0=0,fin=0;const R=document.documentElement;
 // petit geste lent : le telephone reviendrait en arriere, on pousse nous-memes. Geste vif : le telephone le fait tout seul, on verifie juste apres
 const pousse=y=>{clearTimeout(fin);R.style.scrollSnapType="none";va(y);fin=setTimeout(()=>{R.style.scrollSnapType=""},800)};
