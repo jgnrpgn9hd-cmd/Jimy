@@ -86,11 +86,13 @@ document.addEventListener("change", e => { if (e.target.name === "contact[Olives
 { const n = document.querySelector(".ong"), a = n && n.querySelector("[aria-current]"); if (a) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }
 // accueil : phrase qui s'allume, photos qui avancent, rangee a faire glisser
 { const sec = [...document.querySelectorAll("[data-mots]")], pl = [...document.querySelectorAll(".pl")], doux = matchMedia("(prefers-reduced-motion:reduce)").matches;
-if (!doux && (sec.length || pl.length)) {
+const zs = [...document.querySelectorAll("[data-z]")];
+if (!doux && (sec.length || pl.length || zs.length)) {
   const mots = sec.map(s => { const p = s.querySelector("p"), t = p.textContent.trim(); p.setAttribute("aria-label", t); p.setAttribute("role", "text"); p.innerHTML = ""; s.classList.add("v"); return t.split(/\s+/).map(m => { const e = document.createElement("span"); e.setAttribute("aria-hidden", "true"); e.textContent = m; p.append(e, " "); return e; }); });
   let prevu = false;
   const pas = () => { prevu = false; const h = innerHeight;
     sec.forEach((s, i) => { const r = s.getBoundingClientRect(), a = (h * .35 - r.top) / (r.height - h * .8) * mots[i].length; if (r.top < h && r.bottom > 0) mots[i].forEach((m, k) => m.style.opacity = Math.max(.16, Math.min(1, a - k))); });
+    zs.forEach(s => { const r = s.getBoundingClientRect(); s.style.setProperty("--p", Math.max(0, Math.min(1, (h - r.top) / h)).toFixed(3)); });
     pl.forEach(s => { const q = s.parentElement.getBoundingClientRect().top + [...s.parentElement.children].indexOf(s) * s.offsetHeight; s.style.setProperty("--p", Math.max(0, Math.min(1, 1 - q / h)).toFixed(3)); s.style.setProperty("--q", Math.max(0, Math.min(1, -q / h)).toFixed(3)); }); };
   addEventListener("scroll", () => { if (!prevu) { prevu = true; requestAnimationFrame(pas); } }, { passive: true }); addEventListener("resize", pas); pas();
 }

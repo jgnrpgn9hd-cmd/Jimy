@@ -4,7 +4,9 @@
    "type": "n-fin",
    "settings": {
     "phrase": "Il ne manque que le pain.",
-    "bouton": "Je mets la table"
+    "bouton": "Je mets la table",
+    "image": "shopify://shop_images/site-planche.jpg",
+    "alt": "Deux planches : chorizo et saucisson, jambon en tranches"
    }
   },
   "confiance": {
@@ -241,7 +243,9 @@
    "settings": {
     "titre": "Tout vient d’Andalousie.",
     "bouton": "Notre histoire",
-    "lien": "shopify://pages/histoire"
+    "lien": "shopify://pages/histoire",
+    "image": "shopify://shop_images/site-olivier.jpg",
+    "alt": "Une branche d’olivier sous le ciel bleu"
    }
   },
   "ouverture": {

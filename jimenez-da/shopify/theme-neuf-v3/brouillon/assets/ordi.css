@@ -59,3 +59,12 @@ main h1{font-size:clamp(38px,10.6vw,50px)!important;line-height:1.03!important}m
 @media(max-width:900px){.rb{margin:0 -16px 16px;height:50vh;height:50svh;min-height:330px}.rb>div{left:16px;right:16px;bottom:20px}#vue .rb h1{font-size:clamp(46px,13vw,58px)!important}.rb p{font-size:18px;margin-top:8px}
 .rb::after{background:linear-gradient(#1a0d0900 40%,#1a0d09e0 82%)}.rb-jambons>img{object-fit:contain;width:112%;left:-8%;top:-15%}.rb-charcuterie>img{object-position:60% 34%}.rb-huiles>img{object-position:62% 50%}.rb-epaules{height:auto;min-height:0;padding:56px 16px 20px}}
 .rb-epaules::after{display:none}.rb p,.pl-t p,.ouv-t p{text-wrap:balance}
+/* fiches : le jambon dans la lumiere, grand moment, grandes cartes */
+.fip .ph.pend,.fi .ph.pend{background:radial-gradient(ellipse 58% 62% at 50% 46%,#5b3a2a,#2A1812 78%)}.cot .im.ip{background:radial-gradient(ellipse 62% 60% at 50% 46%,#5b3a2a,#2A1812 80%)}
+.go{min-height:100vh!important;min-height:100svh!important}.go>.go-i{transform:scale(calc(1.14 - .14*var(--p,1)));transform-origin:70% 50%}#vue .go h2{font-size:clamp(46px,4.8vw,84px)!important;line-height:1!important;letter-spacing:-.02em!important}
+.cot{padding:clamp(64px,8vw,120px) var(--n-m)}#vue .cot>h2{font-size:clamp(44px,4.8vw,84px)!important;line-height:1!important;letter-spacing:-.02em!important;margin:0 0 30px}
+.cot ul{gap:16px}.cot li a{display:block;border:0;padding:0}.cot .im{display:block;width:auto;aspect-ratio:4/5;overflow:hidden;margin-bottom:14px;background:#fcf8ef}.cot .im img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.cot .im.ip img{display:block;width:auto;height:90%;margin:0 auto;object-fit:contain}.cot .im.ip::before{content:"";display:block;height:0}
+.cot h3{font:400 24px/1.2 Alegreya,Georgia,serif!important}.cot .vt{margin-top:18px}@media(hover:hover){.cot li a:hover .im img{transform:scale(1.05)}}
+@media(max-width:900px){.fi .ph.pend{height:56svh}.fi .ph.pend img{height:96%}.fi .ph:not(.pend){height:54svh}.go{min-height:0!important}.go>.go-i{height:104vw}
+.cot ul{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none}.cot ul::-webkit-scrollbar{display:none}.cot li{flex:0 0 68vw;scroll-snap-align:start}.cot .im{width:auto}.cot h3{font-size:21px!important}}
+@media(prefers-reduced-motion:reduce){.go>.go-i{transform:none}}
