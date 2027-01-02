@@ -102,3 +102,17 @@ if (l) { const voir = () => { bs[0].disabled = l.scrollLeft < 8; bs[1].disabled 
 // page livraison : le prix aligne a droite. Et jamais un "?" seul a la ligne
 document.querySelectorAll(".cot-livraison .texte li").forEach(l=>{const m=l.textContent.match(/^(.*?)\s*:\s*([\d,]+\s*€)\s*$/);if(m){l.className="pxl";l.textContent=m[1];const b=document.createElement("b");b.textContent=m[2].replace(/\s/g,"\u00a0");l.append(b)}});
 document.querySelectorAll(".npi a").forEach(a=>{if(/ \?$/.test(a.textContent)&&!a.children.length)a.textContent=a.textContent.replace(/ \?$/,"\u00a0?")});
+// accueil : un geste, meme leger, passe a la page suivante (le css .ouv arrete deja chaque page a sa place)
+{const P=[...document.querySelectorAll(".ouv,.pls .pl,.fin")];
+if(P[0]&&P[0].matches(".ouv")){const ras=document.querySelector(".ras"),pied=document.querySelector(".npi"),mq=matchMedia("(min-height:541px)"),calme=matchMedia("(prefers-reduced-motion:reduce)");
+const haut=e=>e===P[0]?0:Math.round(e.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)),arrets=()=>{const a=P.map(haut);if(innerWidth<=900&&ras)a.push(haut(ras));else if(pied)a.push(document.documentElement.scrollHeight-innerHeight);return a};
+const libre=()=>!mq.matches||document.querySelector("dialog[open]")||getComputedStyle(document.documentElement).overflowY==="hidden";
+// de : position au debut du geste. Renvoie l'arret voulu, ou rien si on est plus bas que les grandes pages
+const cible=(de,s)=>{const a=arrets();if(de>a[P.length-1]+8&&!(s<0&&de<=a[P.length]+8))return null;return s>0?a.find(y=>y>de+8):a.filter(y=>y<de-8).pop()};
+const va=y=>scrollTo({top:y,behavior:calme.matches?"auto":"smooth"});
+let verrou=0,der=0,force=0;
+addEventListener("wheel",e=>{if(e.ctrlKey||libre()||Math.abs(e.deltaY)<Math.abs(e.deltaX)||e.target.closest("dialog,.pn"))return;const t=e.timeStamp,d=Math.abs(e.deltaY),y=cible(scrollY,Math.sign(e.deltaY)),suite=t-der<90&&d<=force+12;der=t;force=d;
+if(t<verrou){e.preventDefault();return}if(y==null)return;e.preventDefault();if(suite||d<4)return;verrou=t+750;va(y)},{passive:false});
+let y0=0,d0=0,un=false;
+addEventListener("touchstart",e=>{un=e.touches.length===1&&!libre()&&!e.target.closest("dialog,.pn");y0=e.touches[0].clientY;d0=scrollY},{passive:true});
+addEventListener("touchend",e=>{if(!un||e.touches.length||libre())return;un=false;const d=y0-e.changedTouches[0].clientY;if(Math.abs(d)<36||Math.abs(scrollY-d0)<4)return;const y=cible(d0,Math.sign(d));if(y!=null)va(y)},{passive:true})}}
