@@ -97,3 +97,8 @@ html #vue .lien.gros,html #home .lien.gros,html #fenetre .lien{border-radius:var
 footer.pied{margin:0 var(--b) var(--b);border-radius:var(--r)!important}
 /* panier vide : trois photos au lieu de trois boutons */
 .pn-v.pn-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px}.pn-3 a{color:inherit;text-decoration:none;font-size:19px;text-align:center}.pn-3 span{display:block;position:relative;aspect-ratio:.8;border-radius:16px;overflow:hidden;isolation:isolate;margin-bottom:8px}.pn-3 img,.pn .pn-3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.pn-3 a:hover img{transform:scale(1.05)}
+@media(max-width:820px){.gr.gr.hu:nth-child(n) .ed.ed{min-height:0!important;height:auto;width:100%}}
+html footer.pied.pied{margin:0 var(--b) var(--b)!important;border-radius:var(--r)!important;width:auto}
+img[src*="huile-coffret"]{mix-blend-mode:multiply}:is(.ca .im,.cot .im,.fi .ph):has(img[src*="huile-coffret"]){background:#e7dcc6}
+#vue .cot-avis .sec.sec:has(h1){padding-bottom:0}#vue .cot-avis .cot-c>div .sec.sec:has(form){padding-top:20px}
+#vue .texte li.pxl{display:flex;justify-content:space-between;gap:16px}.pxl b{font-weight:400;white-space:nowrap}
