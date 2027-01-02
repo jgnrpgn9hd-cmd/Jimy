@@ -113,6 +113,8 @@ const va=y=>scrollTo({top:y,behavior:calme.matches?"auto":"smooth"});
 let verrou=0,der=0,force=0,servi=false;
 addEventListener("wheel",e=>{if(e.ctrlKey||libre()||Math.abs(e.deltaY)<Math.abs(e.deltaX)||e.target.closest("dialog,.pn"))return;const t=e.timeStamp,d=Math.abs(e.deltaY),y=cible(scrollY,Math.sign(e.deltaY)),suite=t-der<90&&d<=force+12;der=t;force=d;
 if(t<verrou){e.preventDefault();return}if(y==null)return;e.preventDefault();if(!suite)servi=false;if(servi||d<4)return;servi=true;verrou=t+750;va(y)},{passive:false});
-let y0=0,d0=0,un=false;
-addEventListener("touchstart",e=>{un=e.touches.length===1&&!libre()&&!e.target.closest("dialog,.pn");y0=e.touches[0].clientY;d0=scrollY},{passive:true});
-addEventListener("touchend",e=>{if(!un||e.touches.length||libre())return;un=false;const d=y0-e.changedTouches[0].clientY;if(Math.abs(d)<36||Math.abs(scrollY-d0)<4)return;const y=cible(d0,Math.sign(d));if(y!=null)va(y)},{passive:true})}}
+let y0=0,d0=0,un=false,t0=0,fin=0;const R=document.documentElement;
+// petit geste lent : le telephone reviendrait en arriere, on pousse nous-memes. Geste vif : le telephone le fait tout seul, on verifie juste apres
+const pousse=y=>{clearTimeout(fin);R.style.scrollSnapType="none";va(y);fin=setTimeout(()=>{R.style.scrollSnapType=""},800)};
+addEventListener("touchstart",e=>{clearTimeout(fin);R.style.scrollSnapType="";t0=e.timeStamp;un=e.touches.length===1&&!libre()&&!e.target.closest("dialog,.pn");y0=e.touches[0].clientY;d0=scrollY},{passive:true});
+addEventListener("touchend",e=>{if(!un||e.touches.length||libre())return;un=false;const d=y0-e.changedTouches[0].clientY;if(Math.abs(d)<36||Math.abs(scrollY-d0)<4)return;const y=cible(d0,Math.sign(d));if(y==null)return;if(Math.abs(d)/(e.timeStamp-t0)<.5)pousse(y);else{clearTimeout(fin);fin=setTimeout(()=>{if(Math.abs(scrollY-d0)<8)pousse(y)},650)}},{passive:true})}}
