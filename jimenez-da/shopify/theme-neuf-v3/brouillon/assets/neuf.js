@@ -110,9 +110,9 @@ const libre=()=>!mq.matches||document.querySelector("dialog[open]")||getComputed
 // de : position au debut du geste. Renvoie l'arret voulu, ou rien si on est plus bas que les grandes pages
 const cible=(de,s)=>{const a=arrets();if(de>a[P.length-1]+8&&!(s<0&&de<=a[P.length]+8))return null;return s>0?a.find(y=>y>de+8):a.filter(y=>y<de-8).pop()};
 const va=y=>scrollTo({top:y,behavior:calme.matches?"auto":"smooth"});
-let verrou=0,der=0,force=0;
+let verrou=0,der=0,force=0,servi=false;
 addEventListener("wheel",e=>{if(e.ctrlKey||libre()||Math.abs(e.deltaY)<Math.abs(e.deltaX)||e.target.closest("dialog,.pn"))return;const t=e.timeStamp,d=Math.abs(e.deltaY),y=cible(scrollY,Math.sign(e.deltaY)),suite=t-der<90&&d<=force+12;der=t;force=d;
-if(t<verrou){e.preventDefault();return}if(y==null)return;e.preventDefault();if(suite||d<4)return;verrou=t+750;va(y)},{passive:false});
+if(t<verrou){e.preventDefault();return}if(y==null)return;e.preventDefault();if(!suite)servi=false;if(servi||d<4)return;servi=true;verrou=t+750;va(y)},{passive:false});
 let y0=0,d0=0,un=false;
 addEventListener("touchstart",e=>{un=e.touches.length===1&&!libre()&&!e.target.closest("dialog,.pn");y0=e.touches[0].clientY;d0=scrollY},{passive:true});
 addEventListener("touchend",e=>{if(!un||e.touches.length||libre())return;un=false;const d=y0-e.changedTouches[0].clientY;if(Math.abs(d)<36||Math.abs(scrollY-d0)<4)return;const y=cible(d0,Math.sign(d));if(y!=null)va(y)},{passive:true})}}
