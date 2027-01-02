@@ -1,0 +1,28 @@
+/* accueil : grandes photos plein ecran */
+body.acc{padding-top:0}.acc .nt{transition:background-color .35s,color .35s}.nuit .acc .nt:not(.o){border-bottom-color:transparent}
+.ouv{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#1a0d09;color:var(--n-creme)}
+.ouv-p{display:flex;height:100%}.ov{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:inherit;text-decoration:none;transition:flex-grow .9s cubic-bezier(.2,.7,.2,1)}
+.ov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ouvre 2.2s cubic-bezier(.2,.7,.2,1) both}.ov2 img{animation-delay:.12s}.ov3 img{animation-delay:.24s}
+.ov::after{content:"";position:absolute;inset:0;background:linear-gradient(#1a0d09a6,#1a0d0933 22%,#1a0d0940 42%,#1a0d09b8 78%,#1a0d09d9)}
+.ov b{position:absolute;z-index:2;left:0;right:0;bottom:30px;text-align:center;font:400 20px/1.2 Alegreya,Georgia,serif}
+@keyframes ouvre{from{transform:scale(1.12);opacity:0}to{transform:none;opacity:1}}
+.ouv-t{position:absolute;z-index:3;left:0;right:0;bottom:104px;text-align:center;pointer-events:none;padding:0 20px}.ouv-t .nbt{pointer-events:auto}
+#vue .ouv h1{font-size:clamp(64px,8.6vw,156px)!important;line-height:.98!important;letter-spacing:-.03em!important;margin:0}.ouv-t p{font-size:21px;margin:18px 0 28px}
+html .ouv .nbt.nbt{background-color:var(--n-creme)!important;color:var(--n-marron)!important;border-color:var(--n-creme)!important;min-width:230px;min-height:58px}html .ouv .nbt.nbt:hover{background-color:transparent!important;color:var(--n-creme)!important}
+@media(hover:hover) and (min-width:901px){.ov:hover{flex-grow:1.35}}
+.pls{background:#1a0d09}.pl{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#2A1812;color:var(--n-creme)}
+.pl-i,.pl-i img{position:absolute;inset:0;width:100%;height:100%}.pl-i img{object-fit:cover}
+.pl-t{position:absolute;z-index:2;left:var(--n-m);bottom:clamp(40px,8vh,84px);max-width:620px}#vue .pl h2{font-size:clamp(52px,6.4vw,116px)!important;line-height:.98!important;letter-spacing:-.025em!important;margin:0}.pl-t p{font-size:20px;line-height:1.35;margin:18px 0 26px;max-width:25em}
+html .pl .nbt.nbt{background-color:transparent!important;color:var(--n-creme)!important;border-color:var(--n-creme)!important}html .pl .nbt.nbt:hover{background-color:var(--n-creme)!important;color:var(--n-marron)!important}
+.pl-main{background:#050303}.pl-main::after,.pl-huile::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0705d9,#0d070580 34%,#0d070500 62%)}.pl-huile{background:#1b2117}
+.lx{position:relative;z-index:2;background:var(--n-creme)}
+@media(min-width:901px){.pl-lame .pl-i img{object-fit:contain;object-position:100% 50%;left:auto;right:0;width:74vw;height:128%;top:-16%}.pl-main .pl-i{left:26%;width:74%}.pl-main .pl-i img{object-position:50% 26%}.pl-main::after{background:linear-gradient(90deg,#050303 26%,#05030373 44%,#05030300 62%)}}
+@media(max-width:900px){.ouv-p{display:block}.ov{position:absolute;inset:0;animation:tour 15s linear infinite both}.ov img{animation:lent 15s linear infinite both}.ov1{z-index:1}.ov2,.ov2 img{animation-delay:-10s}.ov3,.ov3 img{animation-delay:-5s}
+.ov::after{background:linear-gradient(#1a0d0999,#1a0d0900 24% 40%,#1a0d09e0 80%)}.ov b{display:none}
+.ouv-t{text-align:left;bottom:22px;padding:0 16px}#vue .ouv h1{font-size:clamp(50px,15.4vw,70px)!important}.ouv-t p{font-size:19px;line-height:1.3;margin:12px 0 18px}.ouv .nbt.nbt{width:100%}
+.pl-t{left:16px;right:16px;bottom:26px}#vue .pl h2{font-size:clamp(46px,13.4vw,62px)!important}.pl-t p{font-size:18px;margin:12px 0 18px}.pl .nbt.nbt{width:100%;min-height:56px}
+.pl-lame .pl-i img{object-fit:contain;width:118%;left:-18%;top:-12%}.pl-main .pl-i img{object-position:64% 0;height:88%}.pl-huile .pl-i img{object-position:62% 50%;height:84%}
+.pl-main::after{background:linear-gradient(#05030300 42%,#050303eb 74%,#050303)}.pl-huile::after{background:linear-gradient(#1b211700 46%,#1b2117f0 76%,#1b2117)}}
+/* fondu : 5 s chacune */
+@keyframes tour{0%,28%{opacity:1}35%,93%{opacity:0;visibility:hidden}94%{visibility:visible}100%{opacity:1}}@keyframes lent{0%{transform:scale(1.02)}35%{transform:scale(1.1)}93%{transform:scale(1)}100%{transform:scale(1.02)}}
+@media(prefers-reduced-motion:reduce){.ov,.ov img{animation:none!important;transition:none}.pl{position:relative}}

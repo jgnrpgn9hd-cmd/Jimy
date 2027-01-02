@@ -1,0 +1,2 @@
+{%- comment -%} Grande photo nette : im, alt, sizes, vite {%- endcomment -%}
+<img src="{{ im | image_url: width: 1400 }}" srcset="{%- for w in (1..6) -%}{%- assign l = w | times: 440 -%}{%- if l <= im.width -%}{{ im | image_url: width: l }} {{ l }}w, {% endif -%}{%- endfor -%}{{ im | image_url: width: im.width }} {{ im.width }}w" sizes="{{ sizes | default: '100vw' }}" width="{{ im.width }}" height="{{ im.height }}" alt="{{ alt | escape }}" {% if vite %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>

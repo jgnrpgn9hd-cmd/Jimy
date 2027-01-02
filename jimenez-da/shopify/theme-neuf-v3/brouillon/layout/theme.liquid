@@ -13,7 +13,7 @@
 {{ 'pro-fondu.css' | asset_url | stylesheet_tag }}{% endunless %}
 {{ 'neuf-base.css' | asset_url | stylesheet_tag }}
 {% if neuf %}{{ 'neuf.css' | asset_url | stylesheet_tag }}{% endif %}
-{{ 'ordi.css' | asset_url | stylesheet_tag }}
+{{ 'ordi.css' | asset_url | stylesheet_tag }}{% if request.page_type == 'index' %}{{ 'accueil.css' | asset_url | stylesheet_tag }}{% endif %}
 {{ content_for_header }}
 </head>
 <body class="{% if request.page_type == 'index' %}acc{% elsif request.page_type == 'product' %}fiche-n{% elsif template.suffix == 'apero' %}avec-achat tunnel{% endif %}">
