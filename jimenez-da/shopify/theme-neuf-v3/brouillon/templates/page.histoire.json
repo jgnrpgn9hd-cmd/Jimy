@@ -1,34 +1,93 @@
 {
  "sections": {
-  "histoire": {
-   "type": "histoire",
-   "settings": {
-    "titre1": "Tout commence sous un arbre",
-    "texte1": "Le premier est un olivier. Il pousse en Andalousie, dans le sud de l’Espagne. À l’automne, ses olives sont encore vertes et fermes."
-   }
-  },
-  "recolte": {
-   "type": "recolte",
-   "settings": {}
-  },
-  "chene": {
-   "type": "chene",
-   "settings": {}
-  },
-  "a-jambons": {
-   "type": "a-jambons",
-   "settings": {
-    "produits": []
-   }
-  },
-  "a-charcuterie": {
-   "type": "a-charcuterie",
-   "settings": {
-    "produits": []
-   }
-  },
-  "table": {
-   "type": "table",
+  "recit": {
+   "type": "n-plein",
+   "blocks": {
+    "h1": {
+     "type": "photo",
+     "settings": {
+      "image": "shopify://shop_images/site-olivier.jpg",
+      "alt": "Une branche d’olivier sous le ciel bleu",
+      "forme": "ciel",
+      "titre": "Tout commence sous un arbre.",
+      "texte": "C’est un olivier, en Andalousie. À l’automne, ses olives sont encore vertes et fermes. En attendant, elles donneraient plus d’huile, mais moins de goût.",
+      "sans_achat": true
+     }
+    },
+    "h2": {
+     "type": "photo",
+     "settings": {
+      "image": "shopify://shop_images/entree-huile.jpg",
+      "alt": "Un filet d’huile coule sur une olive",
+      "forme": "huile",
+      "titre": "Alors on les cueille tôt.",
+      "texte": "Puis on les presse à froid. L’huile sent l’herbe coupée et la pomme verte. Elle pique un peu au fond de la gorge : c’est bon signe.",
+      "bouton": "Voir les huiles",
+      "lien": "/collections/huiles",
+      "sans_achat": true
+     }
+    },
+    "h3": {
+     "type": "photo",
+     "settings": {
+      "image": "shopify://shop_images/site-glands.jpg",
+      "alt": "Des glands et des feuilles de chêne",
+      "forme": "main",
+      "titre": "Le second arbre est un chêne.",
+      "texte": "Quand ses glands tombent, les cochons ibériques sortent les manger. Ce gland porte un nom : la bellota*. C’est le mot à chercher sur un jambon.",
+      "note": "bellota : gland",
+      "sans_achat": true
+     }
+    },
+    "h4": {
+     "type": "photo",
+     "settings": {
+      "image": "shopify://shop_images/jambon-lame-grand.jpg",
+      "alt": "Une tranche de jambon sur la lame d’un couteau",
+      "forme": "lame",
+      "titre": "Ensuite, on attend.",
+      "texte": "Du sel, de l’air, et beaucoup de temps. Le gras fond, la viande fonce, le goût arrive. Il ne reste qu’à trancher fin.",
+      "bouton": "Voir les jambons",
+      "lien": "/collections/jambons",
+      "sans_achat": true
+     }
+    },
+    "h5": {
+     "type": "photo",
+     "settings": {
+      "image": "shopify://shop_images/etal.jpg",
+      "alt": "Saucissons et chorizos rangés les uns contre les autres",
+      "forme": "main",
+      "titre": "Et rien ne se perd.",
+      "texte": "Le reste devient chorizo, rouge de pimentón*, ou salchichón*, plus doux et poivré. On les suspend, et on attend encore.",
+      "note": "pimentón : paprika espagnol · salchichón : saucisson sec",
+      "bouton": "Voir la charcuterie",
+      "lien": "/collections/charcuterie",
+      "sans_achat": true
+     }
+    },
+    "h6": {
+     "type": "photo",
+     "settings": {
+      "image": "shopify://shop_images/site-planche.jpg",
+      "alt": "Deux planches : chorizo et saucisson, jambon en tranches",
+      "forme": "main",
+      "titre": "Il ne manque que vous.",
+      "texte": "Du pain bien grillé, une tomate frottée, un filet d’huile, une tranche de jambon. L’olivier et le chêne sont enfin à la même table.",
+      "bouton": "Entrer dans la boutique",
+      "lien": "/collections/all",
+      "sans_achat": true
+     }
+    }
+   },
+   "block_order": [
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6"
+   ],
    "settings": {}
   },
   "jeu": {
@@ -37,12 +96,7 @@
   }
  },
  "order": [
-  "histoire",
-  "recolte",
-  "chene",
-  "a-jambons",
-  "a-charcuterie",
-  "table",
+  "recit",
   "jeu"
  ]
 }

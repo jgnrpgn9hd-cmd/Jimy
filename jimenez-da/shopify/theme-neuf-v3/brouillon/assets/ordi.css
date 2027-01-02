@@ -68,3 +68,7 @@ main h1{font-size:clamp(38px,10.6vw,50px)!important;line-height:1.03!important}m
 @media(max-width:900px){.fi .ph.pend{height:56svh}.fi .ph.pend img{height:96%}.fi .ph:not(.pend){height:54svh}.go{min-height:0!important}.go>.go-i{height:104vw}
 .cot ul{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none}.cot ul::-webkit-scrollbar{display:none}.cot li{flex:0 0 68vw;scroll-snap-align:start}.cot .im{width:auto}.cot h3{font-size:21px!important}}
 @media(prefers-reduced-motion:reduce){.go>.go-i{transform:none}}
+/* jambons du rayon : suspendus dans la lumiere, comme sur leur fiche */
+.gr:has(.pd) .ca .pd.pd{border:0;margin:0!important;background:radial-gradient(ellipse 66% 60% at 50% 46%,#5b3a2a,#2A1812 80%);height:clamp(380px,40vw,620px);overflow:hidden}.gr:has(.pd) .ca .pd.pd img{left:0!important;height:88%;margin:0 auto}.gr:has(.pd){gap:clamp(34px,3vw,48px) 12px}
+.rb-droite{background:#120a07}@media(min-width:901px){.rb-droite>img{left:auto;right:0;width:60%;object-position:50% 62%}.rb-droite::after{background:linear-gradient(90deg,#120a07 40%,#120a0700 64%)}}@media(max-width:900px){.rb-droite>img{object-position:50% 70%}.gr:has(.pd) .ca .pd.pd{height:88vw;max-height:400px}}
+.pn-s img{background:#2A1812}.pn img{border-radius:0}

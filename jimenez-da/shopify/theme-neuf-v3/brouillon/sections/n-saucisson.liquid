@@ -1,9 +1,9 @@
 {%- comment -%} Une petite selection : des cartes, puis une liste pour les produits sans photo {%- endcomment -%}
-<section class="ray"><h1>{{ section.settings.titre }}</h1><p>{{ section.settings.texte }}</p>{% render 'onglets' %}
+<section class="ray"><div class="rb rb-droite">{% if section.settings.bandeau %}{% render 'im-grand', im: section.settings.bandeau, alt: '', vite: true %}{% endif %}<div><h1>{{ section.settings.titre }}</h1><p>{{ section.settings.texte }}</p></div></div>{% render 'onglets' %}
 <div class="gr p2">{%- for p in section.settings.produits -%}{%- if p.available -%}{%- render 'carte-neuve', p: p, n: 2, classe: '' -%}{%- endif -%}{%- endfor -%}</div>
 {%- if section.settings.sans.count > 0 -%}<ul class="ls">{%- for p in section.settings.sans -%}{%- if p.available -%}<li><a href="{{ p.url }}"><h2>{{ p.metafields.jimenez.nom | default: p.title }}</h2><span class="fo">{% render 'format-neuf', p: p %}</span><p>{% render 'phrase-neuve', p: p %}</p><span class="nbt">Choisir</span></a></li>{%- endif -%}{%- endfor -%}</ul>{%- endif -%}
 {%- assign notes = '' -%}{%- for i in (1..2) -%}{%- if i == 1 -%}{%- assign l = section.settings.produits -%}{%- else -%}{%- assign l = section.settings.sans -%}{%- endif -%}{%- for p in l -%}{%- for x in p.metafields.jimenez.notes.value -%}{%- unless notes contains x -%}{%- if notes != '' -%}{%- assign notes = notes | append: ' · ' -%}{%- endif -%}{%- assign notes = notes | append: x -%}{%- endunless -%}{%- endfor -%}{%- endfor -%}{%- endfor -%}
 {%- if notes != '' -%}<p class="nts">* {{ notes }}</p>{%- endif -%}</section>
 {% schema %}
-{"name":"Chorizo et saucisson","settings":[{"type":"text","id":"titre","label":"Titre"},{"type":"textarea","id":"texte","label":"Phrase"},{"type":"product_list","id":"produits","label":"Produits avec photo"},{"type":"product_list","id":"sans","label":"Produits en liste, sans photo"}]}
+{"name":"Chorizo et saucisson","settings":[{"type":"image_picker","id":"bandeau","label":"Grande photo en tête"},{"type":"text","id":"titre","label":"Titre"},{"type":"textarea","id":"texte","label":"Phrase"},{"type":"product_list","id":"produits","label":"Produits avec photo"},{"type":"product_list","id":"sans","label":"Produits en liste, sans photo"}]}
 {% endschema %}

@@ -5,7 +5,8 @@
    "settings": {
     "titre": "Le jambon tranché",
     "texte": "En sachets de 100 g, coupé au couteau ou à la machine.",
-    "image": "shopify://shop_images/site-jambon-tranches.jpg"
+    "image": "shopify://shop_images/rayon-epaules-naturel.jpg",
+    "bandeau": "shopify://shop_images/site-jambon-tranches.jpg"
    }
   },
   "confiance": {
