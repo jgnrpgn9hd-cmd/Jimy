@@ -101,4 +101,4 @@ if (l) { const voir = () => { bs[0].disabled = l.scrollLeft < 8; bs[1].disabled 
   bs.forEach(b => b.onclick = () => l.scrollBy({ left: b.dataset.glisse * (l.children[1].offsetLeft - l.children[0].offsetLeft), behavior: doux ? "auto" : "smooth" })); l.addEventListener("scroll", voir, { passive: true }); addEventListener("resize", voir); voir(); } }
 // page livraison : le prix aligne a droite. Et jamais un "?" seul a la ligne
 document.querySelectorAll(".cot-livraison .texte li").forEach(l=>{const m=l.textContent.match(/^(.*?)\s*:\s*([\d,]+\s*€)\s*$/);if(m){l.className="pxl";l.textContent=m[1];const b=document.createElement("b");b.textContent=m[2].replace(/\s/g,"\u00a0");l.append(b)}});
-document.querySelectorAll("footer a").forEach(a=>{if(/ \?$/.test(a.textContent)&&!a.children.length)a.textContent=a.textContent.replace(/ \?$/,"\u00a0?")});
+document.querySelectorAll(".npi a").forEach(a=>{if(/ \?$/.test(a.textContent)&&!a.children.length)a.textContent=a.textContent.replace(/ \?$/,"\u00a0?")});
