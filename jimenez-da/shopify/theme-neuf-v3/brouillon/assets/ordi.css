@@ -101,4 +101,4 @@ html #vue .lien.gros,html #home .lien.gros,html #fenetre .lien{border-radius:var
 html .npi.npi{margin:0 var(--b) var(--b)!important;border-radius:var(--r)!important}
 img[src*="huile-coffret"]{mix-blend-mode:multiply}:is(.ca .im,.cot .im,.fi .ph):has(img[src*="huile-coffret"]){background:#e7dcc6}
 #vue .cot-avis .sec.sec:has(h1){padding-bottom:0}#vue .cot-avis .cot-c>div .sec.sec:has(form){padding-top:20px}
-#vue .texte li.pxl{display:flex;justify-content:space-between;gap:16px}.pxl b{font-weight:400;white-space:nowrap}
+#vue .texte li.pxl{display:flex;justify-content:space-between;gap:16px}.pxl b{flex:none;font-weight:400;white-space:nowrap}
