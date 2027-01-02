@@ -1,5 +1,5 @@
 {%- comment -%} Photos plein ecran qui se recouvrent en descendant {%- endcomment -%}
-<div class="pls">{% for b in section.blocks %}{% assign x = b.settings %}<section class="pl pl-{{ x.forme }}" {{ b.shopify_attributes }}>{% if x.image %}<div class="pl-i">{% render 'im-grand', im: x.image, alt: x.alt %}</div>{% endif %}<div class="pl-t"><h2>{{ x.titre }}</h2><p>{{ x.texte }}</p><a class="nbt" href="{{ x.lien }}">{{ x.bouton }}</a></div></section>{% endfor %}</div>
+<div class="pls">{% for b in section.blocks %}{% assign x = b.settings %}<section class="pl pl-{{ x.forme }}" {{ b.shopify_attributes }}>{% if x.image %}<div class="pl-i">{% render 'im-grand', im: x.image, alt: x.alt %}</div>{% endif %}<div class="pl-t"><h2>{{ x.titre }}</h2><p>{{ x.texte }}</p><div class="pl-b"><a class="nbt" href="{{ x.lien }}">{{ x.bouton }}</a><a class="nbt va" href="{{ x.lien }}" data-va="{{ forloop.index0 }}">Choisir</a></div></div></section>{% endfor %}</div>
 {% schema %}
 {"name":"Photos plein écran","settings":[],"max_blocks":5,"blocks":[{"type":"photo","name":"Photo","settings":[
 {"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"alt","label":"Ce qu’on voit sur la photo"},

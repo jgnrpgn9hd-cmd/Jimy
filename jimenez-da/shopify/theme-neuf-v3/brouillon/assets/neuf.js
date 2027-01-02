@@ -84,3 +84,16 @@ document.addEventListener("change", e => { if (e.target.name === "contact[Olives
 }
 // telephone : le rayon ouvert est visible dans la barre
 { const n = document.querySelector(".ong"), a = n && n.querySelector("[aria-current]"); if (a) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }
+// accueil : phrase qui s'allume, photos qui avancent, rangee a faire glisser
+{ const sec = [...document.querySelectorAll("[data-mots]")], pl = [...document.querySelectorAll(".pl")], doux = matchMedia("(prefers-reduced-motion:reduce)").matches;
+if (!doux && (sec.length || pl.length)) {
+  const mots = sec.map(s => { const p = s.querySelector("p"), t = p.textContent.trim(); p.setAttribute("aria-label", t); p.setAttribute("role", "text"); p.innerHTML = ""; s.classList.add("v"); return t.split(/\s+/).map(m => { const e = document.createElement("span"); e.setAttribute("aria-hidden", "true"); e.textContent = m; p.append(e, " "); return e; }); });
+  let prevu = false;
+  const pas = () => { prevu = false; const h = innerHeight;
+    sec.forEach((s, i) => { const r = s.getBoundingClientRect(), a = (h * .35 - r.top) / (r.height - h * .8) * mots[i].length; if (r.top < h && r.bottom > 0) mots[i].forEach((m, k) => m.style.opacity = Math.max(.16, Math.min(1, a - k))); });
+    pl.forEach(s => { const q = s.parentElement.getBoundingClientRect().top + [...s.parentElement.children].indexOf(s) * s.offsetHeight; s.style.setProperty("--p", Math.max(0, Math.min(1, 1 - q / h)).toFixed(3)); s.style.setProperty("--q", Math.max(0, Math.min(1, -q / h)).toFixed(3)); }); };
+  addEventListener("scroll", () => { if (!prevu) { prevu = true; requestAnimationFrame(pas); } }, { passive: true }); addEventListener("resize", pas); pas();
+}
+const l = document.querySelector(".pr-l"), bs = [...document.querySelectorAll("[data-glisse]")];
+if (l) { const voir = () => { bs[0].disabled = l.scrollLeft < 8; bs[1].disabled = l.scrollLeft > l.scrollWidth - l.clientWidth - 8; };
+  bs.forEach(b => b.onclick = () => l.scrollBy({ left: b.dataset.glisse * (l.children[1].offsetLeft - l.children[0].offsetLeft), behavior: doux ? "auto" : "smooth" })); l.addEventListener("scroll", voir, { passive: true }); addEventListener("resize", voir); voir(); } }

@@ -1,0 +1,7 @@
+{%- comment -%} De plus pres : photos a faire glisser {%- endcomment -%}
+<section class="pr"><div class="pr-h"><h2>{{ section.settings.titre }}</h2><div><button type="button" data-glisse="-1" aria-label="Photo précédente">Avant</button><button type="button" data-glisse="1" aria-label="Photo suivante">Après</button></div></div>
+<ul class="pr-l" tabindex="0" aria-label="{{ section.settings.titre | escape }}">{% for b in section.blocks %}{% assign x = b.settings %}<li {{ b.shopify_attributes }}><a href="{{ x.lien }}">{% if x.image %}<span>{% render 'im-grand', im: x.image, alt: x.alt, sizes: '(max-width:900px) 82vw, 480px' %}</span>{% endif %}<p><b>{{ x.titre }}</b> {{ x.texte }}</p></a></li>{% endfor %}</ul>{% if section.settings.note != blank %}<small>{{ section.settings.note }}</small>{% endif %}</section>
+{% schema %}
+{"name":"De plus près","settings":[{"type":"text","id":"titre","label":"Titre","default":"De plus près."},{"type":"text","id":"note","label":"Note des mots espagnols"}],"max_blocks":8,"blocks":[{"type":"carte","name":"Photo","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"alt","label":"Ce qu’on voit sur la photo"},{"type":"text","id":"titre","label":"Début de la phrase"},{"type":"text","id":"texte","label":"Suite"},{"type":"url","id":"lien","label":"Lien"}]}]}
+{% endschema %}
