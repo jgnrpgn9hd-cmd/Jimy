@@ -1,6 +1,6 @@
 {%- comment -%} Ouverture : trois photos plein ecran, une par famille. Cote a cote sur ordinateur, en fondu sur telephone {%- endcomment -%}
 {%- assign s = section.settings -%}
-<section class="ouv une-h"><div class="ouv-p">{% for b in section.blocks %}{% assign x = b.settings %}<a class="ov ov{{ forloop.index }}" href="{{ x.rayon.url }}" {{ b.shopify_attributes }}>{% if x.image %}{% render 'im-grand', im: x.image, alt: x.alt, sizes: '(max-width:900px) 110vw, 46vw', vite: true %}{% endif %}<b>{{ x.nom }}</b></a>{% endfor %}</div>
+<section class="ouv une-h"><div class="ouv-p">{% for b in section.blocks %}{% assign x = b.settings %}<a class="ov ov{{ forloop.index }}" href="{{ x.rayon.url }}" {{ b.shopify_attributes }}>{% if x.image %}{% render 'im-grand', im: x.image, alt: x.alt, sizes: '(max-width:900px) 110vw, 46vw', vite: forloop.first %}{% endif %}<b>{{ x.nom }}</b></a>{% endfor %}</div>
 <div class="ouv-t"><h1>{{ s.titre }}</h1><p>{{ s.texte }}</p><a class="nbt va" href="{{ routes.all_products_collection_url }}" data-va="0">{{ s.bouton }}</a></div></section>
 {% schema %}
 {"name":"Ouverture, trois photos","settings":[

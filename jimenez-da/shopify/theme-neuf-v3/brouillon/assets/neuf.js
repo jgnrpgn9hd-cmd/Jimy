@@ -104,11 +104,11 @@ document.querySelectorAll(".cot-livraison .texte li").forEach(l=>{const m=l.text
 document.querySelectorAll(".npi a").forEach(a=>{if(/ \?$/.test(a.textContent)&&!a.children.length)a.textContent=a.textContent.replace(/ \?$/,"\u00a0?")});
 // accueil : un geste, meme leger, passe a la page suivante (le css .ouv arrete deja chaque page a sa place)
 {const P=[...document.querySelectorAll(".ouv,.pls .pl,.fin")];
-if(P[0]&&P[0].matches(".ouv")){const ras=document.querySelector(".ras"),pied=document.querySelector(".npi"),mq=matchMedia("(min-height:541px)"),calme=matchMedia("(prefers-reduced-motion:reduce)");
-const haut=e=>e===P[0]?0:Math.round(e.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)),arrets=()=>{const a=P.map(haut);if(innerWidth<=900&&ras)a.push(haut(ras));else if(pied)a.push(document.documentElement.scrollHeight-innerHeight);return a};
+if(document.querySelector(".pls .pl")){const ras=document.querySelector("#quel-jambon,.ras"),pied=document.querySelector(".npi"),mq=matchMedia("(min-height:541px)"),calme=matchMedia("(prefers-reduced-motion:reduce)");
+const haut=e=>e===P[0]?0:Math.round(e.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)),arrets=()=>{const a=P.map(haut);const bas=document.documentElement.scrollHeight-innerHeight;if(ras&&haut(ras)<bas-40)a.push(haut(ras));if(pied)a.push(bas);return a};
 const libre=()=>!mq.matches||document.querySelector("dialog[open]")||getComputedStyle(document.documentElement).overflowY==="hidden";
 // de : position au debut du geste. Renvoie l'arret voulu, ou rien si on est plus bas que les grandes pages
-const cible=(de,s)=>{const a=arrets();if(de>a[P.length-1]+8&&!(s<0&&de<=a[P.length]+8))return null;return s>0?a.find(y=>y>de+8):a.filter(y=>y<de-8).pop()};
+const cible=(de,s)=>{const a=arrets(),y=s>0?a.find(y=>y>de+8):a.filter(y=>y<de-8).pop();return y==null||Math.abs(y-de)>innerHeight+20?null:y};
 const va=y=>scrollTo({top:y,behavior:calme.matches?"auto":"smooth"});
 let verrou=0,der=0,force=0,servi=false;
 addEventListener("wheel",e=>{if(e.ctrlKey||libre()||Math.abs(e.deltaY)<Math.abs(e.deltaX)||e.target.closest("dialog,.pn"))return;const t=e.timeStamp,d=Math.abs(e.deltaY),y=cible(scrollY,Math.sign(e.deltaY)),suite=t-der<90&&d<=force+12;der=t;force=d;
