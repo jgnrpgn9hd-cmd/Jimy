@@ -72,3 +72,13 @@ main h1{font-size:clamp(38px,10.6vw,50px)!important;line-height:1.03!important}m
 .gr:has(.pd) .ca .pd.pd{border:0;margin:0!important;background:radial-gradient(ellipse 66% 60% at 50% 46%,#5b3a2a,#2A1812 80%);height:clamp(380px,40vw,620px);overflow:hidden}.gr:has(.pd) .ca .pd.pd img{left:0!important;height:88%;margin:0 auto}.gr:has(.pd){gap:clamp(34px,3vw,48px) 12px}
 .rb-droite{background:#120a07}@media(min-width:901px){.rb-droite>img{left:auto;right:0;width:60%;object-position:50% 62%}.rb-droite::after{background:linear-gradient(90deg,#120a07 40%,#120a0700 64%)}}@media(max-width:900px){.rb-droite>img{object-position:50% 70%}.gr:has(.pd) .ca .pd.pd{height:88vw;max-height:400px}}
 .pn-s img{background:#2A1812}.pn img{border-radius:0}
+/* coins ronds, partout pareil */
+:root{--r:26px;--rp:12px;--b:10px}@media(max-width:900px){:root{--r:20px;--b:8px}}
+.nbt,button.nbt,.fm label,.ac .nbt{border-radius:var(--rp)!important}
+.ca .im,.gr .ed,.gr .ed img,.ca .pd.pd,.un .im,.un .im.ph-e,.cot .im,.pr-l span,.rb,.go,.fi .ph{border-radius:var(--r)!important;overflow:hidden;isolation:isolate}
+.rb{margin:var(--b) calc(var(--b) - var(--n-m)) 26px}.go{margin:var(--b)!important}
+@media(min-width:901px){.fi .ph{margin:var(--b) 0 var(--b) var(--b);top:calc(72px + var(--b))!important;height:calc(100vh - 72px - 2*var(--b))!important;height:calc(100svh - 72px - 2*var(--b))!important}.go{min-height:calc(100svh - 92px)!important}}
+@media(max-width:900px){.rb{margin:var(--b) calc(var(--b) - 16px) 16px}.fi .ph{margin:var(--b)}}
+.li img,.pn .li img,.pn-s img{border-radius:12px!important}.pn-s{border-radius:18px!important}.li-q a,.li-q button,.li-q{border-radius:10px!important}
+#quel-jambon{margin:var(--b);border-radius:var(--r);overflow:hidden}#quel-jambon button,#quel-jambon .nbt{border-radius:var(--rp)!important}
+.npi{border-radius:var(--r) var(--r) 0 0}input,textarea,select{border-radius:var(--rp)!important}input[type=radio],input[type=checkbox]{border-radius:revert!important}

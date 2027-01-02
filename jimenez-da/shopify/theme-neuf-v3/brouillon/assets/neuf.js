@@ -93,7 +93,7 @@ if (!doux && (sec.length || pl.length || zs.length)) {
   const pas = () => { prevu = false; const h = innerHeight;
     sec.forEach((s, i) => { const r = s.getBoundingClientRect(), a = (h * .35 - r.top) / (r.height - h * .8) * mots[i].length; if (r.top < h && r.bottom > 0) mots[i].forEach((m, k) => m.style.opacity = Math.max(.16, Math.min(1, a - k))); });
     zs.forEach(s => { const r = s.getBoundingClientRect(); s.style.setProperty("--p", Math.max(0, Math.min(1, (h - r.top) / h)).toFixed(3)); });
-    pl.forEach(s => { const q = s.parentElement.getBoundingClientRect().top + [...s.parentElement.children].indexOf(s) * s.offsetHeight; s.style.setProperty("--p", Math.max(0, Math.min(1, 1 - q / h)).toFixed(3)); s.style.setProperty("--q", Math.max(0, Math.min(1, -q / h)).toFixed(3)); }); };
+    pl.forEach(s => { const q = s.parentElement.getBoundingClientRect().top + [...s.parentElement.children].indexOf(s) * (s.offsetHeight + 10) - parseFloat(getComputedStyle(s).top); s.style.setProperty("--p", Math.max(0, Math.min(1, 1 - q / h)).toFixed(3)); s.style.setProperty("--q", Math.max(0, Math.min(1, -q / h)).toFixed(3)); }); };
   addEventListener("scroll", () => { if (!prevu) { prevu = true; requestAnimationFrame(pas); } }, { passive: true }); addEventListener("resize", pas); pas();
 }
 const l = document.querySelector(".pr-l"), bs = [...document.querySelectorAll("[data-glisse]")];
